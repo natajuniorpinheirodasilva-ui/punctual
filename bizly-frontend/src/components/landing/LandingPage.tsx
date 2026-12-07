@@ -174,7 +174,11 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
                         <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("day.title")}</h2>
                         <p className="mt-3 max-w-2xl text-lg text-foreground-muted">{t("day.subtitle")}</p>
-                        <div className="relative mt-12 lg:pr-28">
+                        {/* phones see the phone app; the desktop screenshots start at md */}
+                        <div className="mx-auto mt-10 w-64 md:hidden">
+                            <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
+                        </div>
+                        <div className="relative mt-12 hidden md:block lg:pr-28">
                             <Image
                                 src="/landing/app-agenda.png"
                                 alt={t("day.agendaAlt")}
@@ -187,7 +191,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                                 <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
                             </div>
                         </div>
-                        <ul className="mt-16 grid gap-8 md:grid-cols-3">
+                        <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3">
                             {dayItems.map(item => (
                                 <li key={item}>
                                     <h3 className="font-display text-lg font-bold text-foreground">{t(`day.items.${item}.title`)}</h3>
@@ -201,7 +205,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                             width={2560}
                             height={1600}
                             sizes="(min-width: 1152px) 1100px, 100vw"
-                            className="mt-12 w-full rounded-sm border border-border"
+                            className="mt-12 hidden w-full rounded-sm border border-border md:block"
                         />
                     </div>
                 </section>

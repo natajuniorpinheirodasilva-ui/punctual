@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — Landing: celular vê print de celular
+
+Na seção "E o que você vê", o celular mostra a tela do app no celular (moldura) em vez das prints de computador;
+do tablet para cima continua igual (agenda + financeiro, com o celular sobreposto no desktop).
+**Verificado:** tsc, eslint; prints da seção em 390px e 1280px.
+
 ## 07/12/2026 — Marca nova: Punctual
 
 "Horim" virou "Punctual" (horim.app é um concorrente igual): textos, logo (nome + ponto final vermelho), ícones,
