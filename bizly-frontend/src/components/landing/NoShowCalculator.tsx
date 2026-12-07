@@ -14,15 +14,17 @@ type Props = {
 export default function NoShowCalculator({ planPrice }: Props) {
     const t = useTranslations("landing.calc")
     const format = useFormatter()
-    const [perWeek, setPerWeek] = useState(60)
+    const [perWeek, setPerWeek] = useState(30)
     // no-shows per week as a plain count: easier to estimate than a percentage
-    const [missedWeek, setMissedWeek] = useState(6)
+    const [missedWeek, setMissedWeek] = useState(3)
     const [price, setPrice] = useState(50)
 
     const money = (v: number) => format.number(v, { style: "currency", currency: "BRL", maximumFractionDigits: 0 })
 
     const monthly = Math.round(perWeek * WEEKS_PER_MONTH)
-    const missed = Math.min(missedWeek, perWeek)
+    // a third of the week is already an extreme no-show rate; beyond that the slider would be noise
+    const maxMissed = Math.max(1, Math.ceil(perWeek / 3))
+    const missed = Math.min(missedWeek, maxMissed)
     const missedMonth = Math.round(missed * WEEKS_PER_MONTH)
     const booked = monthly * price
     // rounded counts so the receipt lines add up
@@ -35,15 +37,15 @@ export default function NoShowCalculator({ planPrice }: Props) {
         <div>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
             <div className="grid gap-7">
-                <Slider label={t("perWeek")} value={perWeek} min={5} max={200} step={5} onChange={setPerWeek} display={String(perWeek)} />
-                <Slider label={t("noShow")} value={missed} min={0} max={Math.min(40, perWeek)} step={1} onChange={setMissedWeek} display={t("noShowOf", { missed, total: perWeek })} />
+                <Slider label={t("perWeek")} value={perWeek} min={5} max={150} step={1} onChange={setPerWeek} display={String(perWeek)} />
+                <Slider label={t("noShow")} value={missed} min={0} max={maxMissed} step={1} onChange={setMissedWeek} display={t("noShowOf", { missed, total: perWeek })} />
                 <Slider label={t("price")} value={price} min={10} max={300} step={5} onChange={setPrice} display={money(price)} />
                 <p className="text-sm text-[#cfe3e3]">{t("note")}</p>
             </div>
 
             <div className="rounded-3xl bg-highlight p-7 text-highlight-foreground sm:p-10" aria-live="polite">
                 <p className="text-lg font-semibold">{t("result")}</p>
-                <p className="mt-1 font-display text-6xl font-extrabold tabular-nums tracking-tight sm:text-7xl">{money(lost)}</p>
+                <p className="mt-1 font-display text-6xl font-extrabold tracking-tight sm:text-7xl">{money(lost)}</p>
                 <p className="mt-2 text-lg">{t("perYear", { value: money(lost * 12) })}</p>
                 {payback && (
                     <p className="mt-6 border-t border-highlight-foreground/20 pt-5 text-lg font-semibold">

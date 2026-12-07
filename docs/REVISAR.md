@@ -73,6 +73,6 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Landing nova (07/12)
 
-- Calculadora começa em 60 atendimentos e 6 faltas por semana, R$ 50; "se paga com N faltas" nos planos usa R$ 50.
+- Calculadora começa em 30 atendimentos e 3 faltas por semana (faltas até 1/3 da semana), R$ 50; "se paga com N faltas" nos planos usa R$ 50.
 - Selo "suporte de gente" e "exporte quando quiser" na landing: confirmar que o canal de suporte estará pronto no lançamento.
 - Print do "Seu dia" no computador não entrou (o lucro do mês da demonstração aparecia negativo).
