@@ -9,6 +9,8 @@ import (
 	"os"
 
 	webpush "github.com/SherClockHolmes/webpush-go"
+
+	"bizly-api/internal/brand"
 )
 
 func main() {
@@ -20,5 +22,5 @@ func main() {
 	fmt.Println("VAPID_PUBLIC_KEY=" + public)
 	fmt.Println("VAPID_PRIVATE_KEY=" + private)
 	fmt.Println()
-	fmt.Println("Keep the private key only in the server environment. Anyone with it can send notifications as Bizly.")
+	fmt.Println("Keep the private key only in the server environment. Anyone with it can send notifications as " + brand.Name + ".")
 }

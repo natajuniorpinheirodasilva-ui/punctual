@@ -1,5 +1,7 @@
 package httpapi
 
+import "bizly-api/internal/brand"
+
 import "errors"
 
 // apiError is what clients receive as {"code": ..., "detail": ...}.
@@ -94,7 +96,7 @@ var (
 
 	errTeamInvalidRole        = apiError{"team.invalid_role", "Role must be ADMIN or STAFF"}
 	errTeamAlreadyMember      = apiError{"team.already_member", "This person is already part of your team"}
-	errTeamEmailInUse         = apiError{"team.email_in_use", "This email already has a Bizly account. Invite another email"}
+	errTeamEmailInUse         = apiError{"team.email_in_use", "This email already has a " + brand.Name + " account. Invite another email"}
 	errTeamPlanLimit          = apiError{"team.plan_limit", "Your plan allows up to {max} professionals"}
 	errTeamCannotChangeOwner  = apiError{"team.cannot_change_owner", "The owner can't be changed or removed"}
 	errTeamCannotChangeSelf   = apiError{"team.cannot_change_self", "You can't change or remove yourself"}

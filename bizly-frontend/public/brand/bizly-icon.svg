@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0e6e73"/>
-  <!-- the "b" of the wordmark -->
-  <g fill="none" stroke="#f6efe9" stroke-width="10" stroke-linecap="round">
-    <path d="M23 14V52"/>
-    <circle cx="36" cy="39" r="13"/>
-  </g>
-</svg>

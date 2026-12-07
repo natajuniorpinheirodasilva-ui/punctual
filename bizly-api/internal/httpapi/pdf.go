@@ -12,6 +12,8 @@ import (
 	"github.com/go-pdf/fpdf"
 	"golang.org/x/image/font/gofont/gobold"
 	"golang.org/x/image/font/gofont/goregular"
+
+	"bizly-api/internal/brand"
 )
 
 // Table reports as PDF (clients, appointments). The Go fonts are embedded so accents and other
@@ -138,7 +140,7 @@ func renderPDF(w io.Writer, r pdfReport) error {
 	pdf.AddUTF8FontFromBytes(pdfFont, "", goregular.TTF)
 	pdf.AddUTF8FontFromBytes(pdfFont, "B", gobold.TTF)
 	pdf.SetTitle(r.title, true)
-	pdf.SetCreator("Bizly", true)
+	pdf.SetCreator(brand.Name, true)
 	// fixed dates keep the output reproducible (and don't leak the server clock)
 	pdf.SetCreationDate(r.generated)
 	pdf.SetModificationDate(r.generated)

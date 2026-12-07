@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"strings"
 	"time"
+
+	"bizly-api/internal/brand"
 )
 
 // TOTP (RFC 6238): the 6-digit codes of Google Authenticator and similar apps, used for the admin area.
@@ -75,6 +77,6 @@ func VerifyTOTP(key []byte, code string, now time.Time) (int64, bool) {
 
 // TOTPURI is the otpauth:// link an authenticator app imports (as text or QR code).
 func TOTPURI(secret, account string) string {
-	return fmt.Sprintf("otpauth://totp/Bizly%%20admin:%s?secret=%s&issuer=Bizly&algorithm=SHA1&digits=6&period=30",
-		account, secret)
+	return fmt.Sprintf("otpauth://totp/%s%%20admin:%s?secret=%s&issuer=%s&algorithm=SHA1&digits=6&period=30",
+		brand.Name, account, secret, brand.Name)
 }
