@@ -58,9 +58,21 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
 - [ ] Recursos do plano (`features`: `staff_reports`, `multi_location`) conferidos quando esses recursos existirem.
 - [ ] Página de escolher plano e trocar de plano; link no aviso do painel.
 - [x] Landing nova com os planos reais (lê `GET /api/v1/plans?currency=BRL`).
-- [ ] Integração com o provedor de pagamento (Stripe / Asaas) e webhooks atualizando `subscriptions`.
-- [ ] Ao ligar o pagamento: `trialDays` volta a 14, cota do teste volta a ~50, e os textos de "60 dias" (landing,
-  cadastro, termos, README) voltam a 14.
+- [x] Teste de 14 dias e cota de 50 no link (04/12).
+- [ ] **Integração com o Asaas (próximo, feita em casa).** O que já existe: `subscriptions` tem `status`
+  (TRIALING/ACTIVE/PAST_DUE/CANCELED), `current_period_end`, `provider`, `provider_customer_id`,
+  `provider_subscription_id` e não tem RLS (o webhook lê antes de saber a empresa); `accessFor` já dá 7 dias de
+  carência no PAST_DUE e deixa só leitura depois. Plano:
+  - conta no Asaas (CPF) e chave do **sandbox** primeiro; chave e token do webhook só no ambiente (`ASAAS_API_KEY`,
+    `ASAAS_WEBHOOK_TOKEN`), nunca no git;
+  - assinar: o dono escolhe o plano, informa CPF/CNPJ (o Asaas exige) → cria cliente + assinatura mensal no Asaas
+    (Pix, boleto ou cartão pela página de pagamento deles; o cartão nunca passa pelo Horim);
+  - webhook `POST /api/v1/webhooks/asaas`: confere o token no cabeçalho, ignora eventos repetidos (guardar o id do
+    evento), e atualiza status e `current_period_end` (pago → ACTIVE, vencido → PAST_DUE, cancelado → CANCELED);
+  - trocar de plano e cancelar pelo painel (aba Plano); cobrança dos agendamentos extras do link (R$ 0,15) entra no
+    mês seguinte;
+  - testes: webhook com token errado, evento repetido, empresa de outro dono (isolamento), fluxo inteiro no sandbox;
+  - depois de no ar: nova versão beta (tag).
 
 ## Idiomas
 
