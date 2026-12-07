@@ -537,7 +537,7 @@ export default function ClientsPage() {
                                     if (clientToDelete) handleDeleteClient(clientToDelete)
                                     setDeleteDialogOpen(false)
                                 }}
-                                className="flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-900 active:scale-95 cursor-pointer"
+                                className="flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-danger transition-colors hover:bg-danger-light active:scale-95 cursor-pointer"
 
                             >
                                 {t("confirmDelete.confirm")}
