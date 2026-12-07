@@ -6,12 +6,12 @@ import { useFormatter, useTranslations } from "next-intl"
 const WEEKS_PER_MONTH = 4.3
 
 type Props = {
-    // cheapest plan price in BRL; null when the API did not answer
-    planPrice: number | null
+    // plan names and BRL prices; empty when the API did not answer
+    plans: { name: string; price: number }[]
 }
 
 // The one loud element of the landing: what no-shows cost per month, from the visitor's own numbers.
-export default function NoShowCalculator({ planPrice }: Props) {
+export default function NoShowCalculator({ plans }: Props) {
     const t = useTranslations("landing.calc")
     const format = useFormatter()
     const [perWeek, setPerWeek] = useState(30)
@@ -30,7 +30,8 @@ export default function NoShowCalculator({ planPrice }: Props) {
     // rounded counts so the receipt lines add up
     const lost = missedMonth * price
     // working days lost: no-shows over the daily volume (6-day week)
-    const payback = planPrice ? Math.max(1, Math.ceil(planPrice / price)) : null
+    // no-shows a month that pay for each plan at the chosen price
+    const payback = plans.map(p => ({ ...p, count: Math.max(1, Math.ceil(p.price / price)) }))
     const daysLost = format.number(missedMonth / (perWeek / 6), { maximumFractionDigits: 1 })
 
     return (
@@ -47,10 +48,18 @@ export default function NoShowCalculator({ planPrice }: Props) {
                 <p className="text-lg font-semibold">{t("result")}</p>
                 <p className="mt-1 font-display text-6xl font-extrabold tracking-tight sm:text-7xl">{money(lost)}</p>
                 <p className="mt-2 text-lg">{t("perYear", { value: money(lost * 12) })}</p>
-                {payback && (
-                    <p className="mt-6 border-t border-highlight-foreground/20 pt-5 text-lg font-semibold">
-                        {t("payback", { count: payback })}
-                    </p>
+                {payback.length > 0 && (
+                    <div className="mt-6 border-t border-highlight-foreground/20 pt-5">
+                        <p className="font-semibold">{t("paybackTitle")}</p>
+                        <ul className="mt-2 grid grid-cols-3 gap-3">
+                            {payback.map(p => (
+                                <li key={p.name}>
+                                    <span className="block text-sm">{p.name}</span>
+                                    <span className="font-display text-2xl font-extrabold">{t("paybackCount", { count: p.count })}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 )}
             </div>
         </div>

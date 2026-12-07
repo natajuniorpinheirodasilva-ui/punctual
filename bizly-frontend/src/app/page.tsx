@@ -38,11 +38,11 @@ const planIds = ["SOLO", "TEAM", "BUSINESS"] as const
 const compareRows = ["night", "forget", "move", "money"] as const
 // the booking flow in order, then the reminder the day before (no screenshot: drawn as a chat)
 const clientSteps = [
-    { id: "pick", src: "/landing/cliente-servico.png" },
-    { id: "who", src: "/landing/cliente-horario.png" },
-    { id: "time", src: "/landing/cliente-dia.png" },
-    { id: "details", src: "/landing/cliente-dados.png" },
-    { id: "done", src: "/landing/cliente-marcado.png" },
+    { id: "pick", src: "/landing/cliente-passo-1.png" },
+    { id: "who", src: "/landing/cliente-passo-2.png" },
+    { id: "time", src: "/landing/cliente-passo-3.png" },
+    { id: "details", src: "/landing/cliente-passo-4.png" },
+    { id: "done", src: "/landing/cliente-passo-5.png" },
     { id: "remind", src: null },
 ] as const
 const dayItems = ["today", "team", "cash"] as const
@@ -131,7 +131,7 @@ export default async function Home() {
                         <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">{t("calc.title")}</h2>
                         <p className="mt-3 text-lg text-[#cfe3e3]">{t("calc.subtitle")}</p>
                         <div className="mt-12">
-                            <NoShowCalculator planPrice={plans.find(p => p.id === "SOLO")?.price?.base ?? null} />
+                            <NoShowCalculator plans={planIds.flatMap(id => { const p = plans.find(plan => plan.id === id)?.price; return p ? [{ name: t(`plans.names.${id}`), price: p.base }] : [] })} />
                         </div>
                     </div>
                 </section>

@@ -1421,7 +1421,6 @@
       "price": "Average price per appointment",
       "result": "You lose per month",
       "perYear": "{value} per year",
-      "payback": "{count, plural, one {Avoid # no-show a month and the Solo plan pays for itself.} other {Avoid # no-shows a month and the Solo plan pays for itself.}}",
       "note": "Math: no-shows per week × 4.3 weeks × average price.",
       "week": {
         "title": "One week of yours",
@@ -1436,7 +1435,9 @@
         "days": "It's like keeping the door shut {days} days a month.",
         "bills": "Rent, power and your idle time don't shrink when a client doesn't show."
       },
-      "noShowOf": "{missed} of {total}"
+      "noShowOf": "{missed} of {total}",
+      "paybackTitle": "No-shows avoided a month that pay for the plan",
+      "paybackCount": "{count, plural, one {# no-show} other {# no-shows}}"
     },
     "compare": {
       "title": "What changes in your day",

@@ -1421,7 +1421,6 @@
       "price": "Preço médio do atendimento",
       "result": "Você perde por mês",
       "perYear": "{value} por ano",
-      "payback": "{count, plural, one {Evitando # falta por mês, o plano Solo já se paga.} other {Evitando # faltas por mês, o plano Solo já se paga.}}",
       "note": "Conta: faltas por semana × 4,3 semanas × preço médio.",
       "week": {
         "title": "Uma semana sua",
@@ -1436,7 +1435,9 @@
         "days": "É como deixar a porta fechada {days} dias por mês.",
         "bills": "O aluguel, a luz e o seu tempo parado não diminuem quando o cliente não vem."
       },
-      "noShowOf": "{missed} de {total}"
+      "noShowOf": "{missed} de {total}",
+      "paybackTitle": "Faltas evitadas por mês que pagam o plano",
+      "paybackCount": "{count, plural, one {# falta} other {# faltas}}"
     },
     "compare": {
       "title": "O que muda no seu dia",
