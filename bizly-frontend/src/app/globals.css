@@ -231,3 +231,8 @@ body {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+
+/* Netlify free plan injects a "Powered by Netlify" badge; hidden here (see docs/REVISAR.md) */
+#nl-badge-frame {
+  display: none !important;
+}

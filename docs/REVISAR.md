@@ -95,3 +95,5 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Backup diário extra do Neon ainda não foi feito (o plano grátis guarda pouco histórico).
 - Verificação de senhas da Netlify: `API_URL` (endereço público) e a pasta de cache do build ficam de fora;
   o resto continua sendo verificado.
+- Selo "Powered by Netlify" (plano grátis) escondido por CSS (`#nl-badge-frame`); o caminho oficial é o plano
+  Personal (~US$ 9/mês). Se a Netlify reclamar ou bloquear, rever.
