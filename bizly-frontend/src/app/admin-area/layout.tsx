@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { notFound } from "next/navigation"
@@ -6,7 +7,7 @@ import { getMessages } from "next-intl/server"
 
 // Internal route: reached only as /admin, after src/proxy.ts confirmed an admin and set this header
 // (it overwrites whatever the client sent). Opened directly, it doesn't exist.
-export const metadata: Metadata = { title: "Bizly", robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: BRAND, robots: { index: false, follow: false } }
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
     if ((await headers()).get("x-bizly-admin-page") !== "1") notFound()

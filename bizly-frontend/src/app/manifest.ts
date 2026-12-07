@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import type { MetadataRoute } from "next";
 import { getTranslations } from "next-intl/server";
 
@@ -6,8 +7,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const t = await getTranslations("meta");
   return {
     id: "/dashboard",
-    name: "Bizly",
-    short_name: "Bizly",
+    name: BRAND,
+    short_name: BRAND,
     description: t("description"),
     start_url: "/dashboard",
     scope: "/",

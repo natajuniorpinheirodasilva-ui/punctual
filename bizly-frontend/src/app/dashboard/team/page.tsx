@@ -1,5 +1,6 @@
 'use client'
 
+import { BRAND } from "@/lib/brand"
 import { useEffect, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
@@ -393,7 +394,7 @@ function InviteModal({ companyName, onClose, onCreated }: {
                                 <Copy className="h-4 w-4" /> {t("created.copy")}
                             </button>
                             <a
-                                href={`https://wa.me/?text=${encodeURIComponent(t("created.whatsappMessage", { company: companyName || "Bizly", link: created.link }))}`}
+                                href={`https://wa.me/?text=${encodeURIComponent(t("created.whatsappMessage", { company: companyName || BRAND, link: created.link }))}`}
                                 target="_blank" rel="noopener noreferrer"
                                 className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-emerald-700"
                             >

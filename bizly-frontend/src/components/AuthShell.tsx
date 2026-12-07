@@ -1,5 +1,6 @@
 'use client'
 
+import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { useState, type ComponentPropsWithoutRef, type ReactNode } from "react"
 import { Eye, EyeOff } from "lucide-react"
@@ -20,7 +21,7 @@ export default function AuthShell({ title, subtitle, children, below }: {
         <div className="flex min-h-screen flex-col bg-background text-foreground">
             <header className="border-b border-border/70">
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-                    <Link href="/" aria-label="Bizly" className="rounded text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                    <Link href="/" aria-label={BRAND} className="rounded text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                         <Logo />
                     </Link>
                     <ThemeToggle />

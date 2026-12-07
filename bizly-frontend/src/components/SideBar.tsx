@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import Logo from "@/components/Logo"
 import { usePathname } from "next/navigation"
@@ -46,7 +47,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                     }`}
             >
                 <div className="flex h-16 shrink-0 items-center justify-between px-6 border-b border-border">
-                    <Link href="/dashboard" aria-label="Bizly" className="text-xl">
+                    <Link href="/dashboard" aria-label={BRAND} className="text-xl">
                         <Logo />
                     </Link>
 

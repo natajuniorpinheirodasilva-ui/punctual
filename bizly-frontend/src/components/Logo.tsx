@@ -1,16 +1,25 @@
-// Bizly wordmark: round monoline lower-case letters drawn as SVG; the dot of the "i" is the highlighter
-// yellow ("time booked"). Petrol on light, ink on dark. Size follows the parent's font size (text-xl, text-2xl...).
+import { BRAND } from "@/lib/brand"
+
+// Horim wordmark: round monoline lower-case letters drawn as SVG; the dot of the "i" is a small highlighter-yellow
+// clock ("time booked"). Petrol on light, ink on dark. Size follows the parent's font size (text-xl, text-2xl...).
 export default function Logo({ className = "" }: { className?: string }) {
     return (
         <span className={`inline-flex items-center leading-none ${className}`}>
-            <svg role="img" aria-label="Bizly" viewBox="0 0 167 84" className="h-[1.75em] w-auto text-primary dark:text-ink">
+            <svg role="img" aria-label={BRAND} viewBox="0 0 196 70" className="h-[1.4em] w-auto text-primary dark:text-ink">
                 <g fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M10 11V55" />
-                    <circle cx="23" cy="42" r="13" />
-                    <path d="M54 29V55M72 29H95L72 55H95M113 11V55" />
-                    <path d="M131 29V42A13 13 0 0 0 157 42M157 29V64A13 13 0 0 1 144 77H138" />
+                    {/* h */}
+                    <path d="M10 13V57M10 44A13 13 0 0 1 36 44V57" />
+                    {/* o */}
+                    <circle cx="62" cy="44" r="13" />
+                    {/* r */}
+                    <path d="M93 31V57M93 44A13 13 0 0 1 106 31" />
+                    {/* i (its dot is the clock below) */}
+                    <path d="M124 31V57" />
+                    {/* m */}
+                    <path d="M142 31V57M142 42A10 10 0 0 1 162 42V57M162 42A10 10 0 0 1 182 42V57" />
                 </g>
-                <circle cx="54" cy="10" r="6.5" className="fill-[#ffd21f] dark:fill-highlight" />
+                <circle cx="124" cy="11" r="9" className="fill-[#ffd21f] dark:fill-highlight" />
+                <path d="M124 11V6.5M124 11L127.5 13" fill="none" stroke="#2a1f1b" strokeWidth="2.2" strokeLinecap="round" />
             </svg>
         </span>
     )

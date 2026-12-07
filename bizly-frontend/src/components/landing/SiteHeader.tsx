@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import ThemeToggle from "@/components/ThemeToggle"
@@ -10,7 +11,7 @@ export default function SiteHeader({ sections = true }: { sections?: boolean }) 
     return (
         <header className="border-b border-border/70 bg-background/90 backdrop-blur supports-backdrop-filter:bg-background/75 sticky top-0 z-30">
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-                <Link href="/" aria-label="Bizly" className="rounded text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                <Link href="/" aria-label={BRAND} className="rounded text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                     <Logo />
                 </Link>
 

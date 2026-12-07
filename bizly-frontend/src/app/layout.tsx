@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
@@ -27,11 +28,11 @@ const schibsted = Schibsted_Grotesk({
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
   return {
-    title: "Bizly",
+    title: BRAND,
     description: t("description"),
     // installed on an iPhone's Home Screen (the manifest covers Android and desktop). Icons come from
     // app/icon.svg and app/apple-icon.png: an `icons` field here would replace them (the favicon vanished).
-    appleWebApp: { capable: true, title: "Bizly", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: BRAND, statusBarStyle: "default" },
   };
 }
 

@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import Logo from "@/components/Logo"
@@ -18,7 +19,7 @@ export default function NotFoundView({ loggedIn }: { loggedIn: boolean }) {
         <div className="flex min-h-screen flex-col bg-background text-foreground">
             <header className="border-b border-border/70">
                 <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-                    <Link href="/" aria-label="Bizly" className="rounded text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                    <Link href="/" aria-label={BRAND} className="rounded text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
                         <Logo />
                     </Link>
                     <ThemeToggle />
