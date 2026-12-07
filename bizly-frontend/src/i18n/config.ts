@@ -13,7 +13,8 @@ export function isLocale(value: string | undefined | null): value is Locale {
 
 // Picks the best supported locale from an Accept-Language header ("pt-BR,pt;q=0.9,en;q=0.8").
 export function localeFromAcceptLanguage(header: string | null): Locale {
-    if (!header) return defaultLocale
+    // crawlers (Googlebot and others) usually send no Accept-Language: serve the main market's language
+    if (!header) return "pt-BR"
     for (const part of header.split(",")) {
         const tag = part.split(";")[0].trim().toLowerCase()
         if (tag.startsWith("pt")) return "pt-BR"

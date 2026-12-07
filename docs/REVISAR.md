@@ -79,3 +79,11 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - "Recomendado para você": o menor plano que cabe nos profissionais e atendimentos/mês da calculadora.
 - Planos novos: quem já tem mais pessoas que o novo limite (Equipe > 5, Negócio > 15) mantém a equipe, só não
   adiciona ninguém. Teste continua no plano Equipe (agora até 5 pessoas).
+
+## SEO (07/12)
+
+- Pedido sem idioma (robôs de busca) recebe português; navegador em outro idioma que não pt/en continua em inglês.
+- No deploy, definir `SITE_URL` com o domínio real (sem ela, usa o endereço da Vercel ou localhost).
+- Imagem de prévia só em português.
+- Guias só em português (o idioma da página é pt-BR mesmo com o site em inglês).
+- Páginas por ramo: textos meus; menu do topo "Planos" agora leva a `/precos`.

@@ -1,6 +1,7 @@
 {
   "meta": {
-    "description": "Agenda, clientes e financeiro do seu negócio"
+    "description": "Seus clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhos. Agenda da equipe, caixa e comissões num lugar só. Teste grátis por 14 dias, sem cartão.",
+    "title": "{brand}: agenda online para barbearia e salão com lembrete no WhatsApp"
   },
   "common": {
     "cancel": "Cancelar",
@@ -45,7 +46,17 @@
     "terms": "Termos de uso",
     "privacy": "Privacidade",
     "support": "Suporte",
-    "supportMessage": "Oi! Preciso de ajuda com o Horim."
+    "supportMessage": "Oi! Preciso de ajuda com o Horim.",
+    "linksLabel": "Mais páginas",
+    "links": {
+      "barbershop": "Agenda para barbearia",
+      "salon": "Agenda para salão",
+      "nails": "Agenda para manicure",
+      "esthetics": "Agenda para estética",
+      "pricing": "Preços",
+      "noShows": "Como diminuir faltas",
+      "reminder": "Modelos de lembrete no WhatsApp"
+    }
   },
   "auth": {
     "fieldsRequired": "Preencha todos os campos.",
@@ -1551,6 +1562,72 @@
     "recommended": {
       "badge": "Recomendado para você",
       "note": "É uma sugestão nossa, feita com os números da calculadora ({staff, plural, one {# profissional} other {# profissionais}} e {monthly} atendimentos por mês). A escolha é sua."
+    },
+    "niches": {
+      "barbearia": {
+        "metaTitle": "Agenda online para barbearia com lembrete no WhatsApp",
+        "metaDescription": "Agendamento online para barbearia: o cliente marca pelo link, recebe lembrete no WhatsApp e remarca sozinho. Agenda por barbeiro, caixa e comissão. 14 dias grátis.",
+        "title": "Cadeira vazia é corte que não volta.",
+        "subtitle": "Seus clientes marcam pelo link da bio, recebem lembrete no WhatsApp na véspera e remarcam sozinhos. Você vê a agenda de cada barbeiro, o caixa e a comissão de cada um.",
+        "faq": {
+          "q1": {
+            "q": "Dá para cada barbeiro ter a própria agenda?",
+            "a": "Sim. Cada barbeiro tem a sua coluna na agenda, e o cliente pode escolher com quem quer cortar ou deixar \"sem preferência\". O sistema não deixa marcar dois clientes no mesmo horário com o mesmo barbeiro."
+          },
+          "q2": {
+            "q": "Como funciona a comissão dos barbeiros?",
+            "a": "Você define o percentual de cada barbeiro. A cada atendimento concluído, o valor da comissão é calculado e cada um vê quanto tem a receber. O faturamento da barbearia só você vê."
+          }
+        }
+      },
+      "salao": {
+        "metaTitle": "Agenda online para salão de beleza com lembrete no WhatsApp",
+        "metaDescription": "Sistema de agendamento para salão de beleza: link para as clientes marcarem, lembrete no WhatsApp, agenda por profissional, caixa e comissões. 14 dias grátis.",
+        "title": "Cliente que esquece o horário deixa a escova esfriando.",
+        "subtitle": "No salão, cada serviço tem uma duração. As clientes marcam pelo link só nos horários que cabem, recebem lembrete no WhatsApp e remarcam sozinhas.",
+        "faq": {
+          "q1": {
+            "q": "Serviços com durações diferentes funcionam?",
+            "a": "Sim. Cada serviço tem a sua duração (uma escova de 40 minutos, uma coloração de 2 horas), e o link só mostra os horários em que o serviço inteiro cabe na agenda da profissional."
+          },
+          "q2": {
+            "q": "Dá para usar com cabeleireiras, manicures e esteticistas juntas?",
+            "a": "Sim. Cada profissional tem a sua agenda e os seus serviços aparecem para a cliente escolher. No plano Equipe são até 5 profissionais; no Negócio, até 15."
+          }
+        }
+      },
+      "manicure": {
+        "metaTitle": "Agenda online para manicure e nail designer com lembrete no WhatsApp",
+        "metaDescription": "Agendamento online para manicure: suas clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Controle de caixa incluso. 14 dias grátis.",
+        "title": "Pare de responder \"tem horário hoje?\" entre uma unha e outra.",
+        "subtitle": "Mande o seu link uma vez. A cliente escolhe o serviço e o horário livre, recebe o lembrete no WhatsApp e, se precisar, remarca sozinha. Você segue atendendo.",
+        "faq": {
+          "q1": {
+            "q": "Trabalho sozinha, qual plano serve?",
+            "a": "O Solo, feito para quem atende sozinha: agenda, link de agendamento, lembretes e caixa. Se um dia chamar mais alguém, é só trocar para o Equipe."
+          },
+          "q2": {
+            "q": "Atendo a domicílio e no estúdio, funciona?",
+            "a": "Funciona para organizar os horários: você cadastra os serviços com a duração de cada um e a cliente marca nos horários livres. Use a observação do agendamento para combinar o endereço."
+          }
+        }
+      },
+      "estetica": {
+        "metaTitle": "Agenda online para clínica de estética com lembrete no WhatsApp",
+        "metaDescription": "Agendamento online para estética: clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Agenda por profissional, caixa e comissões. 14 dias grátis.",
+        "title": "Uma sessão perdida pesa mais do que um corte.",
+        "subtitle": "Procedimentos de estética são longos e caros: cada falta é um horário grande vazio. Com link de agendamento e lembrete no WhatsApp na véspera, a cliente confirma ou remarca a tempo.",
+        "faq": {
+          "q1": {
+            "q": "Serve para procedimentos longos?",
+            "a": "Sim. Cada procedimento tem a sua duração, e o link só oferece horários em que ele cabe inteiro. Assim não sobra buraco na agenda nem fica atendimento encavalado."
+          },
+          "q2": {
+            "q": "Posso guardar observações sobre cada cliente?",
+            "a": "Sim. O cadastro da cliente tem telefone, e-mail e observações, e você encontra qualquer uma pela busca."
+          }
+        }
+      }
     }
   },
   "theme": {
@@ -1883,5 +1960,17 @@
     "bookAgain": "Marcar outro horário",
     "whatsapp": "Falar com o estabelecimento no WhatsApp",
     "whatsappMessage": "Olá! Sobre o meu horário de {service} em {day}, às {time}:"
+  },
+  "bookingSeo": {
+    "title": "{name}: agende seu horário online",
+    "description": "Agende online na {name}: {services}. Escolha o profissional e o horário livre pelo celular, sem ligar.",
+    "servicesFallback": "serviços com hora marcada"
+  },
+  "pricing": {
+    "metaTitle": "Preços do {brand}: planos de agenda online",
+    "metaTitleFrom": "Preços do {brand}: agenda online a partir de {price} por mês",
+    "metaDescription": "Planos Solo, Equipe e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. 14 dias grátis, sem cartão.",
+    "title": "Preços do {brand}",
+    "subtitle": "Preço fixo por mês, sem taxa de adesão e sem fidelidade. Teste 14 dias grátis, sem cartão."
   }
 }

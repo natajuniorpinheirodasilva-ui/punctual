@@ -1,6 +1,7 @@
 {
   "meta": {
-    "description": "Schedule, clients and finances for your business"
+    "description": "Clients book through a link, get a WhatsApp reminder and reschedule on their own. Team schedule, cash and commissions in one place. 14-day free trial, no card.",
+    "title": "{brand}: online booking for barbershops and salons with WhatsApp reminders"
   },
   "common": {
     "cancel": "Cancel",
@@ -45,7 +46,17 @@
     "terms": "Terms of use",
     "privacy": "Privacy",
     "support": "Support",
-    "supportMessage": "Hi! I need help with Horim."
+    "supportMessage": "Hi! I need help with Horim.",
+    "linksLabel": "More pages",
+    "links": {
+      "barbershop": "Barbershop booking",
+      "salon": "Salon booking",
+      "nails": "Nail tech booking",
+      "esthetics": "Esthetics booking",
+      "pricing": "Pricing",
+      "noShows": "How to reduce no-shows",
+      "reminder": "WhatsApp reminder templates"
+    }
   },
   "auth": {
     "fieldsRequired": "Please fill in all fields.",
@@ -1551,6 +1562,72 @@
     "recommended": {
       "badge": "Recommended for you",
       "note": "This is our suggestion, based on the calculator ({staff, plural, one {# professional} other {# professionals}} and {monthly} appointments a month). The choice is yours."
+    },
+    "niches": {
+      "barbearia": {
+        "metaTitle": "Online booking for barbershops with WhatsApp reminders",
+        "metaDescription": "Barbershop booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per barber, cash and commissions. 14-day free trial.",
+        "title": "An empty chair is a haircut you don't get back.",
+        "subtitle": "Clients book through the link in your bio, get a WhatsApp reminder the day before and reschedule on their own. You see each barber's schedule, the cash and everyone's commission.",
+        "faq": {
+          "q1": {
+            "q": "Can each barber have their own schedule?",
+            "a": "Yes. Each barber has a column in the schedule, and clients can pick who they want or choose \"no preference\". Two clients can't be booked at the same time with the same barber."
+          },
+          "q2": {
+            "q": "How do barber commissions work?",
+            "a": "You set each barber's percentage. Every completed appointment works out the commission, and each barber sees what they're owed. Only you see the shop's revenue."
+          }
+        }
+      },
+      "salao": {
+        "metaTitle": "Online booking for beauty salons with WhatsApp reminders",
+        "metaDescription": "Salon booking software: a link for clients to book, WhatsApp reminders, schedule per professional, cash and commissions. 14-day free trial.",
+        "title": "A client who forgets leaves your chair empty.",
+        "subtitle": "In a salon every service has its own length. Clients book through the link only at times that fit, get a WhatsApp reminder and reschedule on their own.",
+        "faq": {
+          "q1": {
+            "q": "Do services with different lengths work?",
+            "a": "Yes. Each service has its own length (a 40-minute blowout, a 2-hour color), and the link only shows times where the whole service fits in the professional's schedule."
+          },
+          "q2": {
+            "q": "Can hairdressers, manicurists and estheticians work together?",
+            "a": "Yes. Each professional has their own schedule and services for clients to choose. Team covers up to 5 professionals; Business, up to 15."
+          }
+        }
+      },
+      "manicure": {
+        "metaTitle": "Online booking for nail techs with WhatsApp reminders",
+        "metaDescription": "Nail booking: clients book through your link, get a WhatsApp reminder and reschedule on their own. Cash tracking included. 14-day free trial.",
+        "title": "Stop answering \"any time today?\" between one nail and the next.",
+        "subtitle": "Send your link once. Clients pick the service and an open time, get the WhatsApp reminder and reschedule on their own if they need to. You keep working.",
+        "faq": {
+          "q1": {
+            "q": "I work alone. Which plan fits?",
+            "a": "Solo, made for people who work alone: schedule, booking link, reminders and cash. If you bring someone in later, just switch to Team."
+          },
+          "q2": {
+            "q": "I work at clients' homes and in a studio. Does it work?",
+            "a": "It works for organizing your times: add services with their lengths and clients book open times. Use the booking note to agree on the address."
+          }
+        }
+      },
+      "estetica": {
+        "metaTitle": "Online booking for esthetic clinics with WhatsApp reminders",
+        "metaDescription": "Esthetics booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per professional, cash and commissions. 14-day free trial.",
+        "title": "A missed session costs more than a haircut.",
+        "subtitle": "Esthetic treatments are long and expensive: each no-show leaves a big empty slot. With a booking link and a WhatsApp reminder the day before, clients confirm or reschedule in time.",
+        "faq": {
+          "q1": {
+            "q": "Does it work for long treatments?",
+            "a": "Yes. Each treatment has its own length, and the link only offers times where it fits whole. No gaps and no overlapping appointments."
+          },
+          "q2": {
+            "q": "Can I keep notes about each client?",
+            "a": "Yes. Each client record has phone, email and notes, and search finds anyone."
+          }
+        }
+      }
     }
   },
   "theme": {
@@ -1883,5 +1960,17 @@
     "bookAgain": "Book another time",
     "whatsapp": "Message the business on WhatsApp",
     "whatsappMessage": "Hi! About my {service} appointment on {day} at {time}:"
+  },
+  "bookingSeo": {
+    "title": "{name}: book your appointment online",
+    "description": "Book online at {name}: {services}. Pick the professional and an open time from your phone, no calls.",
+    "servicesFallback": "appointments"
+  },
+  "pricing": {
+    "metaTitle": "{brand} pricing: online booking plans",
+    "metaTitleFrom": "{brand} pricing: online booking from {price} a month",
+    "metaDescription": "Solo, Team and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. 14-day free trial, no card.",
+    "title": "{brand} pricing",
+    "subtitle": "Fixed monthly price, no setup fee, no contract. Try it free for 14 days, no card."
   }
 }

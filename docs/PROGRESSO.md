@@ -4,6 +4,18 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — SEO: páginas por ramo, preços, guias e página de cada cliente
+
+Páginas `/barbearia`, `/salao`, `/manicure`, `/estetica` (a landing com título e perguntas próprias), `/precos`, dois
+guias, e a página de agendamento de cada negócio com título e dados de negócio local. Sua parte em
+[MARKETING.md](MARKETING.md). **Verificado:** tsc, eslint, build e `curl` (títulos, canonical, JSON-LD, sitemap).
+
+## 07/12/2026 — SEO básico
+
+Google e outros robôs (sem idioma no pedido) recebem a página em português; título e descrição com as palavras de
+busca; robots.txt, sitemap.xml, imagem de prévia, JSON-LD (produto com preços e FAQ) e `noindex` no painel e telas
+privadas. **Verificado:** tsc, build e `curl` no servidor de produção (idioma, título, cabeçalhos, imagem).
+
 ## 07/12/2026 — Planos novos e recomendação na landing
 
 Solo R$ 49,90 (1 pessoa), Equipe R$ 99,90 (até 5), Negócio R$ 179,90 (até 15), por migration. A calculadora pergunta

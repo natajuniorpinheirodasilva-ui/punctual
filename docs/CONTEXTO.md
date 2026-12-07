@@ -10,6 +10,10 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+- SEO: `SITE_URL` (frontend) define canonical, sitemap e prévia; páginas privadas levam `X-Robots-Tag: noindex`
+  em `next.config.ts`. A landing é `components/landing/LandingPage.tsx` (também nas páginas por ramo); os planos
+  em `PlansSection.tsx`. Pendências do dono em [MARKETING.md](MARKETING.md).
+
 **Beta com barbeiros (desde 03/12):** o dono vai mandar para alguns barbeiros testarem; ninguém paga agora. Teste de
 14 dias (cota de 50 agendamentos pelo link no teste; foi 60 dias/300 no beta até 04/12), botão "Sugestão ou problema" (lido no admin) e primeiros passos
 no painel. Agendamento pelo link avisa no sino do painel e por push no celular; o painel instala como app (PWA).

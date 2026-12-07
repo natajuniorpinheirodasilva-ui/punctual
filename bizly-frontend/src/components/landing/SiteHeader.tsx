@@ -17,9 +17,9 @@ export default function SiteHeader({ sections = true }: { sections?: boolean }) 
 
                 {sections && (
                     <nav aria-label={t("navLabel")} className="hidden items-center gap-7 text-sm text-foreground-muted md:flex">
-                        <a href="#recursos" className="underline-offset-8 decoration-2 decoration-primary transition-colors hover:text-foreground hover:underline">{t("features")}</a>
-                        <a href="#planos" className="underline-offset-8 decoration-2 decoration-primary transition-colors hover:text-foreground hover:underline">{t("pricing")}</a>
-                        <a href="#perguntas" className="underline-offset-8 decoration-2 decoration-primary transition-colors hover:text-foreground hover:underline">{t("faq")}</a>
+                        <Link href="/#recursos" className="underline-offset-8 decoration-2 decoration-primary transition-colors hover:text-foreground hover:underline">{t("features")}</Link>
+                        <Link href="/precos" className="underline-offset-8 decoration-2 decoration-primary transition-colors hover:text-foreground hover:underline">{t("pricing")}</Link>
+                        <Link href="/#perguntas" className="underline-offset-8 decoration-2 decoration-primary transition-colors hover:text-foreground hover:underline">{t("faq")}</Link>
                     </nav>
                 )}
 

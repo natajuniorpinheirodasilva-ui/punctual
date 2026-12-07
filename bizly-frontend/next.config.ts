@@ -9,7 +9,13 @@ const apiUrl = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http:/
 
 const nextConfig: NextConfig = {
   async headers() {
+    // private or one-off pages: links may point here, but they never belong in search results
+    const noindex = ["/dashboard/:path*", "/a/:path*", "/invite/:path*", "/reset/:path*", "/login", "/passwordreset"].map(source => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+    }));
     return [
+      ...noindex,
       {
         // the service worker must always be fetched fresh, and may only load from this site
         source: "/sw.js",
