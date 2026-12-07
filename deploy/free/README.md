@@ -52,7 +52,7 @@ são as do `render.yaml`. Gere `JWT_SECRET`, `DB_APP_PASSWORD` e `PROXY_SECRET` 
 ## 3. Site na Netlify
 
 1. **Add new site → Import an existing project** → GitHub → escolha o repositório.
-2. Em **Base directory**, coloque `bizly-frontend`. O resto vem do [netlify.toml](../../bizly-frontend/netlify.toml)
+2. Em **Base directory**, coloque `bizly-frontend`. O resto vem do [netlify.toml](../../netlify.toml), na raiz do repositório,
    e o Next.js é detectado sozinho.
 3. Em **Environment variables**, crie:
    - `API_URL` = o endereço do Render, por exemplo `https://bizly-api.onrender.com` (sem barra no fim);

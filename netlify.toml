@@ -1,0 +1,14 @@
+# Netlify (free-tier kit, step by step in deploy/free/README.md). Kept at the repo root: Netlify only reads
+# this file from here, and the site lives in bizly-frontend.
+[build]
+  base = "bizly-frontend"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# the Next.js runtime (server pages, proxy.ts, images); without it Netlify serves .next as plain files (404)
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
