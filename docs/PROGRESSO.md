@@ -4,6 +4,19 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — Logo Horim (direção A)
+
+Escolhida entre três propostas: "horim" em traço redondo com o pingo do "i" virando um relógio amarelo. O ícone (aba,
+app instalável, Apple, notificações) é o relógio sozinho sobre petróleo; PNGs do app refeitos (o maskable com margem
+segura, o badge em silhueta branca). **Verificado:** tsc, eslint; ícones conferidos em imagem.
+
+## 07/12/2026 — Marca nova: Horim
+
+"Bizly" já existe nos EUA (bizly.com, 2009, reservas de eventos): a marca pública virou **Horim**; o código segue
+com o codinome bizly. Logo nova (horim em traço redondo, pingo do "i" amarelo) e ícone "h"; nome centralizado em
+`BRAND` (front) e `brand.Name` (API); textos, título, app instalável, PDF, autenticador do admin e README.
+**Verificado:** go vet/test, tsc, eslint (telas não vistas).
+
 ## 04/12/2026 — Teste grátis volta para 14 dias
 
 Conta nova: 14 dias no plano Equipe com até 50 agendamentos pelo link (era 60 dias e 300 no beta); textos da

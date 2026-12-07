@@ -40,6 +40,12 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 
 ## Produto
 
+- **Marca: Horim** (logo: "horim" com o pingo do i em relógio amarelo; ícone = o relógio) (07/12; antes "Bizly", que já existe nos EUA desde 2009 no ramo de reservas). O código
+  continua com o codinome **bizly** (pastas, módulo Go, pacotes, banco `bizly_app`, cookies `bizly_session`, cabeçalho
+  `X-Bizly-Admin`): não renomear. Texto visível usa `BRAND` (`bizly-frontend/src/lib/brand.ts`) e `brand.Name`
+  (`bizly-api/internal/brand`); nos `messages/*.json` a marca está escrita por extenso.
+  Domínios livres em 07/12: `horim.com.br`, `horim.app.br`, `usehorim.com`, `gethorim.com` (`horim.com`/`.app` ocupados).
+
 - **Nicho:** barbearias e salões com 1 a 10 profissionais (às vezes só o dono).
   Outros nichos (estética, pet, fretes) depois. Restaurante não: reserva por mesa é outro produto.
   O modelo de dados fica genérico: agendamento = tarefa com cliente, serviço, profissional e horário.

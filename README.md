@@ -1,9 +1,11 @@
-# Bizly
+# Horim
+
+> Nome interno do código (pastas, pacotes, banco): **bizly**. A marca pública é **Horim**.
 
 **Agenda, clientes, caixa e comissões para negócios que trabalham com hora marcada.**
 O cliente marca sozinho por um link, e o horário cai direto na agenda do dono.
 
-![Landing page do Bizly](docs/screenshots/landing.png)
+![Landing page do Horim](docs/screenshots/landing.png)
 
 ---
 
@@ -14,7 +16,7 @@ estética, tatuagem, pilates, fisioterapia, consultório. Hoje a maioria organiz
 planilha: o dono não sabe quanto ganhou no mês, quanto deve de comissão nem quais horários estão livres sem
 abrir três lugares diferentes.
 
-O Bizly junta a **agenda** com o **dinheiro**: a mesma tela que mostra os horários mostra quanto entrou, quanto
+O Horim junta a **agenda** com o **dinheiro**: a mesma tela que mostra os horários mostra quanto entrou, quanto
 saiu e quanto cada profissional tem a receber.
 
 **Validação até agora:** conversa com um dono de barbearia, que disse que pagaria **R$ 80/mês** pela agenda e
@@ -154,7 +156,7 @@ Em `/admin` (sem link no site): números das assinaturas, lista de empresas, tro
 motivo obrigatório) e histórico de ações. Para quem não é admin, `/admin` é igual a qualquer endereço que não existe
 (mesma página 404, mesmo status), e a API também responde "não encontrado".
 
-Para entrar é preciso **as três coisas**: estar logado no Bizly com uma conta cujo e-mail está em `ADMIN_EMAILS`,
+Para entrar é preciso **as três coisas**: estar logado no Horim com uma conta cujo e-mail está em `ADMIN_EMAILS`,
 e o **código de 6 dígitos** de um app autenticador (Google Authenticator, 1Password, Authy...).
 
 **Configurar (uma vez):**
@@ -167,7 +169,7 @@ e o **código de 6 dígitos** de um app autenticador (Google Authenticator, 1Pas
 
    Ele mostra uma linha `ADMIN_TOTP_SECRET=...` e um link `otpauth://...`.
 2. No celular, abra o app autenticador → adicionar conta → **digitar chave** e cole o segredo
-   (ou abra o link `otpauth://` no celular). Vai aparecer "Bizly admin" com um código que muda a cada 30 s.
+   (ou abra o link `otpauth://` no celular). Vai aparecer "Horim admin" com um código que muda a cada 30 s.
 3. Coloque as duas variáveis no servidor da API (no Render: serviço → **Environment**; rodando no PC: em
    `bizly-api/.env`):
 
@@ -179,7 +181,7 @@ e o **código de 6 dígitos** de um app autenticador (Google Authenticator, 1Pas
    `ADMIN_EMAILS` aceita vários e-mails separados por vírgula. Reinicie a API: o log mostra `admin area on`.
 4. **Nunca** coloque o segredo no git, em print ou em mensagem. Quem tiver o segredo e a sua senha entra.
 
-**Entrar:** faça login normal no Bizly com esse e-mail, abra `https://seu-site/admin` e digite o código do app.
+**Entrar:** faça login normal no Horim com esse e-mail, abra `https://seu-site/admin` e digite o código do app.
 O acesso de admin dura 30 minutos (depois pede o código de novo) e acaba se você sair da conta.
 
 **Perdeu o celular?** Gere um segredo novo (passo 1), troque `ADMIN_TOTP_SECRET` no servidor e reinicie:

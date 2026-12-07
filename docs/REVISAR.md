@@ -42,6 +42,12 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Teste voltou para 14 dias (04/12, pedido do dono) e a cota do link no teste de 300 para 50, como antes do beta.
   Contas que já estão em teste mantêm a data de fim que tinham.
 
+## Marca Horim (07/12)
+
+- Pesquisar "Horim" no INPI e no USPTO (classe 42) antes de investir; registrar `horim.com.br`, `horim.app.br` e
+  `usehorim.com`.
+- Quem já tinha o admin no app autenticador vê "Bizly admin" (renomeável no próprio app; o código continua valendo).
+
 ## Deploy
 
 - Conferir no Neon (tabela `sessions`) se o IP gravado é o do visitante, não o da Vercel/Render.
