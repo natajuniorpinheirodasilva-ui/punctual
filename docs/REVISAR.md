@@ -87,3 +87,9 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Imagem de prévia só em português.
 - Guias só em português (o idioma da página é pt-BR mesmo com o site em inglês).
 - Páginas por ramo: textos meus; menu do topo "Planos" agora leva a `/precos`.
+
+## Netlify (07/12)
+
+- O IP do visitante vem de `x-nf-client-connection-ip` (Netlify). Conferir no primeiro deploy com a consulta do
+  passo 5 do `deploy/free/README.md`.
+- Backup diário extra do Neon ainda não foi feito (o plano grátis guarda pouco histórico).

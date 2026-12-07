@@ -10,6 +10,9 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+- Deploy: site na Netlify (grátis, uso comercial permitido), API no Render, banco no Neon. O repasse de `/api`
+  com o segredo e o IP do visitante fica em `src/proxy.ts` (ativo só com `ORIGIN_SECRET`); não há mais `vercel.json`.
+
 - SEO: `SITE_URL` (frontend) define canonical, sitemap e prévia; páginas privadas levam `X-Robots-Tag: noindex`
   em `next.config.ts`. A landing é `components/landing/LandingPage.tsx` (também nas páginas por ramo); os planos
   em `PlansSection.tsx`. Pendências do dono em [MARKETING.md](MARKETING.md).
@@ -20,14 +23,14 @@ no painel. Agendamento pelo link avisa no sino do painel e por push no celular; 
 Cada agendamento tem o link do cliente (`/a/{token}`) para remarcar/cancelar, mandado nos "Lembretes de amanhã"
 (toque abre o WhatsApp, sem API da Meta). Senha esquecida: o admin gera um link em `/admin` e manda por WhatsApp.
 Para valer no ar, o dono precisa pôr `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` no Render e `NEXT_PUBLIC_SUPPORT_WHATSAPP`
-na Vercel (`deploy/free/README.md`).
+na Netlify (`deploy/free/README.md`).
 Resumo para quem chega agora: [README.md](../README.md).
 
 **Próximo:** ouvir o beta. Depois: pagamento (gateway ainda não escolhido; montar trocável, começando pelo Asaas em
 modo de teste, sem conta por enquanto; ao ligar, o teste volta a 14 dias), colocar numa VPS (`deploy/oracle/` serve para qualquer Ubuntu) e visual do painel no
 estilo da landing. Senha por e-mail só com SMTP; lembrete automático (API da Meta) adiado a pedido do usuário.
 
-Feito em 02–03/12: no ar grátis para demonstração com `deploy/free/` (Neon + Render + Vercel), área de admin com
+Feito em 02–03/12: no ar grátis para demonstração com `deploy/free/` (Neon + Render; o site saiu da Vercel para a Netlify em 07/12 porque a Vercel grátis não permite uso comercial), área de admin com
 2FA, página 404 própria (o /admin parece uma URL qualquer), link de agendamento só liga com horário, serviço e
 profissional, e página pública de agendamento refeita em passos.
 

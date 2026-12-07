@@ -40,7 +40,7 @@ type Config struct {
 	JWTSecret string
 
 	// ProxySecret: requests carrying it in X-Origin-Secret came through our frontend's edge
-	// (Vercel), so their X-Forwarded-For can be trusted. Empty = no such proxy.
+	// (Netlify, via src/proxy.ts), so their X-Forwarded-For can be trusted. Empty = no such proxy.
 	ProxySecret string
 
 	// Platform admin (/api/v1/admin): emails allowed (ADMIN_EMAILS, comma-separated) and the 2FA secret

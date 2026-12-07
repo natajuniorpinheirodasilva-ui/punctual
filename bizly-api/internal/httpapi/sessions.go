@@ -143,7 +143,7 @@ func (s *Server) clientIP(r *http.Request) string {
 //   - Through our frontend on this machine (Next rewrites /api/*, VPS kit): the last X-Forwarded-For
 //     entry. Next only fills that header when it is missing, so the edge proxy in front of Next
 //     (Caddy) must overwrite it with the real address.
-//   - Through Vercel (free-tier kit): Vercel sets X-Origin-Secret and overwrites X-Forwarded-For with
+//   - Through the hosted frontend (Netlify, free-tier kit): src/proxy.ts sets X-Origin-Secret and overwrites X-Forwarded-For with
 //     the visitor's address; the host's own proxy (Render) may append after it, so take the first entry.
 //   - Anything else: the TCP peer. Forged headers from outside are ignored.
 func clientIP(r *http.Request, proxySecret string) string {

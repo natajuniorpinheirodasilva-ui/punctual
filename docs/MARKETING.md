@@ -5,8 +5,8 @@ O que já está no código fica no fim. A parte do dono vem primeiro: nada disso
 ## Sua parte (em ordem)
 
 - [ ] **Registrar o domínio** `horim.com.br` (registro.br) e, se der, `horim.app.br` e `usehorim.com`.
-- [ ] **Colocar o site no domínio** e definir `SITE_URL=https://horim.com.br` no deploy do frontend
-      (sem isso, sitemap, canonical e prévia usam o endereço da Vercel).
+- [ ] **Colocar o site no domínio** e definir `SITE_URL=https://horim.com.br` na Netlify
+      (passo a passo em `deploy/free/README.md`, passos 3 e 4).
 - [ ] **Google Search Console:** adicionar o domínio, confirmar a propriedade e enviar `https://horim.com.br/sitemap.xml`.
 - [ ] **Bing Webmaster Tools:** importar do Search Console. O ChatGPT busca pelo Bing.
 - [ ] **Google Meu Negócio** (Perfil da Empresa) para o Horim, com o link do site.

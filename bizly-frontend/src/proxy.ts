@@ -29,7 +29,30 @@ async function isAdmin(request: NextRequest): Promise<boolean> {
     }
 }
 
+// Hosted frontends (Netlify, free-tier kit): /api/* goes to the API on another host with a shared secret, so the
+// API can trust the visitor's address we pass in X-Forwarded-For (per-IP limits). Set ORIGIN_SECRET to the API's
+// PROXY_SECRET. Without it (local, VPS) this does nothing and next.config.ts rewrites /api/* as usual.
+function proxyApi(request: NextRequest): NextResponse | null {
+    const secret = process.env.ORIGIN_SECRET
+    const api = process.env.API_URL
+    if (!secret || !api) return null
+    // the host's own record of the visitor (Netlify, then Vercel); never the client-sent X-Forwarded-For
+    const ip = request.headers.get("x-nf-client-connection-ip") ?? request.headers.get("x-real-ip") ?? ""
+    const headers = new Headers(request.headers)
+    // the API host routes by its own name, not ours
+    headers.delete("host")
+    headers.set("x-origin-secret", secret)
+    if (ip) headers.set("x-forwarded-for", ip)
+    else headers.delete("x-forwarded-for")
+    const url = new URL(request.nextUrl.pathname + request.nextUrl.search, api)
+    return NextResponse.rewrite(url, { request: { headers } })
+}
+
 export async function proxy(request: NextRequest) {
+    if (request.nextUrl.pathname.startsWith("/api/")) {
+        return proxyApi(request) ?? NextResponse.next()
+    }
+
     const hasSession = request.cookies.has(SESSION_COOKIE)
     const { pathname } = request.nextUrl
 
@@ -55,5 +78,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ["/", "/dashboard/:path*", "/admin", "/admin-area"],
+    matcher: ["/", "/dashboard/:path*", "/admin", "/admin-area", "/api/:path*"],
 }

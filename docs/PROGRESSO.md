@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — Site sai da Vercel para a Netlify
+
+O repasse de `/api` para a API (segredo + IP real do visitante) passou do `vercel.json` para o `proxy.ts`, que
+funciona em qualquer hospedagem; passo a passo com Netlify e domínio no `deploy/free`. **Verificado:** build e um
+servidor falso conferindo IP (o falsificado é trocado pelo real), segredo, cookie e corpo do POST.
+
 ## 07/12/2026 — SEO: páginas por ramo, preços, guias e página de cada cliente
 
 Páginas `/barbearia`, `/salao`, `/manicure`, `/estetica` (a landing com título e perguntas próprias), `/precos`, dois
