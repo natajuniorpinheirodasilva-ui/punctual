@@ -93,3 +93,5 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - O IP do visitante vem de `x-nf-client-connection-ip` (Netlify). Conferir no primeiro deploy com a consulta do
   passo 5 do `deploy/free/README.md`.
 - Backup diário extra do Neon ainda não foi feito (o plano grátis guarda pouco histórico).
+- Verificação de senhas da Netlify: `API_URL` (endereço público) e a pasta de cache do build ficam de fora;
+  o resto continua sendo verificado.

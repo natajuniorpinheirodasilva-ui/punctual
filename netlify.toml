@@ -8,6 +8,10 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_TELEMETRY_DISABLED = "1"
+  # Netlify's secret scan: API_URL is the API's public address, not a secret (it is in the server config);
+  # the build cache is never served. Everything else is still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "API_URL"
+  SECRETS_SCAN_OMIT_PATHS = ".netlify/.next/cache/**,.next/cache/**"
 
 # the Next.js runtime (server pages, proxy.ts, images); without it Netlify serves .next as plain files (404)
 [[plugins]]
