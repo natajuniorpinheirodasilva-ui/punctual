@@ -2,4 +2,4 @@
 // database roles, cookies); only what people see uses Name.
 package brand
 
-const Name = "Horim"
+const Name = "Punctual"

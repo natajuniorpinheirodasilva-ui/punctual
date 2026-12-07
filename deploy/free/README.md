@@ -1,6 +1,6 @@
 # Deploy grátis: Neon + Render + Netlify
 
-O Horim fica no ar sem servidor próprio e sem cartão:
+O Punctual fica no ar sem servidor próprio e sem cartão:
 
 | Parte | Onde | Plano |
 |---|---|---|
@@ -57,7 +57,7 @@ são as do `render.yaml`. Gere `JWT_SECRET`, `DB_APP_PASSWORD` e `PROXY_SECRET` 
 3. Em **Environment variables**, crie:
    - `API_URL` = o endereço do Render, por exemplo `https://bizly-api.onrender.com` (sem barra no fim);
    - `ORIGIN_SECRET` = o `PROXY_SECRET` copiado do Render;
-   - `SITE_URL` = `https://horim.com.br` (o domínio do passo 4; usado no sitemap, no Google e na prévia dos links);
+   - `SITE_URL` = `https://punctual.com.br` (o domínio do passo 4; usado no sitemap, no Google e na prévia dos links);
    - `NEXT_PUBLIC_SUPPORT_WHATSAPP` = seu WhatsApp de suporte, só dígitos com 55 (ex.: `5511999998888`). Aparece no
      rodapé, nas sugestões e em "Esqueci a senha". Sem ele o botão some;
    - `SUPPORT_CONTACT` = o contato que aparece nos termos e na privacidade (e-mail ou WhatsApp).
@@ -73,13 +73,13 @@ por visitante. Quem chamar o Render direto não tem o segredo, e a API ignora o 
 
 ## 4. Domínio (registro.br + Netlify)
 
-1. No [registro.br](https://registro.br), entre com o CPF e registre `horim.com.br`.
-2. Na Netlify: **Domain management → Add a domain** → `horim.com.br` → escolha **usar o DNS da Netlify**.
+1. No [registro.br](https://registro.br), entre com o CPF e registre `punctual.com.br`.
+2. Na Netlify: **Domain management → Add a domain** → `punctual.com.br` → escolha **usar o DNS da Netlify**.
    Ela mostra 4 servidores (`dns1.p0X.nsone.net`...).
 3. No registro.br, abra o domínio → **DNS → Alterar servidores DNS** e cole os 4 servidores da Netlify.
    A troca leva de minutos a algumas horas.
-4. Quando o domínio funcionar, a Netlify cria o HTTPS sozinha e `www.horim.com.br` passa a levar para
-   `horim.com.br`.
+4. Quando o domínio funcionar, a Netlify cria o HTTPS sozinha e `www.punctual.com.br` passa a levar para
+   `punctual.com.br`.
 5. Confira se `SITE_URL` (passo 3) está com o domínio e faça um novo deploy.
 
 ## 5. Testar

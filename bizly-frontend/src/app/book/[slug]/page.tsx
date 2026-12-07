@@ -76,7 +76,7 @@ function downloadIcs(ev: { title: string; start: string; end: string; location?:
     // RFC 5545 text: escape backslash, semicolon, comma and line breaks
     const esc = (v: string) => v.replace(/[\\;,]/g, m => "\\" + m).replace(/\r?\n/g, "\\n")
     const ics = [
-        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Horim//Booking//PT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Punctual//Booking//PT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
         "BEGIN:VEVENT",
         `UID:${ev.start}-${Math.random().toString(36).slice(2)}@bizly`,
         `DTSTAMP:${icsTime(new Date())}`,

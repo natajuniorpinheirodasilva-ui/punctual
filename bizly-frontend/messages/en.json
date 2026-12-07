@@ -42,11 +42,11 @@
     "trial": "{days, plural, one {Last day of your free trial.} other {# days left in your free trial.}}"
   },
   "footer": {
-    "rights": "© {year} Horim. All rights reserved.",
+    "rights": "© {year} Punctual. All rights reserved.",
     "terms": "Terms of use",
     "privacy": "Privacy",
     "support": "Support",
-    "supportMessage": "Hi! I need help with Horim.",
+    "supportMessage": "Hi! I need help with Punctual.",
     "linksLabel": "More pages",
     "links": {
       "barbershop": "Barbershop booking",
@@ -66,7 +66,7 @@
     "password": "Password",
     "emailPlaceholder": "name@company.com",
     "login": {
-      "title": "Log in to Horim",
+      "title": "Log in to Punctual",
       "rememberMe": "Remember me",
       "submit": "Log in",
       "submitting": "Logging in...",
@@ -94,7 +94,7 @@
       "back": "Back to login",
       "viaSupport": "Message support on WhatsApp: we'll send you a link to set a new password.",
       "talkToSupport": "Contact support",
-      "supportMessage": "Hi! I forgot my Horim password. My e-mail is: "
+      "supportMessage": "Hi! I forgot my Punctual password. My e-mail is: "
     },
     "newPassword": {
       "loading": "Loading…",
@@ -190,12 +190,12 @@
     },
     "push": {
       "title": "Know right away when a client books",
-      "text": "Turn on alerts and your phone buzzes for every new booking from your link, even with Horim closed.",
+      "text": "Turn on alerts and your phone buzzes for every new booking from your link, even with Punctual closed.",
       "iosText": "It sits on your Home Screen like an app. On iPhone, that's how your phone starts alerting you to every new booking from your link.",
       "enable": "Turn on alerts",
       "howTo": "See how",
       "later": "Not now",
-      "installTitle": "Install Horim and know right away when a client books",
+      "installTitle": "Install Punctual and know right away when a client books",
       "installText": "It sits on your home screen like an app, and your phone alerts you to every new booking from your link.",
       "install": "Install"
     },
@@ -616,7 +616,7 @@
     "team": {
       "invalid_role": "Choose Admin or Professional.",
       "already_member": "This person is already part of your team.",
-      "email_in_use": "This email already has a Horim account. Invite another email.",
+      "email_in_use": "This email already has a Punctual account. Invite another email.",
       "plan_limit": "Your plan allows up to {max} professionals. Upgrade your plan to invite more.",
       "cannot_change_owner": "The owner can't be changed or removed.",
       "cannot_change_self": "You can't change or remove yourself.",
@@ -898,7 +898,7 @@
       "copy": "Copy link",
       "copied": "Link copied.",
       "whatsapp": "Send on WhatsApp",
-      "whatsappMessage": "Hi! I invited you to join {company} on Horim. Create your access here: {link}",
+      "whatsappMessage": "Hi! I invited you to join {company} on Punctual. Create your access here: {link}",
       "done": "Done"
     },
     "commission": {
@@ -1263,7 +1263,7 @@
     },
     "notFoundTitle": "Booking page not found",
     "notFoundBody": "This link doesn't exist or online booking is turned off. Contact the business directly.",
-    "poweredBy": "Online booking by <brand>Horim</brand>",
+    "poweredBy": "Online booking by <brand>Punctual</brand>",
     "movedLink": "This link is old and stops working in {days, plural, one {# day} other {# days}}. Save this address or ask the business for its current link.",
     "moving": {
       "banner": "You're rescheduling your {day} at {time} appointment. Pick the new time.",
@@ -1295,7 +1295,7 @@
     "ctaNote": "14 days free on the Team plan. No card needed.",
     "hero": {
       "title": "A client who forgets the appointment is money you don't get back.",
-      "subtitle": "Horim gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
+      "subtitle": "Punctual gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
     },
     "plans": {
       "title": "Pricing",
@@ -1454,7 +1454,7 @@
     "compare": {
       "title": "What changes in your day",
       "before": "Today",
-      "after": "With Horim",
+      "after": "With Punctual",
       "items": {
         "night": {
           "before": "Answering \"any time tomorrow?\" at 11 PM.",
@@ -1511,7 +1511,7 @@
       "chat": {
         "business": "Barbearia Navalha",
         "day": "Yesterday",
-        "text": "Hi Lucas! Just a reminder of your appointment tomorrow (Wed, 12/9) at 2:00 PM at Barbearia Navalha: Haircut + beard with Rafael Souza. Need to reschedule or cancel? horim.app/a/K7Rvp…"
+        "text": "Hi Lucas! Just a reminder of your appointment tomorrow (Wed, 12/9) at 2:00 PM at Barbearia Navalha: Haircut + beard with Rafael Souza. Need to reschedule or cancel? punctual.com.br/a/K7Rvp…"
       }
     },
     "day": {
@@ -1540,7 +1540,7 @@
       "items": {
         "support": {
           "title": "Support from people",
-          "text": "Questions or problems? Talk straight to the people who build Horim."
+          "text": "Questions or problems? Talk straight to the people who build Punctual."
         },
         "card": {
           "title": "No card to try it",
@@ -1668,13 +1668,13 @@
     "contactFallback": "the support contact shown on the website",
     "terms": {
       "title": "Terms of use",
-      "intro": "These terms apply to everyone who uses Horim: business owners, their teams and the clients who book through the link. By creating an account or using the service, you agree to them. Questions: {contact}.",
+      "intro": "These terms apply to everyone who uses Punctual: business owners, their teams and the clients who book through the link. By creating an account or using the service, you agree to them. Questions: {contact}.",
       "sections": [
         {
           "h": "The service",
           "p": [
-            "Horim is an online system for scheduling, clients, services, finances and commissions for appointment-based businesses, with a public page where the business's clients can book.",
-            "Horim is at an early stage. Features may change, be added or removed, and we will announce important changes."
+            "Punctual is an online system for scheduling, clients, services, finances and commissions for appointment-based businesses, with a public page where the business's clients can book.",
+            "Punctual is at an early stage. Features may change, be added or removed, and we will announce important changes."
           ]
         },
         {
@@ -1689,42 +1689,42 @@
           "h": "Free trial, plans and payment",
           "p": [
             "Every new account has a 60-day free trial, no card needed. When the trial ends, the account becomes read-only until a plan is chosen; nothing is deleted because of that.",
-            "Plans, prices and limits are on the Horim home page. Billing is monthly, through the payment method given when subscribing. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
+            "Plans, prices and limits are on the Punctual home page. Billing is monthly, through the payment method given when subscribing. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
             "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle."
           ]
         },
         {
           "h": "Acceptable use",
           "p": [
-            "You may not use Horim for illegal activities, spam, trying to access other businesses' data, testing security flaws without permission, deliberately overloading the system, or reselling the service without an agreement.",
+            "You may not use Punctual for illegal activities, spam, trying to access other businesses' data, testing security flaws without permission, deliberately overloading the system, or reselling the service without an agreement.",
             "We may suspend accounts that break these terms, with notice when possible."
           ]
         },
         {
           "h": "Your clients' data",
           "p": [
-            "The data you enter about your clients (name, phone, email, notes, appointments) belongs to your business. Under Brazil's LGPD you are the controller of that data and Horim is the processor, handling it only to provide the service.",
+            "The data you enter about your clients (name, phone, email, notes, appointments) belongs to your business. Under Brazil's LGPD you are the controller of that data and Punctual is the processor, handling it only to provide the service.",
             "You must have a legitimate reason to keep that data and inform your clients about it. Do not store sensitive data (such as detailed health information) beyond what the service requires.",
-            "Reports and lists exported as PDF leave Horim and become your responsibility: store, share and dispose of these files with the care the data requires. Horim is not liable for leaks or misuse of data from exported files, nor for exports made by people you gave access to."
+            "Reports and lists exported as PDF leave Punctual and become your responsibility: store, share and dispose of these files with the care the data requires. Punctual is not liable for leaks or misuse of data from exported files, nor for exports made by people you gave access to."
           ]
         },
         {
           "h": "Availability and liability",
           "p": [
-            "We do our best to keep Horim online and your data safe, but as an early-stage service we do not guarantee uninterrupted operation. We recommend exporting your PDF reports from time to time.",
-            "Horim is not liable for indirect losses, such as lost profits, or for decisions based on its reports. Nothing in these terms limits rights guaranteed by consumer protection law."
+            "We do our best to keep Punctual online and your data safe, but as an early-stage service we do not guarantee uninterrupted operation. We recommend exporting your PDF reports from time to time.",
+            "Punctual is not liable for indirect losses, such as lost profits, or for decisions based on its reports. Nothing in these terms limits rights guaranteed by consumer protection law."
           ]
         },
         {
           "h": "Cancellation and deletion",
           "p": [
-            "You can stop using Horim at any time. To delete the account and the business data, contact {contact}; deletion is done within 30 days."
+            "You can stop using Punctual at any time. To delete the account and the business data, contact {contact}; deletion is done within 30 days."
           ]
         },
         {
           "h": "Changes to these terms",
           "p": [
-            "We may update these terms. Important changes will be announced in Horim or by email before they take effect."
+            "We may update these terms. Important changes will be announced in Punctual or by email before they take effect."
           ]
         },
         {
@@ -1737,13 +1737,13 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "intro": "This policy explains what data Horim keeps, why, and your rights under Brazil's General Data Protection Law (LGPD). For any request about your data: {contact}.",
+      "intro": "This policy explains what data Punctual keeps, why, and your rights under Brazil's General Data Protection Law (LGPD). For any request about your data: {contact}.",
       "sections": [
         {
           "h": "Who is responsible for each piece of data",
           "p": [
-            "Your account data (owner or team): Horim decides how it is processed and is the controller.",
-            "Data a business enters about its own clients, including what is given on the booking link: the business is the controller and Horim is the processor, handling it only to provide the service to the business."
+            "Your account data (owner or team): Punctual decides how it is processed and is the controller.",
+            "Data a business enters about its own clients, including what is given on the booking link: the business is the controller and Punctual is the processor, handling it only to provide the service to the business."
           ]
         },
         {
@@ -1778,7 +1778,7 @@
         {
           "h": "Who we share it with",
           "p": [
-            "Providers that host the system and the database, which process data only to keep Horim running. Some are outside Brazil; in those cases we require security standards compatible with the LGPD.",
+            "Providers that host the system and the database, which process data only to keep Punctual running. Some are outside Brazil; in those cases we require security standards compatible with the LGPD.",
             "Authorities, only when required by law."
           ]
         },
@@ -1787,7 +1787,7 @@
           "p": [
             "HTTPS connections, hashed passwords, sessions that can be ended at any time and isolation between businesses in the database: each business can only access its own data.",
             "If a security incident may cause risk, we will notify those affected and the ANPD as required by law.",
-            "Exported files (PDF) leave Horim: from then on, keeping and using them is the responsibility of the business that exported them."
+            "Exported files (PDF) leave Punctual: from then on, keeping and using them is the responsibility of the business that exported them."
           ]
         },
         {
@@ -1800,7 +1800,7 @@
           "h": "Your rights",
           "p": [
             "You can ask for confirmation that we process your data, access, correction, deletion, portability, information about sharing and review of consent, as provided in article 18 of the LGPD. We will answer within 15 days.",
-            "If you are a client of a business that uses Horim, send the request to that business; if it does not answer, contact us and we will help."
+            "If you are a client of a business that uses Punctual, send the request to that business; if it does not answer, contact us and we will help."
           ]
         },
         {
@@ -1886,7 +1886,7 @@
       "create": "Create link",
       "failed": "Couldn't create the link.",
       "ready": "Link for {name}, valid until {until}:",
-      "message": "Hi {name}! Here's the link to set a new Horim password (valid for 24 hours, works once): {link}",
+      "message": "Hi {name}! Here's the link to set a new Punctual password (valid for 24 hours, works once): {link}",
       "copy": "Copy message",
       "copied": "Message copied",
       "whatsapp": "Open in WhatsApp"
@@ -1909,13 +1909,13 @@
   "feedback": {
     "button": "Feedback",
     "title": "Send a suggestion or a problem",
-    "hint": "It goes straight to the Horim team. If something went wrong, tell us what you were doing.",
+    "hint": "It goes straight to the Punctual team. If something went wrong, tell us what you were doing.",
     "placeholder": "E.g. I'd like to see the week's schedule on my phone…",
     "send": "Send",
     "sending": "Sending…",
     "sent": "Got it, thank you! This helps a lot.",
     "urgent": "Urgent? <link>Talk to us on WhatsApp</link>.",
-    "supportMessage": "Hi! I need help with Horim."
+    "supportMessage": "Hi! I need help with Punctual."
   },
   "notifications": {
     "button": "Notifications",
@@ -1924,9 +1924,9 @@
     "empty": "When a client books through your link, it shows up here.",
     "booking": "<b>{client}</b> booked {service}",
     "when": "{day} at {time} with {staff}",
-    "pushHint": "Get them on your phone too, even with Horim closed.",
+    "pushHint": "Get them on your phone too, even with Punctual closed.",
     "pushEnable": "Turn on",
-    "pushInstallHint": "On iPhone, add Horim to the Home Screen to get them on your phone.",
+    "pushInstallHint": "On iPhone, add Punctual to the Home Screen to get them on your phone.",
     "howTo": "How to",
     "now": "just now",
     "cancel": "<b>{client}</b> cancelled {service}",
@@ -1937,25 +1937,25 @@
     "pushTitle": "New booking alerts",
     "pushChecking": "Checking…",
     "pushOn": "On for this device. You get an alert when a client books through your link.",
-    "pushOff": "Get an alert on this device when a client books through your link, even with Horim closed.",
+    "pushOff": "Get an alert on this device when a client books through your link, even with Punctual closed.",
     "pushEnable": "Turn on alerts",
     "pushDisable": "Turn off",
-    "pushDenied": "Alerts are blocked for Horim in this browser. Allow them in the browser settings (the lock icon next to the address) and reload the page.",
-    "pushNeedsInstall": "On iPhone, alerts only work with Horim on the Home Screen. Install it (steps below), open it from the icon and come back here.",
+    "pushDenied": "Alerts are blocked for Punctual in this browser. Allow them in the browser settings (the lock icon next to the address) and reload the page.",
+    "pushNeedsInstall": "On iPhone, alerts only work with Punctual on the Home Screen. Install it (steps below), open it from the icon and come back here.",
     "pushUnsupported": "This browser can't get alerts. On a phone, use Chrome (Android) or Safari (iPhone).",
     "pushOnToast": "Alerts turned on for this device.",
     "pushDeniedToast": "Without permission, alerts can't be sent.",
     "pushUnavailable": "Alerts aren't available yet. Try again later.",
     "pushFailed": "Couldn't turn on alerts. Try again.",
-    "installTitle": "Horim as an app",
-    "installText": "Put Horim on your home screen and open it like an app, without the browser bar.",
+    "installTitle": "Punctual as an app",
+    "installText": "Put Punctual on your home screen and open it like an app, without the browser bar.",
     "install": "Install",
-    "installed": "You're using the installed Horim.",
+    "installed": "You're using the installed Punctual.",
     "installMenu": "In the browser menu, look for \"Install app\" or \"Add to Home screen\".",
     "share": "Share",
     "iosStep1": "In Safari, tap <icon></icon> (Share).",
     "iosStep2": "Tap \"Add to Home Screen\".",
-    "iosStep3": "Open Horim from the new icon.",
+    "iosStep3": "Open Punctual from the new icon.",
     "installedSheet": {
       "title": "One more step: turn on alerts",
       "text": "Installing doesn't turn alerts on by itself. Turn them on so your phone rings when a client books through your link.",
@@ -1964,7 +1964,7 @@
     }
   },
   "manage": {
-    "poweredBy": "Online booking by <brand>Horim</brand>",
+    "poweredBy": "Online booking by <brand>Punctual</brand>",
     "notFoundTitle": "Invalid link",
     "notFoundBody": "This link doesn't exist or is no longer valid. Contact the business.",
     "title": "Hi, {name}!",

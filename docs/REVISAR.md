@@ -42,12 +42,6 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Teste voltou para 14 dias (04/12, pedido do dono) e a cota do link no teste de 300 para 50, como antes do beta.
   Contas que já estão em teste mantêm a data de fim que tinham.
 
-## Marca Horim (07/12)
-
-- Pesquisar "Horim" no INPI e no USPTO (classe 42) antes de investir; registrar `horim.com.br`, `horim.app.br` e
-  `usehorim.com`.
-- Quem já tinha o admin no app autenticador vê "Bizly admin" (renomeável no próprio app; o código continua valendo).
-
 ## Deploy
 
 - Conferir no Neon (tabela `sessions`) se o IP gravado é o do visitante, não o da Vercel/Render.
@@ -102,5 +96,7 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 - A foto do barbeiro saiu do hero (a agenda de papel ocupa o lugar). A imagem continua em `public/landing`.
 - Horário agendado no painel, na página de agendamento e no link do cliente: era amarelo, agora é azul. Vermelho só para falta e alerta.
-- Ícone, prévia de link (OG) e pingo do logo trocaram para azul/vermelho só nas cores; o desenho muda com o nome novo.
 - Letra de mão: Caveat.
+- Logo: "punctual" na fonte dos títulos + ponto vermelho; ícone "p." branco no azul (feito por mim, sem designer).
+- App de 2 fatores do admin: a entrada antiga continua valendo, só o rótulo novo passa a ser "Punctual" se cadastrar de novo.
+- Ainda é sua parte: registrar `punctual.com.br` e pedir a marca no INPI (classes 9 e 42) antes de divulgar.

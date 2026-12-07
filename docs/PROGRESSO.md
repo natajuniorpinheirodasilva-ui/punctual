@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — Marca nova: Punctual
+
+"Horim" virou "Punctual" (horim.app é um concorrente igual): textos, logo (nome + ponto final vermelho), ícones,
+prévia de link e prints da landing refeitas. **Verificado:** go vet, tsc, eslint, build e prints conferidas uma a uma.
+
 ## 07/12/2026 — Visual novo: a agenda de papel
 
 Paleta caneta azul (#1C3FAA), margem vermelha só para falta/alerta, papel pautado; fontes Archivo condensada,

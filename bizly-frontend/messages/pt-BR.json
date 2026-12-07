@@ -42,11 +42,11 @@
     "trial": "{days, plural, one {Último dia do seu teste grátis.} other {Faltam # dias no seu teste grátis.}}"
   },
   "footer": {
-    "rights": "© {year} Horim. Todos os direitos reservados.",
+    "rights": "© {year} Punctual. Todos os direitos reservados.",
     "terms": "Termos de uso",
     "privacy": "Privacidade",
     "support": "Suporte",
-    "supportMessage": "Oi! Preciso de ajuda com o Horim.",
+    "supportMessage": "Oi! Preciso de ajuda com o Punctual.",
     "linksLabel": "Mais páginas",
     "links": {
       "barbershop": "Agenda para barbearia",
@@ -66,7 +66,7 @@
     "password": "Senha",
     "emailPlaceholder": "nome@empresa.com",
     "login": {
-      "title": "Entrar no Horim",
+      "title": "Entrar no Punctual",
       "rememberMe": "Lembrar de mim",
       "submit": "Entrar",
       "submitting": "Entrando...",
@@ -94,7 +94,7 @@
       "back": "Voltar para o login",
       "viaSupport": "Fale com o suporte pelo WhatsApp: mandamos um link para você criar uma nova senha.",
       "talkToSupport": "Falar com o suporte",
-      "supportMessage": "Oi! Esqueci minha senha do Horim. Meu e-mail é: "
+      "supportMessage": "Oi! Esqueci minha senha do Punctual. Meu e-mail é: "
     },
     "newPassword": {
       "loading": "Carregando…",
@@ -190,12 +190,12 @@
     },
     "push": {
       "title": "Saiba na hora quando um cliente marcar",
-      "text": "Ative os avisos e o celular toca a cada agendamento novo pelo link, mesmo com o Horim fechado.",
+      "text": "Ative os avisos e o celular toca a cada agendamento novo pelo link, mesmo com o Punctual fechado.",
       "iosText": "Fica na tela de início como um app. No iPhone, é assim que o celular passa a avisar a cada agendamento novo pelo link.",
       "enable": "Ativar avisos",
       "howTo": "Ver como",
       "later": "Agora não",
-      "installTitle": "Instale o Horim e saiba na hora quando um cliente marcar",
+      "installTitle": "Instale o Punctual e saiba na hora quando um cliente marcar",
       "installText": "Fica na tela de início como um app, e o celular avisa a cada agendamento novo pelo link.",
       "install": "Instalar"
     },
@@ -289,7 +289,7 @@
         "newPassword": "Nova senha",
         "confirmPassword": "Confirme a nova senha"
       },
-      "emailHint": "É com este email que você entra no Horim.",
+      "emailHint": "É com este email que você entra no Punctual.",
       "profileRequired": "Nome e email são obrigatórios.",
       "saveProfile": "Salvar perfil",
       "profileSaved": "Perfil atualizado.",
@@ -616,7 +616,7 @@
     "team": {
       "invalid_role": "Escolha Administrador ou Profissional.",
       "already_member": "Essa pessoa já faz parte da sua equipe.",
-      "email_in_use": "Este email já tem uma conta no Horim. Convide outro email.",
+      "email_in_use": "Este email já tem uma conta no Punctual. Convide outro email.",
       "plan_limit": "Seu plano permite até {max} profissionais. Mude de plano para convidar mais.",
       "cannot_change_owner": "O dono não pode ser alterado nem removido.",
       "cannot_change_self": "Você não pode alterar nem remover a si mesmo.",
@@ -898,7 +898,7 @@
       "copy": "Copiar link",
       "copied": "Link copiado.",
       "whatsapp": "Enviar pelo WhatsApp",
-      "whatsappMessage": "Oi! Te convidei para a equipe da {company} no Horim. Crie seu acesso aqui: {link}",
+      "whatsappMessage": "Oi! Te convidei para a equipe da {company} no Punctual. Crie seu acesso aqui: {link}",
       "done": "Pronto"
     },
     "commission": {
@@ -1263,7 +1263,7 @@
     },
     "notFoundTitle": "Página de agendamento não encontrada",
     "notFoundBody": "Este link não existe ou o agendamento online está desligado. Fale direto com o estabelecimento.",
-    "poweredBy": "Agendamento online por <brand>Horim</brand>",
+    "poweredBy": "Agendamento online por <brand>Punctual</brand>",
     "movedLink": "Este link é antigo e para de funcionar em {days, plural, one {# dia} other {# dias}}. Salve este endereço ou peça ao estabelecimento o link atual.",
     "moving": {
       "banner": "Você está remarcando o horário de {day} às {time}. Escolha o novo horário.",
@@ -1295,7 +1295,7 @@
     "ctaNote": "14 dias grátis no plano Equipe. Sem cartão.",
     "hero": {
       "title": "Cliente que esquece o horário é dinheiro que não volta.",
-      "subtitle": "O Horim manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
+      "subtitle": "O Punctual manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
     },
     "plans": {
       "title": "Planos",
@@ -1454,7 +1454,7 @@
     "compare": {
       "title": "O que muda no seu dia",
       "before": "Hoje",
-      "after": "Com o Horim",
+      "after": "Com o Punctual",
       "items": {
         "night": {
           "before": "Responder \"tem horário amanhã?\" às 23h.",
@@ -1511,7 +1511,7 @@
       "chat": {
         "business": "Barbearia Navalha",
         "day": "Ontem",
-        "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã (quarta, 9/12) às 14:00 na Barbearia Navalha: Corte + barba com Rafael Souza. Se precisar remarcar ou cancelar: horim.app/a/K7Rvp…"
+        "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã (quarta, 9/12) às 14:00 na Barbearia Navalha: Corte + barba com Rafael Souza. Se precisar remarcar ou cancelar: punctual.com.br/a/K7Rvp…"
       }
     },
     "day": {
@@ -1540,7 +1540,7 @@
       "items": {
         "support": {
           "title": "Suporte de gente",
-          "text": "Dúvida ou problema? Fale direto com quem faz o Horim."
+          "text": "Dúvida ou problema? Fale direto com quem faz o Punctual."
         },
         "card": {
           "title": "Sem cartão para testar",
@@ -1668,13 +1668,13 @@
     "contactFallback": "o contato de suporte informado no site",
     "terms": {
       "title": "Termos de uso",
-      "intro": "Estes termos valem para quem usa o Horim: donos de negócio, suas equipes e os clientes que agendam pelo link. Ao criar uma conta ou usar o serviço, você concorda com eles. Dúvidas: {contact}.",
+      "intro": "Estes termos valem para quem usa o Punctual: donos de negócio, suas equipes e os clientes que agendam pelo link. Ao criar uma conta ou usar o serviço, você concorda com eles. Dúvidas: {contact}.",
       "sections": [
         {
           "h": "O serviço",
           "p": [
-            "O Horim é um sistema online de agenda, clientes, serviços, financeiro e comissões para negócios que trabalham com hora marcada, com uma página pública onde os clientes do negócio podem agendar.",
-            "O Horim está em fase inicial. Recursos podem mudar, ser adicionados ou removidos, e avisaremos sobre mudanças importantes."
+            "O Punctual é um sistema online de agenda, clientes, serviços, financeiro e comissões para negócios que trabalham com hora marcada, com uma página pública onde os clientes do negócio podem agendar.",
+            "O Punctual está em fase inicial. Recursos podem mudar, ser adicionados ou removidos, e avisaremos sobre mudanças importantes."
           ]
         },
         {
@@ -1689,42 +1689,42 @@
           "h": "Teste grátis, planos e pagamento",
           "p": [
             "Toda conta nova tem 14 dias de teste grátis, sem cartão. Ao fim do teste, a conta fica disponível só para consulta até a escolha de um plano; nada é apagado por causa disso.",
-            "Os planos, preços e limites estão na página inicial do Horim. A cobrança é mensal, no meio de pagamento informado ao assinar. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
+            "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal, no meio de pagamento informado ao assinar. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
             "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte."
           ]
         },
         {
           "h": "Uso permitido",
           "p": [
-            "É proibido usar o Horim para atividades ilegais, enviar spam, tentar acessar dados de outros negócios, testar falhas de segurança sem autorização, sobrecarregar o sistema de propósito ou revender o serviço sem acordo.",
+            "É proibido usar o Punctual para atividades ilegais, enviar spam, tentar acessar dados de outros negócios, testar falhas de segurança sem autorização, sobrecarregar o sistema de propósito ou revender o serviço sem acordo.",
             "Podemos suspender contas que violem estes termos, avisando quando possível."
           ]
         },
         {
           "h": "Dados dos clientes do seu negócio",
           "p": [
-            "Os dados que você cadastra sobre os seus clientes (nome, telefone, e-mail, observações, agendamentos) pertencem ao seu negócio. Você é o controlador desses dados pela LGPD e o Horim atua como operador, tratando-os só para prestar o serviço.",
+            "Os dados que você cadastra sobre os seus clientes (nome, telefone, e-mail, observações, agendamentos) pertencem ao seu negócio. Você é o controlador desses dados pela LGPD e o Punctual atua como operador, tratando-os só para prestar o serviço.",
             "Cabe a você ter motivo legítimo para guardar esses dados e informar seus clientes sobre isso. Não cadastre dados sensíveis (como informações de saúde detalhadas) além do necessário para o atendimento.",
-            "Relatórios e listas exportados em PDF saem do Horim e passam a ficar sob a sua responsabilidade: guarde, compartilhe e descarte esses arquivos com o mesmo cuidado que os dados exigem. O Horim não responde por vazamento ou uso indevido de dados a partir de arquivos exportados, nem por exportações feitas por pessoas a quem você deu acesso."
+            "Relatórios e listas exportados em PDF saem do Punctual e passam a ficar sob a sua responsabilidade: guarde, compartilhe e descarte esses arquivos com o mesmo cuidado que os dados exigem. O Punctual não responde por vazamento ou uso indevido de dados a partir de arquivos exportados, nem por exportações feitas por pessoas a quem você deu acesso."
           ]
         },
         {
           "h": "Disponibilidade e responsabilidade",
           "p": [
-            "Fazemos o possível para manter o Horim no ar e os dados seguros, mas, por ser um serviço em fase inicial, não garantimos funcionamento sem interrupções. Recomendamos exportar seus relatórios em PDF de tempos em tempos.",
-            "O Horim não responde por prejuízos indiretos, como lucros cessantes, nem por decisões tomadas com base nos relatórios. Nada nestes termos limita direitos garantidos pelo Código de Defesa do Consumidor."
+            "Fazemos o possível para manter o Punctual no ar e os dados seguros, mas, por ser um serviço em fase inicial, não garantimos funcionamento sem interrupções. Recomendamos exportar seus relatórios em PDF de tempos em tempos.",
+            "O Punctual não responde por prejuízos indiretos, como lucros cessantes, nem por decisões tomadas com base nos relatórios. Nada nestes termos limita direitos garantidos pelo Código de Defesa do Consumidor."
           ]
         },
         {
           "h": "Cancelamento e exclusão",
           "p": [
-            "Você pode parar de usar o Horim a qualquer momento. Para excluir a conta e os dados do negócio, fale com {contact}; a exclusão é feita em até 30 dias."
+            "Você pode parar de usar o Punctual a qualquer momento. Para excluir a conta e os dados do negócio, fale com {contact}; a exclusão é feita em até 30 dias."
           ]
         },
         {
           "h": "Mudanças nestes termos",
           "p": [
-            "Podemos atualizar estes termos. Mudanças importantes serão avisadas no próprio Horim ou por e-mail antes de valerem."
+            "Podemos atualizar estes termos. Mudanças importantes serão avisadas no próprio Punctual ou por e-mail antes de valerem."
           ]
         },
         {
@@ -1737,13 +1737,13 @@
     },
     "privacy": {
       "title": "Política de privacidade",
-      "intro": "Esta política explica quais dados o Horim guarda, para quê e quais são os seus direitos pela Lei Geral de Proteção de Dados (LGPD). Para qualquer pedido sobre seus dados: {contact}.",
+      "intro": "Esta política explica quais dados o Punctual guarda, para quê e quais são os seus direitos pela Lei Geral de Proteção de Dados (LGPD). Para qualquer pedido sobre seus dados: {contact}.",
       "sections": [
         {
           "h": "Quem cuida de cada dado",
           "p": [
-            "Dados da sua conta (dono ou equipe): o Horim decide como são tratados e é o controlador.",
-            "Dados que um negócio cadastra sobre os próprios clientes, inclusive os informados no link de agendamento: o negócio é o controlador e o Horim é o operador, que trata esses dados só para prestar o serviço ao negócio."
+            "Dados da sua conta (dono ou equipe): o Punctual decide como são tratados e é o controlador.",
+            "Dados que um negócio cadastra sobre os próprios clientes, inclusive os informados no link de agendamento: o negócio é o controlador e o Punctual é o operador, que trata esses dados só para prestar o serviço ao negócio."
           ]
         },
         {
@@ -1778,7 +1778,7 @@
         {
           "h": "Com quem compartilhamos",
           "p": [
-            "Com provedores que hospedam o sistema e o banco de dados, que só processam os dados para manter o Horim funcionando. Alguns ficam fora do Brasil; nesses casos exigimos padrões de segurança compatíveis com a LGPD.",
+            "Com provedores que hospedam o sistema e o banco de dados, que só processam os dados para manter o Punctual funcionando. Alguns ficam fora do Brasil; nesses casos exigimos padrões de segurança compatíveis com a LGPD.",
             "Com autoridades, só quando a lei obrigar."
           ]
         },
@@ -1787,7 +1787,7 @@
           "p": [
             "Conexões com HTTPS, senhas criptografadas, sessões que podem ser encerradas a qualquer momento e isolamento entre empresas no banco de dados: cada negócio só acessa os próprios dados.",
             "Se acontecer um incidente de segurança que possa causar risco, avisaremos os afetados e a ANPD como manda a lei.",
-            "Arquivos exportados (PDF) saem do Horim: a partir daí, a guarda e o uso deles são responsabilidade do negócio que exportou."
+            "Arquivos exportados (PDF) saem do Punctual: a partir daí, a guarda e o uso deles são responsabilidade do negócio que exportou."
           ]
         },
         {
@@ -1800,7 +1800,7 @@
           "h": "Seus direitos",
           "p": [
             "Você pode pedir confirmação de que tratamos seus dados, acesso, correção, exclusão, portabilidade, informação sobre compartilhamento e revisão de consentimento, conforme o artigo 18 da LGPD. Responderemos em até 15 dias.",
-            "Se você é cliente de um negócio que usa o Horim, faça o pedido ao próprio negócio; se ele não responder, fale conosco e ajudaremos."
+            "Se você é cliente de um negócio que usa o Punctual, faça o pedido ao próprio negócio; se ele não responder, fale conosco e ajudaremos."
           ]
         },
         {
@@ -1886,7 +1886,7 @@
       "create": "Gerar link",
       "failed": "Não deu para gerar o link.",
       "ready": "Link para {name}, vale até {until}:",
-      "message": "Oi, {name}! Aqui está o link para criar uma nova senha no Horim (vale 24 horas e só funciona uma vez): {link}",
+      "message": "Oi, {name}! Aqui está o link para criar uma nova senha no Punctual (vale 24 horas e só funciona uma vez): {link}",
       "copy": "Copiar mensagem",
       "copied": "Mensagem copiada",
       "whatsapp": "Abrir no WhatsApp"
@@ -1909,13 +1909,13 @@
   "feedback": {
     "button": "Sugestão ou problema",
     "title": "Mande uma sugestão ou um problema",
-    "hint": "Vai direto para a equipe do Horim. Se algo deu errado, conte o que você estava fazendo.",
+    "hint": "Vai direto para a equipe do Punctual. Se algo deu errado, conte o que você estava fazendo.",
     "placeholder": "Ex.: queria ver a agenda da semana no celular…",
     "send": "Enviar",
     "sending": "Enviando…",
     "sent": "Recebemos, obrigado! Isso ajuda muito.",
     "urgent": "Urgente? <link>Fale com a gente no WhatsApp</link>.",
-    "supportMessage": "Oi! Preciso de ajuda com o Horim."
+    "supportMessage": "Oi! Preciso de ajuda com o Punctual."
   },
   "notifications": {
     "button": "Notificações",
@@ -1924,9 +1924,9 @@
     "empty": "Quando um cliente marcar pelo seu link, aparece aqui.",
     "booking": "<b>{client}</b> marcou {service}",
     "when": "{day} às {time} com {staff}",
-    "pushHint": "Receba também no celular, mesmo com o Horim fechado.",
+    "pushHint": "Receba também no celular, mesmo com o Punctual fechado.",
     "pushEnable": "Ativar",
-    "pushInstallHint": "No iPhone, instale o Horim na tela de início para receber no celular.",
+    "pushInstallHint": "No iPhone, instale o Punctual na tela de início para receber no celular.",
     "howTo": "Como fazer",
     "now": "agora",
     "cancel": "<b>{client}</b> cancelou {service}",
@@ -1937,25 +1937,25 @@
     "pushTitle": "Avisos de novos agendamentos",
     "pushChecking": "Verificando…",
     "pushOn": "Ativado neste aparelho. Você recebe um aviso quando um cliente marca pelo link.",
-    "pushOff": "Receba um aviso neste aparelho quando um cliente marcar pelo link, mesmo com o Horim fechado.",
+    "pushOff": "Receba um aviso neste aparelho quando um cliente marcar pelo link, mesmo com o Punctual fechado.",
     "pushEnable": "Ativar avisos",
     "pushDisable": "Desativar",
-    "pushDenied": "Os avisos estão bloqueados para o Horim neste navegador. Libere nas configurações do navegador (ícone de cadeado ao lado do endereço) e recarregue a página.",
-    "pushNeedsInstall": "No iPhone, os avisos só funcionam com o Horim instalado na tela de início. Instale (passos abaixo), abra pelo ícone e volte aqui.",
+    "pushDenied": "Os avisos estão bloqueados para o Punctual neste navegador. Libere nas configurações do navegador (ícone de cadeado ao lado do endereço) e recarregue a página.",
+    "pushNeedsInstall": "No iPhone, os avisos só funcionam com o Punctual instalado na tela de início. Instale (passos abaixo), abra pelo ícone e volte aqui.",
     "pushUnsupported": "Este navegador não recebe avisos. No celular, use o Chrome (Android) ou o Safari (iPhone).",
     "pushOnToast": "Avisos ativados neste aparelho.",
     "pushDeniedToast": "Sem permissão, não dá para mandar avisos.",
     "pushUnavailable": "Os avisos ainda não estão disponíveis. Tente mais tarde.",
     "pushFailed": "Não foi possível ativar os avisos. Tente de novo.",
-    "installTitle": "Horim como app",
-    "installText": "Coloque o Horim na tela de início e abra como um app, sem a barra do navegador.",
+    "installTitle": "Punctual como app",
+    "installText": "Coloque o Punctual na tela de início e abra como um app, sem a barra do navegador.",
     "install": "Instalar",
-    "installed": "Você está usando o Horim instalado.",
+    "installed": "Você está usando o Punctual instalado.",
     "installMenu": "No menu do navegador, procure \"Instalar app\" ou \"Adicionar à tela inicial\".",
     "share": "Compartilhar",
     "iosStep1": "No Safari, toque em <icon></icon> (Compartilhar).",
     "iosStep2": "Toque em \"Adicionar à Tela de Início\".",
-    "iosStep3": "Abra o Horim pelo novo ícone.",
+    "iosStep3": "Abra o Punctual pelo novo ícone.",
     "installedSheet": {
       "title": "Falta um passo: ative os avisos",
       "text": "Instalar não liga os avisos sozinho. Ative para o celular tocar quando um cliente marcar pelo seu link.",
@@ -1964,7 +1964,7 @@
     }
   },
   "manage": {
-    "poweredBy": "Agendamento online por <brand>Horim</brand>",
+    "poweredBy": "Agendamento online por <brand>Punctual</brand>",
     "notFoundTitle": "Link inválido",
     "notFoundBody": "Este link não existe ou não vale mais. Fale com o estabelecimento.",
     "title": "Olá, {name}!",

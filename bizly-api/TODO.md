@@ -66,7 +66,7 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
   - conta no Asaas (CPF) e chave do **sandbox** primeiro; chave e token do webhook só no ambiente (`ASAAS_API_KEY`,
     `ASAAS_WEBHOOK_TOKEN`), nunca no git;
   - assinar: o dono escolhe o plano, informa CPF/CNPJ (o Asaas exige) → cria cliente + assinatura mensal no Asaas
-    (Pix, boleto ou cartão pela página de pagamento deles; o cartão nunca passa pelo Horim);
+    (Pix, boleto ou cartão pela página de pagamento deles; o cartão nunca passa pelo Punctual);
   - webhook `POST /api/v1/webhooks/asaas`: confere o token no cabeçalho, ignora eventos repetidos (guardar o id do
     evento), e atualiza status e `current_period_end` (pago → ACTIVE, vencido → PAST_DUE, cancelado → CANCELED);
   - trocar de plano e cancelar pelo painel (aba Plano); cobrança dos agendamentos extras do link (R$ 0,15) entra no

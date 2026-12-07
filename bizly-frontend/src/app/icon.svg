@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#1c3faa"/>
-  <!-- the dot of the wordmark's "i": a highlighter-yellow clock -->
-  <circle cx="32" cy="32" r="20" fill="#d8342c"/>
-  <path d="M32 32V20M32 32L41 37.5" fill="none" stroke="#1b1f2a" stroke-width="4.6" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="12" fill="#1c3faa"/>
+  <!-- the wordmark's "p" and its red full stop -->
+  <path d="M20 22V54M20 32A10 10 0 1 1 20 33" fill="none" stroke="#f7f8fb" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="48" cy="44" r="5.5" fill="#d8342c"/>
 </svg>

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: LayoutProps<"/book/[slug]">):
     const name = page.company.name
     const services = page.services.slice(0, 4).map(s => s.name).join(", ") || t("servicesFallback")
     return {
-        // absolute: the business name leads, not "| Horim"
+        // absolute: the business name leads, not "| Punctual"
         title: { absolute: t("title", { name }) },
         description: t("description", { name, services }),
         alternates: { canonical: `/book/${slug}` },

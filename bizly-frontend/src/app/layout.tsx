@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   return {
     metadataBase: new URL(SITE_URL),
-    // the landing's title carries the search terms; inner pages read "Page | Horim"
+    // the landing's title carries the search terms; inner pages read "Page | Punctual"
     title: { default: t("title", { brand: BRAND }), template: `%s | ${BRAND}` },
     description: t("description"),
     openGraph: {
