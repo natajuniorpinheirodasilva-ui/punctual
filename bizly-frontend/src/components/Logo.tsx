@@ -1,6 +1,6 @@
 import { BRAND } from "@/lib/brand"
 
-// Horim wordmark: round monoline lower-case letters drawn as SVG; the dot of the "i" is a small highlighter-yellow
+// Horim wordmark: round monoline lower-case letters drawn as SVG; the dot of the "i" is a small red-pen
 // clock ("time booked"). Petrol on light, ink on dark. Size follows the parent's font size (text-xl, text-2xl...).
 export default function Logo({ className = "" }: { className?: string }) {
     return (
@@ -18,8 +18,8 @@ export default function Logo({ className = "" }: { className?: string }) {
                     {/* m */}
                     <path d="M142 31V57M142 42A10 10 0 0 1 162 42V57M162 42A10 10 0 0 1 182 42V57" />
                 </g>
-                <circle cx="124" cy="11" r="9" className="fill-[#ffd21f] dark:fill-highlight" />
-                <path d="M124 11V6.5M124 11L127.5 13" fill="none" stroke="#2a1f1b" strokeWidth="2.2" strokeLinecap="round" />
+                <circle cx="124" cy="11" r="9" className="fill-highlight" />
+                <path d="M124 11V6.5M124 11L127.5 13" fill="none" stroke="#1b1f2a" strokeWidth="2.2" strokeLinecap="round" />
             </svg>
         </span>
     )

@@ -9,7 +9,7 @@ export function PaybackCount({ planPrice }: { planPrice: number | null }) {
     const price = useCalcPrice()
     if (!planPrice) return <>—</>
     return (
-        <span className="rounded bg-highlight px-1.5 py-0.5 font-semibold text-highlight-foreground">
+        <span className="font-semibold text-primary">
             {t("plansPayback", { count: Math.max(1, Math.ceil(planPrice / price)) })}
         </span>
     )
@@ -49,7 +49,7 @@ export function RecommendedBadge({ id }: { id: string }) {
     const t = useTranslations("landing")
     if (useRecommendedPlan().id !== id) return null
     return (
-        <span className="mt-1.5 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">
+        <span className="mt-1.5 inline-block rounded-sm bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">
             {t("recommended.badge")}
         </span>
     )

@@ -117,7 +117,7 @@ export default function ManageAppointment() {
                 <div className="border-b border-dashed border-border-strong px-5 py-5">
                     <p className="text-sm font-medium text-foreground-muted first-letter:uppercase">{longDay(data.date)}</p>
                     <p className="mt-1 flex items-baseline gap-2">
-                        <span className={`rounded-lg px-2 py-0.5 font-display text-4xl font-bold tabular-nums ${cancelled ? "text-foreground-muted line-through" : "bg-highlight text-highlight-foreground"}`}>{data.time}</span>
+                        <span className={`rounded-lg px-2 py-0.5 font-display text-4xl font-bold tabular-nums ${cancelled ? "text-foreground-muted line-through" : "bg-primary text-white"}`}>{data.time}</span>
                         <span className="text-sm text-foreground-muted">{t("until", { time: data.endTime })}</span>
                     </p>
                 </div>

@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — Visual novo: a agenda de papel
+
+Paleta caneta azul (#1C3FAA), margem vermelha só para falta/alerta, papel pautado; fontes Archivo condensada,
+Public Sans e Caveat (só na agenda do hero). Hero virou uma página de agenda onde a falta é riscada e remarcada;
+calculadora virou folha de conta; cantos retos. Painel herda cores e fontes. **Verificado:** tsc, eslint e build.
+
 ## 07/12/2026 — Site sai da Vercel para a Netlify
 
 O repasse de `/api` para a API (segredo + IP real do visitante) passou do `vercel.json` para o `proxy.ts`, que

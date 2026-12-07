@@ -210,7 +210,7 @@ export default function Dashboard() {
                             {next ? (
                                 <div className="mt-3">
                                     <div className="flex flex-wrap items-center gap-3">
-                                        <span className="rounded-lg bg-highlight px-2.5 py-1 font-display text-3xl font-bold tabular-nums text-highlight-foreground">{next.time}</span>
+                                        <span className="rounded-lg bg-primary px-2.5 py-1 font-display text-3xl font-bold tabular-nums text-white">{next.time}</span>
                                         <span className="text-sm text-foreground-muted">
                                             {ongoing ? t("next.until", { time: next.endTime }) : inText(toMin(next.time) - nowMin)}
                                         </span>
@@ -431,7 +431,7 @@ function AppPromptCard({ kind, push }: { kind: PromptKind; push: ReturnType<type
     return (
         <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-highlight/25 text-primary dark:text-highlight">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary">
                     {kind === "push" ? <BellRing className="h-5 w-5" /> : <Smartphone className="h-5 w-5" />}
                 </span>
                 <div className="min-w-0 flex-1">

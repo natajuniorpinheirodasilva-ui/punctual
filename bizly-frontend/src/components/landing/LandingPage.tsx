@@ -85,7 +85,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
             <SiteHeader />
 
             <main className="flex-1">
-                {/* hero: a real barbershop, and the booking that just arrived from the link */}
+                {/* hero: a page of the paper appointment book, where one no-show gets struck and rebooked */}
                 <section className="mx-auto grid max-w-6xl gap-12 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pt-16 lg:pb-24">
                     <div>
                         <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[3.5rem] xl:text-[4rem]">
@@ -107,39 +107,19 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         </ul>
                     </div>
 
-                    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-                        <Image
-                            src="/landing/hero-barber.jpg"
-                            alt={t("heroPhotoAlt")}
-                            width={1100}
-                            height={1375}
-                            priority
-                            sizes="(min-width: 1024px) 480px, (min-width: 640px) 448px, 100vw"
-                            className="aspect-4/5 w-full rounded-4xl object-cover"
-                        />
-                        <div className="absolute -top-5 right-3 w-72 sm:-right-6">
-                            <ReminderBubble from={t("client.chat.business")} text={t("client.chat.text")} />
-                        </div>
-                        {/* the booking that came in through the link: the highlighter marks it, as in the schedule */}
-                        <div className="absolute -bottom-6 left-4 right-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_24px_48px_-24px_rgba(42,31,27,0.55)] sm:-left-8 sm:right-auto sm:w-80">
-                            <div className="flex items-center gap-3">
-                                <span className="rounded-md bg-highlight px-2.5 py-1.5 font-display text-lg font-bold tabular-nums text-highlight-foreground">
-                                    {t("heroCard.time")}
-                                </span>
-                                <div className="min-w-0">
-                                    <p className="font-semibold text-foreground">{t("heroCard.title")}</p>
-                                    <p className="text-sm text-foreground-muted">{t("heroCard.text")}</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <AgendaPage
+                        day={t("agenda.day")}
+                        entries={t.raw("agenda.entries") as { time: string; text: string }[]}
+                        missed={t("agenda.missed")}
+                        moved={t("agenda.moved")}
+                    />
                 </section>
 
-                {/* the loud part: what no-shows cost, on fixed petrol so it reads the same in both themes */}
-                <section className="bg-[#0e6e73] text-[#faf9f7]">
+                {/* what no-shows cost: a ledger sheet, totals in pen blue and losses in margin red */}
+                <section className="border-y border-border bg-surface">
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">{t("calc.title")}</h2>
-                        <p className="mt-3 text-lg text-[#cfe3e3]">{t("calc.subtitle")}</p>
+                        <h2 className="max-w-2xl font-display text-4xl font-extrabold text-ink sm:text-6xl">{t("calc.title")}</h2>
+                        <p className="mt-3 text-lg text-foreground-muted">{t("calc.subtitle")}</p>
                         <div className="mt-12">
                             <NoShowCalculator plans={calcPlans} />
                         </div>
@@ -201,7 +181,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                                 width={2560}
                                 height={1600}
                                 sizes="(min-width: 1152px) 1000px, 100vw"
-                                className="w-full rounded-2xl border border-border shadow-[0_30px_60px_-30px_rgba(42,31,27,0.45)]"
+                                className="w-full rounded-sm border border-border shadow-[0_30px_60px_-30px_rgba(27,31,42,0.45)]"
                             />
                             <div className="absolute -bottom-10 right-0 hidden w-56 lg:block">
                                 <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
@@ -221,12 +201,12 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                             width={2560}
                             height={1600}
                             sizes="(min-width: 1152px) 1100px, 100vw"
-                            className="mt-12 w-full rounded-2xl border border-border"
+                            className="mt-12 w-full rounded-sm border border-border"
                         />
                     </div>
                 </section>
 
-                {/* who it is for: three photos, then the rest of the trades; hovering one runs the highlighter */}
+                {/* who it is for: three photos, then the rest of the trades */}
                 <section className="border-t border-border">
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
                         <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("band.title")}</h2>
@@ -239,7 +219,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                                         width={800}
                                         height={1000}
                                         sizes="(min-width: 1152px) 352px, (min-width: 640px) 31vw, 100vw"
-                                        className="aspect-4/5 w-full rounded-2xl object-cover"
+                                        className="aspect-4/5 w-full rounded-sm object-cover"
                                     />
                                     <p className="mt-3 font-display text-xl font-bold text-ink">{t(`tiles.${tile.id}.label`)}</p>
                                 </li>
@@ -248,7 +228,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         <h3 className="mt-14 text-base font-semibold text-foreground-muted">{t("othersTitle")}</h3>
                         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
                             {(t.raw("band.types") as string[]).slice(3).map(type => (
-                                <span key={type} className="cursor-default rounded bg-[linear-gradient(var(--highlight),var(--highlight))] bg-[length:0%_70%] bg-[position:0_85%] bg-no-repeat px-1 transition-[background-size,color] duration-300 hover:bg-[length:100%_70%] hover:text-highlight-foreground">
+                                <span key={type} className="cursor-default underline decoration-primary/0 decoration-2 underline-offset-4 transition-[text-decoration-color] duration-300 hover:decoration-primary">
                                     {type}
                                 </span>
                             ))}
@@ -290,7 +270,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                 </section>
 
                 {/* closing call over the shop floor; the photo is always dark, so colors are fixed here */}
-                <section className="relative isolate overflow-hidden border-t border-border text-[#faf9f7]">
+                <section className="relative isolate overflow-hidden border-t border-border text-[#f7f8fb]">
                     <Image
                         src="/landing/final-interior.jpg"
                         alt={t("finalPhotoAlt")}
@@ -298,15 +278,15 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         sizes="100vw"
                         className="-z-10 object-cover"
                     />
-                    <div className="absolute inset-0 -z-10 bg-[#2a1f1b]/80" aria-hidden="true" />
+                    <div className="absolute inset-0 -z-10 bg-[#1b1f2a]/80" aria-hidden="true" />
                     <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
                         <h2 className="max-w-3xl text-balance font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{t("final.title")}</h2>
-                        <p className="mt-4 max-w-xl text-lg text-[#e8ded7]">{t("finalSubtitle")}</p>
+                        <p className="mt-4 max-w-xl text-lg text-[#d6deef]">{t("finalSubtitle")}</p>
                         <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
-                            <Link href="/register" className="inline-flex items-center justify-center rounded-xl bg-[#faf9f7] px-6 py-3.5 text-base font-semibold text-[#2a1f1b] transition hover:bg-highlight hover:text-highlight-foreground motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#faf9f7]">
+                            <Link href="/register" className="inline-flex items-center justify-center rounded-sm bg-[#f7f8fb] px-6 py-3.5 text-base font-semibold text-[#1b1f2a] transition-colors hover:bg-[#d6deef] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7f8fb]">
                                 {t("cta")}
                             </Link>
-                            <p className="text-sm text-[#e8ded7]">{t("ctaNote")}</p>
+                            <p className="text-sm text-[#d6deef]">{t("ctaNote")}</p>
                         </div>
                     </div>
                 </section>
@@ -320,7 +300,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
 // a phone frame around a real screenshot (390x844 at 2x)
 function Phone({ src, alt }: { src: string; alt: string }) {
     return (
-        <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-surface shadow-[0_24px_48px_-28px_rgba(42,31,27,0.6)]">
+        <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-surface shadow-[0_24px_48px_-28px_rgba(27,31,42,0.6)]">
             <Image src={src} alt={alt} width={780} height={1688} sizes="260px" className="block w-full" />
         </div>
     )
@@ -338,24 +318,12 @@ function StepText({ n, title, text }: { n: number; title: string; text: string }
     )
 }
 
-// the real reminder template as a received chat message (white, tail top-left); fixed colors like the app it imitates
-function ReminderBubble({ from, text }: { from: string; text: string }) {
-    return (
-        <div className="relative rounded-xl rounded-tl-none bg-white p-3 text-sm leading-snug text-[#111b21] shadow-[0_16px_32px_-18px_rgba(42,31,27,0.6)]">
-            <span className="absolute -left-2 top-0 h-0 w-0 border-r-[10px] border-t-[10px] border-r-white border-t-transparent" aria-hidden="true" />
-            <p className="mb-1 text-[13px] font-semibold text-[#0e6e73]">{from}</p>
-            <p>{text}</p>
-            <p className="mt-1 text-right text-[11px] text-[#667781]">18:02</p>
-        </div>
-    )
-}
-
 // a WhatsApp chat screen with the reminder, same frame and size as the screenshots
 function ChatPhone({ business, day, text }: { business: string; day: string; text: string }) {
     return (
-        <div className="mx-auto flex aspect-390/844 w-full max-w-[260px] flex-col overflow-hidden rounded-[2rem] border-[6px] border-ink bg-[#efeae2] shadow-[0_24px_48px_-28px_rgba(42,31,27,0.6)]">
-            <div className="flex items-center gap-2.5 bg-[#0e6e73] px-3 pb-3 pt-6 text-[#faf9f7]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2a1f1b] text-xs font-bold">BN</span>
+        <div className="mx-auto flex aspect-390/844 w-full max-w-[260px] flex-col overflow-hidden rounded-[2rem] border-[6px] border-ink bg-[#efeae2] shadow-[0_24px_48px_-28px_rgba(27,31,42,0.6)]">
+            <div className="flex items-center gap-2.5 bg-[#075e54] px-3 pb-3 pt-6 text-[#f7f8fb]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1b1f2a] text-xs font-bold">BN</span>
                 <span className="truncate text-sm font-semibold">{business}</span>
             </div>
             <div className="flex flex-col gap-3 p-3">
@@ -364,6 +332,40 @@ function ChatPhone({ business, day, text }: { business: string; day: string; tex
                     <p>{text}</p>
                     <p className="mt-1 text-right text-[10px] text-[#667781]">18:02</p>
                 </div>
+            </div>
+        </div>
+    )
+}
+
+// a page of the paper book: ruled lines, red margin, entries in pen. On load the red pen strikes the no-show
+// and a note says it was rebooked; with reduced motion the final state shows at once.
+function AgendaPage({ day, entries, missed, moved }: { day: string; entries: { time: string; text: string }[]; missed: string; moved: string }) {
+    // the second entry is the one that did not show up
+    const struck = 1
+    return (
+        <div className="relative mx-auto w-full max-w-md border border-border bg-surface shadow-[0_30px_60px_-40px_rgba(27,31,42,0.5)] lg:max-w-none" aria-label={day}>
+            <div className="border-b-2 border-primary px-6 py-4 pl-16">
+                <p className="font-display text-2xl font-extrabold text-ink">{day}</p>
+            </div>
+            <div className="paper-ruled relative pl-16 pr-6 font-hand text-[1.65rem] leading-[2.5rem] text-primary">
+                {/* the red margin line */}
+                <span className="absolute inset-y-0 left-12 w-px bg-highlight" aria-hidden="true" />
+                <ul>
+                    {entries.map((e, i) => (
+                        <li key={e.time} className="flex gap-4 whitespace-nowrap">
+                            <span className="w-14 tabular-nums">{e.time}</span>
+                            {i === struck ? (
+                                <span className="flex">
+                                    <span className="relative">{e.text}<span className="absolute left-[-0.25rem] right-[-0.25rem] top-1/2 h-[3px] origin-left -rotate-2 rounded-full bg-highlight motion-safe:animate-[strike_0.5s_ease-out_0.8s_both]" aria-hidden="true" /></span>
+                                    <span className="ml-3 font-bold text-highlight motion-safe:animate-[ink-in_0.4s_ease-out_1.4s_both]">{missed}</span>
+                                </span>
+                            ) : (
+                                <span className="truncate">{e.text}</span>
+                            )}
+                        </li>
+                    ))}
+                    <li className="text-[1.35rem] text-foreground-muted motion-safe:animate-[ink-in_0.5s_ease-out_2s_both]">{moved}</li>
+                </ul>
             </div>
         </div>
     )

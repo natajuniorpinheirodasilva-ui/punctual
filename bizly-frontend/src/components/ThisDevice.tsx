@@ -185,7 +185,7 @@ function InstalledPushSheetView({ push }: { push: ReturnType<typeof usePush> }) 
                 className="w-full max-w-md rounded-t-2xl border border-border bg-surface pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-6">
                 <SheetHandle {...dragProps} />
                 <div {...dragProps} className="px-6 pt-2 text-center sm:pt-6">
-                    <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-highlight/25 text-primary dark:text-highlight">
+                    <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-light text-primary">
                         <BellRing className="h-7 w-7" />
                     </span>
                     <h2 id="installed-push-title" className="mt-4 text-lg font-semibold text-foreground">{t("title")}</h2>

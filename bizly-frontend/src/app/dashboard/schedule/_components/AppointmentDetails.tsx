@@ -73,7 +73,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                         )}
                     </p>
                     {apt.clientNotes && (
-                        <p className="mt-2 flex gap-2 rounded-lg bg-highlight/40 px-3 py-2 text-sm text-foreground">
+                        <p className="mt-2 flex gap-2 rounded-lg bg-primary-light px-3 py-2 text-sm text-foreground">
                             <StickyNote className="mt-0.5 h-4 w-4 shrink-0" />
                             <span className="whitespace-pre-line wrap-break-word">{apt.clientNotes}</span>
                         </p>

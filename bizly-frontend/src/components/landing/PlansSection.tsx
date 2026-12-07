@@ -7,7 +7,7 @@ export const planIds = ["SOLO", "TEAM", "BUSINESS"] as const
 // rows of the plan comparison; each plan's value is a translation key under landing.plans.values
 const planRows = ["staff", "bookings", "commissions", "pdf", "basics"] as const
 
-export const primaryCta = "inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3.5 text-base font-semibold text-white shadow-[0_10px_24px_-12px_color-mix(in_oklab,var(--primary)_70%,transparent)] transition hover:bg-primary-hover hover:shadow-[0_16px_32px_-14px_color-mix(in_oklab,var(--primary)_80%,transparent)] motion-safe:hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+export const primaryCta = "inline-flex items-center justify-center rounded-sm bg-primary px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 // A comparison table on wide screens, one block per plan on phones. Shared by the landing, the trade pages and /precos.
 export default async function PlansSection({ plans }: { plans: Plan[] }) {

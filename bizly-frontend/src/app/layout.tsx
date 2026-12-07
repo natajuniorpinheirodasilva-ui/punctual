@@ -1,7 +1,7 @@
 import { BRAND } from "@/lib/brand"
 import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Archivo, Caveat, Geist_Mono, Public_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { publicMessages } from "@/i18n/messages";
@@ -9,8 +9,8 @@ import { cookies } from "next/headers";
 import { THEME_COOKIE, isTheme } from "@/lib/theme";
 import "./globals.css";
 import { Toaster } from "sonner";
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
 });
 
@@ -19,11 +19,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// headlines only (landing and sign-in pages)
-const schibsted = Schibsted_Grotesk({
-  variable: "--font-schibsted",
+// headlines: condensed heavy, like a painted shop sign (wdth axis)
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  axes: ["wdth"],
+});
+
+// handwriting, only for the entries written in the landing's appointment book
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["500", "700"],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -52,7 +59,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#211b18" },
+    { media: "(prefers-color-scheme: dark)", color: "#181c27" },
   ],
 };
 
@@ -67,7 +74,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={locale}
       data-theme={theme}
-      className={`${geistSans.variable} ${geistMono.variable} ${schibsted.variable} h-full antialiased`}
+      className={`${publicSans.variable} ${geistMono.variable} ${archivo.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider messages={messages}>

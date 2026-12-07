@@ -33,7 +33,7 @@ export default function Article({ path, title, description, published, children 
                     <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{title}</h1>
                     <p className="text-lg text-foreground-muted">{description}</p>
                     {children}
-                    <div className="mt-14 rounded-2xl bg-surface p-6 sm:p-8">
+                    <div className="mt-14 border-l-2 border-primary bg-surface p-6 sm:p-8">
                         <p className="!mt-0 font-display text-xl font-bold text-ink">Quer que isso aconteça sozinho?</p>
                         <p>No {BRAND}, o cliente marca pelo link, recebe o lembrete no WhatsApp na véspera e remarca sozinho se não puder ir. Veja na calculadora quanto as faltas custam para você.</p>
                         <div className="mt-6 flex flex-wrap items-center gap-4">

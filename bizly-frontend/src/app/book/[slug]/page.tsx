@@ -420,7 +420,7 @@ export default function BookingPage() {
                     <div className="border-b border-dashed border-border-strong px-5 py-5">
                         <p className="text-sm font-medium text-foreground-muted first-letter:uppercase">{formatDay(done.date, { weekday: "long", day: "numeric", month: "long" })}</p>
                         <p className="mt-1 flex items-baseline gap-2">
-                            <span className="rounded-lg bg-highlight px-2 py-0.5 font-display text-4xl font-bold tabular-nums text-highlight-foreground">{done.time}</span>
+                            <span className="rounded-lg bg-primary px-2 py-0.5 font-display text-4xl font-bold tabular-nums text-white">{done.time}</span>
                             <span className="text-sm text-foreground-muted">{t("done.until", { time: done.endTime })}</span>
                         </p>
                     </div>
@@ -656,7 +656,7 @@ export default function BookingPage() {
                                                 {g.list.map(tm => (
                                                     <button key={tm} type="button" onClick={() => pickTime(tm)}
                                                         className={`rounded-xl border py-3 text-base font-semibold tabular-nums transition-colors cursor-pointer ${tm === time && day === date
-                                                            ? "border-highlight bg-highlight text-highlight-foreground"
+                                                            ? "border-primary bg-primary text-white"
                                                             : "border-border bg-surface text-foreground hover:border-primary hover:text-primary"}`}>
                                                         {tm}
                                                     </button>
@@ -679,7 +679,7 @@ export default function BookingPage() {
                 <div className="mb-5 flex items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-4 py-3 lg:hidden">
                     <div className="min-w-0">
                         <p className="text-sm font-medium first-letter:uppercase">{formatDay(date, { weekday: "long", day: "numeric", month: "long" })}</p>
-                        <p className="text-sm text-foreground-muted"><span className="rounded bg-highlight px-1 font-semibold text-highlight-foreground">{time}</span> · {service.name} · {staffName}</p>
+                        <p className="text-sm text-foreground-muted"><span className="rounded bg-primary px-1 font-semibold text-white">{time}</span> · {service.name} · {staffName}</p>
                     </div>
                     <button type="button" onClick={() => go("time")} className="shrink-0 text-sm font-semibold text-primary hover:underline cursor-pointer">{t("summary.change")}</button>
                 </div>

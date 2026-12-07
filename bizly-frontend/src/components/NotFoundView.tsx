@@ -54,7 +54,7 @@ export default function NotFoundView({ loggedIn }: { loggedIn: boolean }) {
                                 </li>
                             ) : (
                                 <li key={i} className="flex items-center gap-3 rounded-xl border-2 border-dashed border-border-strong px-3 py-3">
-                                    <span className="rounded-md bg-highlight px-1.5 py-0.5 font-mono text-sm font-bold text-highlight-foreground">04:04</span>
+                                    <span className="rounded-md bg-primary px-1.5 py-0.5 font-mono text-sm font-bold text-white">04:04</span>
                                     <span className="text-sm font-medium text-foreground-muted">{t("ghost")}</span>
                                 </li>
                             ))}

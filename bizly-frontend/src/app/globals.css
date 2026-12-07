@@ -9,57 +9,58 @@
 }
 
 :root {
-  /* Primary: petrol, the blue-green of the disinfectant jar on every barber's counter */
-  --primary: #0e6e73;
-  --primary-hover: #0b5a5e;
-  --primary-light: #e6f2f2;
-  --primary-border: #a9d3d4;
-  --primary-muted: #7fbfc1;
-  --primary-dark: #084449;
+  /* Primary: ballpoint blue, the pen that fills the paper appointment book */
+  --primary: #1c3faa;
+  --primary-hover: #16338a;
+  --primary-light: #e8edf9;
+  --primary-border: #b7c5ea;
+  --primary-muted: #8ea2dd;
+  --primary-dark: #0f2566;
 
-  /* Accent: espresso, the leather and brick of the shop */
-  --accent: #2a1f1b;
-  --accent-hover: #1a1310;
+  /* Accent: graphite */
+  --accent: #1b1f2a;
+  --accent-hover: #0f1219;
 
   /* Danger */
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
+  --danger: #d8342c;
+  --danger-hover: #b52a23;
   --danger-light: #fef2f2;
   --danger-border: #fecaca;
   --danger-dark: #7f1d1d;
 
   /* Background */
-  --background: #f6f5f3;
+  --background: #f7f8fb;
   --surface: #ffffff;
-  --surface-muted: #ece9e5;
-  --surface-elevated: #faf9f7;
+  --surface-muted: #eceff6;
+  --surface-elevated: #fbfcfe;
 
   /* Input */
   --input: #ffffff;
 
   /* Navbar */
-  --navbar: #2a1f1b;
-  --navbar-hover: #3a2c26;
-  --navbar-foreground: #faf9f7;
-  --navbar-muted: #d6ccc5;
+  --navbar: #1b1f2a;
+  --navbar-hover: #2a3040;
+  --navbar-foreground: #f7f8fb;
+  --navbar-muted: #c3cad9;
 
   /* Text */
-  --foreground: #231b17;
-  --foreground-muted: #6e625b;
-  --foreground-subtle: #9c918a;
+  --foreground: #1b1f2a;
+  --foreground-muted: #596175;
+  --foreground-subtle: #8a91a3;
 
   /* Borders */
-  --border: #e4dfda;
-  --border-strong: #d2cbc4;
+  --border: #d6deef;
+  --border-strong: #b9c5df;
 
-  /* Brand: ink for headlines, highlighter only for a booked slot (landing demo) */
-  --ink: #2a1f1b;
-  --highlight: #ffe45c;
-  --highlight-foreground: #3a2f00;
+  /* Brand: ink for headlines; highlight is the red margin pen, only for no-shows and strikes */
+  --ink: #1b1f2a;
+  --highlight: #d8342c;
+  --highlight-foreground: #ffffff;
 
   /* Fonts */
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-schibsted);
+  --font-sans: var(--font-public-sans);
+  --font-display: var(--font-archivo);
+  --font-hand: var(--font-caveat);
   --font-mono: var(--font-geist-mono);
 
   /* Shadcn compat */
@@ -88,7 +89,8 @@
   --color-ink: var(--ink);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
-  --font-display: var(--font-schibsted);
+  --font-display: var(--font-archivo);
+  --font-hand: var(--font-caveat);
 
   /* Accent */
   --color-accent: var(--accent);
@@ -144,30 +146,30 @@ body {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 
-    --background: #161210;
-    --surface: #211b18;
-    --surface-muted: #2e2622;
-    --surface-elevated: #211b18;
+    --background: #10131b;
+    --surface: #181c27;
+    --surface-muted: #222836;
+    --surface-elevated: #181c27;
 
-    --input: #211b18;
+    --input: #181c27;
 
-    --foreground: #f4eeea;
-    --foreground-muted: #b3a69e;
-    --foreground-subtle: #85786f;
+    --foreground: #eef1f7;
+    --foreground-muted: #a6aec0;
+    --foreground-subtle: #7a8296;
 
-    --border: #3a302b;
-    --border-strong: #4d413a;
+    --border: #2c3345;
+    --border-strong: #3c4459;
 
-    --popover: #211b18;
-    --popover-foreground: #f4eeea;
+    --popover: #181c27;
+    --popover-foreground: #eef1f7;
 
     /* tinted surfaces (banners, notices) need dark versions too */
-    --primary: #1a8a8f;
-    --primary-hover: #21a0a5;
-    --primary-muted: #2c7377;
-    --primary-light: #0f2e30;
-    --primary-border: #1c5558;
-    --primary-dark: #b7e3e4;
+    --primary: #4f73e0;
+    --primary-hover: #6a88e8;
+    --primary-muted: #34509f;
+    --primary-light: #151f3d;
+    --primary-border: #253a78;
+    --primary-dark: #c3d0f5;
     --danger-light: #3b0d0d;
     --danger-border: #7f1d1d;
     --danger-dark: #fecaca;
@@ -179,38 +181,38 @@ body {
     --chart-axis: #475569;
     --success-text: #0ca30c;
 
-    --ink: #f1e7df;
-    --navbar: #0f0c0a;
+    --ink: #eef1f7;
+    --navbar: #0b0d13;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --background: #161210;
-  --surface: #211b18;
-  --surface-muted: #2e2622;
-  --surface-elevated: #211b18;
+  --background: #10131b;
+  --surface: #181c27;
+  --surface-muted: #222836;
+  --surface-elevated: #181c27;
 
-  --input: #211b18;
+  --input: #181c27;
 
-  --foreground: #f4eeea;
-  --foreground-muted: #b3a69e;
-  --foreground-subtle: #85786f;
+  --foreground: #eef1f7;
+  --foreground-muted: #a6aec0;
+  --foreground-subtle: #7a8296;
 
-  --border: #3a302b;
-  --border-strong: #4d413a;
+  --border: #2c3345;
+  --border-strong: #3c4459;
 
-  --popover: #211b18;
-  --popover-foreground: #f4eeea;
+  --popover: #181c27;
+  --popover-foreground: #eef1f7;
 
   /* tinted surfaces (banners, notices) need dark versions too */
-  --primary: #1a8a8f;
-    --primary-hover: #21a0a5;
-    --primary-muted: #2c7377;
-    --primary-light: #0f2e30;
-  --primary-border: #1c5558;
-  --primary-dark: #b7e3e4;
+  --primary: #4f73e0;
+    --primary-hover: #6a88e8;
+    --primary-muted: #34509f;
+    --primary-light: #151f3d;
+  --primary-border: #253a78;
+  --primary-dark: #c3d0f5;
   --danger-light: #3b0d0d;
   --danger-border: #7f1d1d;
   --danger-dark: #fecaca;
@@ -222,17 +224,31 @@ body {
   --chart-axis: #475569;
   --success-text: #0ca30c;
 
-  --ink: #f1e7df;
-    --navbar: #0f0c0a;
+  --ink: #eef1f7;
+    --navbar: #0b0d13;
 }
 
-/* landing demo: a highlighter stroke across the slot that was just booked */
-@keyframes stroke {
+/* landing hero: the red pen striking a no-show, left to right */
+@keyframes strike {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
+}
+@keyframes ink-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* ruled paper: blue lines every 2.5rem, as in an appointment book */
+.paper-ruled {
+  background-image: linear-gradient(to bottom, transparent calc(2.5rem - 1px), var(--border) calc(2.5rem - 1px));
+  background-size: 100% 2.5rem;
 }
 
 /* Netlify free plan injects a "Powered by Netlify" badge; hidden here (see docs/REVISAR.md) */
 #nl-badge-frame {
   display: none !important;
+}
+
+/* display type: Archivo condensed, like a painted shop sign */
+.font-display {
+  font-stretch: 75%;
 }

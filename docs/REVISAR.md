@@ -97,3 +97,10 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
   o resto continua sendo verificado.
 - Selo "Powered by Netlify" (plano grátis) escondido por CSS (`#nl-badge-frame`); o caminho oficial é o plano
   Personal (~US$ 9/mês). Se a Netlify reclamar ou bloquear, rever.
+
+## Visual novo (07/12)
+
+- A foto do barbeiro saiu do hero (a agenda de papel ocupa o lugar). A imagem continua em `public/landing`.
+- Horário agendado no painel, na página de agendamento e no link do cliente: era amarelo, agora é azul. Vermelho só para falta e alerta.
+- Ícone, prévia de link (OG) e pingo do logo trocaram para azul/vermelho só nas cores; o desenho muda com o nome novo.
+- Letra de mão: Caveat.

@@ -1318,7 +1318,7 @@
         "SOLO": {
           "staff": "1",
           "bookings": "200",
-          "commissions": "Not needed",
+          "commissions": "Not included",
           "pdf": "Up to 1 month",
           "basics": "Included"
         },
@@ -1628,6 +1628,33 @@
           }
         }
       }
+    },
+    "agenda": {
+      "day": "Saturday, 14",
+      "entries": [
+        {
+          "time": "9:00",
+          "text": "John, haircut"
+        },
+        {
+          "time": "9:30",
+          "text": "Peter, beard"
+        },
+        {
+          "time": "10:00",
+          "text": "Anna, blow-dry"
+        },
+        {
+          "time": "11:00",
+          "text": "Luke, cut and beard"
+        },
+        {
+          "time": "14:00",
+          "text": "Mark, haircut"
+        }
+      ],
+      "missed": "no-show",
+      "moved": "Reminder sent: Peter rebooked for 15:00"
     }
   },
   "theme": {

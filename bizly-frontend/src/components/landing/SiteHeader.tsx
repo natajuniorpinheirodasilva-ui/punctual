@@ -28,7 +28,7 @@ export default function SiteHeader({ sections = true }: { sections?: boolean }) 
                     <Link href="/login" className="rounded-lg px-2 py-2 text-sm font-semibold text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">
                         {t("login")}
                     </Link>
-                    <Link href="/register" className="rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-primary-hover motion-safe:hover:-translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <Link href="/register" className="rounded-sm bg-primary px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                         {t("start")}
                     </Link>
                 </div>
