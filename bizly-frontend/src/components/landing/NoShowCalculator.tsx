@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
-import { setCalcPrice, useCalcPrice } from "./priceStore"
+import { setCalcPerWeek, setCalcPrice, setCalcStaff, useCalcPerWeek, useCalcPrice, useCalcStaff } from "./priceStore"
 
 const WEEKS_PER_MONTH = 4.3
 
@@ -15,7 +15,9 @@ type Props = {
 export default function NoShowCalculator({ plans }: Props) {
     const t = useTranslations("landing.calc")
     const format = useFormatter()
-    const [perWeek, setPerWeek] = useState(30)
+    const staff = useCalcStaff()
+    const perWeek = useCalcPerWeek()
+    const setPerWeek = setCalcPerWeek
     // no-shows per week as a plain count: easier to estimate than a percentage
     const [missedWeek, setMissedWeek] = useState(3)
     const price = useCalcPrice()
@@ -40,6 +42,7 @@ export default function NoShowCalculator({ plans }: Props) {
         <div>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
             <div className="grid gap-7">
+                <Slider label={t("staff")} value={staff} min={1} max={15} step={1} onChange={setCalcStaff} display={String(staff)} />
                 <Slider label={t("perWeek")} value={perWeek} min={5} max={150} step={1} onChange={setPerWeek} display={String(perWeek)} />
                 <Slider label={t("noShow")} value={missed} min={0} max={maxMissed} step={1} onChange={setMissedWeek} display={t("noShowOf", { missed, total: perWeek })} />
                 <Slider label={t("price")} value={price} min={10} max={300} step={5} onChange={setPrice} display={money(price)} />

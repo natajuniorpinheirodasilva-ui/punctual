@@ -1312,14 +1312,14 @@
           "basics": "Included"
         },
         "TEAM": {
-          "staff": "Up to 10",
+          "staff": "Up to 5",
           "bookings": "1,000",
           "commissions": "Included",
           "pdf": "Up to 3 months",
           "basics": "Included"
         },
         "BUSINESS": {
-          "staff": "Unlimited",
+          "staff": "Up to 15",
           "bookings": "Unlimited",
           "commissions": "Included",
           "pdf": "Up to 1 year",
@@ -1437,7 +1437,8 @@
       },
       "noShowOf": "{missed} of {total}",
       "paybackTitle": "No-shows avoided a month that pay for the plan",
-      "paybackCount": "{count, plural, one {# no-show} other {# no-shows}}"
+      "paybackCount": "{count, plural, one {# no-show} other {# no-shows}}",
+      "staff": "Professionals in your business"
     },
     "compare": {
       "title": "What changes in your day",
@@ -1546,7 +1547,11 @@
     },
     "plansPayback": "{count, plural, one {# no-show a month} other {# no-shows a month}}",
     "plansPaybackRow": "Pays for itself by avoiding",
-    "plansPaybackPrice": "with a {price} appointment"
+    "plansPaybackPrice": "with a {price} appointment",
+    "recommended": {
+      "badge": "Recommended for you",
+      "note": "This is our suggestion, based on the calculator ({staff, plural, one {# professional} other {# professionals}} and {monthly} appointments a month). The choice is yours."
+    }
   },
   "theme": {
     "label": "Theme: {theme}. Click to change.",

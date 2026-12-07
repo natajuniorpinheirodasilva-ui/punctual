@@ -4,7 +4,7 @@ import { Check, X } from "lucide-react"
 import { getFormatter, getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
 import NoShowCalculator from "@/components/landing/NoShowCalculator"
-import { PaybackCount, PaybackLabel } from "@/components/landing/PlanPayback"
+import { PaybackCount, PaybackLabel, RecommendedBadge, RecommendedNote } from "@/components/landing/PlanPayback"
 import Footer from "@/components/Footer"
 
 type Plan = {
@@ -273,6 +273,7 @@ export default async function Home() {
                                     {planIds.map(id => (
                                         <th key={id} scope="col" className="px-4 pb-4 align-bottom">
                                             <span className="block font-display text-xl font-bold text-ink">{t(`plans.names.${id}`)}</span>
+                                            <RecommendedBadge id={id} />
                                             <span className="mt-1 block text-foreground">
                                                 {priceOf(id)
                                                     ? <><span className="font-display text-3xl font-extrabold">{priceOf(id)}</span> <span className="text-sm text-foreground-muted">{t("plans.perMonth")}</span></>
@@ -300,11 +301,16 @@ export default async function Home() {
                             </tbody>
                         </table>
 
+                        <div className="hidden md:block"><RecommendedNote /></div>
+
                         <div className="mt-10 grid gap-8 md:hidden">
                             {planIds.map(id => (
                                 <div key={id} className="border-t-2 border-ink pt-4">
                                     <div className="flex items-baseline justify-between gap-3">
-                                        <h3 className="font-display text-xl font-bold text-ink">{t(`plans.names.${id}`)}</h3>
+                                        <div>
+                                            <h3 className="font-display text-xl font-bold text-ink">{t(`plans.names.${id}`)}</h3>
+                                            <RecommendedBadge id={id} />
+                                        </div>
                                         <p className="text-foreground">
                                             {priceOf(id)
                                                 ? <><span className="font-display text-2xl font-extrabold">{priceOf(id)}</span> <span className="text-sm text-foreground-muted">{t("plans.perMonth")}</span></>
@@ -326,6 +332,7 @@ export default async function Home() {
                                 </div>
                             ))}
                         </div>
+                        <div className="md:hidden"><RecommendedNote /></div>
 
                         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-foreground-muted">
                             {t("plans.overage", { price: format.number(0.15, { style: "currency", currency: "BRL" }) })}

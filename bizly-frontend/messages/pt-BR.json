@@ -1312,14 +1312,14 @@
           "basics": "Incluso"
         },
         "TEAM": {
-          "staff": "Até 10",
+          "staff": "Até 5",
           "bookings": "1.000",
           "commissions": "Incluso",
           "pdf": "Até 3 meses",
           "basics": "Incluso"
         },
         "BUSINESS": {
-          "staff": "Sem limite",
+          "staff": "Até 15",
           "bookings": "Sem limite",
           "commissions": "Incluso",
           "pdf": "Até 1 ano",
@@ -1437,7 +1437,8 @@
       },
       "noShowOf": "{missed} de {total}",
       "paybackTitle": "Faltas evitadas por mês que pagam o plano",
-      "paybackCount": "{count, plural, one {# falta} other {# faltas}}"
+      "paybackCount": "{count, plural, one {# falta} other {# faltas}}",
+      "staff": "Profissionais no seu negócio"
     },
     "compare": {
       "title": "O que muda no seu dia",
@@ -1546,7 +1547,11 @@
     },
     "plansPayback": "{count, plural, one {# falta por mês} other {# faltas por mês}}",
     "plansPaybackRow": "Se paga evitando",
-    "plansPaybackPrice": "com atendimento de {price}"
+    "plansPaybackPrice": "com atendimento de {price}",
+    "recommended": {
+      "badge": "Recomendado para você",
+      "note": "É uma sugestão nossa, feita com os números da calculadora ({staff, plural, one {# profissional} other {# profissionais}} e {monthly} atendimentos por mês). A escolha é sua."
+    }
   },
   "theme": {
     "label": "Tema: {theme}. Clique para trocar.",

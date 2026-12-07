@@ -73,6 +73,9 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Landing nova (07/12)
 
-- Calculadora começa em 30 atendimentos e 3 faltas por semana (faltas até 1/3 da semana), R$ 50; "se paga com N faltas" nos planos usa R$ 50.
+- Calculadora começa em 30 atendimentos e 3 faltas por semana (faltas até 1/3 da semana), R$ 50; a linha "Se paga evitando" dos planos segue o preço da calculadora.
 - Selo "suporte de gente" e "exporte quando quiser" na landing: confirmar que o canal de suporte estará pronto no lançamento.
 - Print do "Seu dia" no computador não entrou (o lucro do mês da demonstração aparecia negativo).
+- "Recomendado para você": o menor plano que cabe nos profissionais e atendimentos/mês da calculadora.
+- Planos novos: quem já tem mais pessoas que o novo limite (Equipe > 5, Negócio > 15) mantém a equipe, só não
+  adiciona ninguém. Teste continua no plano Equipe (agora até 5 pessoas).

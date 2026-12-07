@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — Planos novos e recomendação na landing
+
+Solo R$ 49,90 (1 pessoa), Equipe R$ 99,90 (até 5), Negócio R$ 179,90 (até 15), por migration. A calculadora pergunta
+quantos profissionais e marca o plano "Recomendado para você"; a tabela mostra quantas faltas pagam cada plano no
+preço escolhido. **Verificado:** go vet, go test (migrations), tsc, eslint.
+
 ## 07/12/2026 — Landing refeita para convencer
 
 Nova ordem: hero com a dor das faltas e o lembrete do WhatsApp, calculadora de quanto as faltas custam ("o plano se

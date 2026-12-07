@@ -46,7 +46,7 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   (`bizly-api/internal/brand`); nos `messages/*.json` a marca está escrita por extenso.
   Domínios livres em 07/12: `horim.com.br`, `horim.app.br`, `usehorim.com`, `gethorim.com` (`horim.com`/`.app` ocupados).
 
-- **Nicho:** barbearias e salões com 1 a 10 profissionais (às vezes só o dono).
+- **Nicho:** barbearias e salões com 1 a 15 profissionais (às vezes só o dono).
   Outros nichos (estética, pet, fretes) depois. Restaurante não: reserva por mesa é outro produto.
   O modelo de dados fica genérico: agendamento = tarefa com cliente, serviço, profissional e horário.
 - **Quem usa:** dono e equipe. A página de agendamento para o cliente final entrou no escopo (plano de R$ 150), depois da agenda.
@@ -63,7 +63,8 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 
 - Cobrança **mensal**, preço **fixo por plano**; o plano define o máximo de profissionais. Nunca limitar clientes,
   serviços nem agendamentos feitos no painel (só os que chegam pelo link têm cota; ver "Agendamento online").
-- **Solo** R$ 59,90 (1 profissional) · **Equipe** R$ 119,90 (até 10) · **Negócio** R$ 199,90 (sem limite).
+- **Solo** R$ 49,90 (1 profissional) · **Equipe** R$ 99,90 (até 5) · **Negócio** R$ 179,90 (até 15). Mudou em 07/12
+  para a faixa de 2 a 5 pessoas (o grosso do público) não cair num plano barato demais.
   `plan_prices` aceita base + valor por profissional extra, mas hoje `per_staff_cents = 0`.
 - Financeiro em todos os planos. Relatório e comissão por profissional a partir do Equipe. Várias unidades no Negócio (futuro).
 - **Teste grátis de 14 dias** (cota de 50 agendamentos pelo link) no plano **Equipe** (o Negócio é para os grandes), sem cartão.

@@ -11,7 +11,7 @@ O cliente marca sozinho por um link, e o horário cai direto na agenda do dono.
 
 ## Para quem é
 
-Pequenos negócios de serviço com horário marcado, de **1 a 10 profissionais**: barbearia, salão, manicure,
+Pequenos negócios de serviço com horário marcado, de **1 a 15 profissionais**: barbearia, salão, manicure,
 estética, tatuagem, pilates, fisioterapia, consultório. Hoje a maioria organiza tudo em caderno, WhatsApp e
 planilha: o dono não sabe quanto ganhou no mês, quanto deve de comissão nem quais horários estão livres sem
 abrir três lugares diferentes.
@@ -63,8 +63,8 @@ Preço fixo por mês. O que muda entre os planos é o tamanho da equipe e quanto
 
 | | **Solo** | **Equipe** | **Negócio** |
 |---|---|---|---|
-| Preço | **R$ 59,90**/mês | **R$ 119,90**/mês | **R$ 199,90**/mês |
-| Profissionais | 1 | até 10 | sem limite |
+| Preço | **R$ 49,90**/mês | **R$ 99,90**/mês | **R$ 179,90**/mês |
+| Profissionais | 1 | até 5 | até 15 |
 | Agendamentos pelo link, por mês | 200 | 1.000 | sem limite |
 | Comissões por profissional | — | ✓ | ✓ |
 | Período de cada PDF | até 1 mês | até 3 meses | até 1 ano |
