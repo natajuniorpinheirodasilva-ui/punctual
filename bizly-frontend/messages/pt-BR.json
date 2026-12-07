@@ -1283,105 +1283,8 @@
     "cta": "Começar teste grátis",
     "ctaNote": "14 dias grátis no plano Equipe. Sem cartão.",
     "hero": {
-      "title": "Seus clientes marcam sozinhos. Você só confere a agenda.",
-      "subtitle": "Agenda, clientes, caixa e comissões para barbearias, salões, estúdios e consultórios. Mande um link e o horário cai direto na sua agenda."
-    },
-    "demo": {
-      "switchLabel": "Tipo de negócio do exemplo",
-      "bookingWith": "Agendar com {pro}",
-      "serviceMeta": "{minutes} min, {price}",
-      "today": "Horários livres hoje",
-      "confirmed": "Horário marcado",
-      "confirmedDetail": "Hoje às {time} com {pro}",
-      "pickAnother": "Escolher outro horário",
-      "scheduleTitle": "Agenda de hoje",
-      "newClient": "Você",
-      "viaLink": "marcou pelo link",
-      "free": "livre",
-      "announce": "Horário das {time} marcado na agenda.",
-      "hint": "Toque num horário livre no celular para ver como chega na agenda.",
-      "hintDone": "Foi assim que o horário chegou: sem ligação, sem mensagem para responder.",
-      "businesses": {
-        "barber": {
-          "label": "Barbearia",
-          "business": "Barbearia Navalha",
-          "pro": "Léo",
-          "service": "Corte e barba",
-          "minutes": "50",
-          "short": "corte"
-        },
-        "beauty": {
-          "label": "Estética",
-          "business": "Estúdio Lima",
-          "pro": "Carla",
-          "service": "Design de sobrancelha",
-          "minutes": "40",
-          "short": "sobrancelha"
-        },
-        "clinic": {
-          "label": "Consultório",
-          "business": "Fisio Bem",
-          "pro": "Dra. Ana",
-          "service": "Sessão de fisioterapia",
-          "minutes": "50",
-          "short": "sessão"
-        }
-      }
-    },
-    "features": {
-      "title": "O dia inteiro do negócio num lugar só",
-      "subtitle": "Do horário marcado ao dinheiro no caixa, sem caderno e sem planilha.",
-      "items": {
-        "schedule": {
-          "title": "Agenda",
-          "text": "Uma coluna para cada profissional. O sistema não deixa marcar dois clientes no mesmo horário."
-        },
-        "link": {
-          "title": "Link de agendamento",
-          "text": "O cliente escolhe o serviço e o horário pelo celular, sem baixar nada. O horário cai direto na agenda."
-        },
-        "clients": {
-          "title": "Clientes",
-          "text": "Telefone e observações de cada cliente, com busca para achar qualquer um em segundos."
-        },
-        "services": {
-          "title": "Serviços",
-          "text": "Preço e duração de cada serviço. A agenda usa a duração para mostrar só os horários que cabem."
-        },
-        "cash": {
-          "title": "Caixa",
-          "text": "Entradas, despesas e o resultado do mês. Dá para lançar o que já está previsto, como a máquina nova do mês que vem."
-        },
-        "commissions": {
-          "title": "Comissões",
-          "text": "Defina o percentual de cada profissional. Cada um vê quanto ganhou, e só você vê o faturamento."
-        },
-        "team": {
-          "title": "Equipe",
-          "text": "Convide pelo link. Cada pessoa vê a agenda e os próprios ganhos, e nada além do que precisa."
-        },
-        "pdf": {
-          "title": "Relatórios em PDF",
-          "text": "Exporte a agenda e a lista de clientes do período que você escolher."
-        }
-      }
-    },
-    "steps": {
-      "title": "Como começar",
-      "items": {
-        "services": {
-          "title": "Cadastre seus serviços",
-          "text": "Nome, duração e preço. Leva uns cinco minutos."
-        },
-        "team": {
-          "title": "Chame a equipe",
-          "text": "Mande o convite por link. Se você trabalha sozinho, pule este passo."
-        },
-        "link": {
-          "title": "Divulgue seu link",
-          "text": "Coloque na bio do Instagram ou mande no WhatsApp. Os horários começam a chegar."
-        }
-      }
+      "title": "Cliente que esquece o horário é dinheiro que não volta.",
+      "subtitle": "O Horim manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
     },
     "plans": {
       "title": "Planos",
@@ -1462,62 +1365,6 @@
     "final": {
       "title": "Teste no seu negócio por 14 dias."
     },
-    "preview": {
-      "minutes": "{n} min",
-      "schedule": {
-        "title": "Agenda",
-        "note": "Um horário ocupado não aparece de novo para o cliente."
-      },
-      "link": {
-        "title": "Página de agendamento",
-        "pick": "Escolha o serviço",
-        "choose": "Escolher",
-        "services": {
-          "haircut": "Corte",
-          "beard": "Barba",
-          "both": "Corte e barba",
-          "color": "Coloração"
-        }
-      },
-      "clients": {
-        "title": "Clientes",
-        "note1": "Prefere a máquina 2 na lateral.",
-        "note2": "Alergia a amônia."
-      },
-      "services": {
-        "title": "Serviços",
-        "note": "A duração decide quais horários aparecem no link."
-      },
-      "cash": {
-        "title": "Caixa",
-        "in": "Entradas",
-        "out": "Despesas",
-        "result": "Resultado",
-        "planned": "Previsto: máquina nova, {amount} em janeiro."
-      },
-      "commissions": {
-        "title": "Comissões do mês",
-        "pro": "Profissional",
-        "rate": "Comissão",
-        "earned": "A pagar",
-        "note": "Cada profissional vê só a própria linha, em \"Meus ganhos\"."
-      },
-      "team": {
-        "title": "Equipe",
-        "you": "Você",
-        "sees": {
-          "OWNER": "Vê e altera tudo.",
-          "ADMIN": "Agenda, clientes, caixa e equipe.",
-          "STAFF": "A agenda e os próprios ganhos."
-        }
-      },
-      "pdf": {
-        "title": "Relatórios",
-        "doc": "Agenda de novembro",
-        "period": "01/11 a 30/11",
-        "note": "Escolha o período e baixe o PDF."
-      }
-    },
     "band": {
       "title": "Feito para quem trabalha com hora marcada",
       "types": [
@@ -1549,10 +1396,6 @@
       "Cancele quando quiser",
       "Preço fixo em reais"
     ],
-    "tryIt": {
-      "title": "Teste como se fosse o seu cliente",
-      "subtitle": "Toque num horário livre no celular e veja ele cair na agenda."
-    },
     "tiles": {
       "barbershop": {
         "label": "Barbearias",
@@ -1569,7 +1412,139 @@
     },
     "othersTitle": "E todo mundo que trabalha com hora marcada",
     "finalPhotoAlt": "Cadeiras de couro numa barbearia com paredes de tijolo",
-    "finalSubtitle": "Cadastre seus serviços, mande o link e veja o primeiro horário chegar."
+    "finalSubtitle": "Cadastre seus serviços, mande o link e veja o primeiro horário chegar.",
+    "calc": {
+      "title": "Quanto as faltas custam para você?",
+      "subtitle": "Mexa nos números do seu negócio.",
+      "perWeek": "Atendimentos por semana",
+      "noShow": "Clientes que faltam ou esquecem, por semana",
+      "price": "Preço médio do atendimento",
+      "result": "Você perde por mês",
+      "perYear": "{value} por ano",
+      "payback": "{count, plural, one {Evitando # falta por mês, o plano Solo já se paga.} other {Evitando # faltas por mês, o plano Solo já se paga.}}",
+      "note": "Conta: faltas por semana × 4,3 semanas × preço médio.",
+      "week": {
+        "title": "Uma semana sua",
+        "came": "cliente veio",
+        "missed": "cadeira vazia"
+      },
+      "receipt": {
+        "title": "Seu mês",
+        "booked": "{count} atendimentos marcados",
+        "missed": "{count, plural, one {# falta} other {# faltas}}",
+        "real": "O que entrou de verdade",
+        "days": "É como deixar a porta fechada {days} dias por mês.",
+        "bills": "O aluguel, a luz e o seu tempo parado não diminuem quando o cliente não vem."
+      },
+      "noShowOf": "{missed} de {total}"
+    },
+    "compare": {
+      "title": "O que muda no seu dia",
+      "before": "Hoje",
+      "after": "Com o Horim",
+      "items": {
+        "night": {
+          "before": "Responder \"tem horário amanhã?\" às 23h.",
+          "after": "O cliente vê os horários livres e marca sozinho, a qualquer hora."
+        },
+        "forget": {
+          "before": "Cliente esquece, a cadeira fica vazia.",
+          "after": "Lembrete no WhatsApp na véspera, com um toque."
+        },
+        "move": {
+          "before": "Remarcar no caderno, riscando e apagando.",
+          "after": "O cliente remarca pelo link e a agenda se ajusta."
+        },
+        "money": {
+          "before": "Fim do mês sem saber quanto entrou nem quanto pagar de comissão.",
+          "after": "Caixa e comissão de cada profissional calculados sozinhos."
+        }
+      }
+    },
+    "client": {
+      "title": "O que o seu cliente vê",
+      "subtitle": "Nada para baixar. Um link no Instagram ou no WhatsApp e pronto.",
+      "steps": {
+        "pick": {
+          "title": "Escolhe o serviço",
+          "text": "Com preço e duração, direto do celular.",
+          "alt": "Página de agendamento: lista de serviços com preço e duração"
+        },
+        "who": {
+          "title": "Escolhe com quem",
+          "text": "Um profissional preferido ou quem estiver livre.",
+          "alt": "Página de agendamento: escolha do profissional"
+        },
+        "time": {
+          "title": "Escolhe o dia e o horário",
+          "text": "Só aparecem os horários livres que cabem no serviço.",
+          "alt": "Página de agendamento: dias da semana e horários livres"
+        },
+        "details": {
+          "title": "Deixa nome e WhatsApp",
+          "text": "Sem cadastro e sem senha. Confere tudo antes de confirmar.",
+          "alt": "Página de agendamento: nome, WhatsApp e botão de confirmar"
+        },
+        "done": {
+          "title": "Horário marcado",
+          "text": "Na hora, já está na sua agenda. Ele recebe um link para remarcar ou cancelar.",
+          "alt": "Confirmação do horário marcado com o link para remarcar"
+        },
+        "remind": {
+          "title": "Na véspera, o lembrete",
+          "text": "Você manda o lembrete pronto pelo WhatsApp. Se ele não puder ir, remarca pelo link e o horário volta para a agenda."
+        }
+      },
+      "chat": {
+        "business": "Barbearia Navalha",
+        "day": "Ontem",
+        "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã (quarta, 9/12) às 14:00 na Barbearia Navalha: Corte + barba com Rafael Souza. Se precisar remarcar ou cancelar: horim.app/a/K7Rvp…"
+      }
+    },
+    "day": {
+      "title": "E o que você vê",
+      "subtitle": "Abriu o celular, sabe quem é o próximo, quanto entrou hoje e quem ainda falta confirmar.",
+      "items": {
+        "today": {
+          "title": "Seu dia",
+          "text": "Quem está na cadeira agora, os próximos e os lembretes de amanhã para mandar."
+        },
+        "team": {
+          "title": "Agenda da equipe",
+          "text": "Uma coluna por profissional. Dois clientes no mesmo horário não dá."
+        },
+        "cash": {
+          "title": "Caixa e comissões",
+          "text": "Lucro do mês, despesas e quanto cada um tem a receber."
+        }
+      },
+      "diaAlt": "Tela Seu dia no celular",
+      "agendaAlt": "Agenda do dia com três profissionais",
+      "financeiroAlt": "Financeiro com lucro, faturamento e despesas"
+    },
+    "trustBlock": {
+      "title": "Sem letra miúda",
+      "items": {
+        "support": {
+          "title": "Suporte de gente",
+          "text": "Dúvida ou problema? Fale direto com quem faz o Horim."
+        },
+        "card": {
+          "title": "Sem cartão para testar",
+          "text": "14 dias com tudo liberado. Não gostou, só não assina."
+        },
+        "data": {
+          "title": "Os dados são seus",
+          "text": "Exporte a agenda e os clientes quando quiser."
+        },
+        "beta": {
+          "title": "Novo, e dizemos isso",
+          "text": "Feito no Brasil e em evolução. Sua sugestão vira melhoria."
+        }
+      }
+    },
+    "plansPayback": "{count, plural, one {Paga-se com # falta a menos por mês} other {Paga-se com # faltas a menos por mês}}",
+    "plansPaybackNote": "Considerando atendimento de {price}."
   },
   "theme": {
     "label": "Tema: {theme}. Clique para trocar.",

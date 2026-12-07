@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 07/12/2026 — Landing refeita para convencer
+
+Nova ordem: hero com a dor das faltas e o lembrete do WhatsApp, calculadora de quanto as faltas custam ("o plano se
+paga com N faltas"), antes/depois, telas reais do cliente e do dono (barbearia de demonstração), "sem letra miúda",
+planos, perguntas e chamada final. Saíram a demo interativa e a vitrine de recursos. **Verificado:** tsc, eslint,
+paridade de chaves pt-BR/en, next build.
+
 ## 07/12/2026 — Logo Horim (direção A)
 
 Escolhida entre três propostas: "horim" em traço redondo com o pingo do "i" virando um relógio amarelo. O ícone (aba,

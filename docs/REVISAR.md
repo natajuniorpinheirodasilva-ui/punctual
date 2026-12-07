@@ -70,3 +70,9 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
   (Virginia) + Vercel Hobby até o primeiro pagante; aí muda para VPS no Brasil.
 - **Benchmark (03/12):** conta de teste com 14 dias de uso real ocupa ~110 KB; 1.000 testes ≈ 110 MB. Sem apagar
   contas de teste por enquanto; rever se o banco passar da metade do plano.
+
+## Landing nova (07/12)
+
+- Calculadora começa em 60 atendimentos e 6 faltas por semana, R$ 50; "se paga com N faltas" nos planos usa R$ 50.
+- Selo "suporte de gente" e "exporte quando quiser" na landing: confirmar que o canal de suporte estará pronto no lançamento.
+- Print do "Seu dia" no computador não entrou (o lucro do mês da demonstração aparecia negativo).

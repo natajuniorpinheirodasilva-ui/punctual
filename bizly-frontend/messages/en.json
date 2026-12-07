@@ -1283,105 +1283,8 @@
     "cta": "Start free trial",
     "ctaNote": "14 days free on the Team plan. No card needed.",
     "hero": {
-      "title": "Your clients book themselves. You just check the schedule.",
-      "subtitle": "Schedule, clients, cash and commissions for barbershops, salons, studios and clinics. Share a link and bookings land straight in your schedule."
-    },
-    "demo": {
-      "switchLabel": "Example business type",
-      "bookingWith": "Book with {pro}",
-      "serviceMeta": "{minutes} min, {price}",
-      "today": "Free times today",
-      "confirmed": "Booked",
-      "confirmedDetail": "Today at {time} with {pro}",
-      "pickAnother": "Pick another time",
-      "scheduleTitle": "Today's schedule",
-      "newClient": "You",
-      "viaLink": "booked via link",
-      "free": "free",
-      "announce": "{time} booked in the schedule.",
-      "hint": "Tap a free time on the phone to see it land in the schedule.",
-      "hintDone": "That's how the booking arrived: no call, no message to answer.",
-      "businesses": {
-        "barber": {
-          "label": "Barbershop",
-          "business": "Navalha Barbershop",
-          "pro": "Léo",
-          "service": "Haircut and beard",
-          "minutes": "50",
-          "short": "haircut"
-        },
-        "beauty": {
-          "label": "Beauty",
-          "business": "Lima Studio",
-          "pro": "Carla",
-          "service": "Eyebrow design",
-          "minutes": "40",
-          "short": "eyebrows"
-        },
-        "clinic": {
-          "label": "Clinic",
-          "business": "Fisio Bem",
-          "pro": "Dr. Ana",
-          "service": "Physiotherapy session",
-          "minutes": "50",
-          "short": "session"
-        }
-      }
-    },
-    "features": {
-      "title": "Your whole business day in one place",
-      "subtitle": "From the booked time to the money in the till, without a paper book or spreadsheets.",
-      "items": {
-        "schedule": {
-          "title": "Schedule",
-          "text": "One column per professional. Two clients can never be booked at the same time."
-        },
-        "link": {
-          "title": "Booking link",
-          "text": "Clients pick the service and time on their phone, with nothing to install. The booking lands straight in the schedule."
-        },
-        "clients": {
-          "title": "Clients",
-          "text": "Phone and notes for every client, with search to find anyone in seconds."
-        },
-        "services": {
-          "title": "Services",
-          "text": "Price and length of each service. The schedule uses the length to show only times that fit."
-        },
-        "cash": {
-          "title": "Cash",
-          "text": "Income, expenses and the month's result. You can add what's already planned, like next month's new equipment."
-        },
-        "commissions": {
-          "title": "Commissions",
-          "text": "Set each professional's percentage. Everyone sees what they earned, and only you see the revenue."
-        },
-        "team": {
-          "title": "Team",
-          "text": "Invite by link. Each person sees the schedule and their own earnings, nothing more than they need."
-        },
-        "pdf": {
-          "title": "PDF reports",
-          "text": "Export the schedule and the client list for the period you choose."
-        }
-      }
-    },
-    "steps": {
-      "title": "How to start",
-      "items": {
-        "services": {
-          "title": "Add your services",
-          "text": "Name, length and price. It takes about five minutes."
-        },
-        "team": {
-          "title": "Invite your team",
-          "text": "Send the invite by link. If you work alone, skip this step."
-        },
-        "link": {
-          "title": "Share your link",
-          "text": "Put it in your Instagram bio or send it on WhatsApp. Bookings start coming in."
-        }
-      }
+      "title": "A client who forgets the appointment is money you don't get back.",
+      "subtitle": "Horim gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
     },
     "plans": {
       "title": "Pricing",
@@ -1462,62 +1365,6 @@
     "final": {
       "title": "Try it in your business for 14 days."
     },
-    "preview": {
-      "minutes": "{n} min",
-      "schedule": {
-        "title": "Schedule",
-        "note": "A taken time never shows up again for clients."
-      },
-      "link": {
-        "title": "Booking page",
-        "pick": "Pick a service",
-        "choose": "Choose",
-        "services": {
-          "haircut": "Haircut",
-          "beard": "Beard",
-          "both": "Haircut and beard",
-          "color": "Coloring"
-        }
-      },
-      "clients": {
-        "title": "Clients",
-        "note1": "Likes a #2 clipper on the sides.",
-        "note2": "Allergic to ammonia."
-      },
-      "services": {
-        "title": "Services",
-        "note": "The length decides which times show up on the link."
-      },
-      "cash": {
-        "title": "Cash",
-        "in": "Income",
-        "out": "Expenses",
-        "result": "Result",
-        "planned": "Planned: new clipper, {amount} in January."
-      },
-      "commissions": {
-        "title": "This month's commissions",
-        "pro": "Professional",
-        "rate": "Rate",
-        "earned": "To pay",
-        "note": "Each professional sees only their own row, in \"My earnings\"."
-      },
-      "team": {
-        "title": "Team",
-        "you": "You",
-        "sees": {
-          "OWNER": "Sees and changes everything.",
-          "ADMIN": "Schedule, clients, cash and team.",
-          "STAFF": "The schedule and their own earnings."
-        }
-      },
-      "pdf": {
-        "title": "Reports",
-        "doc": "November schedule",
-        "period": "Nov 1 to Nov 30",
-        "note": "Pick the period and download the PDF."
-      }
-    },
     "band": {
       "title": "Made for anyone who works by appointment",
       "types": [
@@ -1549,10 +1396,6 @@
       "Cancel anytime",
       "Fixed monthly price"
     ],
-    "tryIt": {
-      "title": "Try it like your client would",
-      "subtitle": "Tap a free time on the phone and watch it land in the schedule."
-    },
     "tiles": {
       "barbershop": {
         "label": "Barbershops",
@@ -1569,7 +1412,139 @@
     },
     "othersTitle": "And anyone who works by appointment",
     "finalPhotoAlt": "Leather barber chairs in a barbershop with brick walls",
-    "finalSubtitle": "Set up your services, send the link and see the first booking arrive."
+    "finalSubtitle": "Set up your services, send the link and see the first booking arrive.",
+    "calc": {
+      "title": "How much do no-shows cost you?",
+      "subtitle": "Try your own numbers.",
+      "perWeek": "Appointments per week",
+      "noShow": "Clients who don't show up, per week",
+      "price": "Average price per appointment",
+      "result": "You lose per month",
+      "perYear": "{value} per year",
+      "payback": "{count, plural, one {Avoid # no-show a month and the Solo plan pays for itself.} other {Avoid # no-shows a month and the Solo plan pays for itself.}}",
+      "note": "Math: no-shows per week × 4.3 weeks × average price.",
+      "week": {
+        "title": "One week of yours",
+        "came": "client showed up",
+        "missed": "empty chair"
+      },
+      "receipt": {
+        "title": "Your month",
+        "booked": "{count} appointments booked",
+        "missed": "{count, plural, one {# no-show} other {# no-shows}}",
+        "real": "What actually came in",
+        "days": "It's like keeping the door shut {days} days a month.",
+        "bills": "Rent, power and your idle time don't shrink when a client doesn't show."
+      },
+      "noShowOf": "{missed} of {total}"
+    },
+    "compare": {
+      "title": "What changes in your day",
+      "before": "Today",
+      "after": "With Horim",
+      "items": {
+        "night": {
+          "before": "Answering \"any time tomorrow?\" at 11 PM.",
+          "after": "Clients see the open times and book on their own, any time."
+        },
+        "forget": {
+          "before": "A client forgets and the chair sits empty.",
+          "after": "A WhatsApp reminder the day before, in one tap."
+        },
+        "move": {
+          "before": "Rescheduling in a paper book, crossing things out.",
+          "after": "Clients reschedule through the link and the schedule updates."
+        },
+        "money": {
+          "before": "End of the month without knowing what came in or what commissions to pay.",
+          "after": "Cash and each professional's commission worked out for you."
+        }
+      }
+    },
+    "client": {
+      "title": "What your client sees",
+      "subtitle": "Nothing to download. A link on Instagram or WhatsApp, and that's it.",
+      "steps": {
+        "pick": {
+          "title": "Picks the service",
+          "text": "With price and length, right from the phone.",
+          "alt": "Booking page: list of services with price and length"
+        },
+        "who": {
+          "title": "Picks who",
+          "text": "A favorite professional or whoever is free.",
+          "alt": "Booking page: choosing the professional"
+        },
+        "time": {
+          "title": "Picks the day and time",
+          "text": "Only open times that fit the service show up.",
+          "alt": "Booking page: days of the week and open times"
+        },
+        "details": {
+          "title": "Leaves name and WhatsApp",
+          "text": "No sign-up, no password. Checks everything before confirming.",
+          "alt": "Booking page: name, WhatsApp and confirm button"
+        },
+        "done": {
+          "title": "Booked",
+          "text": "It's in your schedule right away. They get a link to reschedule or cancel.",
+          "alt": "Booking confirmation with the link to reschedule"
+        },
+        "remind": {
+          "title": "The day before, the reminder",
+          "text": "You send the ready-made reminder on WhatsApp. If they can't make it, they reschedule through the link and the slot opens up again."
+        }
+      },
+      "chat": {
+        "business": "Barbearia Navalha",
+        "day": "Yesterday",
+        "text": "Hi Lucas! Just a reminder of your appointment tomorrow (Wed, 12/9) at 2:00 PM at Barbearia Navalha: Haircut + beard with Rafael Souza. Need to reschedule or cancel? horim.app/a/K7Rvp…"
+      }
+    },
+    "day": {
+      "title": "And what you see",
+      "subtitle": "Open your phone and know who's next, what came in today and who still needs a reminder.",
+      "items": {
+        "today": {
+          "title": "Your day",
+          "text": "Who's in the chair now, who's next and tomorrow's reminders to send."
+        },
+        "team": {
+          "title": "Team schedule",
+          "text": "One column per professional. No double bookings."
+        },
+        "cash": {
+          "title": "Cash and commissions",
+          "text": "Monthly profit, expenses and what each person is owed."
+        }
+      },
+      "diaAlt": "Your day screen on a phone",
+      "agendaAlt": "Day schedule with three professionals",
+      "financeiroAlt": "Finances with profit, revenue and expenses"
+    },
+    "trustBlock": {
+      "title": "No fine print",
+      "items": {
+        "support": {
+          "title": "Support from people",
+          "text": "Questions or problems? Talk straight to the people who build Horim."
+        },
+        "card": {
+          "title": "No card to try it",
+          "text": "14 days with everything unlocked. Don't like it, don't subscribe."
+        },
+        "data": {
+          "title": "Your data is yours",
+          "text": "Export your schedule and clients whenever you want."
+        },
+        "beta": {
+          "title": "New, and we say so",
+          "text": "Made in Brazil and growing. Your suggestions become improvements."
+        }
+      }
+    },
+    "plansPayback": "{count, plural, one {Pays for itself with # fewer no-show a month} other {Pays for itself with # fewer no-shows a month}}",
+    "plansPaybackNote": "Assuming an appointment of {price}."
   },
   "theme": {
     "label": "Theme: {theme}. Click to change.",

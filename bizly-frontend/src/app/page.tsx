@@ -1,10 +1,9 @@
 import Link from "next/link"
 import Image from "next/image"
-import { Check } from "lucide-react"
+import { Check, X } from "lucide-react"
 import { getFormatter, getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
-import HeroDemo from "@/components/landing/HeroDemo"
-import FeatureShowcase from "@/components/landing/FeatureShowcase"
+import NoShowCalculator from "@/components/landing/NoShowCalculator"
 import Footer from "@/components/Footer"
 
 type Plan = {
@@ -36,7 +35,20 @@ const tiles = [
 ] as const
 
 const planIds = ["SOLO", "TEAM", "BUSINESS"] as const
-const steps = ["services", "team", "link"] as const
+const compareRows = ["night", "forget", "move", "money"] as const
+// the booking flow in order, then the reminder the day before (no screenshot: drawn as a chat)
+const clientSteps = [
+    { id: "pick", src: "/landing/cliente-servico.png" },
+    { id: "who", src: "/landing/cliente-horario.png" },
+    { id: "time", src: "/landing/cliente-dia.png" },
+    { id: "details", src: "/landing/cliente-dados.png" },
+    { id: "done", src: "/landing/cliente-marcado.png" },
+    { id: "remind", src: null },
+] as const
+const dayItems = ["today", "team", "cash"] as const
+const trustItems = ["support", "card", "data", "beta"] as const
+// typical appointment used for "pays for itself with N fewer no-shows"
+const TYPICAL_PRICE = 50
 const faqs = ["card", "trialEnd", "app", "fit", "staff", "quota", "data"] as const
 // rows of the plan comparison; each plan's value is a translation key under landing.plans.values
 const planRows = ["staff", "bookings", "commissions", "pdf", "basics"] as const
@@ -51,6 +63,11 @@ export default async function Home() {
     const priceOf = (id: string) => {
         const p = plans.find(plan => plan.id === id)?.price
         return p ? format.number(p.base, { style: "currency", currency: p.currency }) : null
+    }
+
+    const paybackOf = (id: string) => {
+        const p = plans.find(plan => plan.id === id)?.price
+        return p ? Math.max(1, Math.ceil(p.base / TYPICAL_PRICE)) : null
     }
 
     return (
@@ -90,6 +107,9 @@ export default async function Home() {
                             sizes="(min-width: 1024px) 480px, (min-width: 640px) 448px, 100vw"
                             className="aspect-4/5 w-full rounded-4xl object-cover"
                         />
+                        <div className="absolute -top-5 right-3 w-72 sm:-right-6">
+                            <ReminderBubble from={t("client.chat.business")} text={t("client.chat.text")} />
+                        </div>
                         {/* the booking that came in through the link: the highlighter marks it, as in the schedule */}
                         <div className="absolute -bottom-6 left-4 right-4 rounded-2xl border border-border bg-surface p-4 shadow-[0_24px_48px_-24px_rgba(42,31,27,0.55)] sm:-left-8 sm:right-auto sm:w-80">
                             <div className="flex items-center gap-3">
@@ -105,14 +125,94 @@ export default async function Home() {
                     </div>
                 </section>
 
-                {/* the interactive demo: the visitor books like a client would */}
-                <section className="border-t border-border bg-surface">
-                    <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("tryIt.title")}</h2>
-                        <p className="mt-3 max-w-2xl text-lg text-foreground-muted">{t("tryIt.subtitle")}</p>
-                        <div className="mt-10">
-                            <HeroDemo />
+                {/* the loud part: what no-shows cost, on fixed petrol so it reads the same in both themes */}
+                <section className="bg-[#0e6e73] text-[#faf9f7]">
+                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+                        <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">{t("calc.title")}</h2>
+                        <p className="mt-3 text-lg text-[#cfe3e3]">{t("calc.subtitle")}</p>
+                        <div className="mt-12">
+                            <NoShowCalculator planPrice={plans.find(p => p.id === "SOLO")?.price?.base ?? null} />
                         </div>
+                    </div>
+                </section>
+
+                {/* before and after, row by row */}
+                <section className="border-b border-border">
+                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("compare.title")}</h2>
+                        <div className="mt-10 hidden grid-cols-2 gap-8 border-b-2 border-ink pb-3 font-display text-lg font-bold md:grid">
+                            <p className="text-foreground-muted">{t("compare.before")}</p>
+                            <p className="text-primary">{t("compare.after")}</p>
+                        </div>
+                        <ul className="mt-6 divide-y divide-border md:mt-0">
+                            {compareRows.map(row => (
+                                <li key={row} className="grid gap-2 py-5 md:grid-cols-2 md:gap-8">
+                                    <p className="flex gap-3 text-foreground-muted">
+                                        <X className="mt-1 h-4 w-4 shrink-0" aria-label={t("compare.before")} />
+                                        <span className="line-through decoration-foreground-subtle/60">{t(`compare.items.${row}.before`)}</span>
+                                    </p>
+                                    <p className="flex gap-3 font-medium text-foreground">
+                                        <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-label={t("compare.after")} />
+                                        {t(`compare.items.${row}.after`)}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* the client's side: real screens of the booking page, plus the reminder message */}
+                <section className="bg-surface">
+                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("client.title")}</h2>
+                        <p className="mt-3 max-w-2xl text-lg text-foreground-muted">{t("client.subtitle")}</p>
+                        <ol className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+                            {clientSteps.map((step, i) => (
+                                <li key={step.id}>
+                                    {step.src
+                                        ? <Phone src={step.src} alt={t(`client.steps.${step.id}.alt`)} />
+                                        : <ChatPhone business={t("client.chat.business")} day={t("client.chat.day")} text={t("client.chat.text")} />}
+                                    <StepText n={i + 1} title={t(`client.steps.${step.id}.title`)} text={t(`client.steps.${step.id}.text`)} />
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </section>
+
+                {/* the owner's side */}
+                <section id="recursos" className="scroll-mt-20 border-t border-border">
+                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("day.title")}</h2>
+                        <p className="mt-3 max-w-2xl text-lg text-foreground-muted">{t("day.subtitle")}</p>
+                        <div className="relative mt-12 lg:pr-28">
+                            <Image
+                                src="/landing/app-agenda.png"
+                                alt={t("day.agendaAlt")}
+                                width={2560}
+                                height={1600}
+                                sizes="(min-width: 1152px) 1000px, 100vw"
+                                className="w-full rounded-2xl border border-border shadow-[0_30px_60px_-30px_rgba(42,31,27,0.45)]"
+                            />
+                            <div className="absolute -bottom-10 right-0 hidden w-56 lg:block">
+                                <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
+                            </div>
+                        </div>
+                        <ul className="mt-16 grid gap-8 md:grid-cols-3">
+                            {dayItems.map(item => (
+                                <li key={item}>
+                                    <h3 className="font-display text-lg font-bold text-foreground">{t(`day.items.${item}.title`)}</h3>
+                                    <p className="mt-1.5 leading-relaxed text-foreground-muted">{t(`day.items.${item}.text`)}</p>
+                                </li>
+                            ))}
+                        </ul>
+                        <Image
+                            src="/landing/app-financeiro.png"
+                            alt={t("day.financeiroAlt")}
+                            width={2560}
+                            height={1600}
+                            sizes="(min-width: 1152px) 1100px, 100vw"
+                            className="mt-12 w-full rounded-2xl border border-border"
+                        />
                     </div>
                 </section>
 
@@ -146,32 +246,17 @@ export default async function Home() {
                     </div>
                 </section>
 
-                {/* what replaces the paper book */}
-                <section id="recursos" className="scroll-mt-20 border-t border-border bg-surface">
+                <section className="border-t border-border bg-surface">
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                            {t("features.title")}
-                        </h2>
-                        <p className="mt-4 max-w-2xl text-lg text-foreground-muted">{t("features.subtitle")}</p>
-                        <FeatureShowcase />
-                    </div>
-                </section>
-
-                {/* getting started: a real sequence, so it is numbered */}
-                <section className="border-t border-border">
-                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("steps.title")}</h2>
-                        <ol className="mt-12 grid gap-10 md:grid-cols-3">
-                            {steps.map((s, i) => (
-                                <li key={s} className="group flex gap-4">
-                                    <span className="font-display text-5xl font-extrabold leading-none text-primary-muted transition-colors group-hover:text-primary" aria-hidden="true">{i + 1}</span>
-                                    <div>
-                                        <h3 className="font-display text-lg font-bold text-foreground">{t(`steps.items.${s}.title`)}</h3>
-                                        <p className="mt-1.5 leading-relaxed text-foreground-muted">{t(`steps.items.${s}.text`)}</p>
-                                    </div>
+                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("trustBlock.title")}</h2>
+                        <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                            {trustItems.map(item => (
+                                <li key={item} className="border-t-2 border-ink pt-4">
+                                    <h3 className="font-display text-lg font-bold text-foreground">{t(`trustBlock.items.${item}.title`)}</h3>
+                                    <p className="mt-1.5 leading-relaxed text-foreground-muted">{t(`trustBlock.items.${item}.text`)}</p>
                                 </li>
                             ))}
-                        </ol>
+                        </ul>
                     </div>
                 </section>
 
@@ -233,7 +318,13 @@ export default async function Home() {
                             ))}
                         </div>
 
-                        <p className="mt-8 max-w-3xl text-sm leading-relaxed text-foreground-muted">
+                        {paybackOf("SOLO") && (
+                            <p className="mt-8 inline-block rounded-md bg-highlight px-3 py-1.5 font-semibold text-highlight-foreground">
+                                {t("plansPayback", { count: paybackOf("SOLO")! })}
+                                <span className="font-normal"> {t("plansPaybackNote", { price: format.number(TYPICAL_PRICE, { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) })}</span>
+                            </p>
+                        )}
+                        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-foreground-muted">
                             {t("plans.overage", { price: format.number(0.15, { style: "currency", currency: "BRL" }) })}
                         </p>
                         <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -284,6 +375,58 @@ export default async function Home() {
             </main>
 
             <Footer />
+        </div>
+    )
+}
+
+// a phone frame around a real screenshot (390x844 at 2x)
+function Phone({ src, alt }: { src: string; alt: string }) {
+    return (
+        <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-surface shadow-[0_24px_48px_-28px_rgba(42,31,27,0.6)]">
+            <Image src={src} alt={alt} width={780} height={1688} sizes="260px" className="block w-full" />
+        </div>
+    )
+}
+
+function StepText({ n, title, text }: { n: number; title: string; text: string }) {
+    return (
+        <div className="mx-auto mt-5 flex max-w-[260px] gap-3">
+            <span className="font-display text-3xl font-extrabold leading-none text-primary-muted" aria-hidden="true">{n}</span>
+            <div>
+                <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
+                <p className="mt-1 leading-relaxed text-foreground-muted">{text}</p>
+            </div>
+        </div>
+    )
+}
+
+// the real reminder template as a received chat message (white, tail top-left); fixed colors like the app it imitates
+function ReminderBubble({ from, text }: { from: string; text: string }) {
+    return (
+        <div className="relative rounded-xl rounded-tl-none bg-white p-3 text-sm leading-snug text-[#111b21] shadow-[0_16px_32px_-18px_rgba(42,31,27,0.6)]">
+            <span className="absolute -left-2 top-0 h-0 w-0 border-r-[10px] border-t-[10px] border-r-white border-t-transparent" aria-hidden="true" />
+            <p className="mb-1 text-[13px] font-semibold text-[#0e6e73]">{from}</p>
+            <p>{text}</p>
+            <p className="mt-1 text-right text-[11px] text-[#667781]">18:02</p>
+        </div>
+    )
+}
+
+// a WhatsApp chat screen with the reminder, same frame and size as the screenshots
+function ChatPhone({ business, day, text }: { business: string; day: string; text: string }) {
+    return (
+        <div className="mx-auto flex aspect-390/844 w-full max-w-[260px] flex-col overflow-hidden rounded-[2rem] border-[6px] border-ink bg-[#efeae2] shadow-[0_24px_48px_-28px_rgba(42,31,27,0.6)]">
+            <div className="flex items-center gap-2.5 bg-[#0e6e73] px-3 pb-3 pt-6 text-[#faf9f7]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2a1f1b] text-xs font-bold">BN</span>
+                <span className="truncate text-sm font-semibold">{business}</span>
+            </div>
+            <div className="flex flex-col gap-3 p-3">
+                <span className="self-center rounded-md bg-white/80 px-2 py-0.5 text-[11px] text-[#54656f]">{day}</span>
+                <div className="rounded-xl rounded-tl-sm bg-white p-3 text-[13px] leading-snug text-[#111b21] shadow-sm">
+                    <p>{text}</p>
+                    <p className="mt-1 text-right text-[10px] text-[#667781]">18:02</p>
+                </div>
+            </div>
         </div>
     )
 }
