@@ -4,6 +4,7 @@ import { Check, X } from "lucide-react"
 import { getFormatter, getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
 import NoShowCalculator from "@/components/landing/NoShowCalculator"
+import { PaybackCount, PaybackLabel } from "@/components/landing/PlanPayback"
 import Footer from "@/components/Footer"
 
 type Plan = {
@@ -47,8 +48,6 @@ const clientSteps = [
 ] as const
 const dayItems = ["today", "team", "cash"] as const
 const trustItems = ["support", "card", "data", "beta"] as const
-// typical appointment used for "pays for itself with N fewer no-shows"
-const TYPICAL_PRICE = 50
 const faqs = ["card", "trialEnd", "app", "fit", "staff", "quota", "data"] as const
 // rows of the plan comparison; each plan's value is a translation key under landing.plans.values
 const planRows = ["staff", "bookings", "commissions", "pdf", "basics"] as const
@@ -65,10 +64,10 @@ export default async function Home() {
         return p ? format.number(p.base, { style: "currency", currency: p.currency }) : null
     }
 
-    const paybackOf = (id: string) => {
+    const calcPlans = planIds.flatMap(id => {
         const p = plans.find(plan => plan.id === id)?.price
-        return p ? Math.max(1, Math.ceil(p.base / TYPICAL_PRICE)) : null
-    }
+        return p ? [{ name: t(`plans.names.${id}`), price: p.base }] : []
+    })
 
     return (
         <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -131,7 +130,7 @@ export default async function Home() {
                         <h2 className="max-w-2xl font-display text-3xl font-bold tracking-tight sm:text-5xl">{t("calc.title")}</h2>
                         <p className="mt-3 text-lg text-[#cfe3e3]">{t("calc.subtitle")}</p>
                         <div className="mt-12">
-                            <NoShowCalculator plans={planIds.flatMap(id => { const p = plans.find(plan => plan.id === id)?.price; return p ? [{ name: t(`plans.names.${id}`), price: p.base }] : [] })} />
+                            <NoShowCalculator plans={calcPlans} />
                         </div>
                     </div>
                 </section>
@@ -292,6 +291,12 @@ export default async function Home() {
                                         ))}
                                     </tr>
                                 ))}
+                                <tr className="border-b border-border">
+                                    <th scope="row" className="py-4 pr-4 font-medium text-foreground-muted"><PaybackLabel /></th>
+                                    {planIds.map(id => (
+                                        <td key={id} className="px-4 py-4"><PaybackCount planPrice={plans.find(p => p.id === id)?.price?.base ?? null} /></td>
+                                    ))}
+                                </tr>
                             </tbody>
                         </table>
 
@@ -313,17 +318,15 @@ export default async function Home() {
                                                 <dd className="text-right text-foreground">{t(`plans.values.${id}.${row}`)}</dd>
                                             </div>
                                         ))}
+                                        <div className="flex justify-between gap-4 py-2.5 text-sm">
+                                            <dt className="text-foreground-muted"><PaybackLabel /></dt>
+                                            <dd className="text-right"><PaybackCount planPrice={plans.find(p => p.id === id)?.price?.base ?? null} /></dd>
+                                        </div>
                                     </dl>
                                 </div>
                             ))}
                         </div>
 
-                        {paybackOf("SOLO") && (
-                            <p className="mt-8 inline-block rounded-md bg-highlight px-3 py-1.5 font-semibold text-highlight-foreground">
-                                {t("plansPayback", { count: paybackOf("SOLO")! })}
-                                <span className="font-normal"> {t("plansPaybackNote", { price: format.number(TYPICAL_PRICE, { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) })}</span>
-                            </p>
-                        )}
                         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-foreground-muted">
                             {t("plans.overage", { price: format.number(0.15, { style: "currency", currency: "BRL" }) })}
                         </p>

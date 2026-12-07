@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react"
 import { useFormatter, useTranslations } from "next-intl"
+import { setCalcPrice, useCalcPrice } from "./priceStore"
 
 const WEEKS_PER_MONTH = 4.3
 
@@ -17,7 +18,8 @@ export default function NoShowCalculator({ plans }: Props) {
     const [perWeek, setPerWeek] = useState(30)
     // no-shows per week as a plain count: easier to estimate than a percentage
     const [missedWeek, setMissedWeek] = useState(3)
-    const [price, setPrice] = useState(50)
+    const price = useCalcPrice()
+    const setPrice = setCalcPrice
 
     const money = (v: number) => format.number(v, { style: "currency", currency: "BRL", maximumFractionDigits: 0 })
 

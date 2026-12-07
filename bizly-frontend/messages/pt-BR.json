@@ -1544,8 +1544,9 @@
         }
       }
     },
-    "plansPayback": "{count, plural, one {Paga-se com # falta a menos por mês} other {Paga-se com # faltas a menos por mês}}",
-    "plansPaybackNote": "Considerando atendimento de {price}."
+    "plansPayback": "{count, plural, one {# falta por mês} other {# faltas por mês}}",
+    "plansPaybackRow": "Se paga evitando",
+    "plansPaybackPrice": "com atendimento de {price}"
   },
   "theme": {
     "label": "Tema: {theme}. Clique para trocar.",
