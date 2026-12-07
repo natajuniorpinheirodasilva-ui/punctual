@@ -102,6 +102,15 @@ o mês todo.
 Use `/livez`, não `/health`: o `/health` consulta o banco, mantém o Neon acordado o tempo todo e gasta as
 horas grátis dele.
 
+## 7. Acompanhar o Neon (toda semana)
+
+- No Neon, deixe o compute **fixo em 0,25** (Branches → main → Edit compute, sem autoscaling para cima) e com
+  **Scale to zero** ligado. O plano grátis dá 100 CU-horas por mês: em 0,25 são umas 400 horas ligado.
+- Em **Billing/Usage**, olhe **Compute (CU-hours)**. Passou de ~60 no mês: hora de planejar a VPS. Em 100 o banco
+  desliga até o mês virar e o site para.
+- A API não tem tarefas automáticas no banco: ele só acorda com uso real (o bot do passo 6 usa `/livez`, que não
+  toca no banco).
+
 ## Atualizar
 
 É só dar push na `main`. O Render e a Netlify fazem o deploy sozinhos, e as migrações rodam quando a API sobe.
