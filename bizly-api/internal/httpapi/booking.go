@@ -662,13 +662,18 @@ func (in *publicBookingInput) normalize() {
 }
 
 func (in publicBookingInput) validate() error {
-	digits := len(nonDigits.ReplaceAllString(in.Phone, ""))
-	if in.Reschedule != "" { // name and contact come from the appointment being moved
-		if utf8.RuneCountInString(in.Notes) > 500 {
-			return errAppointmentNotesTooLong
-		}
+	if utf8.RuneCountInString(in.Notes) > 500 {
+		return errAppointmentNotesTooLong
+	}
+	// name and contact come from the appointment being moved, or from a personal link (checked in handlePublicBook)
+	if in.Reschedule != "" || in.PlanLink != "" {
 		return nil
 	}
+	return in.validateContact()
+}
+
+func (in publicBookingInput) validateContact() error {
+	digits := len(nonDigits.ReplaceAllString(in.Phone, ""))
 	switch {
 	case in.Name == "":
 		return errBookingNameRequired
@@ -680,8 +685,6 @@ func (in publicBookingInput) validate() error {
 		return errBookingInvalidPhone
 	case in.Email != "" && !validEmail(in.Email):
 		return errInvalidEmail
-	case utf8.RuneCountInString(in.Notes) > 500:
-		return errAppointmentNotesTooLong
 	}
 	return nil
 }
@@ -697,6 +700,13 @@ type bookingConfirmation struct {
 	Currency string  `json:"currency"`
 	// the client's link to cancel or move it (/a/{token})
 	ManageToken string `json:"manageToken"`
+	// set when the client's plan covers it: the client sees it's on the plan and what is left
+	Plan *bookingPlan `json:"plan,omitempty"`
+}
+
+type bookingPlan struct {
+	Name string `json:"name"`
+	Left *int   `json:"left"` // uses left in the period; null = unlimited
 }
 
 // handlePublicBook: POST /public/booking/{slug}/appointments. Re-checks the time against the current
@@ -772,9 +782,20 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 				notes = moved.row.Notes
 			}
 		} else if viaLink {
+			// the link names the client: what was typed (if anything) is ignored
 			customerID = &linkCustomer
-		} else if customerID, err = bookingCustomer(ctx, tx, c.id, in); err != nil {
-			return err
+			if err := tx.QueryRow(ctx, "SELECT name FROM customers WHERE id = $1", linkCustomer).Scan(&name); err != nil {
+				return err
+			}
+		} else {
+			if in.PlanLink != "" { // an old or forged link: a normal booking, so it needs the contact
+				if err := in.validateContact(); err != nil {
+					return newHTTPError(http.StatusBadRequest, asAPIError(err))
+				}
+			}
+			if customerID, err = bookingCustomer(ctx, tx, c.id, in); err != nil {
+				return err
+			}
 		}
 
 		// a plan client: the booking uses the plan (stored at 0). The page still shows the service's price:
@@ -816,6 +837,9 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 			Date: in.Date, Time: in.Time, EndTime: end.In(c.loc).Format(timeLayout),
 			Price: centsToAmount(a.service.priceCents), Currency: c.currency,
 			ManageToken: s.manageToken(c.id, appointmentID),
+		}
+		if cover != nil {
+			conf.Plan = &bookingPlan{Name: cover.PlanName, Left: cover.Left}
 		}
 		push = bookingEvent{kind: eventBooking, companyID: c.id, staffID: staffID, client: name, service: a.service.name,
 			staff: a.staffNames[staffID], start: start}

@@ -1216,7 +1216,8 @@
       "service": "Which service would you like?",
       "staff": "With whom?",
       "time": "Pick a day and time",
-      "details": "Your details"
+      "details": "Confirm your booking",
+      "contact": "Who is the booking for?"
     },
     "progress": "Step {step} of {total}",
     "back": "Back",
@@ -1262,7 +1263,8 @@
       "when": "When",
       "price": "Price",
       "where": "Where",
-      "change": "Change"
+      "change": "Change",
+      "client": "Client"
     },
     "done": {
       "title": "You're booked",
@@ -1280,7 +1282,11 @@
       "manageText": "Keep this link: you can reschedule or cancel with it until the appointment starts.",
       "copy": "Copy link",
       "copied": "Link copied",
-      "calendarManage": "To reschedule or cancel: "
+      "calendarManage": "To reschedule or cancel: ",
+      "planPrice": "On your plan",
+      "planTitle": "This booking uses your plan ({plan})",
+      "planLeft": "{left, plural, =0 {That was the last use this period.} one {# use left this period.} other {# uses left this period.}} Nothing to pay at the shop.",
+      "planUnlimited": "Your plan has no use limit. Nothing to pay at the shop."
     },
     "notFoundTitle": "Booking page not found",
     "notFoundBody": "This link doesn't exist or online booking is turned off. Contact the business directly.",
@@ -1290,7 +1296,17 @@
       "banner": "You're rescheduling your {day} at {time} appointment. Pick the new time.",
       "confirm": "{name}, your {day} at {time} appointment will be cancelled and replaced by this one.",
       "submit": "Confirm new time"
-    }
+    },
+    "continue": "Continue",
+    "confirmOnPlan": "Confirm on my plan",
+    "plan": {
+      "badge": "On your plan",
+      "title": "{name}, you have the {plan}",
+      "left": "{left, plural, one {# use} other {# uses}} left this period. The plan's services are marked.",
+      "unlimited": "Your plan has no use limit. The plan's services are marked.",
+      "usedUp": "You've used all uses this period. The next ones are at the normal price."
+    },
+    "bookingFor": "Booking for {name}, through your personal link."
   },
   "bookingQuota": {
     "warning": "You've used {used} of the {quota} online bookings included this month.",

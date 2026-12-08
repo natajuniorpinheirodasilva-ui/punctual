@@ -22,6 +22,7 @@ type Server struct {
 	// public booking page, per client IP (see booking.go)
 	publicReads    *rateLimiter
 	publicBookings *rateLimiter
+	planChecks     *rateLimiter // "do I have a plan?" from the contact step: limits guessing other people's phones
 	// password guessing and sign-up abuse, per client IP and per account email (see auth.go)
 	loginByIP    *rateLimiter
 	loginByEmail *rateLimiter
@@ -38,6 +39,7 @@ func NewServer(db *pgxpool.Pool, logger *slog.Logger, jwtSecret string, secureCo
 		exports:        newExportGate(2, 15*time.Second),
 		publicReads:    newRateLimiter(120, time.Minute),
 		publicBookings: newRateLimiter(5, 10*time.Minute),
+		planChecks:     newRateLimiter(20, 10*time.Minute),
 		loginByIP:      newRateLimiter(30, 15*time.Minute),
 		loginByEmail:   newRateLimiter(10, 15*time.Minute),
 		signupByIP:     newRateLimiter(10, time.Hour),
@@ -47,7 +49,7 @@ func NewServer(db *pgxpool.Pool, logger *slog.Logger, jwtSecret string, secureCo
 // DisableRateLimits turns off the public, login and sign-up limits (local end-to-end tests only;
 // config refuses it in production). The admin 2FA limits stay on.
 func (s *Server) DisableRateLimits() {
-	for _, l := range []*rateLimiter{s.publicReads, s.publicBookings, s.loginByIP, s.loginByEmail, s.signupByIP} {
+	for _, l := range []*rateLimiter{s.publicReads, s.publicBookings, s.planChecks, s.loginByIP, s.loginByEmail, s.signupByIP} {
 		l.off = true
 	}
 }
@@ -165,6 +167,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/v1/public/booking/{slug}/slots", s.handlePublicSlots)
 	mux.HandleFunc("GET /api/v1/public/booking/{slug}/days", s.handlePublicDays)
 	mux.HandleFunc("POST /api/v1/public/booking/{slug}/appointments", s.handlePublicBook)
+	mux.HandleFunc("POST /api/v1/public/booking/{slug}/plan", s.handlePublicPlanCheck)
 	// the client's own link to an appointment (manage.go)
 	mux.HandleFunc("GET /api/v1/public/appointments/{token}", s.handleGetManaged)
 	mux.HandleFunc("POST /api/v1/public/appointments/{token}/cancel", s.handleCancelManaged)

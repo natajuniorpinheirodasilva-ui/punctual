@@ -108,7 +108,13 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Comissão no plano é gravada no momento do agendamento (se o dono ligar depois, os já marcados não mudam).
 - Plano vencido (mês não pago) só aparece como "Em aberto" para o dono; não bloqueia o agendamento.
 - Atendimento pelo plano vale R$ 0 no faturamento (a mensalidade entra quando é marcada como paga).
-- No link público, o cliente vê o preço normal do serviço mesmo coberto (para não revelar quem tem plano pelo telefone).
+- Agendamento online pede o contato na primeira etapa (para todos, não só para quem tem plano) e já mostra o plano.
+  Quem digitar o e-mail (ou telefone + primeiro nome) de um assinante descobre que ele tem plano; a consulta tem limite
+  de 20 por IP a cada 10 min. Para evitar de vez, use "só pelo link pessoal".
+- Pelo link pessoal a página não pede contato e mostra só o primeiro nome do assinante (nada de telefone/e-mail, caso
+  o link vaze). Para agendar em outro nome, a pessoa usa o link comum.
+- Os usos que sobram mostrados no início são do período de hoje; se o horário cair no período seguinte, a confirmação
+  final é que vale.
 - Pelo link comum, quem digita o e-mail (ou telefone + primeiro nome) de um assinante usa o plano dele: decidido por você
   (o barbeiro percebe quem chega). Para travar, existe a opção "só pelo link pessoal" na tela de Planos.
 - Pelo link pessoal, o agendamento vai para o assinante mesmo que a pessoa digite outro nome ou telefone.

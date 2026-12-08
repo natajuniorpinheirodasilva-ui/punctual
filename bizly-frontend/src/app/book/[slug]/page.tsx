@@ -25,10 +25,13 @@ type Page = {
     staff: Staff[]
     moved?: { slug: string; daysLeft: number } // an old address: go to the new one
 }
-type Confirmation = { company: string; service: string; staff: string; date: string; time: string; endTime: string; price: number; currency: string; manageToken: string }
+type Confirmation = { company: string; service: string; staff: string; date: string; time: string; endTime: string; price: number; currency: string; manageToken: string
+    plan?: { name: string; left: number | null } } // set when the client's plan covers it
 // the appointment being moved (?reschedule=<the client's link token>)
 type Moving = { token: string; date: string; time: string; client: string }
-type Step = "service" | "staff" | "time" | "details"
+type Step = "contact" | "service" | "staff" | "time" | "details"
+// the client's running plan, found from the contact step (or the personal link)
+type ClientPlan = { name: string; serviceIds: string[]; left: number | null; clientName?: string } // clientName: via the personal link
 
 const ANYONE = ""
 const CONTACT_KEY = "bizly_booking_contact" // the client's own details, kept on their device only
@@ -54,7 +57,7 @@ function readContact() {
 const field = "w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-base text-foreground placeholder:text-foreground-subtle focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
 const primaryButton = "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
-// Public page where clients book a time: one step per screen (service, professional, day and time, details),
+// Public page where clients book a time: one step per screen (contact, service, professional, day and time, confirm),
 // with what was picked always in view. Built for a phone opened from a WhatsApp link.
 // Wall-clock time in an IANA zone -> UTC "YYYYMMDDTHHMMSSZ" (so .ics files need no VTIMEZONE block).
 function utcStamp(date: string, time: string, timeZone: string) {
@@ -109,7 +112,11 @@ export default function BookingPage() {
     const [page, setPage] = useState<Page | null>(null)
     const [movedDays, setMovedDays] = useState<number | null>(null) // came from an old address
     const [notFound, setNotFound] = useState(false)
-    const [step, setStep] = useState<Step>("service")
+    // contact first, so a plan client sees the plan while choosing; moving an appointment keeps its client
+    const [step, setStep] = useState<Step>(rescheduleToken ? "service" : "contact")
+    const [plan, setPlan] = useState<ClientPlan | null>(null)
+    const [isChecking, setIsChecking] = useState(false)
+    const [linkChecking, setLinkChecking] = useState(!!planLink && !rescheduleToken)
     const [serviceId, setServiceId] = useState<string | null>(null)
     const [staffId, setStaffId] = useState<string | null>(null)
     const [days, setDays] = useState<{ key: string; list: string[] } | null>(null)
@@ -126,7 +133,14 @@ export default function BookingPage() {
 
     const base = `/api/v1/public/booking/${encodeURIComponent(slug)}`
     const singleStaff = page?.staff.length === 1
-    const steps: Step[] = singleStaff ? ["service", "time", "details"] : ["service", "staff", "time", "details"]
+    // a valid personal link names the client: no contact step, the booking goes to them
+    const linkedName = plan?.clientName ?? null
+    const steps: Step[] = [
+        ...(rescheduleToken || linkedName ? [] : ["contact" as Step]),
+        "service", ...(singleStaff ? [] : ["staff" as Step]), "time", "details",
+    ]
+    // the plan covers this service and still has uses left (the booking re-checks everything)
+    const onPlan = (id: string) => !!plan && plan.serviceIds.includes(id) && plan.left !== 0
 
     useEffect(() => {
         let ignore = false
@@ -163,6 +177,24 @@ export default function BookingPage() {
         // base follows slug; router is stable
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [base])
+
+    // personal link: who it is and their plan, before anything else
+    useEffect(() => {
+        if (!planLink || rescheduleToken) return
+        let ignore = false
+        apiFetch(`${base}/plan`, { method: "POST", body: JSON.stringify({ planLink }) })
+            .then(res => res.ok ? res.json() : null)
+            .then(data => {
+                if (ignore) return
+                if (data?.plan?.clientName) {
+                    setPlan(data.plan)
+                    setStep(s => s === "contact" ? "service" : s)
+                }
+            })
+            .catch(() => undefined)
+            .finally(() => { if (!ignore) setLinkChecking(false) })
+        return () => { ignore = true }
+    }, [planLink, rescheduleToken, base])
 
     // moving an appointment: what it was, to show while picking the new time
     useEffect(() => {
@@ -246,6 +278,30 @@ export default function BookingPage() {
         const i = steps.indexOf(step)
         if (i > 0) go(steps[i - 1])
     }
+    // asks the API whether this client has a plan; a failure just means no plan shown
+    async function checkPlan() {
+        try {
+            const res = await apiFetch(`${base}/plan`, {
+                method: "POST",
+                body: JSON.stringify({ name: form.name, phone: form.phone, email: form.email, ...(planLink && { planLink }) }),
+            })
+            const data = res.ok ? await res.json().catch(() => null) : null
+            setPlan(data?.plan ?? null)
+        } catch {
+            setPlan(null)
+        }
+    }
+
+    async function submitContact(e: React.FormEvent) {
+        e.preventDefault()
+        if (!form.name.trim()) return toast.error(t("nameRequired"))
+        if (!form.phone.trim() && !form.email.trim()) return toast.error(t("contactRequired"))
+        setIsChecking(true)
+        await checkPlan()
+        setIsChecking(false)
+        go("service")
+    }
+
     function pickService(id: string) {
         setServiceId(id)
         setTime(null)
@@ -267,8 +323,8 @@ export default function BookingPage() {
     async function handleBook(e: React.FormEvent) {
         e.preventDefault()
         if (!serviceId || staffId === null || !date || !time) return
-        if (!moving && !form.name.trim()) return toast.error(t("nameRequired"))
-        if (!moving && !form.phone.trim() && !form.email.trim()) return toast.error(t("contactRequired"))
+        if (!moving && !linkedName && !form.name.trim()) return toast.error(t("nameRequired"))
+        if (!moving && !linkedName && !form.phone.trim() && !form.email.trim()) return toast.error(t("contactRequired"))
         setIsBooking(true)
         try {
             const res = await apiFetch(`${base}/appointments`, {
@@ -276,7 +332,10 @@ export default function BookingPage() {
                 // moving: the client stays the same, the API takes them from the old appointment
                 body: JSON.stringify(moving
                     ? { serviceId, staffId, date, time, notes: form.notes, website: form.website, reschedule: moving.token }
-                    : { serviceId, staffId, date, time, ...form, ...(planLink && { planLink }) }),
+                    : linkedName
+                        // the link names the client: no contact sent
+                        ? { serviceId, staffId, date, time, notes: form.notes, website: form.website, planLink }
+                        : { serviceId, staffId, date, time, ...form, ...(planLink && { planLink }) }),
             })
             const data = await res.json().catch(() => null)
             if (!res.ok) {
@@ -294,7 +353,8 @@ export default function BookingPage() {
                 window.scrollTo({ top: 0 })
                 return
             }
-            try {
+            if (data?.plan) setPlan(p => p && { ...p, left: data.plan.left }) // what's left after this one
+            if (!linkedName) try {
                 if (remember) localStorage.setItem(CONTACT_KEY, JSON.stringify({ name: form.name, phone: form.phone, email: form.email }))
                 else localStorage.removeItem(CONTACT_KEY)
             } catch { /* storage blocked: nothing to remember */ }
@@ -429,10 +489,20 @@ export default function BookingPage() {
                     <dl className="space-y-2 px-5 py-4 text-sm">
                         <div className="flex justify-between gap-4"><dt className="text-foreground-muted">{t("summary.service")}</dt><dd className="text-right font-medium">{done.service}</dd></div>
                         <div className="flex justify-between gap-4"><dt className="text-foreground-muted">{t("summary.staff")}</dt><dd className="text-right font-medium">{done.staff}</dd></div>
-                        <div className="flex justify-between gap-4"><dt className="text-foreground-muted">{t("summary.price")}</dt><dd className="text-right font-medium">{money(done.price)}</dd></div>
+                        <div className="flex justify-between gap-4"><dt className="text-foreground-muted">{t("summary.price")}</dt><dd className="text-right font-medium">{done.plan ? t("done.planPrice") : money(done.price)}</dd></div>
                         {page.company.address && <div className="flex justify-between gap-4"><dt className="text-foreground-muted">{t("summary.where")}</dt><dd className="text-right font-medium">{page.company.address}</dd></div>}
                     </dl>
                 </div>
+
+                {done.plan && (
+                    <div className="mt-4 flex gap-3 rounded-2xl border border-primary-border bg-primary-light px-5 py-4 text-primary-dark">
+                        <Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={3} />
+                        <div>
+                            <p className="font-semibold">{t("done.planTitle", { plan: done.plan.name })}</p>
+                            <p className="mt-0.5 text-sm">{done.plan.left === null ? t("done.planUnlimited") : t("done.planLeft", { left: done.plan.left })}</p>
+                        </div>
+                    </div>
+                )}
 
                 {/* the client's own link: cancel or move it later */}
                 <div className="mt-4 rounded-2xl border border-border bg-surface px-5 py-4">
@@ -507,7 +577,8 @@ export default function BookingPage() {
 
     // what was picked so far; each row goes back to its step
     const picked = [
-        service && { step: "service" as Step, label: t("summary.service"), value: service.name, extra: `${t("minutes", { minutes: service.duration })} · ${money(service.price)}` },
+        !moving && !linkedName && form.name.trim() && step !== "contact" && { step: "contact" as Step, label: t("summary.client"), value: form.name.trim() },
+        service && { step: "service" as Step, label: t("summary.service"), value: service.name, extra: `${t("minutes", { minutes: service.duration })} · ${onPlan(service.id) ? t("plan.badge") : money(service.price)}` },
         service && !singleStaff && staffId !== null && { step: "staff" as Step, label: t("summary.staff"), value: staffName ?? "" },
         time && date && step === "details" && { step: "time" as Step, label: t("summary.when"), value: `${formatDay(date, { weekday: "short", day: "numeric", month: "short" })}, ${time}` },
     ].filter(Boolean) as { step: Step; label: string; value: string; extra?: string }[]
@@ -537,17 +608,62 @@ export default function BookingPage() {
         <div className="-mt-2 mb-5 flex items-center justify-between gap-3 rounded-xl bg-surface-muted px-4 py-2.5 text-sm lg:hidden">
             <p className="min-w-0 truncate">
                 <span className="font-medium">{service.name}</span>
-                <span className="text-foreground-muted"> · {t("minutes", { minutes: service.duration })} · {money(service.price)}{step === "time" && !singleStaff && staffName ? ` · ${staffName}` : ""}</span>
+                <span className="text-foreground-muted"> · {t("minutes", { minutes: service.duration })} · {onPlan(service.id) ? t("plan.badge") : money(service.price)}{step === "time" && !singleStaff && staffName ? ` · ${staffName}` : ""}</span>
             </p>
             <button type="button" onClick={() => go("service")} className="shrink-0 font-semibold text-primary hover:underline cursor-pointer">{t("summary.change")}</button>
         </div>
     )
 
+    // shown above the services: the client knows up front what the plan covers
+    const planBanner = plan && (
+        <div className="mb-5 flex gap-3 rounded-2xl border border-primary-border bg-primary-light px-5 py-4 text-primary-dark">
+            <Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={3} />
+            <div>
+                <p className="font-semibold">{t("plan.title", { name: linkedName ?? form.name.trim().split(/\s+/)[0] ?? "", plan: plan.name })}</p>
+                <p className="mt-0.5 text-sm">{plan.left === null ? t("plan.unlimited") : plan.left === 0 ? t("plan.usedUp") : t("plan.left", { left: plan.left })}</p>
+            </div>
+        </div>
+    )
+
     let content: React.ReactNode
-    if (step === "service") {
+    if (step === "contact" && linkChecking) {
+        content = null // personal link: wait to know who it is
+    } else if (step === "contact") {
+        content = (
+            <>
+                {heading(t("steps.contact"))}
+                <form onSubmit={submitContact} className="space-y-4">
+                    <label className="block">
+                        <span className="mb-1.5 block text-sm font-medium">{t("fields.name")}</span>
+                        <input className={field} autoComplete="name" required maxLength={120}
+                            value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+                    </label>
+                    <label className="block">
+                        <span className="mb-1.5 block text-sm font-medium">{t("fields.phone")}</span>
+                        <input className={field} type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder={t("fields.phonePlaceholder")}
+                            value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                    </label>
+                    <label className="block">
+                        <span className="mb-1.5 block text-sm font-medium">{t("fields.email")} <span className="font-normal text-foreground-muted">{t("fields.optional")}</span></span>
+                        <input className={field} type="email" autoComplete="email"
+                            value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+                    </label>
+                    <p className="text-xs text-foreground-muted">{t("contactHint")}</p>
+                    <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground-muted">
+                        <input type="checkbox" className="h-4 w-4 accent-primary" checked={remember} onChange={e => setRemember(e.target.checked)} />
+                        {t("remember")}
+                    </label>
+                    <button type="submit" disabled={isChecking} className={primaryButton}>
+                        {t("continue")}<ChevronRight className="h-5 w-5" />
+                    </button>
+                </form>
+            </>
+        )
+    } else if (step === "service") {
         content = (
             <>
                 {heading(t("steps.service"))}
+                {planBanner}
                 <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
                     {page.services.map(s => (
                         <li key={s.id}>
@@ -559,7 +675,14 @@ export default function BookingPage() {
                                     <span className="mt-1 flex items-center gap-1 text-sm text-foreground-muted"><Clock className="h-3.5 w-3.5" />{t("minutes", { minutes: s.duration })}</span>
                                 </span>
                                 <span className="shrink-0 text-right">
-                                    <span className="block font-semibold tabular-nums text-foreground">{money(s.price)}</span>
+                                    {onPlan(s.id) ? (
+                                        <span className="block">
+                                            <span className="block text-xs text-foreground-muted line-through tabular-nums">{money(s.price)}</span>
+                                            <span className="block font-semibold text-primary">{t("plan.badge")}</span>
+                                        </span>
+                                    ) : (
+                                        <span className="block font-semibold tabular-nums text-foreground">{money(s.price)}</span>
+                                    )}
                                     <span className="mt-1 inline-flex items-center text-sm font-semibold text-primary">{t("choose")}<ChevronRight className="h-4 w-4" /></span>
                                 </span>
                             </button>
@@ -691,24 +814,17 @@ export default function BookingPage() {
                             <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                             <span>{t("moving.confirm", { name: moving.client, day: formatDay(moving.date, { weekday: "short", day: "numeric", month: "short" }), time: moving.time })}</span>
                         </p>
-                    ) : <>
-                    <label className="block">
-                        <span className="mb-1.5 block text-sm font-medium">{t("fields.name")}</span>
-                        <input className={field} autoComplete="name" required maxLength={120}
-                            value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-                    </label>
-                    <label className="block">
-                        <span className="mb-1.5 block text-sm font-medium">{t("fields.phone")}</span>
-                        <input className={field} type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder={t("fields.phonePlaceholder")}
-                            value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
-                    </label>
-                    <label className="block">
-                        <span className="mb-1.5 block text-sm font-medium">{t("fields.email")} <span className="font-normal text-foreground-muted">{t("fields.optional")}</span></span>
-                        <input className={field} type="email" autoComplete="email"
-                            value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
-                    </label>
-                    <p className="text-xs text-foreground-muted">{t("contactHint")}</p>
-                    </>}
+                    ) : linkedName ? (
+                        <p className="rounded-xl bg-surface-muted px-4 py-3 text-sm">{t("bookingFor", { name: linkedName })}</p>
+                    ) : (
+                        <div className="flex items-center justify-between gap-3 rounded-xl bg-surface-muted px-4 py-3 text-sm">
+                            <p className="min-w-0">
+                                <span className="block font-medium">{form.name.trim()}</span>
+                                <span className="block truncate text-foreground-muted">{[form.phone.trim(), form.email.trim()].filter(Boolean).join(" · ")}</span>
+                            </p>
+                            <button type="button" onClick={() => go("contact")} className="shrink-0 font-semibold text-primary hover:underline cursor-pointer">{t("summary.change")}</button>
+                        </div>
+                    )}
                     {showNotes ? (
                         <label className="block">
                             <span className="mb-1.5 block text-sm font-medium">{t("fields.notes")} <span className="font-normal text-foreground-muted">{t("fields.optional")}</span></span>
@@ -723,14 +839,8 @@ export default function BookingPage() {
                     {/* honeypot: hidden from people, bots fill it */}
                     <input tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" name="website"
                         value={form.website} onChange={e => setForm({ ...form, website: e.target.value })} />
-                    {!moving && (
-                        <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground-muted">
-                            <input type="checkbox" className="h-4 w-4 accent-primary" checked={remember} onChange={e => setRemember(e.target.checked)} />
-                            {t("remember")}
-                        </label>
-                    )}
                     <button type="submit" disabled={isBooking} className={primaryButton}>
-                        {isBooking ? t("booking") : moving ? t("moving.submit") : t("confirmWithPrice", { price: money(service.price) })}
+                        {isBooking ? t("booking") : moving ? t("moving.submit") : onPlan(service.id) ? t("confirmOnPlan") : t("confirmWithPrice", { price: money(service.price) })}
                     </button>
                 </form>
             </>

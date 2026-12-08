@@ -97,6 +97,8 @@ func inZone(d time.Time, loc *time.Location) time.Time {
 type planCover struct {
 	SubscriptionID string
 	Commission     bool // the professional earns commission on the service's normal price
+	PlanName       string
+	Left           *int // uses left in the period after this one; nil = unlimited
 }
 
 // commissionBase is what the commission of an appointment is computed on: nil = its price; on a plan, the
@@ -133,13 +135,13 @@ func planCoverage(ctx context.Context, tx pgx.Tx, customerID *string, serviceID 
 	var noShowCounts bool
 	// FOR UPDATE: two bookings at once can't both take the last use of the period
 	err := tx.QueryRow(ctx, `
-		SELECT sub.id, sub.started_on, p.period, p.uses_per_period, p.max_per_week, p.no_show_counts, p.commission_on_plan
+		SELECT sub.id, sub.started_on, p.period, p.uses_per_period, p.max_per_week, p.no_show_counts, p.commission_on_plan, p.name
 		FROM client_subscriptions sub
 		JOIN client_plans p ON p.id = sub.plan_id
 		JOIN client_plan_services ps ON ps.plan_id = p.id AND ps.service_id = $2
 		WHERE sub.customer_id = $1 AND sub.canceled_at IS NULL AND sub.started_on <= $3
 		FOR UPDATE OF sub`, *customerID, serviceID, civil(start.In(loc))).
-		Scan(&c.SubscriptionID, &startedOn, &period, &uses, &maxWeek, &noShowCounts, &c.Commission)
+		Scan(&c.SubscriptionID, &startedOn, &period, &uses, &maxWeek, &noShowCounts, &c.Commission, &c.PlanName)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil
 	}
@@ -160,6 +162,8 @@ func planCoverage(ctx context.Context, tx pgx.Tx, customerID *string, serviceID 
 		if err != nil || used >= *uses {
 			return nil, err
 		}
+		left := *uses - used - 1
+		c.Left = &left
 	}
 	if maxWeek != nil {
 		used, err := count(calendarWeek(start.In(loc)))

@@ -4,6 +4,14 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 08/12/2026 — Agendamento online: contato primeiro e plano visível
+
+A página de agendamento pede nome e contato na primeira etapa. Se a pessoa tem plano, aparece um aviso com o plano e
+os usos que sobram, os serviços cobertos saem como "No seu plano" e o botão vira "Confirmar pelo plano"; a confirmação
+final também mostra o plano. Pelo link pessoal, a etapa de contato some ("Agendando para Gabriel") e o horário sai
+no nome do assinante. **Verificado:** go vet, go test, testes de ponta a ponta (consulta do plano por telefone,
+outro nome, link pessoal com "só pelo link", usos depois de agendar), tsc, eslint e build.
+
 ## 08/12/2026 — Opções do plano de cliente
 
 Cada plano agora escolhe: cobrança semanal, quinzenal ou mensal (padrão), usos limitados ou ilimitados, máximo por

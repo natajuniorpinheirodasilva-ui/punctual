@@ -131,7 +131,8 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   (`client_subscription_id`, preço 0). Cancelado nunca conta. Comissão: o trigger usa
   `COALESCE(commission_base_cents, price_cents)`; no plano a base é o preço do serviço ou 0. Link pessoal do assinante (`planlinks.go`, `?plano=` na página de agendamento):
   token assinado (id da assinatura + `link_version`); "gerar outro" sobe a versão. `companies.plan_link_only` liga
-  "plano online só pelo link pessoal".
+  "plano online só pelo link pessoal". A página pública pede o contato primeiro e consulta
+  `POST /public/booking/{slug}/plan` (mesma identificação do agendamento, nunca cria cliente, limite `planChecks`).
 - **Agenda:** STAFF vê e altera a agenda de todos, mas a tela pede confirmação ao mexer no atendimento de um colega.
 - **Exportações (PDF):** o período é sempre escolhido pelo usuário e limitado pelo plano (Solo 31 dias/1.500 linhas/
   30 PDFs por dia, Equipe 93/4.000/60, Negócio 366/8.000/120; `exportLimitsByPlan`). O **teste grátis** tem os menores

@@ -8,6 +8,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"net/http"
+	"strings"
 
 	"bizly-api/internal/database"
 
@@ -129,4 +130,90 @@ func (s *Server) handleUpdatePlanSettings(w http.ResponseWriter, r *http.Request
 		return
 	}
 	writeJSON(w, http.StatusOK, in)
+}
+
+type publicPlan struct {
+	Name       string   `json:"name"`
+	Period     string   `json:"period"`
+	ServiceIDs []string `json:"serviceIds"`
+	Left       *int     `json:"left"` // uses left in the current period; null = unlimited
+	MaxPerWeek *int     `json:"maxPerWeek"`
+	// only through a personal link: the client's first name, so the page can skip the contact step
+	ClientName string `json:"clientName,omitempty"`
+}
+
+// handlePublicPlanCheck: POST /public/booking/{slug}/plan with the contact (or the personal link) typed in the
+// first step. Answers the client's running plan so the page can show it before picking a service; never creates
+// a client. Same matching as the booking itself, so what it shows is what the booking will do.
+func (s *Server) handlePublicPlanCheck(w http.ResponseWriter, r *http.Request) {
+	c, ok := s.publicRequest(w, r, s.planChecks)
+	if !ok {
+		return
+	}
+	var in publicBookingInput
+	if err := decodeJSON(w, r, &in); err != nil {
+		writeError(w, http.StatusBadRequest, errInvalidBody)
+		return
+	}
+	in.normalize()
+
+	ctx := r.Context()
+	var plan *publicPlan
+	err := database.WithTenant(ctx, s.db, c.id, func(tx pgx.Tx) error {
+		customerID, viaLink, err := s.planLinkCustomer(ctx, tx, in.PlanLink)
+		if err != nil {
+			return err
+		}
+		if !viaLink {
+			var linkOnly bool
+			if err := tx.QueryRow(ctx, "SELECT plan_link_only FROM companies WHERE id = $1", c.id).Scan(&linkOnly); err != nil {
+				return err
+			}
+			if linkOnly || in.Name == "" {
+				return nil
+			}
+			customerID, err = findBookingCustomer(ctx, tx, in.Email, in.Phone, in.Name)
+			if errors.Is(err, pgx.ErrNoRows) {
+				return nil
+			}
+			if err != nil {
+				return err
+			}
+		}
+		var subID, clientName string
+		var p publicPlan
+		err = tx.QueryRow(ctx, `
+			SELECT sub.id, (SELECT c.name FROM customers c WHERE c.id = sub.customer_id), p.name, p.period, p.max_per_week,
+			       COALESCE((SELECT array_agg(ps.service_id::text) FROM client_plan_services ps WHERE ps.plan_id = p.id), '{}')
+			FROM client_subscriptions sub JOIN client_plans p ON p.id = sub.plan_id
+			WHERE sub.customer_id = $1 AND sub.canceled_at IS NULL`, customerID).
+			Scan(&subID, &clientName, &p.Name, &p.Period, &p.MaxPerWeek, &p.ServiceIDs)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		subs, err := loadPlanSubscribers(ctx, tx, c.loc, subID)
+		if err != nil || len(subs) == 0 {
+			return err
+		}
+		if u := subs[0].Uses; u != nil {
+			left := max(0, *u-subs[0].Used)
+			p.Left = &left
+		}
+		if viaLink {
+			if f := strings.Fields(clientName); len(f) > 0 {
+				p.ClientName = f[0]
+			}
+		}
+		plan = &p
+		return nil
+	})
+	if err != nil {
+		s.logger.Error("public plan check", "err", err)
+		writeError(w, http.StatusInternalServerError, errInternal)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]*publicPlan{"plan": plan})
 }

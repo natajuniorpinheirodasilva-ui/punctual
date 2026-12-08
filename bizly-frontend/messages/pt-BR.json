@@ -1216,7 +1216,8 @@
       "service": "Qual serviço você quer?",
       "staff": "Com quem?",
       "time": "Escolha o dia e o horário",
-      "details": "Seus dados"
+      "details": "Confirme seu agendamento",
+      "contact": "Para quem é o horário?"
     },
     "progress": "Passo {step} de {total}",
     "back": "Voltar",
@@ -1262,7 +1263,8 @@
       "when": "Quando",
       "price": "Valor",
       "where": "Onde",
-      "change": "Alterar"
+      "change": "Alterar",
+      "client": "Cliente"
     },
     "done": {
       "title": "Horário marcado",
@@ -1280,7 +1282,11 @@
       "manageText": "Guarde este link: por ele você remarca ou cancela até a hora do atendimento.",
       "copy": "Copiar link",
       "copied": "Link copiado",
-      "calendarManage": "Para remarcar ou cancelar: "
+      "calendarManage": "Para remarcar ou cancelar: ",
+      "planPrice": "Pelo seu plano",
+      "planTitle": "Este horário usa o seu plano ({plan})",
+      "planLeft": "{left, plural, =0 {Foi o último uso deste período.} one {Ainda sobra # uso neste período.} other {Ainda sobram # usos neste período.}} Não precisa pagar nada na hora.",
+      "planUnlimited": "Seu plano não tem limite de usos. Não precisa pagar nada na hora."
     },
     "notFoundTitle": "Página de agendamento não encontrada",
     "notFoundBody": "Este link não existe ou o agendamento online está desligado. Fale direto com o estabelecimento.",
@@ -1290,7 +1296,17 @@
       "banner": "Você está remarcando o horário de {day} às {time}. Escolha o novo horário.",
       "confirm": "{name}, o horário de {day} às {time} será cancelado e trocado por este.",
       "submit": "Confirmar novo horário"
-    }
+    },
+    "continue": "Continuar",
+    "confirmOnPlan": "Confirmar pelo plano",
+    "plan": {
+      "badge": "No seu plano",
+      "title": "{name}, você tem o {plan}",
+      "left": "{left, plural, one {Sobra # uso} other {Sobram # usos}} neste período. Os serviços do plano aparecem marcados.",
+      "unlimited": "Seu plano não tem limite de usos. Os serviços do plano aparecem marcados.",
+      "usedUp": "Você já usou todos os usos deste período. Os próximos saem pelo preço normal."
+    },
+    "bookingFor": "Agendando para {name}, pelo seu link pessoal."
   },
   "bookingQuota": {
     "warning": "Você já usou {used} dos {quota} agendamentos online incluídos neste mês.",
