@@ -57,7 +57,7 @@ export default function LoyaltyTab() {
             <div className="space-y-5">
                 <label className="flex cursor-pointer items-start gap-3">
                     <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={s.enabled} disabled={isSaving}
-                        onChange={e => save({ ...s, enabled: e.target.checked })} />
+                        onChange={e => setS({ ...s, enabled: e.target.checked })} />
                     <span>
                         <span className="block text-sm font-medium text-foreground">{t("enable")}</span>
                         <span className="block text-xs text-foreground-muted">{t("enableHint")}</span>
@@ -78,8 +78,8 @@ export default function LoyaltyTab() {
                 </p>
                 <p className="text-xs text-foreground-muted">{t("howItCounts")}</p>
                 <div className="flex justify-end">
-                    <button type="button" disabled={isSaving} onClick={() => save({ ...s, enabled: true })} className={primaryButtonClass}>
-                        {isSaving ? tCommon("saving") : s.enabled ? tCommon("save") : t("saveAndEnable")}
+                    <button type="button" disabled={isSaving} onClick={() => save(s)} className={primaryButtonClass}>
+                        {isSaving ? tCommon("saving") : tCommon("save")}
                     </button>
                 </div>
             </div>

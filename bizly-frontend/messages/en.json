@@ -449,7 +449,6 @@
       "defaultReward": "1 free haircut",
       "preview": "Every {goal} visits, the client earns: {reward}.",
       "howItCounts": "Counts 1 visit per day the client had an appointment (cancelled and no-shows don't count). Using the reward starts the count over.",
-      "saveAndEnable": "Save and turn on",
       "saved": "Loyalty card saved.",
       "turnedOff": "Loyalty card turned off.",
       "loadFailed": "Couldn't load the loyalty card.",

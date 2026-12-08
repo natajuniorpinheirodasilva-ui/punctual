@@ -449,7 +449,6 @@
       "defaultReward": "1 corte grátis",
       "preview": "A cada {goal} visitas, o cliente ganha: {reward}.",
       "howItCounts": "Conta 1 visita por dia em que o cliente teve atendimento (cancelado e falta não contam). Ao usar o prêmio, a contagem recomeça.",
-      "saveAndEnable": "Salvar e ativar",
       "saved": "Cartão fidelidade salvo.",
       "turnedOff": "Cartão fidelidade desligado.",
       "loadFailed": "Não foi possível carregar o cartão fidelidade.",
