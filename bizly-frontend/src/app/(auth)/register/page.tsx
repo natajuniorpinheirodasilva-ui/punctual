@@ -22,6 +22,7 @@ export default function Register() {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
+    const [confirmPassword, setConfirmPassword] = useState("")
     const [isLoading, setIsLoading] = useState(false)
 
     async function handleRegister(e: React.FormEvent) {
@@ -36,6 +37,10 @@ export default function Register() {
         }
         if (password.length > 72) {
             toast.error(tErrors("auth.password_too_long"))
+            return
+        }
+        if (password !== confirmPassword) {
+            toast.error(t("register.passwordMismatch"))
             return
         }
 
@@ -90,6 +95,9 @@ export default function Register() {
                 </AuthField>
                 <AuthField label={t("password")} htmlFor="password" hint={t("register.passwordHint")}>
                     <PasswordInput id="password" autoComplete="new-password" maxLength={72} value={password} onChange={e => setPassword(e.target.value)} />
+                </AuthField>
+                <AuthField label={t("register.confirmPassword")} htmlFor="confirm-password">
+                    <PasswordInput id="confirm-password" autoComplete="new-password" maxLength={72} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} />
                 </AuthField>
 
                 <p className="text-xs leading-relaxed text-foreground-muted">
