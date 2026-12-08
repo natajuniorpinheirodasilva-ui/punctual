@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -49,7 +50,16 @@ type appointmentInput struct {
 	Status            string   `json:"status"`
 	Notes             *string  `json:"notes"`
 	AllowOutsideHours bool     `json:"allowOutsideHours"`
+	// new appointments only: also book the same time every EveryWeeks weeks, Count times in total
+	Repeat *repeatInput `json:"repeat"`
 }
+
+type repeatInput struct {
+	EveryWeeks int `json:"everyWeeks"` // 1, 2 or 4
+	Count      int `json:"count"`      // occurrences including the first, 2 to maxSeriesCount
+}
+
+const maxSeriesCount = 26 // half a year of weekly visits
 
 func (in *appointmentInput) normalize() {
 	trim := func(p **string) {
@@ -89,6 +99,8 @@ func (in appointmentInput) validate() error {
 		return errAppointmentInvalidStatus
 	case in.Notes != nil && utf8.RuneCountInString(*in.Notes) > 1000:
 		return errAppointmentNotesTooLong
+	case in.Repeat != nil && (!slices.Contains([]int{1, 2, 4}, in.Repeat.EveryWeeks) || in.Repeat.Count < 2 || in.Repeat.Count > maxSeriesCount):
+		return errAppointmentInvalidRepeat
 	}
 	return nil
 }
@@ -114,6 +126,8 @@ type appointmentRow struct {
 	ReminderSentAt *time.Time `db:"reminder_sent_at"`
 	// covered by the client's monthly plan (price 0: the plan's fee is the revenue)
 	CoveredByPlan bool `db:"covered_by_plan"`
+	// one of a regular client's recurring appointments
+	SeriesID *string `db:"series_id"`
 }
 
 // Field names follow what the schedule screen already reads (camelCase).
@@ -139,6 +153,7 @@ type appointmentResponse struct {
 	Source         string     `json:"source"`
 	ReminderSentAt *time.Time `json:"reminderSentAt"`
 	CoveredByPlan  bool       `json:"coveredByPlan"`
+	SeriesID       *string    `json:"seriesId"`
 }
 
 func (r appointmentRow) response(loc *time.Location) appointmentResponse {
@@ -165,6 +180,7 @@ func (r appointmentRow) response(loc *time.Location) appointmentResponse {
 
 		ReminderSentAt: r.ReminderSentAt,
 		CoveredByPlan:  r.CoveredByPlan,
+		SeriesID:       r.SeriesID,
 	}
 }
 
@@ -175,7 +191,7 @@ const appointmentSelect = `
 	       a.service_id, s.name AS service_name,
 	       a.staff_user_id AS staff_id, u.name AS staff_name,
 	       a.starts_at, a.ends_at, a.price_cents, a.status, a.notes, a.source, a.reminder_sent_at,
-	       a.client_subscription_id IS NOT NULL AS covered_by_plan
+	       a.client_subscription_id IS NOT NULL AS covered_by_plan, a.series_id
 	FROM appointments a
 	JOIN services s ON s.id = a.service_id
 	LEFT JOIN customers c ON c.id = a.customer_id
@@ -184,14 +200,17 @@ const appointmentSelect = `
 type companyPrefs struct {
 	loc             *time.Location
 	defaultDuration int
+	featuresOff     []string // optional tools the business turned off
 }
+
+func (p companyPrefs) isOff(tool string) bool { return slices.Contains(p.featuresOff, tool) }
 
 // loadCompanyPrefs reads the company's time zone, so "10:00" means 10:00 where the business is.
 func loadCompanyPrefs(ctx context.Context, tx pgx.Tx, companyID string) (companyPrefs, error) {
 	var tz string
 	var p companyPrefs
-	err := tx.QueryRow(ctx, "SELECT timezone, default_duration_min FROM companies WHERE id = $1", companyID).
-		Scan(&tz, &p.defaultDuration)
+	err := tx.QueryRow(ctx, "SELECT timezone, default_duration_min, features_off FROM companies WHERE id = $1", companyID).
+		Scan(&tz, &p.defaultDuration, &p.featuresOff)
 	if err != nil {
 		return p, err
 	}
@@ -310,6 +329,10 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 		writeError(w, http.StatusBadRequest, asAPIError(err))
 		return
 	}
+	if in.Repeat != nil && id != "" {
+		writeError(w, http.StatusBadRequest, errAppointmentInvalidRepeat)
+		return
+	}
 
 	ctx := r.Context()
 	clientPlans, err := s.hasFeature(ctx, claims.CompanyID, featureClientPlans)
@@ -320,6 +343,7 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 	}
 	var prefs companyPrefs
 	var saved appointmentRow
+	var series *seriesResult
 	err = database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
 		var err error
 		if prefs, err = loadCompanyPrefs(ctx, tx, claims.CompanyID); err != nil {
@@ -412,7 +436,20 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 			}
 		}
 
-		if id == "" {
+		if in.Repeat != nil {
+			if prefs.isOff(toolRecurring) {
+				return newHTTPError(http.StatusForbidden, errToolTurnedOff)
+			}
+			series, err = createSeries(ctx, tx, seriesSpec{
+				companyID: claims.CompanyID, userID: claims.Subject, staffID: staffID, customerID: customerID,
+				clientName: clientName, svc: svc, start: start, duration: time.Duration(duration) * time.Minute,
+				status: in.Status, price: in.Price, notes: in.Notes, outsideHours: in.AllowOutsideHours,
+				clientPlans: clientPlans, loc: prefs.loc, repeat: *in.Repeat,
+			})
+			if series != nil {
+				id = series.firstID
+			}
+		} else if id == "" {
 			err = tx.QueryRow(ctx, `
 				INSERT INTO appointments (company_id, customer_id, client_name, service_id, staff_user_id, created_by,
 				                          starts_at, ends_at, status, price_cents, notes, client_subscription_id,
@@ -445,6 +482,13 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 	status := http.StatusOK
 	if r.Method == http.MethodPost {
 		status = http.StatusCreated
+	}
+	if series != nil {
+		writeJSON(w, status, struct {
+			appointmentResponse
+			Repeat *seriesResult `json:"repeat"`
+		}{saved.response(prefs.loc), series})
+		return
 	}
 	writeJSON(w, status, saved.response(prefs.loc))
 }

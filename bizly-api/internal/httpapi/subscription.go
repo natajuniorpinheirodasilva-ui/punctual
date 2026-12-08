@@ -34,6 +34,8 @@ const (
 	featureFinance     = "finance"
 	featureClientPlans = "client_plans"
 	featureNoBranding  = "no_branding"
+	featureWinback     = "winback"
+	featureLoyalty     = "loyalty"
 )
 
 var errNoSubscription = errors.New("company has no subscription")

@@ -21,6 +21,7 @@ export type Appointment = {
     source?: "STAFF" | "ONLINE" // ONLINE = the client booked through the link
     reminderSentAt?: string | null
     coveredByPlan?: boolean // the client's monthly plan covers it (price 0)
+    seriesId?: string | null // one of a regular client's recurring appointments
 }
 
 export type Client = { id: string; name: string; email: string | null; phone: string | null }

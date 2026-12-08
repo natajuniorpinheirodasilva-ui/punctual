@@ -479,6 +479,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
                     onEdit={() => requestEdit(selected)}
                     onStatus={s => requestStatus(selected, s)}
                     onDelete={() => { if (!blocked(selected)) setToDelete(selected) }}
+                    onSeriesCancelled={() => { setSelected(null); setReloadKey(k => k + 1) }}
                 />
             )}
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from "react"
-import { Search, Plus, MoreHorizontal, Trash, Edit, X, Download } from "lucide-react"
+import { Search, Plus, MoreHorizontal, Trash, Edit, X, Download, Gift } from "lucide-react"
 import Pagination from "@/components/ui/Pagination"
 import { usePermissions } from "@/lib/usePermissions"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
@@ -22,6 +22,7 @@ type Client = {
     notes: string | null
     status: string
     created_at: string
+    loyalty?: { stamps: number; goal: number } // only when the business uses the loyalty card
 }
 
 const PAGE_SIZE = 20
@@ -341,6 +342,14 @@ export default function ClientsPage() {
                                         <tr key={client.id} className="transition-colors hover:bg-background/50">
                                             <td className="px-6 py-4">
                                                 <span className="block font-medium capitalize text-foreground">{client.name}</span>
+                                                {client.loyalty && (
+                                                    <span className={`mt-1 inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${client.loyalty.stamps >= client.loyalty.goal ? "bg-primary text-white" : "bg-primary-light text-primary"}`}>
+                                                        <Gift className="h-3 w-3" aria-hidden="true" />
+                                                        {client.loyalty.stamps >= client.loyalty.goal
+                                                            ? t("loyaltyReady")
+                                                            : t("loyaltyStamps", { stamps: client.loyalty.stamps, goal: client.loyalty.goal })}
+                                                    </span>
+                                                )}
                                                 {client.notes && (
                                                     <span title={client.notes} className="mt-0.5 block max-w-xs truncate text-xs text-foreground-muted">{client.notes}</span>
                                                 )}

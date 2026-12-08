@@ -10,6 +10,7 @@ import { useApiError } from "@/lib/apiError"
 import { whatsappNumber } from "@/lib/whatsapp"
 import { useSession } from "@/components/Session"
 import Reminders from "./_components/Reminders"
+import Winback from "./_components/Winback"
 import { IOSInstallSteps, useDeviceEnv, usePush } from "@/components/ThisDevice"
 import { promptInstall, useCanInstall } from "@/lib/install"
 import StatusBadge from "./schedule/_components/StatusBadge"
@@ -191,6 +192,7 @@ export default function Dashboard() {
             {stats?.setup && me && <FirstSteps setup={stats.setup} companyId={me.company_id} />}
             <AppPrompt />
             {me && stats && <Reminders companyName={me.company_name ?? ""} currency={stats.currency} showStaff={isManager} />}
+            {me && stats && isManager && <Winback companyName={me.company_name ?? ""} currency={stats.currency} />}
 
             {loading ? (
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">

@@ -99,6 +99,14 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("POST /api/v1/clients", s.requireAuth(s.requireWriteAccess(s.handleCreateClient)))
 	mux.HandleFunc("PUT /api/v1/clients/{id}", s.requireAuth(s.requireWriteAccess(s.handleUpdateClient)))
 	mux.HandleFunc("DELETE /api/v1/clients/{id}", s.requireAuth(s.requireWriteAccess(s.handleDeleteClient)))
+	// clients who stopped coming (free plan: only the count)
+	// loyalty card: the whole team sees it and marks the reward as used; settings are for managers
+	mux.HandleFunc("GET /api/v1/clients/{id}/loyalty", s.requireAuth(s.handleGetClientLoyalty))
+	mux.HandleFunc("POST /api/v1/clients/{id}/loyalty/redeem", s.requireAuth(s.requireFeature(featureLoyalty, s.requireWriteAccess(s.handleRedeemLoyalty))))
+	mux.HandleFunc("GET /api/v1/settings/loyalty", s.requireAuth(s.requireManager(s.handleGetLoyaltySettings)))
+	mux.HandleFunc("PUT /api/v1/settings/loyalty", s.requireAuth(s.requireFeature(featureLoyalty, s.requireManager(s.requireWriteAccess(s.handlePutLoyaltySettings)))))
+	mux.HandleFunc("GET /api/v1/clients/winback", s.requireAuth(s.requireManager(s.handleListWinback)))
+	mux.HandleFunc("POST /api/v1/clients/{id}/winback", s.requireAuth(s.requireFeature(featureWinback, s.requireManager(s.requireWriteAccess(s.handleWinbackSent)))))
 
 	// everyone in the company reads the catalog; only OWNER/ADMIN change it
 	mux.HandleFunc("GET /api/v1/services", s.requireAuth(s.handleListServices))
@@ -126,6 +134,9 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("PUT /api/v1/appointments/{id}", s.requireAuth(s.requireWriteAccess(s.handleUpdateAppointment)))
 	mux.HandleFunc("PATCH /api/v1/appointments/{id}/status", s.requireAuth(s.requireWriteAccess(s.handleUpdateAppointmentStatus)))
 	mux.HandleFunc("DELETE /api/v1/appointments/{id}", s.requireAuth(s.requireWriteAccess(s.handleDeleteAppointment)))
+	mux.HandleFunc("POST /api/v1/appointments/{id}/series/cancel", s.requireAuth(s.requireWriteAccess(s.handleCancelSeries)))
+	mux.HandleFunc("GET /api/v1/settings/tools", s.requireAuth(s.requireManager(s.handleGetTools)))
+	mux.HandleFunc("PUT /api/v1/settings/tools", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutTools))))
 	mux.HandleFunc("POST /api/v1/appointments/{id}/reminder", s.requireAuth(s.requireFeature(featureReminders, s.requireWriteAccess(s.handleReminderSent))))
 	mux.HandleFunc("GET /api/v1/reminders", s.requireAuth(s.requireFeature(featureReminders, s.handleListReminders)))
 

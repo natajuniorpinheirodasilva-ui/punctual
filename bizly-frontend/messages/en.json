@@ -213,6 +213,19 @@
       "resend": "Send again",
       "send": "Send",
       "message": "Hi {name}! A reminder of your appointment tomorrow ({day}) at {time} at {company}: {service}{hasStaff, select, yes { with {staff}} other {}}.\n\nNeed to reschedule or cancel? {link}"
+    },
+    "winback": {
+      "title": "{count, plural, one {# client stopped coming} other {# clients stopped coming}}",
+      "subtitle": "Regulars who went past their usual gap without booking.",
+      "hint": "Tap \"Invite back\" to open WhatsApp with the message and your link ready. Whoever you message leaves the list for 14 days.",
+      "lastVisit": "Last visit {date} ({days} days ago)",
+      "usualGap": "came every {days} days",
+      "send": "Invite back",
+      "sent": "Sent",
+      "noPhone": "No phone",
+      "locked": "On paid plans you see who they are and invite each one back with one tap on WhatsApp.",
+      "seePlans": "See plans",
+      "message": "Hi {name}! How are you? It's been a while since your last visit to {company}. Shall we book the next one?{hasLink, select, yes { Just pick a time: {link}} other {}}"
     }
   },
   "settings": {
@@ -225,7 +238,9 @@
       "account": "Account",
       "booking": "Online booking",
       "plan": "Plan & usage",
-      "team": "Team"
+      "team": "Team",
+      "loyalty": "Loyalty",
+      "tools": "Tools"
     },
     "business": {
       "profileTitle": "Business profile",
@@ -423,6 +438,42 @@
         "title": "Export the client list as PDF",
         "hint": "The list has the names and phones of every client of the business."
       }
+    },
+    "loyalty": {
+      "title": "Loyalty card",
+      "description": "Every so many visits the client earns a reward. The system counts on its own from the schedule.",
+      "enable": "Use a loyalty card",
+      "enableHint": "The client sees how many are left on the booking page, and you see at the appointment when the reward is unlocked.",
+      "goal": "Visits",
+      "reward": "Reward",
+      "defaultReward": "1 free haircut",
+      "preview": "Every {goal} visits, the client earns: {reward}.",
+      "howItCounts": "Counts 1 visit per day the client had an appointment (cancelled and no-shows don't count). Using the reward starts the count over.",
+      "saveAndEnable": "Save and turn on",
+      "saved": "Loyalty card saved.",
+      "turnedOff": "Loyalty card turned off.",
+      "loadFailed": "Couldn't load the loyalty card.",
+      "saveFailed": "Couldn't save the loyalty card."
+    },
+    "tools": {
+      "title": "Tools",
+      "description": "Turn on only what you use. Turned off, it leaves the dashboard.",
+      "loadFailed": "Couldn't load the tools",
+      "turnedOn": "{name} on",
+      "turnedOff": "{name} off",
+      "winback": {
+        "title": "Clients who stopped coming",
+        "body": "Dashboard card with who stopped coming and a button to message them on WhatsApp."
+      },
+      "recurring": {
+        "title": "Regular client",
+        "body": "When booking, repeat every week (or every 2 or 4 weeks)."
+      },
+      "tabs": {
+        "title": "Tab",
+        "body": "Add products sold during the appointment (pomade, drinks...)."
+      },
+      "loyaltyNote": "The loyalty card has its own tab, where you turn it on and choose the reward."
     }
   },
   "services": {
@@ -538,7 +589,9 @@
       "last": "Last visit",
       "noShows": "{count, plural, one {Missed # time} other {Missed # times}}",
       "more": "{count, plural, one {and # more appointment} other {and # more appointments}}"
-    }
+    },
+    "loyaltyStamps": "{stamps}/{goal} visits",
+    "loyaltyReady": "Reward unlocked"
   },
   "errors": {
     "internal_error": "Something went wrong on our side. Please try again.",
@@ -599,7 +652,9 @@
       "invalid_range": "Invalid period.",
       "range_too_long": "The period can't be longer than 93 days.",
       "not_yours": "You can only change your own appointments.",
-      "outside_staff_hours": "{name} doesn't work at this time (day off, break or outside their hours)."
+      "outside_staff_hours": "{name} doesn't work at this time (day off, break or outside their hours).",
+      "invalid_repeat": "Repeat every 1, 2 or 4 weeks, 2 to 26 times.",
+      "not_in_series": "This appointment isn't from a regular client."
     },
     "staff": {
       "not_found": "This professional is not part of your business.",
@@ -731,6 +786,16 @@
       "not_paid": "This period is not marked as paid.",
       "invalid_period": "Choose weekly, fortnightly or monthly.",
       "invalid_weekly": "The weekly cap goes from 1 to 7."
+    },
+    "loyalty": {
+      "invalid_goal": "Visits go from 2 to 50.",
+      "reward_required": "Say what the client earns.",
+      "reward_too_long": "The reward can have up to 80 characters.",
+      "not_ready": "This client hasn't completed the card yet."
+    },
+    "tool": {
+      "turned_off": "This tool is turned off in settings.",
+      "unknown": "Unknown tool."
     }
   },
   "schedule": {
@@ -851,7 +916,14 @@
       "updated": "Appointment updated.",
       "booked": "Appointment booked.",
       "saveChanges": "Save changes",
-      "book": "Book appointment"
+      "book": "Book appointment",
+      "repeat": "Regular client",
+      "repeatOnce": "Just this once",
+      "repeatEvery": "{weeks, plural, =1 {Every week} other {Every # weeks}}",
+      "repeatTimes": "times",
+      "repeatHint": "Same weekday and time. Busy dates or dates outside opening hours are skipped.",
+      "seriesBooked": "{count} appointments booked",
+      "seriesSkipped": "Skipped these dates (busy or outside opening hours): {dates}"
     },
     "summaryCount": "<b>{count}</b> {count, plural, one {appointment} other {appointments}}",
     "othersDialog": {
@@ -874,7 +946,19 @@
       "free": "Free {start}–{end}"
     },
     "notYours": "The owner set it so you can only change your own appointments.",
-    "coveredByPlan": "On plan"
+    "coveredByPlan": "On plan",
+    "loyalty": {
+      "progress": "Loyalty: {stamps} of {goal}. {left} more for {reward}.",
+      "ready": "Reward unlocked: {reward}",
+      "use": "Use reward",
+      "redeemed": "Reward used. The card starts over."
+    },
+    "series": {
+      "label": "Regular slot",
+      "cancelNext": "Cancel this and the next ones",
+      "confirm": "Yes, cancel",
+      "cancelled": "{count, plural, =1 {1 appointment cancelled} other {# appointments cancelled}}"
+    }
   },
   "team": {
     "title": "Team",
@@ -1310,7 +1394,12 @@
       "unlimited": "Your plan has no use limit. The plan's services are marked.",
       "usedUp": "You've used all uses this period. The next ones are at the normal price."
     },
-    "bookingFor": "Booking for {name}, through your personal link."
+    "bookingFor": "Booking for {name}, through your personal link.",
+    "loyalty": {
+      "progress": "{left, plural, one {# more visit} other {# more visits}} to earn {reward}",
+      "ready": "You earned {reward}! Tell them at your appointment.",
+      "count": "{stamps} of {goal} visits"
+    }
   },
   "bookingQuota": {
     "warning": "You've used {used} of the {quota} online bookings included this month.",
@@ -1339,7 +1428,7 @@
     "ctaNote": "14 days free on the Team plan. No card needed.",
     "hero": {
       "title": "A client who forgets the appointment is money you don't get back.",
-      "subtitle": "Punctual gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
+      "subtitle": "Horim gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
     },
     "plans": {
       "title": "Pricing",
@@ -1359,7 +1448,9 @@
         "pdf": "Period per PDF",
         "basics": "Schedule, clients and services",
         "reminders": "WhatsApp reminder",
-        "money": "Cash book and client plans"
+        "money": "Cash book and client plans",
+        "winback": "Invite back clients who stopped coming",
+        "loyalty": "Loyalty card"
       },
       "values": {
         "SOLO": {
@@ -1369,7 +1460,9 @@
           "pdf": "Up to 1 month",
           "basics": "Included",
           "reminders": "Included",
-          "money": "Included"
+          "money": "Included",
+          "winback": "Included",
+          "loyalty": "Included"
         },
         "TEAM": {
           "staff": "Up to 5",
@@ -1378,7 +1471,9 @@
           "pdf": "Up to 3 months",
           "basics": "Included",
           "reminders": "Included",
-          "money": "Included"
+          "money": "Included",
+          "winback": "Included",
+          "loyalty": "Included"
         },
         "BUSINESS": {
           "staff": "Up to 15",
@@ -1387,7 +1482,9 @@
           "pdf": "Up to 1 year",
           "basics": "Included",
           "reminders": "Included",
-          "money": "Included"
+          "money": "Included",
+          "winback": "Included",
+          "loyalty": "Included"
         },
         "FREE": {
           "staff": "1",
@@ -1396,7 +1493,9 @@
           "reminders": "Not included",
           "money": "Not included",
           "commissions": "Not included",
-          "pdf": "Up to 1 month"
+          "pdf": "Up to 1 month",
+          "winback": "Count only",
+          "loyalty": "Not included"
         }
       },
       "overage": "Went past the month's bookings? You choose: turn on {price} per extra booking or pause the link until the next month. Bookings you add yourself in the dashboard don't count.",
@@ -1490,11 +1589,11 @@
       "title": "How much do no-shows cost you?",
       "subtitle": "Try your own numbers.",
       "perWeek": "Appointments per week",
-      "noShow": "Clients who don't show up, per week",
+      "noShow": "Clients who don't show up",
       "price": "Average price per appointment",
       "result": "You lose per month",
       "perYear": "{value} per year",
-      "note": "Math: no-shows per week × 4.3 weeks × average price.",
+      "note": "Math: appointments per week × 4.3 weeks × no-show rate × average price.",
       "week": {
         "title": "One week of yours",
         "came": "client showed up",
@@ -1511,12 +1610,13 @@
       "noShowOf": "{missed} of {total}",
       "paybackTitle": "No-shows avoided a month that pay for the plan",
       "paybackCount": "{count, plural, one {# no-show} other {# no-shows}}",
-      "staff": "Professionals in your business"
+      "staff": "Professionals in your business",
+      "payback": "{count, plural, one {Avoid # no-show a month and the Solo plan pays for itself.} other {Avoid # no-shows a month and the Solo plan pays for itself.}}"
     },
     "compare": {
       "title": "What changes in your day",
       "before": "Today",
-      "after": "With Punctual",
+      "after": "With Horim",
       "items": {
         "night": {
           "before": "Answering \"any time tomorrow?\" at 11 PM.",
@@ -1542,39 +1642,24 @@
       "steps": {
         "pick": {
           "title": "Picks the service",
-          "text": "With price and length, right from the phone.",
-          "alt": "Booking page: list of services with price and length"
-        },
-        "who": {
-          "title": "Picks who",
-          "text": "A favorite professional or whoever is free.",
-          "alt": "Booking page: choosing the professional"
-        },
-        "time": {
-          "title": "Picks the day and time",
-          "text": "Only open times that fit the service show up.",
-          "alt": "Booking page: days of the week and open times"
-        },
-        "details": {
-          "title": "Leaves name and WhatsApp",
-          "text": "No sign-up, no password. Checks everything before confirming.",
-          "alt": "Booking page: name, WhatsApp and confirm button"
-        },
-        "done": {
-          "title": "Booked",
-          "text": "It's in your schedule right away. They get a link to reschedule or cancel.",
-          "alt": "Booking confirmation with the link to reschedule"
+          "text": "With price and length, right from the phone."
         },
         "remind": {
-          "title": "The day before, the reminder",
-          "text": "You send the ready-made reminder on WhatsApp. If they can't make it, they reschedule through the link and the slot opens up again."
+          "title": "Gets the reminder",
+          "text": "The day before, with the time and a link to reschedule."
+        },
+        "reschedule": {
+          "title": "Picks the professional and time",
+          "text": "Only times that fit the service show up."
         }
       },
       "chat": {
         "business": "Barbearia Navalha",
         "day": "Yesterday",
         "text": "Hi Lucas! Just a reminder of your appointment tomorrow (Wed, 12/9) at 2:00 PM at Barbearia Navalha: Haircut + beard with Rafael Souza. Need to reschedule or cancel? punctual.com.br/a/K7Rvp…"
-      }
+      },
+      "servicoAlt": "Booking page: list of services with price and length",
+      "horarioAlt": "Booking page: choosing the professional"
     },
     "day": {
       "title": "And what you see",
@@ -1602,7 +1687,7 @@
       "items": {
         "support": {
           "title": "Support from people",
-          "text": "Questions or problems? Talk straight to the people who build Punctual."
+          "text": "Questions or problems? Talk straight to the people who build Horim."
         },
         "card": {
           "title": "No card to try it",
@@ -1618,7 +1703,7 @@
         }
       }
     },
-    "plansPayback": "{count, plural, one {# no-show a month} other {# no-shows a month}}",
+    "plansPayback": "{count, plural, one {Pays for itself with # fewer no-show a month} other {Pays for itself with # fewer no-shows a month}}",
     "plansPaybackRow": "Pays for itself by avoiding",
     "plansPaybackPrice": "with a {price} appointment",
     "recommended": {
@@ -1717,7 +1802,12 @@
       ],
       "missed": "no-show",
       "moved": "Reminder sent: Peter rebooked for 15:00"
-    }
+    },
+    "heroReminder": {
+      "from": "You, via WhatsApp",
+      "text": "Hi Lucas! Just a reminder of your appointment tomorrow at 3:00 PM at Barbearia Navalha: haircut + beard with Rafael. Need to reschedule or cancel? horim.app/r/…"
+    },
+    "plansPaybackNote": "Assuming an appointment of {price}."
   },
   "theme": {
     "label": "Theme: {theme}. Click to change.",
@@ -2198,6 +2288,10 @@
     "clientPlans": {
       "title": "Client plans",
       "body": "Sell memberships to your clients (e.g. R$ 120 a month, up to 4 haircuts) and track who paid. Available on paid plans."
+    },
+    "loyalty": {
+      "title": "Loyalty card",
+      "body": "Every so many visits the client earns a reward, and sees on the booking page how many are left. Available on paid plans."
     }
   }
 }

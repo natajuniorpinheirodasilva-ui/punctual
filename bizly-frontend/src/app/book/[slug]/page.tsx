@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useParams, useRouter, useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
-import { ArrowLeft, CalendarPlus, Check, Copy, Download, ChevronLeft, ChevronRight, Clock, MapPin, MessageCircle, Phone, Plus, RefreshCw } from "lucide-react"
+import { ArrowLeft, CalendarPlus, Check, Copy, Download, ChevronLeft, ChevronRight, Clock, MapPin, MessageCircle, Phone, Plus, RefreshCw, Gift } from "lucide-react"
 import LocaleSwitcher from "@/components/LocaleSwitcher"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
@@ -116,6 +116,7 @@ export default function BookingPage() {
     // contact first, so a plan client sees the plan while choosing; moving an appointment keeps its client
     const [step, setStep] = useState<Step>(rescheduleToken ? "service" : "contact")
     const [plan, setPlan] = useState<ClientPlan | null>(null)
+    const [loyalty, setLoyalty] = useState<{ stamps: number; goal: number; reward: string; ready: boolean } | null>(null)
     const [isChecking, setIsChecking] = useState(false)
     const [linkChecking, setLinkChecking] = useState(!!planLink && !rescheduleToken)
     const [serviceId, setServiceId] = useState<string | null>(null)
@@ -189,6 +190,7 @@ export default function BookingPage() {
                 if (ignore) return
                 if (data?.plan?.clientName) {
                     setPlan(data.plan)
+                    setLoyalty(data.loyalty ?? null)
                     setStep(s => s === "contact" ? "service" : s)
                 }
             })
@@ -288,8 +290,10 @@ export default function BookingPage() {
             })
             const data = res.ok ? await res.json().catch(() => null) : null
             setPlan(data?.plan ?? null)
+            setLoyalty(data?.loyalty ?? null)
         } catch {
             setPlan(null)
+            setLoyalty(null)
         }
     }
 
@@ -628,6 +632,21 @@ export default function BookingPage() {
         </div>
     )
 
+    // the client's loyalty card, from the contact step
+    const loyaltyBanner = loyalty && (
+        <div className="mb-5 flex gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
+            <Gift className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <div className="min-w-0">
+                <p className="font-semibold">{loyalty.ready ? t("loyalty.ready", { reward: loyalty.reward }) : t("loyalty.progress", { left: loyalty.goal - loyalty.stamps, reward: loyalty.reward })}</p>
+                <div className="mt-2 flex flex-wrap gap-1" aria-label={t("loyalty.count", { stamps: Math.min(loyalty.stamps, loyalty.goal), goal: loyalty.goal })}>
+                    {Array.from({ length: loyalty.goal }, (_, i) => (
+                        <span key={i} className={`h-3 w-3 rounded-full ${i < loyalty.stamps ? "bg-primary" : "border border-border-strong"}`} />
+                    ))}
+                </div>
+            </div>
+        </div>
+    )
+
     let content: React.ReactNode
     if (step === "contact" && linkChecking) {
         content = null // personal link: wait to know who it is
@@ -667,6 +686,7 @@ export default function BookingPage() {
             <>
                 {heading(t("steps.service"))}
                 {planBanner}
+                {loyaltyBanner}
                 <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
                     {page.services.map(s => (
                         <li key={s.id}>

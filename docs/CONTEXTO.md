@@ -10,6 +10,12 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+**Features novas (08/12), deploy parado:** clientes sumidos, cartão fidelidade, cliente fixo (série de agendamentos
+com `series_id`) e aba Recursos (`companies.features_off`, liga/desliga ferramentas opcionais). Netlify saiu (cobra
+crédito); Cloudflare fica para depois. **Próximo:** link de agendamento fácil de achar (barra lateral: copiar/WhatsApp,
+o `/me` devolveria o slug) e a Comanda com produtos (estoque simples, entra no caixa e na comissão; o interruptor `tabs`
+já existe). Sem API paga externa por enquanto.
+
 - Deploy: site na Netlify (grátis, uso comercial permitido), API no Render, banco no Neon. O repasse de `/api`
   com o segredo e o IP do visitante fica em `src/proxy.ts` (ativo só com `ORIGIN_SECRET`); não há mais `vercel.json`.
 

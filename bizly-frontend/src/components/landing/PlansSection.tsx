@@ -5,7 +5,7 @@ import type { Plan } from "@/lib/serverApi"
 
 export const planIds = ["SOLO", "TEAM", "BUSINESS"] as const
 // rows of the plan comparison; each plan's value is a translation key under landing.plans.values
-const planRows = ["staff", "bookings", "basics", "reminders", "money", "commissions", "pdf"] as const
+const planRows = ["staff", "bookings", "basics", "reminders", "winback", "loyalty", "money", "commissions", "pdf"] as const
 // the table also shows the free plan (not sold, so it isn't in the catalog)
 const columnIds = ["FREE", ...planIds] as const
 

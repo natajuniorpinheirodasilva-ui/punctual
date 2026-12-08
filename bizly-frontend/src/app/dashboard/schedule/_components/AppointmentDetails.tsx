@@ -6,6 +6,8 @@ import type { Appointment, AppointmentStatus } from "./types"
 import { STATUS } from "./types"
 import { formatDay } from "./dates"
 import StatusBadge from "./StatusBadge"
+import LoyaltyLine from "./LoyaltyLine"
+import SeriesLine from "./SeriesLine"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
 
 // The next step for each status gets the big button; the other changes stay small.
@@ -18,13 +20,14 @@ const SECONDARY: Record<AppointmentStatus, AppointmentStatus[]> = {
     CANCELLED: ["SCHEDULED"],
 }
 
-export default function AppointmentDetails({ apt, money, onClose, onEdit, onStatus, onDelete }: {
+export default function AppointmentDetails({ apt, money, onClose, onEdit, onStatus, onDelete, onSeriesCancelled }: {
     apt: Appointment
     money: (v: number) => string
     onClose: () => void
     onEdit: () => void
     onStatus: (status: AppointmentStatus) => void
     onDelete: () => void
+    onSeriesCancelled: () => void
 }) {
     const t = useTranslations("schedule")
     const tCommon = useTranslations("common")
@@ -105,6 +108,12 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                     </div>
                     <p className="shrink-0 font-semibold tabular-nums text-foreground">{apt.coveredByPlan ? <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs text-primary">{t("coveredByPlan")}</span> : money(apt.price)}</p>
                 </div>
+
+                {apt.seriesId && (
+                    <SeriesLine appointmentId={apt.id} onCancelled={onSeriesCancelled}
+                        canCancel={apt.status === "SCHEDULED" || apt.status === "CONFIRMED"} />
+                )}
+                {apt.customerId && <LoyaltyLine customerId={apt.customerId} />}
 
                 {apt.notes && (
                     <p className="mx-6 mt-3 flex gap-2 rounded-lg border border-border px-3 py-2 text-sm text-foreground-muted">

@@ -71,6 +71,10 @@ var (
 	errAppointmentInvalidPrice      = apiError{"appointment.invalid_price", "Price must be between 0 and 1,000,000"}
 	errAppointmentInvalidStatus     = apiError{"appointment.invalid_status", "Invalid status"}
 	errAppointmentNotesTooLong      = apiError{"appointment.notes_too_long", "Notes must have at most 1000 characters"}
+	errAppointmentInvalidRepeat     = apiError{"appointment.invalid_repeat", "Repeat every 1, 2 or 4 weeks, 2 to 26 times, on new appointments only"}
+	errAppointmentNotInSeries       = apiError{"appointment.not_in_series", "This appointment isn't part of a regular client's series"}
+	errToolTurnedOff                = apiError{"tool.turned_off", "This tool is turned off in settings"}
+	errToolUnknown                  = apiError{"tool.unknown", "Unknown tool"}
 	errAppointmentServiceInactive   = apiError{"appointment.service_inactive", "This service is deactivated"}
 	errAppointmentConflict          = apiError{"appointment.conflict", "This time overlaps with another appointment of this professional"}
 	errAppointmentSlotTaken         = apiError{"appointment.slot_taken", "This time was just booked by someone else. Pick another time"}
@@ -112,6 +116,11 @@ var (
 	errTransactionDescriptionRequired = apiError{"transaction.description_required", "Description is required"}
 	errTransactionDescriptionTooLong  = apiError{"transaction.description_too_long", "Description must have at most 200 characters"}
 	errTransactionInvalidAmount       = apiError{"transaction.invalid_amount", "Amount must be greater than 0 and at most 10,000,000"}
+
+	errLoyaltyInvalidGoal    = apiError{"loyalty.invalid_goal", "The number of visits must be between 2 and 50"}
+	errLoyaltyRewardRequired = apiError{"loyalty.reward_required", "Say what the client earns"}
+	errLoyaltyRewardTooLong  = apiError{"loyalty.reward_too_long", "The reward must have at most 80 characters"}
+	errLoyaltyNotReady       = apiError{"loyalty.not_ready", "This client hasn't completed the card yet"}
 
 	errClientPlanNotFound             = apiError{"client_plan.not_found", "Plan not found"}
 	errClientPlanNameRequired         = apiError{"client_plan.name_required", "Plan name is required"}

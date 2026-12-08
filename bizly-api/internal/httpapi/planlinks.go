@@ -156,26 +156,23 @@ func (s *Server) handlePublicPlanCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in.normalize()
-	if !c.clientPlans { // the free plan doesn't have client plans
-		writeJSON(w, http.StatusOK, map[string]*publicPlan{"plan": nil})
-		return
-	}
 
 	ctx := r.Context()
 	var plan *publicPlan
+	var card *loyaltyCard
 	err := database.WithTenant(ctx, s.db, c.id, func(tx pgx.Tx) error {
-		customerID, viaLink, err := s.planLinkCustomer(ctx, tx, in.PlanLink)
-		if err != nil {
-			return err
-		}
-		if !viaLink {
-			var linkOnly bool
-			if err := tx.QueryRow(ctx, "SELECT plan_link_only FROM companies WHERE id = $1", c.id).Scan(&linkOnly); err != nil {
+		customerID, viaLink := "", false
+		if c.clientPlans { // the personal link is a client-plan thing
+			var err error
+			if customerID, viaLink, err = s.planLinkCustomer(ctx, tx, in.PlanLink); err != nil {
 				return err
 			}
-			if linkOnly || in.Name == "" {
+		}
+		if !viaLink {
+			if in.Name == "" {
 				return nil
 			}
+			var err error
 			customerID, err = findBookingCustomer(ctx, tx, in.Email, in.Phone, in.Name)
 			if errors.Is(err, pgx.ErrNoRows) {
 				return nil
@@ -184,9 +181,27 @@ func (s *Server) handlePublicPlanCheck(w http.ResponseWriter, r *http.Request) {
 				return err
 			}
 		}
+		if c.loyalty {
+			lc, err := loadLoyaltyCard(ctx, tx, c.id, customerID, true, c.loc)
+			if err != nil {
+				return err
+			}
+			if lc.Enabled {
+				card = &lc
+			}
+		}
+		if !c.clientPlans {
+			return nil
+		}
+		if !viaLink {
+			var linkOnly bool
+			if err := tx.QueryRow(ctx, "SELECT plan_link_only FROM companies WHERE id = $1", c.id).Scan(&linkOnly); err != nil || linkOnly {
+				return err
+			}
+		}
 		var subID, clientName string
 		var p publicPlan
-		err = tx.QueryRow(ctx, `
+		err := tx.QueryRow(ctx, `
 			SELECT sub.id, (SELECT c.name FROM customers c WHERE c.id = sub.customer_id), p.name, p.period, p.max_per_week,
 			       COALESCE((SELECT array_agg(ps.service_id::text) FROM client_plan_services ps WHERE ps.plan_id = p.id), '{}')
 			FROM client_subscriptions sub JOIN client_plans p ON p.id = sub.plan_id
@@ -219,5 +234,5 @@ func (s *Server) handlePublicPlanCheck(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]*publicPlan{"plan": plan})
+	writeJSON(w, http.StatusOK, map[string]any{"plan": plan, "loyalty": card})
 }

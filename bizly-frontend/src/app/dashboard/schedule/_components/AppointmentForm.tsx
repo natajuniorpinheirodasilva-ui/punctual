@@ -1,10 +1,10 @@
 'use client'
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import Link from "next/link"
 import { useTranslations } from "next-intl"
-import { AlertTriangle, Search, UserPlus, UserRound, X } from "lucide-react"
+import { AlertTriangle, Repeat, Search, UserPlus, UserRound, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import type { Appointment, AppointmentStatus, BusinessHour, Client, Member, Service } from "./types"
@@ -58,6 +58,21 @@ export default function AppointmentForm({ initial, clients, services, members, c
     const [status, setStatus] = useState<AppointmentStatus>(editing?.status ?? "SCHEDULED")
     const [notes, setNotes] = useState(editing?.notes ?? "")
     const [allowOutside, setAllowOutside] = useState(false)
+    // regular client: 0 = once, else every N weeks
+    const [everyWeeks, setEveryWeeks] = useState(0)
+    const [repeatCount, setRepeatCount] = useState(8)
+    const [recurringOn, setRecurringOn] = useState(true)
+
+    useEffect(() => {
+        if (editing) return
+        let ignore = false
+        // staff can't read the switches (403): keep the option, the API has the last word
+        apiFetch("/api/v1/settings/tools")
+            .then(res => res.ok ? res.json() : null)
+            .then(d => { if (!ignore && d) setRecurringOn(d.recurring !== false) })
+            .catch(() => undefined)
+        return () => { ignore = true }
+    }, [editing])
     // the API's "professional doesn't work then" warning, valid only for the time it was given for
     const [staffIssue, setStaffIssue] = useState<{ key: string; text: string } | null>(null)
 
@@ -158,6 +173,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
                 status,
                 notes: notes.trim() || null,
                 allowOutsideHours: allowOutside,
+                repeat: !editing && everyWeeks ? { everyWeeks, count: repeatCount } : undefined,
             }
 
             const res = await apiFetch(editing ? `/api/v1/appointments/${editing.id}` : "/api/v1/appointments", {
@@ -174,7 +190,12 @@ export default function AppointmentForm({ initial, clients, services, members, c
                 setServerError(apiError(data, tCommon("unexpectedError")))
                 return
             }
-            toast.success(editing ? t("form.updated") : t("form.booked"))
+            if (data.repeat) {
+                toast.success(t("form.seriesBooked", { count: data.repeat.created }))
+                if (data.repeat.skipped.length) toast.warning(t("form.seriesSkipped", {
+                    dates: data.repeat.skipped.map((d: string) => d.split("-").reverse().slice(0, 2).join("/")).join(", "),
+                }), { duration: 10000 })
+            } else toast.success(editing ? t("form.updated") : t("form.booked"))
             onSaved(data)
         } catch {
             setServerError(tCommon("unexpectedError"))
@@ -328,6 +349,30 @@ export default function AppointmentForm({ initial, clients, services, members, c
                             <p className="-mt-3 text-xs text-foreground-muted">
                                 {t.rich("form.endsAt", { time: endTime, b: chunks => <span className="font-medium tabular-nums text-foreground">{chunks}</span> })}
                             </p>
+                        )}
+
+                        {!editing && recurringOn && (
+                            <div className="rounded-lg border border-border p-3">
+                                <label htmlFor="apt-repeat" className="flex items-center gap-2 text-sm font-medium text-foreground">
+                                    <Repeat className="h-4 w-4 text-primary" /> {t("form.repeat")}
+                                </label>
+                                <div className="mt-2 flex flex-wrap items-center gap-2">
+                                    <select id="apt-repeat" className={`${inputClass} w-auto`} value={everyWeeks} onChange={e => setEveryWeeks(Number(e.target.value))}>
+                                        <option value={0}>{t("form.repeatOnce")}</option>
+                                        <option value={1}>{t("form.repeatEvery", { weeks: 1 })}</option>
+                                        <option value={2}>{t("form.repeatEvery", { weeks: 2 })}</option>
+                                        <option value={4}>{t("form.repeatEvery", { weeks: 4 })}</option>
+                                    </select>
+                                    {everyWeeks > 0 && (
+                                        <label className="flex items-center gap-2 text-sm text-foreground-muted">
+                                            <input type="number" min={2} max={26} className={`${inputClass} w-20`} value={repeatCount}
+                                                onChange={e => setRepeatCount(Math.min(26, Math.max(2, Number(e.target.value) || 2)))} />
+                                            {t("form.repeatTimes")}
+                                        </label>
+                                    )}
+                                </div>
+                                {everyWeeks > 0 && <p className="mt-2 text-xs text-foreground-muted">{t("form.repeatHint")}</p>}
+                            </div>
                         )}
 
                         {issueText && (

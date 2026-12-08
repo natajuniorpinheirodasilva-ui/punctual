@@ -4,6 +4,28 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 08/12/2026 — Cliente fixo e aba Recursos
+
+Ao marcar, "Cliente fixo": repetir toda semana (ou a cada 2 ou 4) por até 26 vezes; datas ocupadas ou fora do
+expediente são puladas e avisadas. Nos detalhes, "Horário fixo" com "Cancelar este e os próximos". Nova aba Recursos
+nas configurações liga/desliga clientes sumidos, cliente fixo e comanda. Grátis tem cliente fixo. **Verificado:** go
+vet, go test, teste de ponta a ponta (série, data ocupada pulada, cancelar só os próximos, outra empresa 404, recurso
+desligado recusa), tsc/eslint.
+
+## 08/12/2026 — Cartão fidelidade
+
+A cada N visitas (o dono escolhe, ex.: 10) o cliente ganha um prêmio. A contagem vem da agenda (1 por dia atendido,
+sem cancelado/falta). O cliente vê as bolinhas na página de agendamento; o atendimento mostra "Prêmio liberado" com
+"Usar prêmio" (zera o cartão); a lista de clientes mostra 7/10. Plano pago. **Verificado:** go test, teste de ponta a
+ponta (contagem, mesmo dia conta 1, não usa antes da hora nem 2 vezes, página pública, outra empresa 404, Grátis 403).
+
+## 08/12/2026 — Clientes sumidos
+
+Card no painel com quem vinha sempre e passou do tempo de costume sem marcar (média entre visitas × 1,5, mínimo 21
+dias), com "Chamar" que abre o WhatsApp com mensagem e link; quem foi chamado sai da lista por 14 dias. Grátis vê só
+quantos são. **Verificado:** go test (regra), teste de ponta a ponta (sumido, recente, com horário marcado, só
+cancelado, outra empresa, Grátis).
+
 ## 08/12/2026 — Plano Grátis
 
 Quando o teste acaba (ou o plano pago vence), a conta cai no plano Grátis em vez de ficar só leitura: 1 profissional,

@@ -213,6 +213,19 @@
       "resend": "Enviar de novo",
       "send": "Enviar",
       "message": "Oi, {name}! Passando para lembrar do seu horário amanhã ({day}) às {time} na {company}: {service}{hasStaff, select, yes { com {staff}} other {}}.\n\nSe precisar remarcar ou cancelar: {link}"
+    },
+    "winback": {
+      "title": "{count, plural, one {# cliente sumiu} other {# clientes sumiram}}",
+      "subtitle": "Clientes que vinham sempre e passaram do tempo de costume sem marcar.",
+      "hint": "Toque em \"Chamar\" para abrir o WhatsApp com a mensagem pronta e o seu link. Quem você chamou sai da lista por 14 dias.",
+      "lastVisit": "Última vez em {date} (há {days} dias)",
+      "usualGap": "vinha a cada {days} dias",
+      "send": "Chamar",
+      "sent": "Chamado",
+      "noPhone": "Sem telefone",
+      "locked": "Nos planos pagos você vê quem são e chama cada um de volta com um toque no WhatsApp.",
+      "seePlans": "Ver planos",
+      "message": "Oi, {name}! Tudo bem? Faz um tempinho que você não aparece aqui na {company}. Bora marcar o próximo?{hasLink, select, yes { É só escolher o horário: {link}} other {}}"
     }
   },
   "settings": {
@@ -225,7 +238,9 @@
       "account": "Conta",
       "booking": "Agendamento online",
       "plan": "Plano e uso",
-      "team": "Equipe"
+      "team": "Equipe",
+      "loyalty": "Fidelidade",
+      "tools": "Recursos"
     },
     "business": {
       "profileTitle": "Dados do negócio",
@@ -423,6 +438,42 @@
         "title": "Exportar a lista de clientes em PDF",
         "hint": "A lista tem nomes e telefones de todos os clientes do negócio."
       }
+    },
+    "loyalty": {
+      "title": "Cartão fidelidade",
+      "description": "A cada tantas visitas o cliente ganha um prêmio. O sistema conta sozinho pela agenda.",
+      "enable": "Usar cartão fidelidade",
+      "enableHint": "O cliente vê quanto falta na página de agendamento, e você vê no atendimento quando o prêmio está liberado.",
+      "goal": "Visitas",
+      "reward": "Prêmio",
+      "defaultReward": "1 corte grátis",
+      "preview": "A cada {goal} visitas, o cliente ganha: {reward}.",
+      "howItCounts": "Conta 1 visita por dia em que o cliente teve atendimento (cancelado e falta não contam). Ao usar o prêmio, a contagem recomeça.",
+      "saveAndEnable": "Salvar e ativar",
+      "saved": "Cartão fidelidade salvo.",
+      "turnedOff": "Cartão fidelidade desligado.",
+      "loadFailed": "Não foi possível carregar o cartão fidelidade.",
+      "saveFailed": "Não foi possível salvar o cartão fidelidade."
+    },
+    "tools": {
+      "title": "Recursos",
+      "description": "Ligue só o que você usa. Desligado, some do painel.",
+      "loadFailed": "Não foi possível carregar os recursos",
+      "turnedOn": "{name} ligado",
+      "turnedOff": "{name} desligado",
+      "winback": {
+        "title": "Clientes sumidos",
+        "body": "Card no painel com quem parou de vir e um botão para chamar no WhatsApp."
+      },
+      "recurring": {
+        "title": "Cliente fixo",
+        "body": "Ao marcar, repetir toda semana (ou a cada 2 ou 4 semanas)."
+      },
+      "tabs": {
+        "title": "Comanda",
+        "body": "Lançar produtos vendidos no atendimento (pomada, bebida...)."
+      },
+      "loyaltyNote": "O cartão fidelidade tem a aba própria, onde você liga e escolhe a recompensa."
     }
   },
   "services": {
@@ -538,7 +589,9 @@
       "last": "Última vez",
       "noShows": "{count, plural, one {Faltou # vez} other {Faltou # vezes}}",
       "more": "{count, plural, one {e mais # atendimento} other {e mais # atendimentos}}"
-    }
+    },
+    "loyaltyStamps": "{stamps}/{goal} visitas",
+    "loyaltyReady": "Prêmio liberado"
   },
   "errors": {
     "internal_error": "Algo deu errado do nosso lado. Tente novamente.",
@@ -599,7 +652,9 @@
       "invalid_range": "Período inválido.",
       "range_too_long": "O período pode ter no máximo 93 dias.",
       "not_yours": "Você só pode mexer nos seus próprios atendimentos.",
-      "outside_staff_hours": "{name} não trabalha nesse horário (folga, intervalo ou fora do horário dele)."
+      "outside_staff_hours": "{name} não trabalha nesse horário (folga, intervalo ou fora do horário dele).",
+      "invalid_repeat": "Repita a cada 1, 2 ou 4 semanas, de 2 a 26 vezes.",
+      "not_in_series": "Este agendamento não é de um cliente fixo."
     },
     "staff": {
       "not_found": "Este profissional não faz parte do seu negócio.",
@@ -731,6 +786,16 @@
       "not_paid": "Este período não está marcado como pago.",
       "invalid_period": "Escolha semanal, quinzenal ou mensal.",
       "invalid_weekly": "O máximo por semana vai de 1 a 7."
+    },
+    "loyalty": {
+      "invalid_goal": "O número de visitas vai de 2 a 50.",
+      "reward_required": "Diga o que o cliente ganha.",
+      "reward_too_long": "O prêmio pode ter até 80 caracteres.",
+      "not_ready": "Esse cliente ainda não completou o cartão."
+    },
+    "tool": {
+      "turned_off": "Este recurso está desligado nas configurações.",
+      "unknown": "Recurso desconhecido."
     }
   },
   "schedule": {
@@ -851,7 +916,14 @@
       "updated": "Agendamento atualizado.",
       "booked": "Agendamento criado.",
       "saveChanges": "Salvar alterações",
-      "book": "Agendar"
+      "book": "Agendar",
+      "repeat": "Cliente fixo",
+      "repeatOnce": "Só desta vez",
+      "repeatEvery": "{weeks, plural, =1 {Toda semana} other {A cada # semanas}}",
+      "repeatTimes": "vezes",
+      "repeatHint": "Mesmo dia da semana e horário. Datas ocupadas ou fora do expediente são puladas.",
+      "seriesBooked": "{count} horários marcados",
+      "seriesSkipped": "Pulei estas datas (ocupadas ou fora do expediente): {dates}"
     },
     "summaryCount": "<b>{count}</b> {count, plural, =0 {agendamentos} one {agendamento} other {agendamentos}}",
     "othersDialog": {
@@ -874,7 +946,19 @@
       "free": "Livre {start}–{end}"
     },
     "notYours": "O dono liberou para você mexer só nos seus próprios atendimentos.",
-    "coveredByPlan": "Pelo plano"
+    "coveredByPlan": "Pelo plano",
+    "loyalty": {
+      "progress": "Fidelidade: {stamps} de {goal}. Faltam {left} para {reward}.",
+      "ready": "Prêmio liberado: {reward}",
+      "use": "Usar prêmio",
+      "redeemed": "Prêmio usado. O cartão recomeça do zero."
+    },
+    "series": {
+      "label": "Horário fixo",
+      "cancelNext": "Cancelar este e os próximos",
+      "confirm": "Sim, cancelar",
+      "cancelled": "{count, plural, =1 {1 horário cancelado} other {# horários cancelados}}"
+    }
   },
   "team": {
     "title": "Equipe",
@@ -1310,7 +1394,12 @@
       "unlimited": "Seu plano não tem limite de usos. Os serviços do plano aparecem marcados.",
       "usedUp": "Você já usou todos os usos deste período. Os próximos saem pelo preço normal."
     },
-    "bookingFor": "Agendando para {name}, pelo seu link pessoal."
+    "bookingFor": "Agendando para {name}, pelo seu link pessoal.",
+    "loyalty": {
+      "progress": "{left, plural, one {Falta # visita} other {Faltam # visitas}} para você ganhar {reward}",
+      "ready": "Você ganhou {reward}! Avise no atendimento.",
+      "count": "{stamps} de {goal} visitas"
+    }
   },
   "bookingQuota": {
     "warning": "Você já usou {used} dos {quota} agendamentos online incluídos neste mês.",
@@ -1339,7 +1428,7 @@
     "ctaNote": "14 dias grátis no plano Equipe. Sem cartão.",
     "hero": {
       "title": "Cliente que esquece o horário é dinheiro que não volta.",
-      "subtitle": "O Punctual manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
+      "subtitle": "O Horim manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
     },
     "plans": {
       "title": "Planos",
@@ -1359,7 +1448,9 @@
         "pdf": "Período de cada PDF",
         "basics": "Agenda, clientes e serviços",
         "reminders": "Lembrete no WhatsApp",
-        "money": "Caixa e planos de clientes"
+        "money": "Caixa e planos de clientes",
+        "winback": "Chamar de volta clientes sumidos",
+        "loyalty": "Cartão fidelidade"
       },
       "values": {
         "SOLO": {
@@ -1369,7 +1460,9 @@
           "pdf": "Até 1 mês",
           "basics": "Incluso",
           "reminders": "Incluso",
-          "money": "Incluso"
+          "money": "Incluso",
+          "winback": "Incluso",
+          "loyalty": "Incluso"
         },
         "TEAM": {
           "staff": "Até 5",
@@ -1378,7 +1471,9 @@
           "pdf": "Até 3 meses",
           "basics": "Incluso",
           "reminders": "Incluso",
-          "money": "Incluso"
+          "money": "Incluso",
+          "winback": "Incluso",
+          "loyalty": "Incluso"
         },
         "BUSINESS": {
           "staff": "Até 15",
@@ -1387,7 +1482,9 @@
           "pdf": "Até 1 ano",
           "basics": "Incluso",
           "reminders": "Incluso",
-          "money": "Incluso"
+          "money": "Incluso",
+          "winback": "Incluso",
+          "loyalty": "Incluso"
         },
         "FREE": {
           "staff": "1",
@@ -1396,7 +1493,9 @@
           "reminders": "Não incluso",
           "money": "Não incluso",
           "commissions": "Não incluso",
-          "pdf": "Até 1 mês"
+          "pdf": "Até 1 mês",
+          "winback": "Só a contagem",
+          "loyalty": "Não incluso"
         }
       },
       "overage": "Passou dos agendamentos do mês? Você escolhe: ativar {price} por agendamento extra ou pausar o link até o mês virar. Agendamentos feitos por você no painel não contam.",
@@ -1490,11 +1589,11 @@
       "title": "Quanto as faltas custam para você?",
       "subtitle": "Mexa nos números do seu negócio.",
       "perWeek": "Atendimentos por semana",
-      "noShow": "Clientes que faltam ou esquecem, por semana",
+      "noShow": "Clientes que faltam ou esquecem",
       "price": "Preço médio do atendimento",
       "result": "Você perde por mês",
       "perYear": "{value} por ano",
-      "note": "Conta: faltas por semana × 4,3 semanas × preço médio.",
+      "note": "Conta: atendimentos por semana × 4,3 semanas × % de faltas × preço médio.",
       "week": {
         "title": "Uma semana sua",
         "came": "cliente veio",
@@ -1511,12 +1610,13 @@
       "noShowOf": "{missed} de {total}",
       "paybackTitle": "Faltas evitadas por mês que pagam o plano",
       "paybackCount": "{count, plural, one {# falta} other {# faltas}}",
-      "staff": "Profissionais no seu negócio"
+      "staff": "Profissionais no seu negócio",
+      "payback": "{count, plural, one {Evitando # falta por mês, o plano Solo já se paga.} other {Evitando # faltas por mês, o plano Solo já se paga.}}"
     },
     "compare": {
       "title": "O que muda no seu dia",
       "before": "Hoje",
-      "after": "Com o Punctual",
+      "after": "Com o Horim",
       "items": {
         "night": {
           "before": "Responder \"tem horário amanhã?\" às 23h.",
@@ -1542,39 +1642,24 @@
       "steps": {
         "pick": {
           "title": "Escolhe o serviço",
-          "text": "Com preço e duração, direto do celular.",
-          "alt": "Página de agendamento: lista de serviços com preço e duração"
-        },
-        "who": {
-          "title": "Escolhe com quem",
-          "text": "Um profissional preferido ou quem estiver livre.",
-          "alt": "Página de agendamento: escolha do profissional"
-        },
-        "time": {
-          "title": "Escolhe o dia e o horário",
-          "text": "Só aparecem os horários livres que cabem no serviço.",
-          "alt": "Página de agendamento: dias da semana e horários livres"
-        },
-        "details": {
-          "title": "Deixa nome e WhatsApp",
-          "text": "Sem cadastro e sem senha. Confere tudo antes de confirmar.",
-          "alt": "Página de agendamento: nome, WhatsApp e botão de confirmar"
-        },
-        "done": {
-          "title": "Horário marcado",
-          "text": "Na hora, já está na sua agenda. Ele recebe um link para remarcar ou cancelar.",
-          "alt": "Confirmação do horário marcado com o link para remarcar"
+          "text": "Com preço e duração, direto do celular."
         },
         "remind": {
-          "title": "Na véspera, o lembrete",
-          "text": "Você manda o lembrete pronto pelo WhatsApp. Se ele não puder ir, remarca pelo link e o horário volta para a agenda."
+          "title": "Recebe o lembrete",
+          "text": "Na véspera, com o horário e o link para remarcar."
+        },
+        "reschedule": {
+          "title": "Escolhe o profissional e o horário",
+          "text": "Só aparecem os horários que cabem no serviço."
         }
       },
       "chat": {
         "business": "Barbearia Navalha",
         "day": "Ontem",
         "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã (quarta, 9/12) às 14:00 na Barbearia Navalha: Corte + barba com Rafael Souza. Se precisar remarcar ou cancelar: punctual.com.br/a/K7Rvp…"
-      }
+      },
+      "servicoAlt": "Página de agendamento: lista de serviços com preço e duração",
+      "horarioAlt": "Página de agendamento: escolha do profissional"
     },
     "day": {
       "title": "E o que você vê",
@@ -1602,7 +1687,7 @@
       "items": {
         "support": {
           "title": "Suporte de gente",
-          "text": "Dúvida ou problema? Fale direto com quem faz o Punctual."
+          "text": "Dúvida ou problema? Fale direto com quem faz o Horim."
         },
         "card": {
           "title": "Sem cartão para testar",
@@ -1618,7 +1703,7 @@
         }
       }
     },
-    "plansPayback": "{count, plural, one {# falta por mês} other {# faltas por mês}}",
+    "plansPayback": "{count, plural, one {Paga-se com # falta a menos por mês} other {Paga-se com # faltas a menos por mês}}",
     "plansPaybackRow": "Se paga evitando",
     "plansPaybackPrice": "com atendimento de {price}",
     "recommended": {
@@ -1717,7 +1802,12 @@
       ],
       "missed": "faltou",
       "moved": "Lembrete enviado: Pedro remarcou para 15:00"
-    }
+    },
+    "heroReminder": {
+      "from": "Você, pelo WhatsApp",
+      "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã às 15:00 na Barbearia Navalha: corte + barba com Rafael. Se precisar remarcar ou cancelar: horim.app/r/…"
+    },
+    "plansPaybackNote": "Considerando atendimento de {price}."
   },
   "theme": {
     "label": "Tema: {theme}. Clique para trocar.",
@@ -2198,6 +2288,10 @@
     "clientPlans": {
       "title": "Planos de clientes",
       "body": "Venda mensalidades aos seus clientes (ex.: R$ 120 por mês, até 4 cortes) e acompanhe quem pagou. Disponível nos planos pagos."
+    },
+    "loyalty": {
+      "title": "Cartão fidelidade",
+      "body": "A cada tantas visitas o cliente ganha um prêmio, e vê na página de agendamento quanto falta. Disponível nos planos pagos."
     }
   }
 }

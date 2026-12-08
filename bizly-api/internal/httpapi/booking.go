@@ -249,6 +249,7 @@ type publicCompany struct {
 	maxDays, stepMin   int
 	clientPlans        bool // the plan includes client plans: bookings may use them
 	branding           bool // free plan: the page shows "booked with Punctual"
+	loyalty            bool // the plan includes the loyalty card
 }
 
 // loadPublicCompany returns ok=false when the page must not exist: unknown slug, booking off, plan without
@@ -281,6 +282,7 @@ func (s *Server) loadPublicCompany(ctx context.Context, slug string) (publicComp
 	}
 	c.clientPlans = slices.Contains(sub.Features, featureClientPlans)
 	c.branding = !slices.Contains(sub.Features, featureNoBranding)
+	c.loyalty = slices.Contains(sub.Features, featureLoyalty)
 	if c.loc, err = time.LoadLocation(tz); err != nil {
 		c.loc = time.UTC
 	}

@@ -68,6 +68,8 @@ type clientResponse struct {
 	Notes     *string   `json:"notes"      db:"notes"` // nullable
 	Status    string    `json:"status"     db:"status"`
 	CreatedAt time.Time `json:"created_at" db:"created_at"`
+	// the loyalty card; only in the list, when the business uses it
+	Loyalty *clientStamps `json:"loyalty,omitempty" db:"-"`
 }
 
 func nullIfEmpty(s string) *string {
@@ -279,9 +281,16 @@ func (s *Server) handleListClients(w http.ResponseWriter, r *http.Request) {
 		status = "ACTIVE"
 	}
 
+	loyaltyOn, err := s.hasFeature(ctx, claims.CompanyID, featureLoyalty)
+	if err != nil {
+		s.logger.Error("list clients: plan", "err", err)
+		writeError(w, http.StatusInternalServerError, errInternal)
+		return
+	}
+
 	// RLS limits every query in here to the caller's company
 	var total int
-	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+	err = database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
 		err := tx.QueryRow(ctx, `
 			SELECT count(*) FROM customers
 			WHERE (name ILIKE $1 OR email ILIKE $1 OR phone ILIKE $1) AND ($2 = 'ALL' OR status::text = $2)
@@ -303,7 +312,10 @@ func (s *Server) handleListClients(w http.ResponseWriter, r *http.Request) {
 
 		// = (not :=) so it fills the outer clients
 		clients, err = pgx.CollectRows(rows, pgx.RowToStructByName[clientResponse])
-		return err
+		if err != nil || !loyaltyOn {
+			return err
+		}
+		return fillLoyaltyStamps(ctx, tx, claims.CompanyID, clients)
 	})
 	if err != nil {
 		s.logger.Error("list clients", "err", err)

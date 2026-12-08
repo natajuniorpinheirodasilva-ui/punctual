@@ -151,3 +151,20 @@ Estimativas da conversa, não números medidos.
   - Não contratar nada fixo antes de ter receita; começar com venda direta + rodapé do plano Grátis.
   - Falar com um contador antes de abrir o CNPJ.
   - Nos primeiros 20–30 usuários grátis: alguém pede lembrete ou caixa? Se ninguém, rever produto ou preço.
+
+## Cliente fixo e Recursos (08/12)
+
+- Cliente fixo é grátis (prende o dono no produto). Máximo de 26 repetições; não "renova" sozinho: quando acabar, marca de novo.
+- Datas com conflito ou fora do expediente são puladas (não bloqueiam a série); o primeiro horário segue a regra normal.
+- Editar um horário da série muda só ele. Cancelar em série só pega os marcados/confirmados dali pra frente.
+- Aba Recursos: tudo vem ligado. O cartão fidelidade continua com o próprio liga/desliga na aba dele.
+
+## Clientes sumidos e fidelidade (08/12)
+
+- Sumido = passou 1,5× o intervalo de costume (7 a 90 dias; 30 com uma visita só), mínimo 21 dias, até 1 ano.
+  Mais fiéis primeiro. Chamado sai por 14 dias. Só dono/admin veem. Grátis vê só a contagem (isca para assinar).
+- Visita (sumidos e fidelidade) = agendamento passado que não foi cancelado nem falta, 1 por dia. Não exige marcar
+  "concluído", porque muito barbeiro não marca.
+- Fidelidade: um cartão por empresa (não por serviço). Qualquer pessoa da equipe pode "Usar prêmio". A visita do prêmio
+  não conta para o próximo cartão. Ligar/desligar não apaga nada. Recurso pago.
+- Página de agendamento mostra o cartão a quem digitar nome + telefone do cliente (mesma regra do plano).
