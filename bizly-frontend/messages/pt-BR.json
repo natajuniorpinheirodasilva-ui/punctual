@@ -87,7 +87,9 @@
       "haveAccount": "Já tem uma conta?",
       "login": "Entrar",
       "subtitle": "14 dias grátis no plano Equipe. Sem cartão.",
-      "passwordHint": "Pelo menos 8 caracteres."
+      "passwordHint": "Pelo menos 8 caracteres.",
+      "confirmPassword": "Confirme a senha",
+      "passwordMismatch": "As senhas não são iguais."
     },
     "reset": {
       "title": "Esqueceu a senha?",
@@ -1284,12 +1286,15 @@
   },
   "landing": {
     "header": {
-      "navLabel": "Seções da página",
       "features": "Recursos",
       "pricing": "Planos",
       "faq": "Perguntas",
       "login": "Entrar",
-      "start": "Testar grátis"
+      "start": "Testar grátis",
+      "who": "Para quem",
+      "guides": "Guias",
+      "menu": "Menu",
+      "menuClose": "Fechar menu"
     },
     "cta": "Começar teste grátis",
     "ctaNote": "14 dias grátis no plano Equipe. Sem cartão.",

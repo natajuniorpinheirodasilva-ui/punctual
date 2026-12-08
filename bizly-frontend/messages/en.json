@@ -87,7 +87,9 @@
       "haveAccount": "Already have an account?",
       "login": "Log in",
       "subtitle": "14 days free on the Team plan. No card needed.",
-      "passwordHint": "At least 8 characters."
+      "passwordHint": "At least 8 characters.",
+      "confirmPassword": "Confirm password",
+      "passwordMismatch": "The passwords don't match."
     },
     "reset": {
       "title": "Forgot your password?",
@@ -1284,12 +1286,15 @@
   },
   "landing": {
     "header": {
-      "navLabel": "Page sections",
       "features": "Features",
       "pricing": "Pricing",
       "faq": "Questions",
       "login": "Log in",
-      "start": "Try it free"
+      "start": "Try it free",
+      "who": "Who it's for",
+      "guides": "Guides",
+      "menu": "Menu",
+      "menuClose": "Close menu"
     },
     "cta": "Start free trial",
     "ctaNote": "14 days free on the Team plan. No card needed.",

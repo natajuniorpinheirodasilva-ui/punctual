@@ -2,16 +2,9 @@ import Link from "next/link"
 import { useTranslations } from "next-intl"
 import LocaleSwitcher from "@/components/LocaleSwitcher"
 import { supportWhatsApp } from "@/lib/support"
+import { guideLinks, nicheLinks } from "@/lib/siteLinks"
 
-const footerLinks = [
-    { id: "barbershop", href: "/barbearia" },
-    { id: "salon", href: "/salao" },
-    { id: "nails", href: "/manicure" },
-    { id: "esthetics", href: "/estetica" },
-    { id: "pricing", href: "/precos" },
-    { id: "noShows", href: "/guia/como-diminuir-faltas" },
-    { id: "reminder", href: "/guia/mensagem-de-lembrete-whatsapp" },
-] as const
+const footerLinks = [...nicheLinks, { id: "pricing", href: "/precos" }, ...guideLinks] as const
 
 export default function Footer() {
     const t = useTranslations("footer")

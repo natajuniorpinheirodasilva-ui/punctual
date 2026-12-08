@@ -4,6 +4,15 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 08/12/2026 — Cadastro pede a senha duas vezes
+
+Campo "Confirme a senha" no cadastro; se não bater, avisa antes de enviar. **Verificado:** tsc e eslint.
+
+## 08/12/2026 — Topo do site enxuto
+
+O topo ficou só com logo, "Testar grátis" e um menu ☰ (em qualquer tela) com: para quem (barbearia, salão,
+manicure, estética), guias, recursos, planos, perguntas, entrar e tema. **Verificado:** tsc, eslint e build.
+
 ## 07/12/2026 — Landing: celular vê print de celular
 
 Na seção "E o que você vê", o celular mostra a tela do app no celular (moldura) em vez das prints de computador;

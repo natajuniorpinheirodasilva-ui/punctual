@@ -15,7 +15,7 @@ export default async function LegalPage({ doc }: { doc: "terms" | "privacy" }) {
 
     return (
         <div className="flex min-h-screen flex-col bg-background text-foreground">
-            <SiteHeader sections={false} />
+            <SiteHeader />
             <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-14 sm:px-6">
                 <h1 className="font-display text-4xl font-bold tracking-tight text-ink">{t("title")}</h1>
                 <p className="mt-3 text-sm text-foreground-muted">{tLegal("updated")}</p>
