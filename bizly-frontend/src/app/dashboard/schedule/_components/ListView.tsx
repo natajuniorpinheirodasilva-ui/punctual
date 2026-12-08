@@ -92,7 +92,7 @@ export default function ListView({ appointments, money, onOpen, onEdit, onStatus
                                             <p className="text-xs text-foreground-muted">{t("minutes", { minutes: apt.duration })}</p>
                                         </td>
                                         <td className="px-5 py-3 text-foreground-muted">{apt.staffName ?? "—"}</td>
-                                        <td className="whitespace-nowrap px-5 py-3 text-right tabular-nums text-foreground">{money(apt.price)}</td>
+                                        <td className="whitespace-nowrap px-5 py-3 text-right tabular-nums text-foreground">{apt.coveredByPlan ? t("coveredByPlan") : money(apt.price)}</td>
                                         <td className="px-5 py-3"><StatusBadge status={apt.status} /></td>
                                         <td className="px-5 py-3 text-right" onClick={e => e.stopPropagation()}>
                                             <div className="flex items-center justify-end gap-1">

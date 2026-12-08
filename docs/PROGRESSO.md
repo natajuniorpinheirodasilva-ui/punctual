@@ -4,6 +4,27 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 08/12/2026 — Opções do plano de cliente
+
+Cada plano agora escolhe: cobrança semanal, quinzenal ou mensal (padrão), usos limitados ou ilimitados, máximo por
+semana, comissão sobre o preço normal do serviço e se falta gasta uso (padrão: gasta). As opções extras ficam em
+"Mais opções", já no padrão. **Verificado:** go vet, go test (período, semana, base da comissão), teste de ponta a
+ponta (trava semanal, ilimitado, falta, comissão e recálculo, pagamento da semana), e2e antigos, tsc, eslint e build.
+
+## 08/12/2026 — Link pessoal do assinante
+
+Cada assinante tem um link de agendamento só dele. Tocar no nome do assinante abre uma janela com tudo por extenso
+(uso do mês, "ele já pagou", link com "Enviar no WhatsApp"/"Copiar"/"Trocar", encerrar plano). Opção "plano no
+agendamento online só pelo link pessoal", desligada por padrão. **Verificado:** go test (assinatura do link),
+teste de ponta a ponta (opção ligada e desligada, link antigo, link forjado, outra empresa), tsc, eslint e build.
+
+## 08/12/2026 — Planos de clientes (mensalidade)
+
+Nova tela "Planos" no painel: o dono cria planos (ex.: R$ 120/mês, até 4 cortes, quais serviços), põe clientes neles
+e marca o mês como pago (vira entrada no financeiro). Agendamento coberto pelo plano sai "Pelo plano" (R$ 0) no painel
+e no link. Cobrança automática fica para depois. **Verificado:** go vet, go test (regra do mês do plano), tsc, eslint,
+build e teste de ponta a ponta na API (limite, cancelamento, edição, pagamento, link público e isolamento entre empresas).
+
 ## 08/12/2026 — Cadastro pede a senha duas vezes
 
 Campo "Confirme a senha" no cadastro; se não bater, avisa antes de enviar. **Verificado:** tsc e eslint.

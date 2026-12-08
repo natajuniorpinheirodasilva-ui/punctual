@@ -2,7 +2,7 @@ import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import Logo from "@/components/Logo"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Users, Scissors, Calendar, Settings, X, BarChart3, UserCog, Wallet } from "lucide-react"
+import { LayoutDashboard, Users, Scissors, Calendar, Settings, X, BarChart3, UserCog, Wallet, Repeat } from "lucide-react"
 import { useTranslations } from "next-intl"
 import { useSession } from "@/components/Session"
 
@@ -17,6 +17,7 @@ const navItems = [
     { labelKey: "schedule", href: "/dashboard/schedule", icon: Calendar, show: "all" },
     { labelKey: "clients", href: "/dashboard/clients", icon: Users, show: "all" },
     { labelKey: "services", href: "/dashboard/services", icon: Scissors, show: "all" },
+    { labelKey: "plans", href: "/dashboard/plans", icon: Repeat, show: "manager" },
     { labelKey: "earnings", href: "/dashboard/earnings", icon: Wallet, show: "staff" },
     { labelKey: "team", href: "/dashboard/team", icon: UserCog, show: "manager" },
     { labelKey: "analytics", href: "/dashboard/analytics", icon: BarChart3, show: "manager" },

@@ -98,7 +98,7 @@ func (s *Server) handleSetCommission(w http.ResponseWriter, r *http.Request) {
 			return newHTTPError(http.StatusBadRequest, errCommissionInvalidDate)
 		}
 		tag, err = tx.Exec(ctx, `
-			UPDATE appointments SET commission_cents = round(price_cents * $1 / 10000.0)
+			UPDATE appointments SET commission_cents = round(COALESCE(commission_base_cents, price_cents) * $1 / 10000.0)
 			WHERE staff_user_id = $2 AND status = 'COMPLETED' AND starts_at >= $3`, bps, target, from)
 		updated = tag.RowsAffected()
 		return err

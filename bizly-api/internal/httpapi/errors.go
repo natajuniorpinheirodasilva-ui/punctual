@@ -112,6 +112,22 @@ var (
 	errTransactionDescriptionRequired = apiError{"transaction.description_required", "Description is required"}
 	errTransactionDescriptionTooLong  = apiError{"transaction.description_too_long", "Description must have at most 200 characters"}
 	errTransactionInvalidAmount       = apiError{"transaction.invalid_amount", "Amount must be greater than 0 and at most 10,000,000"}
+
+	errClientPlanNotFound             = apiError{"client_plan.not_found", "Plan not found"}
+	errClientPlanNameRequired         = apiError{"client_plan.name_required", "Plan name is required"}
+	errClientPlanNameTooLong          = apiError{"client_plan.name_too_long", "Plan name must have at most 80 characters"}
+	errClientPlanInvalidPrice         = apiError{"client_plan.invalid_price", "Price must be greater than 0 and at most 1,000,000"}
+	errClientPlanInvalidUses          = apiError{"client_plan.invalid_uses", "Uses per period must be between 1 and 60"}
+	errClientPlanInvalidPeriod        = apiError{"client_plan.invalid_period", "Period must be WEEK, FORTNIGHT or MONTH"}
+	errClientPlanInvalidWeekly        = apiError{"client_plan.invalid_weekly", "Weekly cap must be between 1 and 7"}
+	errClientPlanServicesRequired     = apiError{"client_plan.services_required", "Choose at least one service"}
+	errClientPlanInvalidService       = apiError{"client_plan.invalid_service", "One of the services does not exist"}
+	errClientPlanInactive             = apiError{"client_plan.inactive", "This plan is no longer offered"}
+	errClientPlanInvalidStart         = apiError{"client_plan.invalid_start", "Invalid start date"}
+	errClientPlanAlreadySubscribed    = apiError{"client_plan.already_subscribed", "This client already has a plan"}
+	errClientPlanSubscriptionNotFound = apiError{"client_plan.subscription_not_found", "This client has no plan"}
+	errClientPlanAlreadyPaid          = apiError{"client_plan.already_paid", "This period is already marked as paid"}
+	errClientPlanNotPaid              = apiError{"client_plan.not_paid", "This period is not marked as paid"}
 	errTransactionInvalidDate         = apiError{"transaction.invalid_date", "Invalid date. Use YYYY-MM-DD"}
 	errTransactionInvalidRange        = apiError{"transaction.invalid_range", "Invalid period. Use from and to as YYYY-MM-DD, with to after from"}
 

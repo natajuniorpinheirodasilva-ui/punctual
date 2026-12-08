@@ -103,7 +103,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                             {apt.staffName && <> · {t("details.withStaff", { name: apt.staffName })}</>}
                         </p>
                     </div>
-                    <p className="shrink-0 font-semibold tabular-nums text-foreground">{money(apt.price)}</p>
+                    <p className="shrink-0 font-semibold tabular-nums text-foreground">{apt.coveredByPlan ? <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs text-primary">{t("coveredByPlan")}</span> : money(apt.price)}</p>
                 </div>
 
                 {apt.notes && (

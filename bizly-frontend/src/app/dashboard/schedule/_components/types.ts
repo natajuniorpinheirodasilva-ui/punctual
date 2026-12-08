@@ -20,6 +20,7 @@ export type Appointment = {
     notes: string | null
     source?: "STAFF" | "ONLINE" // ONLINE = the client booked through the link
     reminderSentAt?: string | null
+    coveredByPlan?: boolean // the client's monthly plan covers it (price 0)
 }
 
 export type Client = { id: string; name: string; email: string | null; phone: string | null }

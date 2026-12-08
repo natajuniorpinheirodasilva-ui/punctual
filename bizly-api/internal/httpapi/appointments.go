@@ -112,6 +112,8 @@ type appointmentRow struct {
 	Source      string    `db:"source"`
 	// a WhatsApp reminder was sent (the panel's list of tomorrow's reminders)
 	ReminderSentAt *time.Time `db:"reminder_sent_at"`
+	// covered by the client's monthly plan (price 0: the plan's fee is the revenue)
+	CoveredByPlan bool `db:"covered_by_plan"`
 }
 
 // Field names follow what the schedule screen already reads (camelCase).
@@ -136,6 +138,7 @@ type appointmentResponse struct {
 	// ONLINE = booked by the client through the link; STAFF = by the team in the panel
 	Source         string     `json:"source"`
 	ReminderSentAt *time.Time `json:"reminderSentAt"`
+	CoveredByPlan  bool       `json:"coveredByPlan"`
 }
 
 func (r appointmentRow) response(loc *time.Location) appointmentResponse {
@@ -161,6 +164,7 @@ func (r appointmentRow) response(loc *time.Location) appointmentResponse {
 		Source:      r.Source,
 
 		ReminderSentAt: r.ReminderSentAt,
+		CoveredByPlan:  r.CoveredByPlan,
 	}
 }
 
@@ -170,7 +174,8 @@ const appointmentSelect = `
 	       c.email AS client_email, c.phone AS client_phone, c.notes AS client_notes,
 	       a.service_id, s.name AS service_name,
 	       a.staff_user_id AS staff_id, u.name AS staff_name,
-	       a.starts_at, a.ends_at, a.price_cents, a.status, a.notes, a.source, a.reminder_sent_at
+	       a.starts_at, a.ends_at, a.price_cents, a.status, a.notes, a.source, a.reminder_sent_at,
+	       a.client_subscription_id IS NOT NULL AS covered_by_plan
 	FROM appointments a
 	JOIN services s ON s.id = a.service_id
 	LEFT JOIN customers c ON c.id = a.customer_id
@@ -375,6 +380,15 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 		if in.Price != nil {
 			priceCents = amountToCents(*in.Price)
 		}
+		// the client's plan covers it: nothing to charge now
+		cover, err := planCoverage(ctx, tx, customerID, svc.id, start, prefs.loc, id)
+		if err != nil {
+			return err
+		}
+		if cover != nil {
+			priceCents = 0
+		}
+		planSub, commissionBase := cover.id(), cover.commissionBase(svc.priceCents)
 
 		if !isInactiveStatus(in.Status) {
 			if err := checkConflict(ctx, tx, staffID, start, end, id, prefs.loc); err != nil {
@@ -393,18 +407,21 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 		if id == "" {
 			err = tx.QueryRow(ctx, `
 				INSERT INTO appointments (company_id, customer_id, client_name, service_id, staff_user_id, created_by,
-				                          starts_at, ends_at, status, price_cents, notes)
-				VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+				                          starts_at, ends_at, status, price_cents, notes, client_subscription_id,
+				                          commission_base_cents)
+				VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
 				RETURNING id`,
 				claims.CompanyID, customerID, clientName, svc.id, staffID, claims.Subject,
-				start, end, in.Status, priceCents, in.Notes).Scan(&id)
+				start, end, in.Status, priceCents, in.Notes, planSub, commissionBase).Scan(&id)
 		} else {
 			_, err = tx.Exec(ctx, `
 				UPDATE appointments
 				SET customer_id = $1, client_name = $2, service_id = $3, staff_user_id = $4,
-				    starts_at = $5, ends_at = $6, status = $7, price_cents = $8, notes = $9
+				    starts_at = $5, ends_at = $6, status = $7, price_cents = $8, notes = $9,
+				    client_subscription_id = $11, commission_base_cents = $12
 				WHERE id = $10`,
-				customerID, clientName, svc.id, staffID, start, end, in.Status, priceCents, in.Notes, id)
+				customerID, clientName, svc.id, staffID, start, end, in.Status, priceCents, in.Notes, id, planSub,
+				commissionBase)
 		}
 		if err != nil {
 			return err

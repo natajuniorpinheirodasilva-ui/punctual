@@ -103,6 +103,8 @@ export default function BookingPage() {
     const router = useRouter()
     const search = useSearchParams()
     const rescheduleToken = search.get("reschedule")
+    // a plan subscriber's personal link (?plano=): the API books it as that client, on the plan
+    const planLink = search.get("plano") ?? ""
     const [moving, setMoving] = useState<Moving | null>(null)
     const [page, setPage] = useState<Page | null>(null)
     const [movedDays, setMovedDays] = useState<number | null>(null) // came from an old address
@@ -274,7 +276,7 @@ export default function BookingPage() {
                 // moving: the client stays the same, the API takes them from the old appointment
                 body: JSON.stringify(moving
                     ? { serviceId, staffId, date, time, notes: form.notes, website: form.website, reschedule: moving.token }
-                    : { serviceId, staffId, date, time, ...form }),
+                    : { serviceId, staffId, date, time, ...form, ...(planLink && { planLink }) }),
             })
             const data = await res.json().catch(() => null)
             if (!res.ok) {

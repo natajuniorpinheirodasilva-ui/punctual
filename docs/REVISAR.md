@@ -100,3 +100,17 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Logo: "punctual" na fonte dos títulos + ponto vermelho; ícone "p." branco no azul (feito por mim, sem designer).
 - App de 2 fatores do admin: a entrada antiga continua valendo, só o rótulo novo passa a ser "Punctual" se cadastrar de novo.
 - Ainda é sua parte: registrar `punctual.com.br` e pedir a marca no INPI (classes 9 e 42) antes de divulgar.
+
+## Planos de clientes (08/12)
+
+- O período conta do dia em que começou (mensal: 10/03 a 09/04; semanal/quinzenal: blocos de 7/14 dias a partir do início).
+- "Máximo por semana" usa a semana do calendário (segunda a domingo), não os 7 dias do período.
+- Comissão no plano é gravada no momento do agendamento (se o dono ligar depois, os já marcados não mudam).
+- Plano vencido (mês não pago) só aparece como "Em aberto" para o dono; não bloqueia o agendamento.
+- Atendimento pelo plano vale R$ 0 no faturamento (a mensalidade entra quando é marcada como paga).
+- No link público, o cliente vê o preço normal do serviço mesmo coberto (para não revelar quem tem plano pelo telefone).
+- Pelo link comum, quem digita o e-mail (ou telefone + primeiro nome) de um assinante usa o plano dele: decidido por você
+  (o barbeiro percebe quem chega). Para travar, existe a opção "só pelo link pessoal" na tela de Planos.
+- Pelo link pessoal, o agendamento vai para o assinante mesmo que a pessoa digite outro nome ou telefone.
+- Disponível em todos os planos do Punctual. Só dono e admin mexem; a equipe só vê "Pelo plano" na agenda.
+- Remover um plano que já teve assinantes só tira de venda; quem assina continua até o dono encerrar.

@@ -27,7 +27,8 @@
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "team": "Equipe",
-    "earnings": "Meus ganhos"
+    "earnings": "Meus ganhos",
+    "plans": "Planos"
   },
   "header": {
     "workspace": "Espaço de trabalho",
@@ -709,6 +710,23 @@
     },
     "password_reset": {
       "invalid": "Link inválido, já usado ou vencido."
+    },
+    "client_plan": {
+      "not_found": "Plano não encontrado.",
+      "name_required": "Dê um nome ao plano.",
+      "name_too_long": "O nome do plano pode ter até 80 caracteres.",
+      "invalid_price": "O preço precisa ser maior que zero.",
+      "invalid_uses": "Os usos por período vão de 1 a 60.",
+      "services_required": "Escolha ao menos um serviço.",
+      "invalid_service": "Um dos serviços não existe mais.",
+      "inactive": "Esse plano não está mais à venda.",
+      "invalid_start": "Data de início inválida.",
+      "already_subscribed": "Esse cliente já tem um plano. Encerre o atual antes.",
+      "subscription_not_found": "Esse cliente não tem plano.",
+      "already_paid": "Este período já está marcado como pago.",
+      "not_paid": "Este período não está marcado como pago.",
+      "invalid_period": "Escolha semanal, quinzenal ou mensal.",
+      "invalid_weekly": "O máximo por semana vai de 1 a 7."
     }
   },
   "schedule": {
@@ -851,7 +869,8 @@
       "empty": "Nenhum atendimento neste dia.",
       "free": "Livre {start}–{end}"
     },
-    "notYours": "O dono liberou para você mexer só nos seus próprios atendimentos."
+    "notYours": "O dono liberou para você mexer só nos seus próprios atendimentos.",
+    "coveredByPlan": "Pelo plano"
   },
   "team": {
     "title": "Equipe",
@@ -2004,5 +2023,128 @@
     "metaDescription": "Planos Solo, Equipe e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. 14 dias grátis, sem cartão.",
     "title": "Preços do {brand}",
     "subtitle": "Preço fixo por mês, sem taxa de adesão e sem fidelidade. Teste 14 dias grátis, sem cartão."
+  },
+  "clientPlans": {
+    "title": "Planos de clientes",
+    "description": "Planos que você vende para seus clientes, como \"R$ 120 por mês, até 4 cortes\". Pode ser semanal, quinzenal ou mensal.",
+    "manualNotice": "Por enquanto, você cobra o cliente do seu jeito (Pix, dinheiro) e marca aqui quando ele pagar. Em breve a cobrança vai ser automática.",
+    "addPlan": "Novo plano",
+    "plansTitle": "Planos",
+    "subscribersTitle": "Assinantes",
+    "addSubscriber": "Adicionar assinante",
+    "emptyPlans": "Nenhum plano ainda. Crie o primeiro, por exemplo \"Plano corte: R$ 120 por mês, até 4 cortes\".",
+    "emptySubscribers": "Ninguém assina um plano ainda.",
+    "needPlanFirst": "Crie um plano antes",
+    "inactive": "Fora de venda",
+    "planLine": "{price} por {period, select, WEEK {semana} FORTNIGHT {quinzena} other {mês}}",
+    "subscriberCount": "{count, plural, =0 {Nenhum assinante} one {1 assinante} other {# assinantes}}",
+    "monthRange": "{period, select, WEEK {semana} FORTNIGHT {quinzena} other {mês}} de {from} a {to}",
+    "usage": "{used} de {total} usados",
+    "paid": "Pago",
+    "unpaid": "Em aberto",
+    "markPaid": "Marcar pago",
+    "undoPaid": "Desfazer",
+    "editLabel": "Editar {name}",
+    "deleteLabel": "Remover {name}",
+    "cancelLabel": "Encerrar o plano de {name}",
+    "editTitle": "Editar plano",
+    "newTitle": "Novo plano",
+    "noServices": "Cadastre seus serviços primeiro.",
+    "change": "Trocar",
+    "subscribe": "Adicionar",
+    "fields": {
+      "name": "Nome do plano",
+      "namePlaceholder": "Ex.: Plano corte",
+      "price": "Preço ({currency})",
+      "uses": "Usos por {period, select, WEEK {semana} FORTNIGHT {quinzena} other {mês}}",
+      "services": "Serviços que o plano cobre",
+      "client": "Cliente",
+      "clientPlaceholder": "Digite o nome ou telefone",
+      "plan": "Plano",
+      "startedOn": "Começa em",
+      "startedOnHint": "O período do plano conta a partir deste dia. Vazio = hoje.",
+      "period": "Cobrança",
+      "periods": {
+        "WEEK": "Semanal",
+        "FORTNIGHT": "Quinzenal",
+        "MONTH": "Mensal"
+      },
+      "unlimited": "Sem limite de usos",
+      "weeklyCap": "Limitar usos por semana",
+      "weeklyCapLabel": "Máximo por semana (seg a dom)",
+      "weeklyCapHint": "Evita que o cliente gaste tudo na mesma semana.",
+      "commission": "Pagar comissão nos atendimentos do plano",
+      "commissionHint": "Calculada sobre o preço normal do serviço, com a porcentagem de cada profissional.",
+      "noShow": "Falta gasta um uso do plano",
+      "noShowHint": "Desmarque para que o cliente que faltou não perca o uso."
+    },
+    "validation": {
+      "nameRequired": "Dê um nome ao plano.",
+      "invalidPrice": "Informe um preço maior que zero.",
+      "servicesRequired": "Escolha ao menos um serviço.",
+      "clientRequired": "Escolha o cliente."
+    },
+    "toasts": {
+      "loadFailed": "Não foi possível carregar os planos.",
+      "planCreated": "Plano criado.",
+      "planUpdated": "Plano atualizado.",
+      "planDeleted": "Plano removido.",
+      "subscribed": "{name} agora tem plano.",
+      "paid": "Pagamento de {price} registrado no financeiro.",
+      "unpaid": "Pagamento desfeito.",
+      "canceled": "Plano encerrado.",
+      "linkCopied": "Link copiado.",
+      "newLink": "Link novo gerado. O antigo não vale mais.",
+      "settingsSaved": "Configuração salva."
+    },
+    "confirmDelete": {
+      "title": "Remover o plano {name}?",
+      "body": "Ele sai da lista e não pode mais ser vendido.",
+      "bodyInUse": "Ele não pode mais ser vendido, mas quem já assina continua com o plano até você encerrar.",
+      "confirm": "Remover"
+    },
+    "confirmCancel": {
+      "title": "Encerrar o plano de {name}?",
+      "body": "Os próximos agendamentos voltam a ser cobrados pelo preço normal. O histórico continua.",
+      "confirm": "Encerrar"
+    },
+    "linkOnly": {
+      "label": "Plano no agendamento online só pelo link pessoal",
+      "off": "Desligado: quem agenda pelo link comum com o e-mail (ou telefone e primeiro nome) de um assinante usa o plano dele.",
+      "on": "Ligado: o plano só vale quando o cliente agenda pelo link pessoal dele. Pelo link comum, sai o preço normal."
+    },
+    "copyLink": "Copiar o link pessoal de {name}",
+    "sendLink": "Mandar o link pessoal para {name} no WhatsApp",
+    "newLink": "Gerar um link novo para {name} (o antigo para de valer)",
+    "linkMessage": "Oi, {name}! Este é o seu link para agendar pelo plano: {link}",
+    "details": {
+      "planOf": "{plan}, {price} por {period, select, WEEK {semana} FORTNIGHT {quinzena} other {mês}}",
+      "monthTitle": "{period, select, WEEK {Semana} FORTNIGHT {Quinzena} other {Mês}} atual do plano: {from} a {to}",
+      "usesLeft": "Usou {used} de {total} {period, select, WEEK {nesta semana} FORTNIGHT {nesta quinzena} other {neste mês}}. Ainda pode usar {left}.",
+      "usesFull": "Já usou os {total} {period, select, WEEK {desta semana} FORTNIGHT {desta quinzena} other {deste mês}}. Os próximos saem pelo preço normal.",
+      "paidText": "{period, select, WEEK {Esta semana está paga.} FORTNIGHT {Esta quinzena está paga.} other {Este mês está pago.}}",
+      "undoPaid": "Desfazer",
+      "unpaidText": "{period, select, WEEK {Esta semana ainda não foi paga.} FORTNIGHT {Esta quinzena ainda não foi paga.} other {Este mês ainda não foi pago.}}",
+      "markPaid": "Ele já pagou {price}",
+      "markPaidHint": "O valor entra como entrada no Financeiro, na data de hoje.",
+      "linkTitle": "Link para ele agendar pelo plano",
+      "linkText": "Mande este link para o cliente. Quando ele agenda por aqui, o horário já sai pelo plano.",
+      "send": "Enviar no WhatsApp",
+      "copy": "Copiar link",
+      "newLink": "Trocar o link",
+      "newLinkHint": "Use se o link foi parar com outra pessoa: o link antigo deixa de funcionar e você manda o novo.",
+      "endPlan": "Encerrar o plano deste cliente",
+      "endPlanHint": "Assinante desde {date}. Os próximos agendamentos voltam a ser cobrados normalmente.",
+      "usesUnlimited": "Usou {used} {period, select, WEEK {nesta semana} FORTNIGHT {nesta quinzena} other {neste mês}}. O plano não tem limite de usos."
+    },
+    "subscribersHint": "Toque no nome do cliente para ver o período atual, marcar o pagamento e mandar o link dele.",
+    "planUses": "até {uses} {uses, plural, one {uso} other {usos}}",
+    "planUnlimited": "usos ilimitados",
+    "planWeekly": "no máximo {max} por semana",
+    "planCommission": "paga comissão",
+    "planNoShowFree": "falta não gasta uso",
+    "usageUnlimited": "{used} {used, plural, one {uso} other {usos}}",
+    "moreOptions": "Mais opções",
+    "moreOptionsHint": "Já vem do jeito mais comum. Mexa só se precisar."
   }
 }

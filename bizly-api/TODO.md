@@ -164,3 +164,9 @@ Referência: `git show python-backend-final:bizly-backend/app/api/<arquivo>.py`
   o mesmo atendimento, ou tirar essa categoria.
 - [ ] Exportar o financeiro (PDF/CSV) para o contador.
 - [ ] Busca sem acento ("lamina" achar "Lâminas"): extensão `unaccent` no Postgres, para clientes e lançamentos.
+
+## Planos de clientes: próximos passos
+
+- [ ] Cobrança automática da mensalidade (Asaas com subconta do negócio, Pix recorrente); hoje o dono marca à mão.
+- [ ] Mostrar o plano na ficha do cliente e permitir assinar por lá.
+- [ ] Avisar o dono dos planos em aberto (sino / "Seu dia").

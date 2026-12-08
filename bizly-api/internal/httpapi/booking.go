@@ -643,6 +643,8 @@ type publicBookingInput struct {
 	Website   string `json:"website"` // honeypot: hidden on the page, only bots fill it
 	// the client's link of the appointment being moved (/a/{token}); the new one keeps its client
 	Reschedule string `json:"reschedule"`
+	// a plan subscriber's personal link (?plano=): books as that client, with the plan
+	PlanLink string `json:"planLink"`
 }
 
 var nonDigits = regexp.MustCompile(`\D`)
@@ -653,6 +655,10 @@ func (in *publicBookingInput) normalize() {
 	in.Phone = strings.TrimSpace(in.Phone)
 	in.Email = strings.ToLower(strings.TrimSpace(in.Email))
 	in.Notes = strings.TrimSpace(in.Notes)
+	in.PlanLink = strings.TrimSpace(in.PlanLink)
+	if len(in.PlanLink) > 100 { // never a real token: ignore it
+		in.PlanLink = ""
+	}
 }
 
 func (in publicBookingInput) validate() error {
@@ -752,6 +758,12 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 		}
 		end := start.Add(a.duration)
 
+		// a valid personal link names the client; a forged, old or cancelled one is just ignored
+		linkCustomer, viaLink, err := s.planLinkCustomer(ctx, tx, in.PlanLink)
+		if err != nil {
+			return err
+		}
+
 		var customerID *string
 		name, notes := in.Name, nullIfEmpty(in.Notes)
 		if moved != nil {
@@ -759,8 +771,29 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 			if notes == nil {
 				notes = moved.row.Notes
 			}
+		} else if viaLink {
+			customerID = &linkCustomer
 		} else if customerID, err = bookingCustomer(ctx, tx, c.id, in); err != nil {
 			return err
+		}
+
+		// a plan client: the booking uses the plan (stored at 0). The page still shows the service's price:
+		// it never tells a visitor that a phone number belongs to a plan client.
+		// the business may require the personal link for the plan to apply online
+		var linkOnly bool
+		if err := tx.QueryRow(ctx, "SELECT plan_link_only FROM companies WHERE id = $1", c.id).Scan(&linkOnly); err != nil {
+			return err
+		}
+		priceCents := a.service.priceCents
+		var cover *planCover
+		// moving an appointment that already used the plan keeps it on the plan
+		if viaLink || !linkOnly || (moved != nil && moved.row.CoveredByPlan) {
+			if cover, err = planCoverage(ctx, tx, customerID, a.service.id, start, c.loc, ""); err != nil {
+				return err
+			}
+		}
+		if cover != nil {
+			priceCents = 0
 		}
 
 		var appointmentID string
@@ -770,9 +803,11 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 		}
 		err = tx.QueryRow(ctx, `
 			INSERT INTO appointments (company_id, customer_id, client_name, service_id, staff_user_id,
-			                          starts_at, ends_at, status, price_cents, notes, source, rescheduled_from)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, 'SCHEDULED', $8, $9, 'ONLINE', $10) RETURNING id`,
-			c.id, customerID, name, a.service.id, staffID, start, end, a.service.priceCents, notes, movedFrom).Scan(&appointmentID)
+			                          starts_at, ends_at, status, price_cents, notes, source, rescheduled_from, client_subscription_id,
+			                          commission_base_cents)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, 'SCHEDULED', $8, $9, 'ONLINE', $10, $11, $12) RETURNING id`,
+			c.id, customerID, name, a.service.id, staffID, start, end, priceCents, notes, movedFrom, cover.id(),
+			cover.commissionBase(a.service.priceCents)).Scan(&appointmentID)
 		if err != nil {
 			return err
 		}

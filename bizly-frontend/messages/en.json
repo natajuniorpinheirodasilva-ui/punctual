@@ -27,7 +27,8 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "team": "Team",
-    "earnings": "My earnings"
+    "earnings": "My earnings",
+    "plans": "Plans"
   },
   "header": {
     "workspace": "Workspace",
@@ -709,6 +710,23 @@
     },
     "password_reset": {
       "invalid": "Invalid, used or expired link."
+    },
+    "client_plan": {
+      "not_found": "Plan not found.",
+      "name_required": "Give the plan a name.",
+      "name_too_long": "The plan name can have up to 80 characters.",
+      "invalid_price": "The price must be above zero.",
+      "invalid_uses": "Uses per period go from 1 to 60.",
+      "services_required": "Choose at least one service.",
+      "invalid_service": "One of the services no longer exists.",
+      "inactive": "This plan is no longer for sale.",
+      "invalid_start": "Invalid start date.",
+      "already_subscribed": "This client already has a plan. End the current one first.",
+      "subscription_not_found": "This client has no plan.",
+      "already_paid": "This period is already marked as paid.",
+      "not_paid": "This period is not marked as paid.",
+      "invalid_period": "Choose weekly, fortnightly or monthly.",
+      "invalid_weekly": "The weekly cap goes from 1 to 7."
     }
   },
   "schedule": {
@@ -851,7 +869,8 @@
       "empty": "No appointments on this day.",
       "free": "Free {start}–{end}"
     },
-    "notYours": "The owner set it so you can only change your own appointments."
+    "notYours": "The owner set it so you can only change your own appointments.",
+    "coveredByPlan": "On plan"
   },
   "team": {
     "title": "Team",
@@ -2004,5 +2023,128 @@
     "metaDescription": "Solo, Team and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. 14-day free trial, no card.",
     "title": "{brand} pricing",
     "subtitle": "Fixed monthly price, no setup fee, no contract. Try it free for 14 days, no card."
+  },
+  "clientPlans": {
+    "title": "Client plans",
+    "description": "Plans you sell to your clients, like \"R$ 120 a month, up to 4 haircuts\". Weekly, fortnightly or monthly.",
+    "manualNotice": "For now, you charge the client your own way (Pix, cash) and mark it here when they pay. Automatic billing is coming soon.",
+    "addPlan": "New plan",
+    "plansTitle": "Plans",
+    "subscribersTitle": "Subscribers",
+    "addSubscriber": "Add subscriber",
+    "emptyPlans": "No plans yet. Create the first one, like \"Haircut plan: R$ 120 a month, up to 4 haircuts\".",
+    "emptySubscribers": "Nobody is on a plan yet.",
+    "needPlanFirst": "Create a plan first",
+    "inactive": "Not for sale",
+    "planLine": "{price} a {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}",
+    "subscriberCount": "{count, plural, =0 {No subscribers} one {1 subscriber} other {# subscribers}}",
+    "monthRange": "{period, select, WEEK {week} FORTNIGHT {fortnight} other {month}} from {from} to {to}",
+    "usage": "{used} of {total} used",
+    "paid": "Paid",
+    "unpaid": "Open",
+    "markPaid": "Mark as paid",
+    "undoPaid": "Undo",
+    "editLabel": "Edit {name}",
+    "deleteLabel": "Remove {name}",
+    "cancelLabel": "End {name}'s plan",
+    "editTitle": "Edit plan",
+    "newTitle": "New plan",
+    "noServices": "Add your services first.",
+    "change": "Change",
+    "subscribe": "Add",
+    "fields": {
+      "name": "Plan name",
+      "namePlaceholder": "E.g. Haircut plan",
+      "price": "Price ({currency})",
+      "uses": "Uses per {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}",
+      "services": "Services the plan covers",
+      "client": "Client",
+      "clientPlaceholder": "Type a name or phone",
+      "plan": "Plan",
+      "startedOn": "Starts on",
+      "startedOnHint": "The plan period counts from this day. Empty = today.",
+      "period": "Billing",
+      "periods": {
+        "WEEK": "Weekly",
+        "FORTNIGHT": "Fortnightly",
+        "MONTH": "Monthly"
+      },
+      "unlimited": "Unlimited uses",
+      "weeklyCap": "Limit uses per week",
+      "weeklyCapLabel": "Most per week (Mon to Sun)",
+      "weeklyCapHint": "Keeps the client from using it all in one week.",
+      "commission": "Pay commission on plan appointments",
+      "commissionHint": "Computed on the service's normal price, with each professional's rate.",
+      "noShow": "A no-show uses a plan use",
+      "noShowHint": "Uncheck so a client who didn't show up keeps the use."
+    },
+    "validation": {
+      "nameRequired": "Give the plan a name.",
+      "invalidPrice": "Enter a price above zero.",
+      "servicesRequired": "Choose at least one service.",
+      "clientRequired": "Choose the client."
+    },
+    "toasts": {
+      "loadFailed": "Couldn't load the plans.",
+      "planCreated": "Plan created.",
+      "planUpdated": "Plan updated.",
+      "planDeleted": "Plan removed.",
+      "subscribed": "{name} now has a plan.",
+      "paid": "Payment of {price} recorded in the finances.",
+      "unpaid": "Payment undone.",
+      "canceled": "Plan ended.",
+      "linkCopied": "Link copied.",
+      "newLink": "New link made. The old one no longer works.",
+      "settingsSaved": "Setting saved."
+    },
+    "confirmDelete": {
+      "title": "Remove the {name} plan?",
+      "body": "It leaves the list and can't be sold anymore.",
+      "bodyInUse": "It can't be sold anymore, but current subscribers keep it until you end it.",
+      "confirm": "Remove"
+    },
+    "confirmCancel": {
+      "title": "End {name}'s plan?",
+      "body": "Next appointments go back to the regular price. The history stays.",
+      "confirm": "End"
+    },
+    "linkOnly": {
+      "label": "Plans in online booking only through the personal link",
+      "off": "Off: whoever books through the regular link with a subscriber's email (or phone and first name) uses their plan.",
+      "on": "On: the plan only applies when the client books through their personal link. The regular link charges the normal price."
+    },
+    "copyLink": "Copy {name}'s personal link",
+    "sendLink": "Send {name} their personal link on WhatsApp",
+    "newLink": "Make a new link for {name} (the old one stops working)",
+    "linkMessage": "Hi {name}! This is your link to book on your plan: {link}",
+    "details": {
+      "planOf": "{plan}, {price} a {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}",
+      "monthTitle": "Current plan {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}: {from} to {to}",
+      "usesLeft": "Used {used} of {total} this {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}. {left} left.",
+      "usesFull": "All {total} used this {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}. The next ones are at the normal price.",
+      "paidText": "This {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}} is paid.",
+      "undoPaid": "Undo",
+      "unpaidText": "This {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}} hasn't been paid yet.",
+      "markPaid": "They paid {price}",
+      "markPaidHint": "The amount goes into Finances as income, dated today.",
+      "linkTitle": "Link for them to book on the plan",
+      "linkText": "Send this link to the client. When they book through it, the appointment is on the plan.",
+      "send": "Send on WhatsApp",
+      "copy": "Copy link",
+      "newLink": "Change the link",
+      "newLinkHint": "Use it if the link reached someone else: the old link stops working and you send the new one.",
+      "endPlan": "End this client's plan",
+      "endPlanHint": "Subscriber since {date}. Next appointments go back to the normal price.",
+      "usesUnlimited": "Used {used} this {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}. The plan has no use limit."
+    },
+    "subscribersHint": "Tap a client's name to see the current period, mark the payment and send their link.",
+    "planUses": "up to {uses} {uses, plural, one {use} other {uses}}",
+    "planUnlimited": "unlimited uses",
+    "planWeekly": "at most {max} a week",
+    "planCommission": "pays commission",
+    "planNoShowFree": "no-shows don't use it",
+    "usageUnlimited": "{used} {used, plural, one {use} other {uses}}",
+    "moreOptions": "More options",
+    "moreOptionsHint": "Set up the most common way. Change only if you need to."
   }
 }
