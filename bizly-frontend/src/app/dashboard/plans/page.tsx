@@ -8,6 +8,7 @@ import { whatsappNumber } from "@/lib/whatsapp"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { useSession } from "@/components/Session"
+import PaidFeature, { isPaidOnly } from "@/components/PaidFeature"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
 import { Field, inputClass, primaryButtonClass, secondaryButtonClass } from "../settings/_components/ui"
 
@@ -90,6 +91,7 @@ export default function PlansPage() {
 
     // bumped after each change: the effect below fetches everything again
     const [version, setVersion] = useState(0)
+    const [paidOnly, setPaidOnly] = useState(false) // the free plan: show what it is and where to get it
     const reload = () => setVersion(v => v + 1)
 
     useEffect(() => {
@@ -108,6 +110,10 @@ export default function PlansPage() {
                     apiFetch("/api/v1/client-plans/settings"),
                 ])
                 if (ignore) return
+                if (await isPaidOnly(plansRes)) {
+                    setPaidOnly(true)
+                    return
+                }
                 if (!plansRes.ok || !subsRes.ok) {
                     toast.error(t("toasts.loadFailed"))
                     return
@@ -241,6 +247,12 @@ export default function PlansPage() {
     }
 
     if (me && !isManager) return null // the API refuses anyway; staff don't see this page in the menu
+    if (paidOnly) return (
+        <main className="space-y-8">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+            <PaidFeature feature="clientPlans" />
+        </main>
+    )
 
     const activePlans = plans.filter(p => p.isActive)
     const serviceName = (id: string) => services.find(s => s.id === id)?.name

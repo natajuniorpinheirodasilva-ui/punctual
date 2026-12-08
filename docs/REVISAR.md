@@ -120,3 +120,34 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Pelo link pessoal, o agendamento vai para o assinante mesmo que a pessoa digite outro nome ou telefone.
 - Disponível em todos os planos do Punctual. Só dono e admin mexem; a equipe só vê "Pelo plano" na agenda.
 - Remover um plano que já teve assinantes só tira de venda; quem assina continua até o dono encerrar.
+
+## Plano Grátis (08/12)
+
+- Grátis: 1 profissional, 100 agendamentos/mês pelo link, PDF de até 1 mês (5 por dia), rodapé "Agendamento por Punctual".
+- Pagos: lembrete no WhatsApp, caixa (entradas/saídas), planos de clientes, página sem rodapé. O faturamento em Relatórios
+  (calculado dos atendimentos) continua no Grátis.
+- Equipe que sobrou do teste: conta fica só leitura (e o link para) até ficar com 1 pessoa ou assinar.
+- Planos de clientes param de cobrir agendamentos no Grátis (os dados ficam guardados).
+- Aviso "seu teste acabou" aparece no topo por 7 dias; o card de lembretes vira um convite fixo no painel do Grátis.
+- Termos em inglês dizem "60-day free trial" e em português 14 dias: conferir qual vale.
+
+## Modelo de negócio: contas para pensar (08/12)
+
+Estimativas da conversa, não números medidos.
+
+- Conversão do BiteMenu: 100 pagantes em 2.626 cadastros (3,8%), quase R$ 8 mil/mês (tíquete médio ~R$ 80).
+- Aplicado aqui: ~4 pagantes a cada 100 cadastros (~R$ 300/mês). R$ 80 de infra = 30 a 50 cadastros;
+  R$ 8 mil = ~2.600 cadastros; R$ 15 mil = ~190 pagantes, ~5 mil cadastros. O trabalho principal é trazer cadastros.
+- Infra cresce em degraus, não por cliente: R$ 0–80 até centenas de contas; R$ 150–300 com milhares; ~R$ 300–500
+  faturando ~R$ 15 mil (2–3% da receita). Quem pesa é a conta grátis (por isso os limites). Só cresce junto com a
+  receita: taxa de pagamento (~2–5%) e, se um dia automatizar, WhatsApp por mensagem (vender como pacote).
+- Lucro estimado faturando R$ 15 mil/mês:
+  infra R$ 400; taxa de pagamento R$ 450; imposto Simples R$ 900–2.300 (6% com fator R/pró-labore ~28%, senão 15,5%);
+  contador R$ 300–500; social media + designer R$ 1.500–3.000; tráfego pago R$ 2.000–4.000.
+  Total R$ 5.500–10.500 → sobra ~R$ 4.500–9.500. MEI não serve (limite R$ 81 mil/ano, software não entra).
+- Para decidir/medir:
+  - Perguntar ao amigo do BiteMenu de onde vieram os cadastros e quanto ele gasta em anúncio por pagante.
+  - Custo para trazer um pagante vs. quantos meses ele fica (cancelamento de 5%/mês = repor ~10 clientes/mês a R$ 15 mil).
+  - Não contratar nada fixo antes de ter receita; começar com venda direta + rodapé do plano Grátis.
+  - Falar com um contador antes de abrir o CNPJ.
+  - Nos primeiros 20–30 usuários grátis: alguém pede lembrete ou caixa? Se ninguém, rever produto ou preço.

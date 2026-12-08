@@ -19,6 +19,12 @@ func TestExportLimitsFor(t *testing.T) {
 		t.Errorf("trial = %+v, want %+v", l, trialExportLimits)
 	}
 	for plan, l := range exportLimitsByPlan {
+		if plan == freePlanID { // the free plan gets less than the trial
+			if l.MaxDays > trialExportLimits.MaxDays || l.MaxRows > trialExportLimits.MaxRows || l.PerDay > trialExportLimits.PerDay {
+				t.Error("the free plan allows more than the trial")
+			}
+			continue
+		}
 		if trialExportLimits.MaxDays > l.MaxDays || trialExportLimits.MaxRows > l.MaxRows || trialExportLimits.PerDay > l.PerDay {
 			t.Errorf("the trial allows more than %s", plan)
 		}

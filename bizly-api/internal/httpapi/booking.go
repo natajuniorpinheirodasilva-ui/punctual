@@ -247,6 +247,8 @@ type publicCompany struct {
 	loc                *time.Location
 	lead               time.Duration
 	maxDays, stepMin   int
+	clientPlans        bool // the plan includes client plans: bookings may use them
+	branding           bool // free plan: the page shows "booked with Punctual"
 }
 
 // loadPublicCompany returns ok=false when the page must not exist: unknown slug, booking off, plan without
@@ -277,6 +279,8 @@ func (s *Server) loadPublicCompany(ctx context.Context, slug string) (publicComp
 	if sub.Access != accessFull {
 		return c, false, nil
 	}
+	c.clientPlans = slices.Contains(sub.Features, featureClientPlans)
+	c.branding = !slices.Contains(sub.Features, featureNoBranding)
 	if c.loc, err = time.LoadLocation(tz); err != nil {
 		c.loc = time.UTC
 	}
@@ -334,6 +338,8 @@ type publicBookingPage struct {
 	Staff     []publicStaff   `json:"staff"`
 	// set only for an old address the owner replaced: the page moves to the new one and warns the client
 	Moved *movedLink `json:"moved,omitempty"`
+	// free plan: the page shows a small "booked with Punctual" link
+	Branding bool `json:"branding"`
 }
 
 type movedLink struct {
@@ -410,7 +416,8 @@ func (s *Server) handlePublicBookingPage(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	ctx := r.Context()
-	page := publicBookingPage{Currency: c.currency, TimeZone: c.loc.String(), MaxDaysAhead: c.maxDays, Today: time.Now().In(c.loc).Format(dateLayout)}
+	page := publicBookingPage{Currency: c.currency, TimeZone: c.loc.String(), MaxDaysAhead: c.maxDays, Today: time.Now().In(c.loc).Format(dateLayout),
+		Branding: c.branding}
 	page.Company.Name, page.Company.Phone, page.Company.Address = c.name, c.phone, c.address
 	err = database.WithTenant(ctx, s.db, c.id, func(tx pgx.Tx) error {
 		usage, err := s.loadBookingUsage(ctx, tx, c.id)
@@ -808,7 +815,7 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 		priceCents := a.service.priceCents
 		var cover *planCover
 		// moving an appointment that already used the plan keeps it on the plan
-		if viaLink || !linkOnly || (moved != nil && moved.row.CoveredByPlan) {
+		if c.clientPlans && (viaLink || !linkOnly || (moved != nil && moved.row.CoveredByPlan)) {
 			if cover, err = planCoverage(ctx, tx, customerID, a.service.id, start, c.loc, ""); err != nil {
 				return err
 			}

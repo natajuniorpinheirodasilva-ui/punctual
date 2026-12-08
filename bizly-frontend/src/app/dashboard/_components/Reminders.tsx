@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { BellRing, Check, ChevronDown, MessageCircle } from "lucide-react"
 import { apiFetch } from "@/lib/api"
+import PaidFeature, { isPaidOnly } from "@/components/PaidFeature"
 import { whatsappNumber } from "@/lib/whatsapp"
 import type { Appointment } from "../schedule/_components/types"
 
@@ -17,16 +18,24 @@ export default function Reminders({ companyName, currency, showStaff }: { compan
     const [data, setData] = useState<{ date: string; items: Item[] } | null>(null)
     const [sent, setSent] = useState<Set<string>>(new Set())
     const [open, setOpen] = useState(false)
+    const [paidOnly, setPaidOnly] = useState(false)
 
     useEffect(() => {
         let ignore = false
         apiFetch("/api/v1/reminders")
-            .then(res => res.ok ? res.json() : null)
+            .then(async res => {
+                if (await isPaidOnly(res)) {
+                    if (!ignore) setPaidOnly(true)
+                    return null
+                }
+                return res.ok ? res.json() : null
+            })
             .then(d => { if (!ignore && d) setData(d) })
             .catch(() => undefined)
         return () => { ignore = true }
     }, [])
 
+    if (paidOnly) return <PaidFeature feature="reminders" compact />
     if (!data || data.items.length === 0) return null
     const isSent = (it: Item) => !!it.reminderSentAt || sent.has(it.id)
     const done = data.items.filter(isSent).length

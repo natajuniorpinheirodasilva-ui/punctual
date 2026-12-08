@@ -21,6 +21,21 @@ const (
 	accessReadOnly = "read_only"
 )
 
+// freePlanID is where a company lands when its trial ends or its paid plan lapses. Never stored: the
+// subscription keeps its real status, and loadSubscription answers FREE (status "FREE") instead.
+const (
+	freePlanID = "FREE"
+	statusFree = "FREE"
+)
+
+// paid-only features (plans.features)
+const (
+	featureReminders   = "reminders"
+	featureFinance     = "finance"
+	featureClientPlans = "client_plans"
+	featureNoBranding  = "no_branding"
+)
+
 var errNoSubscription = errors.New("company has no subscription")
 
 // subscriptions has no RLS (payment webhooks read it before a tenant is known),
@@ -73,6 +88,15 @@ func accessFor(status string, trialEndsAt, periodEnd *time.Time, now time.Time) 
 	return accessReadOnly
 }
 
+// freeAccess: the free plan is for one person. A team left from the trial is read-only until the owner
+// removes the extra people (removing members isn't behind requireWriteAccess) or subscribes.
+func freeAccess(maxStaff *int, staffCount int) string {
+	if maxStaff != nil && staffCount > *maxStaff {
+		return accessReadOnly
+	}
+	return accessFull
+}
+
 func (s *Server) loadSubscription(ctx context.Context, companyID string) (subscriptionResponse, error) {
 	var sub subscriptionResponse
 	err := s.db.QueryRow(ctx, `
@@ -91,6 +115,16 @@ func (s *Server) loadSubscription(ctx context.Context, companyID string) (subscr
 	}
 
 	sub.Access = accessFor(sub.Status, sub.TrialEndsAt, sub.CurrentPeriodEnd, time.Now())
+	if sub.Access != accessFull {
+		// trial over or plan lapsed: the free plan, not a locked account
+		err := s.db.QueryRow(ctx, "SELECT name, max_staff, features FROM plans WHERE id = $1", freePlanID).
+			Scan(&sub.PlanName, &sub.MaxStaff, &sub.Features)
+		if err != nil {
+			return sub, err
+		}
+		sub.PlanID, sub.Status = freePlanID, statusFree
+		sub.Access = freeAccess(sub.MaxStaff, sub.StaffCount)
+	}
 	sub.ExportLimits = exportLimitsFor(sub.PlanID, sub.Status)
 	return sub, nil
 }
@@ -167,8 +201,25 @@ func (s *Server) handleListPlans(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, plans)
 }
 
-// requireWriteAccess blocks changes when the subscription is not active (expired trial,
-// canceled, past due beyond the grace period). Reads keep working.
+// requireFeature refuses a request when the company's plan lacks a paid feature (403 plan.feature_unavailable).
+func (s *Server) requireFeature(feature string, next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		ok, err := s.hasFeature(r.Context(), claimsFrom(r).CompanyID, feature)
+		if err != nil {
+			s.logger.Error("subscription: check feature", "err", err)
+			writeError(w, http.StatusInternalServerError, errInternal)
+			return
+		}
+		if !ok {
+			writeError(w, http.StatusForbidden, errPlanFeatureUnavailable)
+			return
+		}
+		next(w, r)
+	}
+}
+
+// requireWriteAccess blocks changes when the account is read-only (on the free plan with more people than
+// it allows). Reads keep working.
 func (s *Server) requireWriteAccess(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		claims := claimsFrom(r)

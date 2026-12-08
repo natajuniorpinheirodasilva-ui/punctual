@@ -8,8 +8,8 @@ import OverageToggle, { type BookingUsage } from "./OverageToggle"
 import { Card } from "./ui"
 
 type Subscription = {
-    plan_id: "SOLO" | "TEAM" | "BUSINESS"
-    status: "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED"
+    plan_id: "FREE" | "SOLO" | "TEAM" | "BUSINESS"
+    status: "FREE" | "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED" // FREE: trial over or plan lapsed
     trial_ends_at: string | null
     max_staff: number | null
     staff_count: number
@@ -19,6 +19,7 @@ type Subscription = {
 }
 
 const STATUS_STYLE: Record<Subscription["status"], string> = {
+    FREE: "bg-surface-muted text-foreground-muted",
     TRIALING: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
     ACTIVE: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
     PAST_DUE: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
@@ -90,7 +91,8 @@ export default function PlanTab() {
                             {t("trialEnds", { days: trialDays, date: new Date(sub.trial_ends_at).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}
                         </p>
                     )}
-                    {sub.access === "read_only" && <p className="text-sm text-red-500">{t("readOnly")}</p>}
+                    {sub.status === "FREE" && <p className="text-sm text-foreground-muted">{t("freeInfo")}</p>}
+                    {sub.access === "read_only" && <p className="text-sm text-red-500">{t("readOnly", { max: sub.max_staff ?? 1 })}</p>}
                     <p className="rounded-lg bg-background px-3 py-2 text-xs text-foreground-muted">{t("changeSoon")}</p>
                 </div>
             </Card>

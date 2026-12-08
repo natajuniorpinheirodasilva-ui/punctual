@@ -38,9 +38,10 @@
     "signedInAs": "Signed in as"
   },
   "banner": {
-    "readOnly": "Your subscription is inactive. You can still view your data, but changes are blocked until you choose a plan.",
+    "readOnly": "The Free plan is for 1 professional. Remove the other people in Team or subscribe to make changes again.",
     "pastDue": "We couldn't process your last payment. Update your payment method to keep full access.",
-    "trial": "{days, plural, one {Last day of your free trial.} other {# days left in your free trial.}}"
+    "trial": "{days, plural, one {Last day of your free trial.} other {# days left in your free trial.}}",
+    "freeNow": "Your trial ended and the account moved to the Free plan. The schedule and link keep working; reminders, the cash book and client plans are in the paid plans."
   },
   "footer": {
     "rights": "© {year} Punctual. All rights reserved.",
@@ -382,16 +383,18 @@
       "plans": {
         "SOLO": "Solo",
         "TEAM": "Team",
-        "BUSINESS": "Business"
+        "BUSINESS": "Business",
+        "FREE": "Free"
       },
       "status": {
         "TRIALING": "Free trial",
         "ACTIVE": "Active",
         "PAST_DUE": "Payment pending",
-        "CANCELED": "Canceled"
+        "CANCELED": "Canceled",
+        "FREE": "Free"
       },
       "trialEnds": "{days, plural, =0 {The trial ends today} one {# day left in the trial} other {# days left in the trial}} (until {date}). During the trial you use the Team plan, with the trial limits below.",
-      "readOnly": "Your subscription is inactive: you can still see your data, but changes are blocked.",
+      "readOnly": "The Free plan is for {max, plural, one {# professional} other {# professionals}}. Remove the other people from the team (in Team) or subscribe to make changes again.",
       "changeSoon": "Choosing and changing plans, and paying online, are coming soon.",
       "teamTitle": "Team",
       "teamCount": "{used} of {max} professionals",
@@ -404,7 +407,8 @@
       "exportsToday": "{used} of {max} PDFs today",
       "exportsHint": "The count restarts every day.",
       "exportsTrial": "The free trial has smaller PDF limits. Paid plans cover longer periods.",
-      "loadFailed": "Couldn't load your plan."
+      "loadFailed": "Couldn't load your plan.",
+      "freeInfo": "Your trial ended and the account is on the Free plan: schedule, clients and booking link for 1 professional. WhatsApp reminders, the cash book and client plans are in the paid plans. Your data stays saved."
     },
     "permissions": {
       "title": "What professionals can do",
@@ -1339,20 +1343,23 @@
     },
     "plans": {
       "title": "Pricing",
-      "subtitle": "A fixed monthly price. Plans differ by team size and how many bookings come through the link.",
+      "subtitle": "Start free, no card and no time limit. Paid plans add WhatsApp reminders, the cash book, client plans and bigger teams.",
       "perMonth": "per month",
       "priceUnavailable": "Price coming soon",
       "names": {
         "SOLO": "Solo",
         "TEAM": "Team",
-        "BUSINESS": "Business"
+        "BUSINESS": "Business",
+        "FREE": "Free"
       },
       "rows": {
         "staff": "Professionals",
         "bookings": "Link bookings per month",
         "commissions": "Per-professional commissions",
         "pdf": "Period per PDF",
-        "basics": "Schedule, clients, services and cash"
+        "basics": "Schedule, clients and services",
+        "reminders": "WhatsApp reminder",
+        "money": "Cash book and client plans"
       },
       "values": {
         "SOLO": {
@@ -1360,25 +1367,40 @@
           "bookings": "200",
           "commissions": "Not included",
           "pdf": "Up to 1 month",
-          "basics": "Included"
+          "basics": "Included",
+          "reminders": "Included",
+          "money": "Included"
         },
         "TEAM": {
           "staff": "Up to 5",
           "bookings": "1,000",
           "commissions": "Included",
           "pdf": "Up to 3 months",
-          "basics": "Included"
+          "basics": "Included",
+          "reminders": "Included",
+          "money": "Included"
         },
         "BUSINESS": {
           "staff": "Up to 15",
           "bookings": "Unlimited",
           "commissions": "Included",
           "pdf": "Up to 1 year",
-          "basics": "Included"
+          "basics": "Included",
+          "reminders": "Included",
+          "money": "Included"
+        },
+        "FREE": {
+          "staff": "1",
+          "bookings": "100",
+          "basics": "Included",
+          "reminders": "Not included",
+          "money": "Not included",
+          "commissions": "Not included",
+          "pdf": "Up to 1 month"
         }
       },
       "overage": "Went past the month's bookings? You choose: turn on {price} per extra booking or pause the link until the next month. Bookings you add yourself in the dashboard don't count.",
-      "trialNote": "During the trial: the full Team plan and up to 50 link bookings."
+      "trialNote": "14 days of the full Team plan. Then, if you don't subscribe, the account stays on Free."
     },
     "faq": {
       "title": "Questions",
@@ -1389,7 +1411,7 @@
         },
         "trialEnd": {
           "q": "What happens when the trial ends?",
-          "a": "Nothing is deleted. The account becomes read-only until you pick a plan, then everything works again."
+          "a": "Nothing is deleted. The account moves to the Free plan: schedule, clients and link keep working for 1 professional. WhatsApp reminders, the cash book and client plans come back when you subscribe."
         },
         "app": {
           "q": "Do my clients need to install an app?",
@@ -1728,7 +1750,7 @@
         {
           "h": "Free trial, plans and payment",
           "p": [
-            "Every new account has a 60-day free trial, no card needed. When the trial ends, the account becomes read-only until a plan is chosen; nothing is deleted because of that.",
+            "Every new account has a 60-day free trial, no card needed. When the trial ends without a subscription, the account moves to the Free plan, with limited features; nothing is deleted because of that.",
             "Plans, prices and limits are on the Punctual home page. Billing is monthly, through the payment method given when subscribing. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
             "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle."
           ]
@@ -2162,5 +2184,20 @@
     "usageUnlimited": "{used} {used, plural, one {use} other {uses}}",
     "moreOptions": "More options",
     "moreOptionsHint": "Set up the most common way. Change only if you need to."
+  },
+  "paidFeature": {
+    "cta": "See plans",
+    "reminders": {
+      "title": "WhatsApp reminder",
+      "body": "Send each client tomorrow's reminder with one tap and cut no-shows. Available on paid plans."
+    },
+    "finance": {
+      "title": "Cash book",
+      "body": "Record money in and out and see what's left this month. Available on paid plans."
+    },
+    "clientPlans": {
+      "title": "Client plans",
+      "body": "Sell memberships to your clients (e.g. R$ 120 a month, up to 4 haircuts) and track who paid. Available on paid plans."
+    }
   }
 }

@@ -5,7 +5,9 @@ import type { Plan } from "@/lib/serverApi"
 
 export const planIds = ["SOLO", "TEAM", "BUSINESS"] as const
 // rows of the plan comparison; each plan's value is a translation key under landing.plans.values
-const planRows = ["staff", "bookings", "commissions", "pdf", "basics"] as const
+const planRows = ["staff", "bookings", "basics", "reminders", "money", "commissions", "pdf"] as const
+// the table also shows the free plan (not sold, so it isn't in the catalog)
+const columnIds = ["FREE", ...planIds] as const
 
 export const primaryCta = "inline-flex items-center justify-center rounded-sm bg-primary px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
@@ -14,6 +16,7 @@ export default async function PlansSection({ plans }: { plans: Plan[] }) {
     const t = await getTranslations("landing")
     const format = await getFormatter()
     const priceOf = (id: string) => {
+        if (id === "FREE") return format.number(0, { style: "currency", currency: plans[0]?.price?.currency ?? "BRL", maximumFractionDigits: 0 })
         const p = plans.find(plan => plan.id === id)?.price
         return p ? format.number(p.base, { style: "currency", currency: p.currency }) : null
     }
@@ -27,8 +30,8 @@ export default async function PlansSection({ plans }: { plans: Plan[] }) {
                     <caption className="sr-only">{t("plans.title")}</caption>
                     <thead>
                         <tr className="border-b-2 border-ink">
-                            <td className="w-[28%]" />
-                            {planIds.map(id => (
+                            <td className="w-[22%]" />
+                            {columnIds.map(id => (
                                 <th key={id} scope="col" className="px-4 pb-4 align-bottom">
                                     <span className="block font-display text-xl font-bold text-ink">{t(`plans.names.${id}`)}</span>
                                     <RecommendedBadge id={id} />
@@ -45,14 +48,14 @@ export default async function PlansSection({ plans }: { plans: Plan[] }) {
                         {planRows.map(row => (
                             <tr key={row} className="border-b border-border transition-colors hover:bg-background">
                                 <th scope="row" className="py-4 pr-4 font-medium text-foreground-muted">{t(`plans.rows.${row}`)}</th>
-                                {planIds.map(id => (
+                                {columnIds.map(id => (
                                     <td key={id} className="px-4 py-4 text-foreground">{t(`plans.values.${id}.${row}`)}</td>
                                 ))}
                             </tr>
                         ))}
                         <tr className="border-b border-border">
                             <th scope="row" className="py-4 pr-4 font-medium text-foreground-muted"><PaybackLabel /></th>
-                            {planIds.map(id => (
+                            {columnIds.map(id => (
                                 <td key={id} className="px-4 py-4"><PaybackCount planPrice={plans.find(p => p.id === id)?.price?.base ?? null} /></td>
                             ))}
                         </tr>
@@ -62,7 +65,7 @@ export default async function PlansSection({ plans }: { plans: Plan[] }) {
                 <div className="hidden md:block"><RecommendedNote /></div>
 
                 <div className="mt-10 grid gap-8 md:hidden">
-                    {planIds.map(id => (
+                    {columnIds.map(id => (
                         <div key={id} className="border-t-2 border-ink pt-4">
                             <div className="flex items-baseline justify-between gap-3">
                                 <div>

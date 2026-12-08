@@ -4,6 +4,14 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 08/12/2026 — Plano Grátis
+
+Quando o teste acaba (ou o plano pago vence), a conta cai no plano Grátis em vez de ficar só leitura: 1 profissional,
+agenda, clientes e link (100/mês) com o rodapé do Punctual. Lembrete no WhatsApp, caixa e planos de clientes mostram um
+aviso "disponível nos planos pagos". Tabela de preços, perguntas e termos atualizados. **Verificado:** go vet, go test,
+teste de ponta a ponta (teste vencido vira Grátis, recursos pagos 403, básico funciona, sem convite, equipe no Grátis
+fica só leitura), e2e de planos, tsc, eslint e build.
+
 ## 08/12/2026 — Agendamento online: contato primeiro e plano visível
 
 A página de agendamento pede nome e contato na primeira etapa. Se a pessoa tem plano, aparece um aviso com o plano e

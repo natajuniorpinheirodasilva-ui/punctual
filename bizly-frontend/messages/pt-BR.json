@@ -38,9 +38,10 @@
     "signedInAs": "Conectado como"
   },
   "banner": {
-    "readOnly": "Sua assinatura está inativa. Você ainda pode ver seus dados, mas as alterações estão bloqueadas até você escolher um plano.",
+    "readOnly": "O plano Grátis é para 1 profissional. Remova as outras pessoas em Equipe ou assine um plano para voltar a fazer alterações.",
     "pastDue": "Não conseguimos processar seu último pagamento. Atualize a forma de pagamento para manter o acesso completo.",
-    "trial": "{days, plural, one {Último dia do seu teste grátis.} other {Faltam # dias no seu teste grátis.}}"
+    "trial": "{days, plural, one {Último dia do seu teste grátis.} other {Faltam # dias no seu teste grátis.}}",
+    "freeNow": "Seu teste acabou e a conta passou para o plano Grátis. Agenda e link continuam funcionando; lembretes, caixa e planos de clientes ficam nos planos pagos."
   },
   "footer": {
     "rights": "© {year} Punctual. Todos os direitos reservados.",
@@ -382,16 +383,18 @@
       "plans": {
         "SOLO": "Solo",
         "TEAM": "Equipe",
-        "BUSINESS": "Negócio"
+        "BUSINESS": "Negócio",
+        "FREE": "Grátis"
       },
       "status": {
         "TRIALING": "Teste grátis",
         "ACTIVE": "Ativo",
         "PAST_DUE": "Pagamento pendente",
-        "CANCELED": "Cancelado"
+        "CANCELED": "Cancelado",
+        "FREE": "Grátis"
       },
       "trialEnds": "{days, plural, =0 {O teste termina hoje} one {Falta # dia de teste} other {Faltam # dias de teste}} (até {date}). No teste você usa o plano Equipe, com os limites do teste abaixo.",
-      "readOnly": "A sua assinatura está inativa: você ainda vê os seus dados, mas as alterações estão bloqueadas.",
+      "readOnly": "O plano Grátis é para {max, plural, one {# profissional} other {# profissionais}}. Remova as outras pessoas da equipe (em Equipe) ou assine um plano para voltar a fazer alterações.",
       "changeSoon": "Escolher e trocar de plano e pagar online chegam em breve.",
       "teamTitle": "Equipe",
       "teamCount": "{used} de {max} profissionais",
@@ -404,7 +407,8 @@
       "exportsToday": "{used} de {max} PDFs hoje",
       "exportsHint": "A contagem recomeça todo dia.",
       "exportsTrial": "O teste grátis tem limites menores de PDF. Os planos pagos cobrem períodos maiores.",
-      "loadFailed": "Não foi possível carregar o seu plano."
+      "loadFailed": "Não foi possível carregar o seu plano.",
+      "freeInfo": "Seu teste acabou e a conta está no plano Grátis: agenda, clientes e link de agendamento para 1 profissional. Lembrete no WhatsApp, caixa e planos de clientes são dos planos pagos. Seus dados continuam guardados."
     },
     "permissions": {
       "title": "O que os profissionais podem fazer",
@@ -1339,20 +1343,23 @@
     },
     "plans": {
       "title": "Planos",
-      "subtitle": "Preço fixo por mês. O que muda entre os planos é o tamanho da equipe e quantos agendamentos chegam pelo link.",
+      "subtitle": "Comece grátis, sem cartão e sem prazo. Os planos pagos trazem o lembrete no WhatsApp, o caixa, os planos de clientes e equipe maior.",
       "perMonth": "por mês",
       "priceUnavailable": "Preço em breve",
       "names": {
         "SOLO": "Solo",
         "TEAM": "Equipe",
-        "BUSINESS": "Negócio"
+        "BUSINESS": "Negócio",
+        "FREE": "Grátis"
       },
       "rows": {
         "staff": "Profissionais",
         "bookings": "Agendamentos pelo link, por mês",
         "commissions": "Comissões por profissional",
         "pdf": "Período de cada PDF",
-        "basics": "Agenda, clientes, serviços e caixa"
+        "basics": "Agenda, clientes e serviços",
+        "reminders": "Lembrete no WhatsApp",
+        "money": "Caixa e planos de clientes"
       },
       "values": {
         "SOLO": {
@@ -1360,25 +1367,40 @@
           "bookings": "200",
           "commissions": "Não incluso",
           "pdf": "Até 1 mês",
-          "basics": "Incluso"
+          "basics": "Incluso",
+          "reminders": "Incluso",
+          "money": "Incluso"
         },
         "TEAM": {
           "staff": "Até 5",
           "bookings": "1.000",
           "commissions": "Incluso",
           "pdf": "Até 3 meses",
-          "basics": "Incluso"
+          "basics": "Incluso",
+          "reminders": "Incluso",
+          "money": "Incluso"
         },
         "BUSINESS": {
           "staff": "Até 15",
           "bookings": "Sem limite",
           "commissions": "Incluso",
           "pdf": "Até 1 ano",
-          "basics": "Incluso"
+          "basics": "Incluso",
+          "reminders": "Incluso",
+          "money": "Incluso"
+        },
+        "FREE": {
+          "staff": "1",
+          "bookings": "100",
+          "basics": "Incluso",
+          "reminders": "Não incluso",
+          "money": "Não incluso",
+          "commissions": "Não incluso",
+          "pdf": "Até 1 mês"
         }
       },
       "overage": "Passou dos agendamentos do mês? Você escolhe: ativar {price} por agendamento extra ou pausar o link até o mês virar. Agendamentos feitos por você no painel não contam.",
-      "trialNote": "No teste: plano Equipe completo e até 50 agendamentos pelo link."
+      "trialNote": "14 dias do plano Equipe completo. Depois, se não assinar, a conta continua no Grátis."
     },
     "faq": {
       "title": "Perguntas",
@@ -1389,7 +1411,7 @@
         },
         "trialEnd": {
           "q": "O que acontece quando o teste acaba?",
-          "a": "Nada é apagado. A conta fica só para consulta até você escolher um plano, e aí volta a funcionar normalmente."
+          "a": "Nada é apagado. A conta passa para o plano Grátis: agenda, clientes e link continuam funcionando para 1 profissional. Lembrete no WhatsApp, caixa e planos de clientes voltam quando você assinar."
         },
         "app": {
           "q": "Meus clientes precisam baixar um aplicativo?",
@@ -1728,7 +1750,7 @@
         {
           "h": "Teste grátis, planos e pagamento",
           "p": [
-            "Toda conta nova tem 14 dias de teste grátis, sem cartão. Ao fim do teste, a conta fica disponível só para consulta até a escolha de um plano; nada é apagado por causa disso.",
+            "Toda conta nova tem 14 dias de teste grátis, sem cartão. Ao fim do teste, sem assinatura, a conta passa para o plano Grátis, com recursos limitados; nada é apagado por causa disso.",
             "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal, no meio de pagamento informado ao assinar. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
             "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte."
           ]
@@ -2162,5 +2184,20 @@
     "usageUnlimited": "{used} {used, plural, one {uso} other {usos}}",
     "moreOptions": "Mais opções",
     "moreOptionsHint": "Já vem do jeito mais comum. Mexa só se precisar."
+  },
+  "paidFeature": {
+    "cta": "Ver planos",
+    "reminders": {
+      "title": "Lembrete no WhatsApp",
+      "body": "Mande o lembrete do dia seguinte para cada cliente com um toque e reduza as faltas. Disponível nos planos pagos."
+    },
+    "finance": {
+      "title": "Caixa",
+      "body": "Registre entradas e saídas e veja quanto sobrou no mês. Disponível nos planos pagos."
+    },
+    "clientPlans": {
+      "title": "Planos de clientes",
+      "body": "Venda mensalidades aos seus clientes (ex.: R$ 120 por mês, até 4 cortes) e acompanhe quem pagou. Disponível nos planos pagos."
+    }
   }
 }

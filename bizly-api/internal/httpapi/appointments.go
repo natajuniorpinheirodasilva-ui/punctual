@@ -312,9 +312,15 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 	}
 
 	ctx := r.Context()
+	clientPlans, err := s.hasFeature(ctx, claims.CompanyID, featureClientPlans)
+	if err != nil {
+		s.logger.Error("save appointment: plan", "err", err)
+		writeError(w, http.StatusInternalServerError, errInternal)
+		return
+	}
 	var prefs companyPrefs
 	var saved appointmentRow
-	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+	err = database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
 		var err error
 		if prefs, err = loadCompanyPrefs(ctx, tx, claims.CompanyID); err != nil {
 			return err
@@ -380,10 +386,12 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 		if in.Price != nil {
 			priceCents = amountToCents(*in.Price)
 		}
-		// the client's plan covers it: nothing to charge now
-		cover, err := planCoverage(ctx, tx, customerID, svc.id, start, prefs.loc, id)
-		if err != nil {
-			return err
+		// the client's plan covers it: nothing to charge now (client plans are a paid feature)
+		var cover *planCover
+		if clientPlans {
+			if cover, err = planCoverage(ctx, tx, customerID, svc.id, start, prefs.loc, id); err != nil {
+				return err
+			}
 		}
 		if cover != nil {
 			priceCents = 0

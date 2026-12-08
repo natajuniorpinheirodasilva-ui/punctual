@@ -73,15 +73,21 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 - **Solo** R$ 49,90 (1 profissional) · **Equipe** R$ 99,90 (até 5) · **Negócio** R$ 179,90 (até 15). Mudou em 07/12
   para a faixa de 2 a 5 pessoas (o grosso do público) não cair num plano barato demais.
   `plan_prices` aceita base + valor por profissional extra, mas hoje `per_staff_cents = 0`.
-- Financeiro em todos os planos. Relatório e comissão por profissional a partir do Equipe. Várias unidades no Negócio (futuro).
+- **Plano Grátis** (08/12, para crescer por indicação): 1 profissional, agenda, clientes, serviços, link com 100
+  agendamentos/mês e o rodapé "Agendamento por Punctual". Lembrete no WhatsApp, caixa (`/transactions`), planos de
+  clientes e página sem o rodapé só nos pagos. Cobrança ainda manual (Pix) até alguém querer pagar.
+- Relatório e comissão por profissional a partir do Equipe. Várias unidades no Negócio (futuro).
 - **Teste grátis de 14 dias** (cota de 50 agendamentos pelo link) no plano **Equipe** (o Negócio é para os grandes), sem cartão.
 - Recursos com custo por uso (SMS, WhatsApp) entram como cota ou pacote extra, nunca ilimitados.
 - Só BRL por enquanto: USD/EUR depois de abrir conta para receber em moeda estrangeira. A landing lê os preços da API.
 - **Implementado** (migration `00002_plans.sql`): planos `SOLO`/`TEAM`/`BUSINESS`, preços por moeda em `plan_prices`
   (BRL preenchido pela `00010`), assinatura `TRIALING` de `trialDays` (60 no beta) no plano Team (Equipe) criada no register.
 - Acesso: `ACTIVE` e teste em andamento = tudo; `PAST_DUE` = tudo por 7 dias após `current_period_end`;
-  teste vencido e `CANCELED` = só leitura. Escrita bloqueada responde **402**, via `requireWriteAccess`
-  (toda rota de escrita nova deve usar). Regra pura em `accessFor`, com teste.
+  teste vencido, `CANCELED` e `PAST_DUE` vencido = **plano Grátis** (migration 00026; `FREE` nunca é gravado em
+  `subscriptions`: `loadSubscription` responde `plan_id`/`status` `FREE`). Grátis com mais gente que `max_staff` = só
+  leitura até remover pessoas (remover membro não passa por `requireWriteAccess`). Escrita bloqueada responde **402**,
+  via `requireWriteAccess` (toda rota de escrita nova deve usar). Recurso pago: `requireFeature(feature, ...)` responde
+  403 `plan.feature_unavailable`, e o front mostra `PaidFeature`. Regras puras em `accessFor`/`freeAccess`, com teste.
 - `subscriptions` não tem RLS (webhooks leem sem empresa): filtrar sempre por `company_id`.
   O usuário `bizly_app` só pode ler `plans` e `plan_prices`.
 

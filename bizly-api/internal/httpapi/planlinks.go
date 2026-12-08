@@ -156,6 +156,10 @@ func (s *Server) handlePublicPlanCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in.normalize()
+	if !c.clientPlans { // the free plan doesn't have client plans
+		writeJSON(w, http.StatusOK, map[string]*publicPlan{"plan": nil})
+		return
+	}
 
 	ctx := r.Context()
 	var plan *publicPlan

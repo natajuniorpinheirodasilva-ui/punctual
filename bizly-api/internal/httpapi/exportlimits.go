@@ -25,6 +25,7 @@ var exportLimitsByPlan = map[string]exportLimits{
 	"SOLO":     {MaxDays: 31, MaxRows: 1500, PerDay: 30},
 	"TEAM":     {MaxDays: 93, MaxRows: 4000, PerDay: 60},
 	"BUSINESS": {MaxDays: 366, MaxRows: 8000, PerDay: 120},
+	freePlanID: {MaxDays: 31, MaxRows: 1000, PerDay: 5},
 }
 
 // worst case per trial PDF: ~45 MB for ~35 ms; at most 10 a day

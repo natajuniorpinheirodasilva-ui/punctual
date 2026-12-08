@@ -24,6 +24,7 @@ type Page = {
     services: Service[]
     staff: Staff[]
     moved?: { slug: string; daysLeft: number } // an old address: go to the new one
+    branding?: boolean // free plan: show "booked with Punctual"; paid plans hide it
 }
 type Confirmation = { company: string; service: string; staff: string; date: string; time: string; endTime: string; price: number; currency: string; manageToken: string
     plan?: { name: string; left: number | null } } // set when the client's plan covers it
@@ -431,9 +432,11 @@ export default function BookingPage() {
                 </div>
                 {aside && <aside className="hidden lg:block">{aside}</aside>}
             </main>
-            <footer className="pb-8 text-center text-xs text-foreground-subtle">
-                {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-primary">{chunks}</Link> })}
-            </footer>
+            {page?.branding !== false && (
+                <footer className="pb-8 text-center text-xs text-foreground-subtle">
+                    {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-primary">{chunks}</Link> })}
+                </footer>
+            )}
         </div>
     )
 

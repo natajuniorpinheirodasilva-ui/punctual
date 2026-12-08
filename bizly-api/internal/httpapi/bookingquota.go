@@ -24,6 +24,7 @@ var bookingQuotaByPlan = map[string]bookingQuota{
 	"SOLO":     {monthly: 200},
 	"TEAM":     {monthly: 1000},
 	"BUSINESS": {monthly: 5000, unlimited: true},
+	freePlanID: {monthly: 100},
 }
 
 // the trial gets enough to try it for real; it has no card, so no pay as you go
@@ -120,7 +121,8 @@ func (s *Server) loadBookingUsage(ctx context.Context, tx pgx.Tx, companyID stri
 			return bookingUsage{}, err
 		}
 	}
-	return newBookingUsage(month, used, bookingQuotaFor(planID, status), status == "TRIALING", overage, currency), nil
+	// no card on the trial or the free plan: no pay as you go
+	return newBookingUsage(month, used, bookingQuotaFor(planID, status), status == "TRIALING" || status == statusFree, overage, currency), nil
 }
 
 // checkBookingQuota refuses a public request when the company used its quota and didn't opt in to
@@ -157,7 +159,7 @@ func (s *Server) handlePutBookingOverage(w http.ResponseWriter, r *http.Request)
 			writeError(w, http.StatusInternalServerError, errInternal)
 			return
 		}
-		if err == errNoSubscription || sub.Status == "TRIALING" {
+		if err == errNoSubscription || sub.Status == "TRIALING" || sub.Status == statusFree {
 			writeError(w, http.StatusBadRequest, errBookingOverageTrial)
 			return
 		}

@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { ArrowDownRight, ArrowUpRight, Edit, Plus, Trash, X } from "lucide-react"
 import Pagination from "@/components/ui/Pagination"
 import { apiFetch } from "@/lib/api"
+import PaidFeature, { isPaidOnly } from "@/components/PaidFeature"
 import { useApiError } from "@/lib/apiError"
 import { Field, inputClass, primaryButtonClass } from "../../settings/_components/ui"
 
@@ -54,6 +55,7 @@ export default function TransactionsCard({ money, currency, onChange }: {
 
     const [data, setData] = useState<Page | null>(null)
     const [isLoading, setIsLoading] = useState(true)
+    const [paidOnly, setPaidOnly] = useState(false)
     const [filter, setFilter] = useState<"ALL" | Kind>("ALL")
     const [page, setPage] = useState(1)
     const [reloadKey, setReloadKey] = useState(0)
@@ -71,6 +73,10 @@ export default function TransactionsCard({ money, currency, onChange }: {
                 if (filter !== "ALL") params.set("type", filter)
                 const res = await apiFetch(`/api/v1/transactions?${params}`)
                 if (ignore) return
+                if (await isPaidOnly(res)) {
+                    if (!ignore) setPaidOnly(true)
+                    return
+                }
                 if (!res.ok) {
                     toast.error(t("toasts.loadFailed"))
                     return
@@ -174,6 +180,7 @@ export default function TransactionsCard({ money, currency, onChange }: {
     }
 
     const items = data?.items ?? []
+    if (paidOnly) return <div className="lg:col-span-2"><PaidFeature feature="finance" compact /></div>
 
     return (
         <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm lg:col-span-2">

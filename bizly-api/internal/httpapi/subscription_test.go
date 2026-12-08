@@ -36,3 +36,19 @@ func TestAccessFor(t *testing.T) {
 		})
 	}
 }
+
+func TestFreeAccess(t *testing.T) {
+	one := 1
+	if freeAccess(&one, 1) != accessFull {
+		t.Error("one person on the free plan: full access")
+	}
+	if freeAccess(&one, 3) != accessReadOnly {
+		t.Error("a team left from the trial: read-only until it shrinks or subscribes")
+	}
+	if bookingQuotaFor(freePlanID, statusFree).monthly != 100 {
+		t.Error("free plan quota")
+	}
+	if u := newBookingUsage("2026-12", 120, bookingQuotaFor(freePlanID, statusFree), true, true, "BRL"); u.Accepting || u.OverageEnabled {
+		t.Error("the free plan has no pay as you go")
+	}
+}
