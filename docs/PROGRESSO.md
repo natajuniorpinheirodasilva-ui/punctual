@@ -10,8 +10,8 @@ Campo "Confirme a senha" no cadastro; se não bater, avisa antes de enviar. **Ve
 
 ## 08/12/2026 — Topo do site enxuto
 
-O topo ficou só com logo, "Testar grátis" e um menu ☰ (em qualquer tela) com: para quem (barbearia, salão,
-manicure, estética), guias, recursos, planos, perguntas, entrar e tema. **Verificado:** tsc, eslint e build.
+No computador o topo tem "Para quem" e "Guias" com menu suspenso, mais recursos, planos e perguntas; no celular
+tudo isso (e entrar e tema) fica num menu ☰. **Verificado:** tsc, eslint e build.
 
 ## 07/12/2026 — Landing: celular vê print de celular
 
