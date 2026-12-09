@@ -17,7 +17,14 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 com `series_id`) e aba Recursos (`companies.features_off`, liga/desliga ferramentas opcionais). Netlify saiu (cobra
 crédito); Cloudflare fica para depois. Link de agendamento na barra lateral e Comanda com produtos feitos (`tabs.go`, migration 00030: o atendimento
 guarda `products_cents`/`products_commission_cents`, mantidos por trigger; as somas de dinheiro usam
-`price_cents + products_cents`). Pegadinha: trigger BEFORE DELETE em `appointments` não pode apagar itens (o trigger deles altera o agendamento e o Postgres dá erro 27000); por isso o estoque volta ali direto (migration 00031). **Próximo:** ouvir o dono. Sem API paga externa por enquanto.
+`price_cents + products_cents`). Pegadinha: trigger BEFORE DELETE em `appointments` não pode apagar itens (o trigger deles altera o agendamento e o Postgres dá erro 27000); por isso o estoque volta ali direto (migration 00031). Sem API paga externa por enquanto.
+
+**Próximo (combinado em 09/12, o dono faz em casa):** parar de criar features e pôr gente usando.
+1. Deploy na Cloudflare (o site está fora do ar desde que saiu da Netlify; ~2–3 h).
+2. Em paralelo, com o dono: registrar `punctual.com.br`, criar o e-mail de suporte (`NEXT_PUBLIC_SUPPORT_EMAIL`), pedir a marca no INPI.
+3. Beta com 5–10 barbeiros nos 30 dias grátis: medir quem volta e o que pedem (alguém pede lembrete ou caixa?).
+4. Cobrança automática (Asaas) só quando alguém quiser pagar; antes, Pix manual.
+Se for fazer mais uma feature antes: lembrete automático no WhatsApp (precisa da API paga da Meta, por isso esperou).
 
 - Deploy: site na Netlify (grátis, uso comercial permitido), API no Render, banco no Neon. O repasse de `/api`
   com o segredo e o IP do visitante fica em `src/proxy.ts` (ativo só com `ORIGIN_SECRET`); não há mais `vercel.json`.
