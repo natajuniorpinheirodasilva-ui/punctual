@@ -302,7 +302,8 @@ func (s *Server) handleExportAppointmentsPDF(w http.ResponseWriter, r *http.Requ
 		generated: time.Now().In(ec.loc),
 	}
 	if withMoney {
-		report.columns = append(report.columns, pdfColumn{t("appointments.price"), 1.3, "R"})
+		report.columns = append(report.columns, pdfColumn{t("appointments.price"), 1.3, "R"},
+			pdfColumn{t("appointments.products"), 1.3, "R"})
 	}
 	subtitle := []string{ec.companyName, fmt.Sprintf(t("period"), formatDate(from, ec.locale), formatDate(to, ec.locale))}
 	if staffName != "" {
@@ -319,16 +320,20 @@ func (s *Server) handleExportAppointmentsPDF(w http.ResponseWriter, r *http.Requ
 			a.ClientName, a.ServiceName, deref(a.StaffName), t(a.Status),
 		}
 		if withMoney {
-			row = append(row, formatMoney(a.PriceCents, ec.currency, ec.locale))
+			products := ""
+			if a.ProductsCents > 0 {
+				products = formatMoney(a.ProductsCents, ec.currency, ec.locale)
+			}
+			row = append(row, formatMoney(a.PriceCents, ec.currency, ec.locale), products)
 		}
 		report.rows = append(report.rows, row)
 		switch {
 		case isInactiveStatus(a.Status):
 			inactive++
 		case a.Status == "COMPLETED":
-			completed += a.PriceCents
+			completed += a.PriceCents + a.ProductsCents
 		default:
-			expected += a.PriceCents
+			expected += a.PriceCents + a.ProductsCents
 		}
 	}
 	report.summary = []string{fmt.Sprintf(t("appointments.count"), len(rows)-inactive, inactive)}

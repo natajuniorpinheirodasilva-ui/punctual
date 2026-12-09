@@ -4,9 +4,9 @@ import Footer from "@/components/Footer"
 
 type Section = { h: string; p: string[] }
 
-// Terms and privacy: the text lives in messages/*.json (legal.terms, legal.privacy).
+// Terms, privacy and cookies: the text lives in messages/*.json (legal.terms, legal.privacy, legal.cookies).
 // SUPPORT_CONTACT (server env) fills {contact}, e.g. an email or WhatsApp number.
-export default async function LegalPage({ doc }: { doc: "terms" | "privacy" }) {
+export default async function LegalPage({ doc }: { doc: "terms" | "privacy" | "cookies" }) {
     const t = await getTranslations(`legal.${doc}`)
     const tLegal = await getTranslations("legal")
     const contact = process.env.SUPPORT_CONTACT || tLegal("contactFallback")

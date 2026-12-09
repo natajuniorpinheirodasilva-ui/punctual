@@ -11,6 +11,8 @@ import { whatsappNumber } from "@/lib/whatsapp"
 import { useSession } from "@/components/Session"
 import Reminders from "./_components/Reminders"
 import Winback from "./_components/Winback"
+import Unresolved from "./_components/Unresolved"
+import { usePermissions } from "@/lib/usePermissions"
 import { IOSInstallSteps, useDeviceEnv, usePush } from "@/components/ThisDevice"
 import { promptInstall, useCanInstall } from "@/lib/install"
 import StatusBadge from "./schedule/_components/StatusBadge"
@@ -49,6 +51,7 @@ export default function Dashboard() {
     const apiError = useApiError()
     const locale = useLocale()
     const { me, isManager } = useSession()
+    const perms = usePermissions()
 
     const [stats, setStats] = useState<Stats | null>(null)
     const [appointments, setAppointments] = useState<Appointment[] | null>(null)
@@ -119,8 +122,8 @@ export default function Dashboard() {
         }
     }
     const inText = (m: number) => m < 60 ? t("next.in", { minutes: m }) : t("next.inHours", { hours: Math.floor(m / 60), minutes: m % 60 })
-    // quick actions only on your own appointments (managers: everyone's); the schedule handles the rest
-    const canAct = (a: Appointment) => isManager || a.staffId === me?.id
+    // quick actions: your own appointments; colleagues' too for managers, or when the owner allows it
+    const canAct = (a: Appointment) => isManager || a.staffId === me?.id || !!perms?.staffEditOthers
 
     const count = new Intl.NumberFormat(locale)
     const money = new Intl.NumberFormat(locale, { style: "currency", currency: stats?.currency || "BRL" })
@@ -191,7 +194,8 @@ export default function Dashboard() {
 
             {stats?.setup && me && <FirstSteps setup={stats.setup} companyId={me.company_id} />}
             <AppPrompt />
-            {me && stats && <Reminders companyName={me.company_name ?? ""} currency={stats.currency} showStaff={isManager} />}
+            {me && stats && <Unresolved />}
+            {me && stats && <Reminders companyName={me.company_name ?? ""} currency={stats.currency} showStaff={isManager || !!perms?.staffAllReminders} />}
             {me && stats && isManager && <Winback companyName={me.company_name ?? ""} currency={stats.currency} />}
 
             {loading ? (

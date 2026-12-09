@@ -37,13 +37,16 @@ func TestAccessFor(t *testing.T) {
 	}
 }
 
-func TestFreeAccess(t *testing.T) {
+func TestTeamOverLimit(t *testing.T) {
 	one := 1
-	if freeAccess(&one, 1) != accessFull {
-		t.Error("one person on the free plan: full access")
+	if teamOverLimit(&one, 1) {
+		t.Error("one person on the free plan: not over")
 	}
-	if freeAccess(&one, 3) != accessReadOnly {
-		t.Error("a team left from the trial: read-only until it shrinks or subscribes")
+	if !teamOverLimit(&one, 3) {
+		t.Error("a team left from the trial: over, only the owner keeps working")
+	}
+	if teamOverLimit(nil, 50) {
+		t.Error("no limit: never over")
 	}
 	if bookingQuotaFor(freePlanID, statusFree).monthly != 100 {
 		t.Error("free plan quota")

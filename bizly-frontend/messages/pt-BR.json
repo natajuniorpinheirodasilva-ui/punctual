@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Seus clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhos. Agenda da equipe, caixa e comissões num lugar só. Teste grátis por 14 dias, sem cartão.",
+    "description": "Seus clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhos. Agenda da equipe, caixa e comissões num lugar só. Teste grátis por 30 dias, sem cartão.",
     "title": "{brand}: agenda online para barbearia e salão com lembrete no WhatsApp"
   },
   "common": {
@@ -47,10 +47,10 @@
     "signedInAs": "Conectado como"
   },
   "banner": {
-    "readOnly": "O plano Grátis é para 1 profissional. Remova as outras pessoas em Equipe ou assine um plano para voltar a fazer alterações.",
     "pastDue": "Não conseguimos processar seu último pagamento. Atualize a forma de pagamento para manter o acesso completo.",
     "trial": "{days, plural, one {Último dia do seu teste grátis.} other {Faltam # dias no seu teste grátis.}}",
-    "freeNow": "Seu teste acabou e a conta passou para o plano Grátis. Agenda e link continuam funcionando; lembretes, caixa e planos de clientes ficam nos planos pagos."
+    "freeNow": "Seu teste acabou e a conta passou para o plano Grátis. Agenda e link continuam funcionando; lembretes, caixa e planos de clientes ficam nos planos pagos.",
+    "teamPaused": "O plano Grátis é para 1 pessoa: só você está usando a conta. A equipe volta quando você assinar um plano (ou remova as pessoas em Equipe)."
   },
   "footer": {
     "rights": "© {year} Punctual. Todos os direitos reservados.",
@@ -67,7 +67,8 @@
       "pricing": "Preços",
       "noShows": "Como diminuir faltas",
       "reminder": "Modelos de lembrete no WhatsApp"
-    }
+    },
+    "cookies": "Cookies"
   },
   "auth": {
     "fieldsRequired": "Preencha todos os campos.",
@@ -97,7 +98,7 @@
       "submitting": "Criando conta...",
       "haveAccount": "Já tem uma conta?",
       "login": "Entrar",
-      "subtitle": "14 dias grátis no plano Equipe. Sem cartão.",
+      "subtitle": "30 dias grátis no plano Equipe. Sem cartão.",
       "passwordHint": "Pelo menos 8 caracteres.",
       "confirmPassword": "Confirme a senha",
       "passwordMismatch": "As senhas não são iguais."
@@ -105,7 +106,7 @@
     "reset": {
       "title": "Esqueceu a senha?",
       "back": "Voltar para o login",
-      "viaSupport": "Fale com o suporte pelo WhatsApp: mandamos um link para você criar uma nova senha.",
+      "viaSupport": "Fale com o suporte: mandamos um link para você criar uma nova senha.",
       "talkToSupport": "Falar com o suporte",
       "supportMessage": "Oi! Esqueci minha senha do Punctual. Meu e-mail é: "
     },
@@ -235,6 +236,13 @@
       "locked": "Nos planos pagos você vê quem são e chama cada um de volta com um toque no WhatsApp.",
       "seePlans": "Ver planos",
       "message": "Oi, {name}! Tudo bem? Faz um tempinho que você não aparece aqui na {company}. Bora marcar o próximo?{hasLink, select, yes { É só escolher o horário: {link}} other {}}"
+    },
+    "unresolved": {
+      "title": "{count, plural, one {1 atendimento passado sem desfecho} other {# atendimentos passados sem desfecho}}",
+      "subtitle": "Ainda estão como marcados. Até você dizer, contam como visita (cartão fidelidade e clientes sumidos).",
+      "came": "Veio",
+      "noShow": "Faltou",
+      "showAll": "Ver mais {count}"
     }
   },
   "settings": {
@@ -399,7 +407,11 @@
         "label": "Endereço do link",
         "hint": "De 3 a 40 letras minúsculas, números e hífen. O endereço antigo leva para o novo por 30 dias, com um aviso para o cliente; atualize a bio e os contatos.",
         "saved": "Endereço do link alterado."
-      }
+      },
+      "cancel": "Cliente cancela ou remarca",
+      "cancelHint": "Pelo link que ele recebe. Depois do prazo, ele precisa falar com você.",
+      "cancelUntilStart": "Até a hora do atendimento",
+      "cancelBefore": "Até {time} antes"
     },
     "plan": {
       "planTitle": "Seu plano",
@@ -418,7 +430,6 @@
         "FREE": "Grátis"
       },
       "trialEnds": "{days, plural, =0 {O teste termina hoje} one {Falta # dia de teste} other {Faltam # dias de teste}} (até {date}). No teste você usa o plano Equipe, com os limites do teste abaixo.",
-      "readOnly": "O plano Grátis é para {max, plural, one {# profissional} other {# profissionais}}. Remova as outras pessoas da equipe (em Equipe) ou assine um plano para voltar a fazer alterações.",
       "changeSoon": "Escolher e trocar de plano e pagar online chegam em breve.",
       "teamTitle": "Equipe",
       "teamCount": "{used} de {max} profissionais",
@@ -432,7 +443,8 @@
       "exportsHint": "A contagem recomeça todo dia.",
       "exportsTrial": "O teste grátis tem limites menores de PDF. Os planos pagos cobrem períodos maiores.",
       "loadFailed": "Não foi possível carregar o seu plano.",
-      "freeInfo": "Seu teste acabou e a conta está no plano Grátis: agenda, clientes e link de agendamento para 1 profissional. Lembrete no WhatsApp, caixa e planos de clientes são dos planos pagos. Seus dados continuam guardados."
+      "freeInfo": "Seu teste acabou e a conta está no plano Grátis: agenda, clientes e link de agendamento para 1 profissional. Lembrete no WhatsApp, caixa e planos de clientes são dos planos pagos. Seus dados continuam guardados.",
+      "teamPaused": "O plano Grátis é para {max, plural, one {# pessoa} other {# pessoas}}: só o dono está usando a conta e o link só agenda com ele. A equipe volta quando você assinar (ou remova as pessoas em Equipe)."
     },
     "permissions": {
       "title": "O que os profissionais podem fazer",
@@ -446,6 +458,10 @@
       "exportClients": {
         "title": "Exportar a lista de clientes em PDF",
         "hint": "A lista tem nomes e telefones de todos os clientes do negócio."
+      },
+      "allReminders": {
+        "title": "Ver os lembretes de toda a equipe",
+        "hint": "Desligado: cada profissional vê e manda só os lembretes dos próprios clientes."
       }
     },
     "loyalty": {
@@ -482,6 +498,17 @@
         "body": "Lançar produtos vendidos no atendimento (pomada, bebida...)."
       },
       "loyaltyNote": "O cartão fidelidade tem a aba própria, onde você liga e escolhe a recompensa."
+    },
+    "reminder": {
+      "title": "Mensagem do lembrete",
+      "description": "O texto que abre no WhatsApp ao mandar o lembrete. Use os campos entre chaves: eles mudam para cada atendimento.",
+      "insert": "Inserir:",
+      "preview": "Como fica",
+      "reset": "Voltar ao texto padrão",
+      "saved": "Mensagem salva.",
+      "sampleDay": "sexta-feira, 12/12",
+      "sampleCompany": "Seu negócio",
+      "sampleService": "Corte"
     }
   },
   "services": {
@@ -627,7 +654,8 @@
       "name_too_long": "Nome e nome da empresa podem ter no máximo 120 caracteres.",
       "user_not_found": "Usuário não encontrado.",
       "access_revoked": "Você não tem mais acesso a este negócio.",
-      "no_company": "Sua conta não faz mais parte de nenhum negócio. Peça um novo convite."
+      "no_company": "Sua conta não faz mais parte de nenhum negócio. Peça um novo convite.",
+      "team_paused": "O negócio está no plano Grátis, que é para 1 pessoa: só o dono pode usar até assinar um plano."
     },
     "client": {
       "not_found": "Cliente não encontrado.",
@@ -751,7 +779,8 @@
       "keep_service": "O agendamento online está ligado: mantenha pelo menos um serviço ativo, ou desligue o agendamento online antes.",
       "keep_staff": "O agendamento online está ligado e essa é a última pessoa que atende clientes: marque outra pessoa ou desligue o agendamento online antes.",
       "slug_invalid": "Use de 3 a 40 letras minúsculas, números e hífen.",
-      "slug_taken": "Esse endereço já está em uso. Tente outro."
+      "slug_taken": "Esse endereço já está em uso. Tente outro.",
+      "plan_unpaid": "A mensalidade do seu plano está em aberto. Fale com o estabelecimento para voltar a agendar."
     },
     "admin": {
       "bad_request": "Pedido inválido.",
@@ -818,7 +847,11 @@
       "invalid_quantity": "A quantidade precisa ser entre 1 e 99.",
       "item_not_found": "Esse item não está mais na comanda.",
       "appointment_inactive": "Atendimento cancelado ou com falta não recebe produtos.",
-      "full": "Essa comanda já tem 50 itens."
+      "full": "Essa comanda já tem 50 itens.",
+      "closed": "O atendimento já foi concluído: só o dono ou um admin altera a comanda."
+    },
+    "reminder": {
+      "template_too_long": "A mensagem pode ter até 600 caracteres."
     }
   },
   "schedule": {
@@ -994,7 +1027,10 @@
       "remove": "Tirar {name} da comanda",
       "total": "Total do atendimento",
       "noProducts": "Nenhum produto cadastrado.",
-      "createProducts": "Cadastrar produtos"
+      "createProducts": "Cadastrar produtos",
+      "inactiveNote": "Cancelado: não entra no caixa e o estoque voltou. Se reabrir, volta a contar.",
+      "noStock": "O estoque registrado não tem essa quantidade. Se chegou produto e não foi lançado, dá para vender mesmo assim (o estoque não muda).",
+      "sellAnyway": "Vender mesmo assim"
     }
   },
   "team": {
@@ -1429,7 +1465,9 @@
       "title": "{name}, você tem o {plan}",
       "left": "{left, plural, one {Sobra # uso} other {Sobram # usos}} neste período. Os serviços do plano aparecem marcados.",
       "unlimited": "Seu plano não tem limite de usos. Os serviços do plano aparecem marcados.",
-      "usedUp": "Você já usou todos os usos deste período. Os próximos saem pelo preço normal."
+      "usedUp": "Você já usou todos os usos deste período. Os próximos saem pelo preço normal.",
+      "unpaidTitle": "Mensalidade do {plan} em aberto",
+      "unpaidBody": "Para voltar a agendar, fale com {company}. Assim que o pagamento for registrado, é só voltar aqui."
     },
     "bookingFor": "Agendando para {name}, pelo seu link pessoal.",
     "loyalty": {
@@ -1462,10 +1500,10 @@
       "menuClose": "Fechar menu"
     },
     "cta": "Começar teste grátis",
-    "ctaNote": "14 dias grátis no plano Equipe. Sem cartão.",
+    "ctaNote": "30 dias grátis no plano Equipe. Sem cartão.",
     "hero": {
       "title": "Cliente que esquece o horário é dinheiro que não volta.",
-      "subtitle": "O Horim manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
+      "subtitle": "O Punctual manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
     },
     "plans": {
       "title": "Planos",
@@ -1536,14 +1574,14 @@
         }
       },
       "overage": "Passou dos agendamentos do mês? Você escolhe: ativar {price} por agendamento extra ou pausar o link até o mês virar. Agendamentos feitos por você no painel não contam.",
-      "trialNote": "14 dias do plano Equipe completo. Depois, se não assinar, a conta continua no Grátis."
+      "trialNote": "30 dias do plano Equipe completo. Depois, se não assinar, a conta continua no Grátis."
     },
     "faq": {
       "title": "Perguntas",
       "items": {
         "card": {
           "q": "Preciso de cartão para testar?",
-          "a": "Não. Você cria a conta e usa por 14 dias sem informar cartão."
+          "a": "Não. Você cria a conta e usa por 30 dias sem informar cartão."
         },
         "trialEnd": {
           "q": "O que acontece quando o teste acaba?",
@@ -1572,7 +1610,7 @@
       }
     },
     "final": {
-      "title": "Teste no seu negócio por 14 dias."
+      "title": "Teste no seu negócio por 30 dias."
     },
     "band": {
       "title": "Feito para quem trabalha com hora marcada",
@@ -1600,7 +1638,7 @@
       "text": "Lucas marcou pelo seu link"
     },
     "trust": [
-      "14 dias grátis no plano Equipe",
+      "30 dias grátis no plano Equipe",
       "Sem cartão de crédito",
       "Cancele quando quiser",
       "Preço fixo em reais"
@@ -1653,7 +1691,7 @@
     "compare": {
       "title": "O que muda no seu dia",
       "before": "Hoje",
-      "after": "Com o Horim",
+      "after": "Com o Punctual",
       "items": {
         "night": {
           "before": "Responder \"tem horário amanhã?\" às 23h.",
@@ -1724,11 +1762,11 @@
       "items": {
         "support": {
           "title": "Suporte de gente",
-          "text": "Dúvida ou problema? Fale direto com quem faz o Horim."
+          "text": "Dúvida ou problema? Mande um e-mail ou use o botão de sugestões no painel. Quem responde é quem faz o Punctual."
         },
         "card": {
           "title": "Sem cartão para testar",
-          "text": "14 dias com tudo liberado. Não gostou, só não assina."
+          "text": "30 dias com tudo liberado. Não gostou, só não assina."
         },
         "data": {
           "title": "Os dados são seus",
@@ -1750,7 +1788,7 @@
     "niches": {
       "barbearia": {
         "metaTitle": "Agenda online para barbearia com lembrete no WhatsApp",
-        "metaDescription": "Agendamento online para barbearia: o cliente marca pelo link, recebe lembrete no WhatsApp e remarca sozinho. Agenda por barbeiro, caixa e comissão. 14 dias grátis.",
+        "metaDescription": "Agendamento online para barbearia: o cliente marca pelo link, recebe lembrete no WhatsApp e remarca sozinho. Agenda por barbeiro, caixa e comissão. 30 dias grátis.",
         "title": "Cadeira vazia é corte que não volta.",
         "subtitle": "Seus clientes marcam pelo link da bio, recebem lembrete no WhatsApp na véspera e remarcam sozinhos. Você vê a agenda de cada barbeiro, o caixa e a comissão de cada um.",
         "faq": {
@@ -1766,7 +1804,7 @@
       },
       "salao": {
         "metaTitle": "Agenda online para salão de beleza com lembrete no WhatsApp",
-        "metaDescription": "Sistema de agendamento para salão de beleza: link para as clientes marcarem, lembrete no WhatsApp, agenda por profissional, caixa e comissões. 14 dias grátis.",
+        "metaDescription": "Sistema de agendamento para salão de beleza: link para as clientes marcarem, lembrete no WhatsApp, agenda por profissional, caixa e comissões. 30 dias grátis.",
         "title": "Cliente que esquece o horário deixa a escova esfriando.",
         "subtitle": "No salão, cada serviço tem uma duração. As clientes marcam pelo link só nos horários que cabem, recebem lembrete no WhatsApp e remarcam sozinhas.",
         "faq": {
@@ -1782,7 +1820,7 @@
       },
       "manicure": {
         "metaTitle": "Agenda online para manicure e nail designer com lembrete no WhatsApp",
-        "metaDescription": "Agendamento online para manicure: suas clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Controle de caixa incluso. 14 dias grátis.",
+        "metaDescription": "Agendamento online para manicure: suas clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Controle de caixa incluso. 30 dias grátis.",
         "title": "Pare de responder \"tem horário hoje?\" entre uma unha e outra.",
         "subtitle": "Mande o seu link uma vez. A cliente escolhe o serviço e o horário livre, recebe o lembrete no WhatsApp e, se precisar, remarca sozinha. Você segue atendendo.",
         "faq": {
@@ -1798,7 +1836,7 @@
       },
       "estetica": {
         "metaTitle": "Agenda online para clínica de estética com lembrete no WhatsApp",
-        "metaDescription": "Agendamento online para estética: clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Agenda por profissional, caixa e comissões. 14 dias grátis.",
+        "metaDescription": "Agendamento online para estética: clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Agenda por profissional, caixa e comissões. 30 dias grátis.",
         "title": "Uma sessão perdida pesa mais do que um corte.",
         "subtitle": "Procedimentos de estética são longos e caros: cada falta é um horário grande vazio. Com link de agendamento e lembrete no WhatsApp na véspera, a cliente confirma ou remarca a tempo.",
         "faq": {
@@ -1842,7 +1880,7 @@
     },
     "heroReminder": {
       "from": "Você, pelo WhatsApp",
-      "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã às 15:00 na Barbearia Navalha: corte + barba com Rafael. Se precisar remarcar ou cancelar: horim.app/r/…"
+      "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã às 15:00 na Barbearia Navalha: corte + barba com Rafael. Se precisar remarcar ou cancelar: punctual.com.br/a/…"
     },
     "plansPaybackNote": "Considerando atendimento de {price}."
   },
@@ -1877,7 +1915,7 @@
         {
           "h": "Teste grátis, planos e pagamento",
           "p": [
-            "Toda conta nova tem 14 dias de teste grátis, sem cartão. Ao fim do teste, sem assinatura, a conta passa para o plano Grátis, com recursos limitados; nada é apagado por causa disso.",
+            "Toda conta nova tem 30 dias de teste grátis, sem cartão. Ao fim do teste, sem assinatura, a conta passa para o plano Grátis, com recursos limitados; nada é apagado por causa disso.",
             "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal, no meio de pagamento informado ao assinar. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
             "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte."
           ]
@@ -1961,7 +1999,8 @@
         {
           "h": "Cookies",
           "p": [
-            "Usamos só cookies necessários: bizly_session (mantém você conectado; não pode ser lido por scripts da página), NEXT_LOCALE (idioma) e bizly_theme (tema claro ou escuro). Não usamos cookies de publicidade nem de rastreamento."
+            "Usamos só cookies necessários: bizly_session (mantém você conectado; não pode ser lido por scripts da página), NEXT_LOCALE (idioma) e bizly_theme (tema claro ou escuro). Não usamos cookies de publicidade nem de rastreamento.",
+            "Lista completa e como apagar: veja a Política de cookies (/cookies)."
           ]
         },
         {
@@ -1996,6 +2035,49 @@
           "h": "Mudanças nesta política",
           "p": [
             "Podemos atualizar esta política. A data no topo mostra a versão atual, e mudanças importantes serão avisadas antes de valerem."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "intro": "Esta página lista tudo o que o Punctual guarda no seu navegador: cookies e dados salvos no próprio aparelho. Usamos só o necessário para o site funcionar e para lembrar suas escolhas. Dúvidas: {contact}.",
+      "sections": [
+        {
+          "h": "Resumo",
+          "p": [
+            "Não usamos cookies de publicidade, de rastreamento nem de análise de terceiros. Nada do que está aqui é vendido ou compartilhado.",
+            "Por serem necessários ao funcionamento (ou guardarem só uma escolha sua), esses itens não dependem de consentimento, conforme a LGPD e o guia de cookies da ANPD. Por isso não mostramos um aviso de cookies."
+          ]
+        },
+        {
+          "h": "Cookies",
+          "p": [
+            "bizly_session: mantém você conectado ao painel. Não pode ser lido por scripts da página. Dura até 7 dias (renovado enquanto você usa) ou até você sair da conta.",
+            "NEXT_LOCALE: o idioma escolhido. Dura 1 ano.",
+            "bizly_theme: tema claro ou escuro, quando você escolhe um. Dura 1 ano.",
+            "bizly_admin: só para a equipe do Punctual, na área administrativa. Dura 30 minutos."
+          ]
+        },
+        {
+          "h": "Dados salvos no aparelho",
+          "p": [
+            "Ficam só no seu navegador; o Punctual não recebe esses dados por aqui.",
+            "bizly_booking_contact: na página de agendamento de um negócio, seu nome, telefone e e-mail, apenas se você marcar \"Lembrar meus dados neste aparelho\". Desmarcar apaga.",
+            "bizly_booking_moved: usado por um instante quando o endereço de um negócio muda, para levar você ao novo.",
+            "bizly_app_prompt, bizly_dash_visits, bizly_installed_push_snooze e avisos dispensados (como o de cota do mês): lembram que você adiou ou fechou um aviso no painel, para não repetir."
+          ]
+        },
+        {
+          "h": "Como apagar",
+          "p": [
+            "Sair da conta apaga o cookie de sessão. Você também pode apagar cookies e dados do site nas configurações do navegador; o efeito é ter que entrar de novo e escolher idioma e tema outra vez."
+          ]
+        },
+        {
+          "h": "Mudanças",
+          "p": [
+            "Se passarmos a usar algo que dependa do seu consentimento (por exemplo, medição de visitas), avisaremos aqui e pediremos sua permissão antes."
           ]
         }
       ]
@@ -2103,7 +2185,7 @@
     "send": "Enviar",
     "sending": "Enviando…",
     "sent": "Recebemos, obrigado! Isso ajuda muito.",
-    "urgent": "Urgente? <link>Fale com a gente no WhatsApp</link>.",
+    "urgent": "Urgente? <link>Fale com o suporte</link>.",
     "supportMessage": "Oi! Preciso de ajuda com o Punctual."
   },
   "notifications": {
@@ -2175,7 +2257,10 @@
     "cancelFailed": "Não deu para cancelar. Tente de novo.",
     "bookAgain": "Marcar outro horário",
     "whatsapp": "Falar com o estabelecimento no WhatsApp",
-    "whatsappMessage": "Olá! Sobre o meu horário de {service} em {day}, às {time}:"
+    "whatsappMessage": "Olá! Sobre o meu horário de {service} em {day}, às {time}:",
+    "lockedTitle": "O prazo para mudar online acabou",
+    "lockedBody": "{company} pede pelo menos {hours, plural, one {# hora} other {# horas}} de antecedência para cancelar ou remarcar. Se precisar, fale com eles.",
+    "deadline": "Dá para cancelar ou remarcar por aqui até {hours, plural, one {# hora} other {# horas}} antes."
   },
   "bookingSeo": {
     "title": "{name}: agende seu horário online",
@@ -2185,9 +2270,9 @@
   "pricing": {
     "metaTitle": "Preços do {brand}: planos de agenda online",
     "metaTitleFrom": "Preços do {brand}: agenda online a partir de {price} por mês",
-    "metaDescription": "Planos Solo, Equipe e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. 14 dias grátis, sem cartão.",
+    "metaDescription": "Planos Solo, Equipe e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. 30 dias grátis, sem cartão.",
     "title": "Preços do {brand}",
-    "subtitle": "Preço fixo por mês, sem taxa de adesão e sem fidelidade. Teste 14 dias grátis, sem cartão."
+    "subtitle": "Preço fixo por mês, sem taxa de adesão e sem fidelidade. Teste 30 dias grátis, sem cartão."
   },
   "clientPlans": {
     "title": "Planos de clientes",
@@ -2366,5 +2451,10 @@
       "trackStockHint": "Desconta a cada venda e avisa quando acabar.",
       "stock": "Quantidade em estoque"
     }
+  },
+  "paused": {
+    "title": "Seu acesso está pausado",
+    "body": "Este negócio voltou para o plano Grátis, que é para 1 pessoa. Seus dados continuam guardados; o acesso volta quando o dono assinar um plano.",
+    "logout": "Sair"
   }
 }

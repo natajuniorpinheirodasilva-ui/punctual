@@ -125,25 +125,27 @@ type bookingStaff struct {
 }
 
 type bookingSettings struct {
-	Enabled      bool           `json:"enabled"`
-	Slug         string         `json:"slug"`
-	LeadMinutes  int            `json:"leadMinutes"`
-	MaxDaysAhead int            `json:"maxDaysAhead"`
-	StepMinutes  int            `json:"stepMinutes"`
-	HasHours     bool           `json:"hasHours"`    // business hours are set (needed to offer times)
-	HasServices  bool           `json:"hasServices"` // at least one active service (needed to book)
-	Staff        []bookingStaff `json:"staff"`
-	Usage        bookingUsage   `json:"usage"` // this month's quota (bookingquota.go)
+	Enabled      bool   `json:"enabled"`
+	Slug         string `json:"slug"`
+	LeadMinutes  int    `json:"leadMinutes"`
+	MaxDaysAhead int    `json:"maxDaysAhead"`
+	StepMinutes  int    `json:"stepMinutes"`
+	// the client cancels/reschedules through their link up to this long before the appointment (0 = until it starts)
+	CancelMinutes int            `json:"cancelMinutes"`
+	HasHours      bool           `json:"hasHours"`    // business hours are set (needed to offer times)
+	HasServices   bool           `json:"hasServices"` // at least one active service (needed to book)
+	Staff         []bookingStaff `json:"staff"`
+	Usage         bookingUsage   `json:"usage"` // this month's quota (bookingquota.go)
 }
 
 func (s *Server) loadBookingSettings(ctx context.Context, companyID string) (bookingSettings, error) {
 	var b bookingSettings
 	err := database.WithTenant(ctx, s.db, companyID, func(tx pgx.Tx) error {
 		err := tx.QueryRow(ctx, `
-			SELECT booking_enabled, slug, booking_lead_min, booking_max_days, booking_step_min,
+			SELECT booking_enabled, slug, booking_lead_min, booking_max_days, booking_step_min, cancel_min_minutes,
 			       EXISTS (SELECT 1 FROM business_hours), EXISTS (SELECT 1 FROM services WHERE is_active)
 			FROM companies WHERE id = $1`, companyID).
-			Scan(&b.Enabled, &b.Slug, &b.LeadMinutes, &b.MaxDaysAhead, &b.StepMinutes, &b.HasHours, &b.HasServices)
+			Scan(&b.Enabled, &b.Slug, &b.LeadMinutes, &b.MaxDaysAhead, &b.StepMinutes, &b.CancelMinutes, &b.HasHours, &b.HasServices)
 		if err != nil {
 			return err
 		}
@@ -175,18 +177,22 @@ func (s *Server) handleGetBookingSettings(w http.ResponseWriter, r *http.Request
 }
 
 type bookingSettingsInput struct {
-	Enabled      bool `json:"enabled"`
-	LeadMinutes  int  `json:"leadMinutes"`
-	MaxDaysAhead int  `json:"maxDaysAhead"`
-	StepMinutes  int  `json:"stepMinutes"`
-	Staff        []struct {
+	Enabled       bool `json:"enabled"`
+	LeadMinutes   int  `json:"leadMinutes"`
+	MaxDaysAhead  int  `json:"maxDaysAhead"`
+	StepMinutes   int  `json:"stepMinutes"`
+	CancelMinutes int  `json:"cancelMinutes"`
+	Staff         []struct {
 		ID       string `json:"id"`
 		Bookable bool   `json:"bookable"`
 	} `json:"staff"`
 }
 
+const maxCancelMinutes = 7 * 24 * 60
+
 func (in bookingSettingsInput) validate() error {
-	if in.LeadMinutes < 0 || in.LeadMinutes > 10080 || in.MaxDaysAhead < 1 || in.MaxDaysAhead > 180 || !bookingSteps[in.StepMinutes] {
+	if in.LeadMinutes < 0 || in.LeadMinutes > 10080 || in.MaxDaysAhead < 1 || in.MaxDaysAhead > 180 || !bookingSteps[in.StepMinutes] ||
+		in.CancelMinutes < 0 || in.CancelMinutes > maxCancelMinutes {
 		return errBookingInvalidSettings
 	}
 	return nil
@@ -208,8 +214,9 @@ func (s *Server) handlePutBookingSettings(w http.ResponseWriter, r *http.Request
 
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
 		_, err := tx.Exec(ctx, `
-			UPDATE companies SET booking_enabled = $1, booking_lead_min = $2, booking_max_days = $3, booking_step_min = $4
-			WHERE id = $5`, in.Enabled, in.LeadMinutes, in.MaxDaysAhead, in.StepMinutes, claims.CompanyID)
+			UPDATE companies SET booking_enabled = $1, booking_lead_min = $2, booking_max_days = $3, booking_step_min = $4,
+			       cancel_min_minutes = $6
+			WHERE id = $5`, in.Enabled, in.LeadMinutes, in.MaxDaysAhead, in.StepMinutes, claims.CompanyID, in.CancelMinutes)
 		if err != nil {
 			return err
 		}
@@ -250,6 +257,7 @@ type publicCompany struct {
 	clientPlans        bool // the plan includes client plans: bookings may use them
 	branding           bool // free plan: the page shows "booked with Punctual"
 	loyalty            bool // the plan includes the loyalty card
+	ownerOnly          bool // free plan with a team left from the trial: only the owner takes bookings
 }
 
 // loadPublicCompany returns ok=false when the page must not exist: unknown slug, booking off, plan without
@@ -283,6 +291,7 @@ func (s *Server) loadPublicCompany(ctx context.Context, slug string) (publicComp
 	c.clientPlans = slices.Contains(sub.Features, featureClientPlans)
 	c.branding = !slices.Contains(sub.Features, featureNoBranding)
 	c.loyalty = slices.Contains(sub.Features, featureLoyalty)
+	c.ownerOnly = sub.TeamPaused
 	if c.loc, err = time.LoadLocation(tz); err != nil {
 		c.loc = time.UTC
 	}
@@ -370,12 +379,12 @@ func (s *Server) loadMovedLink(ctx context.Context, slug string) (*movedLink, er
 	return &m, nil
 }
 
-// bookableStaff: active members that take clients.
-func bookableStaff(ctx context.Context, tx pgx.Tx, companyID string) ([]publicStaff, error) {
+// bookableStaff: active members that take clients (only the owner while the team is paused).
+func bookableStaff(ctx context.Context, tx pgx.Tx, c publicCompany) ([]publicStaff, error) {
 	rows, err := tx.Query(ctx, `
 		SELECT u.id, u.name FROM memberships m JOIN users u ON u.id = m.user_id
-		WHERE m.company_id = $1 AND m.removed_at IS NULL AND m.bookable
-		ORDER BY u.name, u.id`, companyID)
+		WHERE m.company_id = $1 AND m.removed_at IS NULL AND m.bookable AND (NOT $2 OR m.role = 'OWNER')
+		ORDER BY u.name, u.id`, c.id, c.ownerOnly)
 	if err != nil {
 		return nil, err
 	}
@@ -442,7 +451,7 @@ func (s *Server) handlePublicBookingPage(w http.ResponseWriter, r *http.Request)
 		}); err != nil {
 			return err
 		}
-		if page.Staff, err = bookableStaff(ctx, tx, c.id); err != nil {
+		if page.Staff, err = bookableStaff(ctx, tx, c); err != nil {
 			return err
 		}
 		rows, err = tx.Query(ctx, "SELECT day_of_week FROM business_hours ORDER BY day_of_week")
@@ -494,7 +503,7 @@ func loadDayAvailability(ctx context.Context, tx pgx.Tx, c publicCompany, servic
 	}
 	a.duration = time.Duration(durMin) * time.Minute
 
-	staff, err := bookableStaff(ctx, tx, c.id)
+	staff, err := bookableStaff(ctx, tx, c)
 	if err != nil {
 		return a, err
 	}
@@ -816,6 +825,16 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 		}
 		priceCents := a.service.priceCents
 		var cover *planCover
+		// a subscriber whose period isn't paid can't book online (they talk to the business)
+		if c.clientPlans && customerID != nil && (viaLink || !linkOnly) {
+			unpaid, err := planUnpaid(ctx, tx, *customerID, c.loc)
+			if err != nil {
+				return err
+			}
+			if unpaid {
+				return newHTTPError(http.StatusConflict, errBookingPlanUnpaid)
+			}
+		}
 		// moving an appointment that already used the plan keeps it on the plan
 		if c.clientPlans && (viaLink || !linkOnly || (moved != nil && moved.row.CoveredByPlan)) {
 			if cover, err = planCoverage(ctx, tx, customerID, a.service.id, start, c.loc, ""); err != nil {

@@ -4,12 +4,12 @@ import Link from "next/link"
 import { MessageCircle } from "lucide-react"
 import { useTranslations } from "next-intl"
 import AuthShell, { authButtonClass } from "@/components/AuthShell"
-import { supportWhatsApp } from "@/lib/support"
+import { supportLink } from "@/lib/support"
 
 // No e-mail service yet: support sends a one-time link (made on the admin page) by WhatsApp.
 export default function PasswordReset() {
     const t = useTranslations("auth.reset")
-    const support = supportWhatsApp(t("supportMessage"))
+    const support = supportLink(t("supportMessage"))
 
     return (
         <AuthShell title={t("title")} subtitle={t("viaSupport")}>

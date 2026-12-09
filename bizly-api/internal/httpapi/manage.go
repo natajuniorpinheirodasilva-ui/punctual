@@ -78,8 +78,12 @@ type managedAppointment struct {
 	Price     float64 `json:"price"`
 	Currency  string  `json:"currency"`
 	Status    string  `json:"status"`
-	// can still be cancelled or moved: active and not started yet
+	// can still be cancelled or moved: active and before the business's deadline
 	Changeable bool `json:"changeable"`
+	// how long before the appointment the link stops changing it (0 = until it starts)
+	CancelMinutes int `json:"cancelMinutes"`
+	// still ahead, but past the business's deadline to change it online
+	Locked bool `json:"locked"`
 	// the booking page is on, so "reschedule" can pick a new time there
 	CanReschedule bool `json:"canReschedule"`
 }
@@ -92,7 +96,8 @@ type managed struct {
 }
 
 func (m managed) changeable(now time.Time) bool {
-	return (m.row.Status == "SCHEDULED" || m.row.Status == "CONFIRMED") && now.Before(m.row.StartsAt)
+	deadline := m.row.StartsAt.Add(-time.Duration(m.company.CancelMinutes) * time.Minute)
+	return (m.row.Status == "SCHEDULED" || m.row.Status == "CONFIRMED") && now.Before(deadline)
 }
 
 // loadManaged reads the appointment behind a link inside the company's tenant transaction.
@@ -100,8 +105,8 @@ func (m managed) changeable(now time.Time) bool {
 func loadManaged(ctx context.Context, tx pgx.Tx, companyID, appointmentID string, forUpdate bool) (managed, error) {
 	var m managed
 	var tz string
-	err := tx.QueryRow(ctx, "SELECT name, slug, phone, address, currency, timezone FROM companies WHERE id = $1", companyID).
-		Scan(&m.company.Company, &m.company.Slug, &m.company.Phone, &m.company.Address, &m.company.Currency, &tz)
+	err := tx.QueryRow(ctx, "SELECT name, slug, phone, address, currency, timezone, cancel_min_minutes FROM companies WHERE id = $1", companyID).
+		Scan(&m.company.Company, &m.company.Slug, &m.company.Phone, &m.company.Address, &m.company.Currency, &tz, &m.company.CancelMinutes)
 	if err != nil {
 		return m, err
 	}
@@ -162,7 +167,10 @@ func (s *Server) handleGetManaged(w http.ResponseWriter, r *http.Request) {
 	out.Client, out.Status = m.row.ClientName, m.row.Status
 	out.Date, out.Time, out.EndTime = start.Format(dateLayout), start.Format(timeLayout), end.Format(timeLayout)
 	out.Price = centsToAmount(m.row.PriceCents)
-	out.Changeable = m.changeable(time.Now())
+	now := time.Now()
+	out.Changeable = m.changeable(now)
+	active := m.row.Status == "SCHEDULED" || m.row.Status == "CONFIRMED"
+	out.Locked = active && !out.Changeable && now.Before(m.row.StartsAt)
 	if out.Changeable {
 		_, open, err := s.loadPublicCompany(ctx, out.Slug)
 		out.CanReschedule = err == nil && open

@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"time"
 
@@ -99,6 +100,19 @@ func (s *Server) requireAuth(next http.HandlerFunc) http.HandlerFunc {
 			return
 		}
 		claims.Role = *role
+		// free plan with a team left from the trial: only the owner works (one extra query, not for the owner)
+		if claims.Role != "OWNER" {
+			sub, err := s.loadSubscription(r.Context(), claims.CompanyID)
+			if err != nil && !errors.Is(err, errNoSubscription) {
+				s.logger.Error("check team paused", "err", err)
+				writeError(w, http.StatusInternalServerError, errInternal)
+				return
+			}
+			if sub.TeamPaused {
+				writeError(w, http.StatusForbidden, errTeamPaused)
+				return
+			}
+		}
 
 		// browser sessions in use slide forward (Bearer clients keep their token as is)
 		if c, err := r.Cookie(sessionCookie); err == nil && c.Value == token &&

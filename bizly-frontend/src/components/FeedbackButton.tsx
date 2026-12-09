@@ -7,7 +7,7 @@ import { MessageSquarePlus, X } from "lucide-react"
 import { toast } from "sonner"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
-import { supportWhatsApp } from "@/lib/support"
+import { supportLink } from "@/lib/support"
 
 const MAX = 2000
 
@@ -21,7 +21,7 @@ export default function FeedbackButton() {
     const [open, setOpen] = useState(false)
     const [message, setMessage] = useState("")
     const [sending, setSending] = useState(false)
-    const support = supportWhatsApp(t("supportMessage"))
+    const support = supportLink(t("supportMessage"))
 
     async function send(e: React.FormEvent) {
         e.preventDefault()

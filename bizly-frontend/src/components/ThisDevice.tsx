@@ -158,9 +158,20 @@ export default function ThisDevice() {
 
 const INSTALLED_SNOOZE_KEY = "bizly_installed_push_snooze"
 const INSTALLED_SNOOZE_MS = 24 * 60 * 60 * 1000
+const INSTALLED_MAX_ASKS = 3 // after the third "Not now" it stops asking (the device settings still turn alerts on)
+
+// stored as {until, count}; older versions kept just the timestamp
+function readSnooze(): { until: number; count: number } {
+    const raw = localStorage.getItem(INSTALLED_SNOOZE_KEY)
+    if (!raw) return { until: 0, count: 0 }
+    try {
+        const v = JSON.parse(raw)
+        return typeof v === "number" ? { until: v, count: 1 } : { until: Number(v.until) || 0, count: Number(v.count) || 0 }
+    } catch { return { until: 0, count: 0 } }
+}
 
 // Opened from the Home Screen icon with alerts still off: installing doesn't turn them on (the browser
-// only asks for permission after a tap), so ask right here. "Not now" waits a day.
+// only asks for permission after a tap), so ask right here. "Not now" waits a day, at most 3 times.
 export function InstalledPushSheet() {
     const env = useDeviceEnv()
     const push = usePush()
@@ -171,11 +182,14 @@ export function InstalledPushSheet() {
 function InstalledPushSheetView({ push }: { push: ReturnType<typeof usePush> }) {
     const t = useTranslations("device.installedSheet")
     const [open, setOpen] = useState(() => {
-        try { return Number(localStorage.getItem(INSTALLED_SNOOZE_KEY) ?? 0) < Date.now() } catch { return true }
+        try { const s = readSnooze(); return s.count < INSTALLED_MAX_ASKS && s.until < Date.now() } catch { return true }
     })
     const later = () => {
         setOpen(false)
-        try { localStorage.setItem(INSTALLED_SNOOZE_KEY, String(Date.now() + INSTALLED_SNOOZE_MS)) } catch { /* storage blocked */ }
+        try {
+            const s = readSnooze()
+            localStorage.setItem(INSTALLED_SNOOZE_KEY, JSON.stringify({ until: Date.now() + INSTALLED_SNOOZE_MS, count: s.count + 1 }))
+        } catch { /* storage blocked */ }
     }
     const { sheetRef, dragProps } = useSheetDrag(later)
     if (!open) return null

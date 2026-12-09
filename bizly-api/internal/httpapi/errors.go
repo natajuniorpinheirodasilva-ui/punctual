@@ -23,16 +23,19 @@ var (
 	errInvalidLocale    = apiError{"invalid_locale", "Invalid language"}
 	errForbidden        = apiError{"forbidden", "Only the owner or an admin can do this"}
 
-	errInvalidCredentials = apiError{"auth.invalid_credentials", "Invalid credentials"}
-	errUserEmailTaken     = apiError{"auth.email_taken", "User with this email already exists"}
-	errPasswordTooShort   = apiError{"auth.password_too_short", "Please, insert a longer password"}
-	errPasswordTooLong    = apiError{"auth.password_too_long", "Please, insert a shorter password"}
-	errSignupNameRequired = apiError{"auth.name_required", "Name and company name are required"}
-	errSignupNameTooLong  = apiError{"auth.name_too_long", "Name and company name must be at most 120 characters"}
-	errAccessRevoked      = apiError{"auth.access_revoked", "You no longer have access to this business"}
-	errNoCompany          = apiError{"auth.no_company", "Your account is not part of any business anymore"}
-	errTooManyAttempts    = apiError{"auth.too_many_attempts", "Too many attempts. Wait a few minutes and try again"}
-	errUserNotFound       = apiError{"auth.user_not_found", "User not found"}
+	errInvalidCredentials      = apiError{"auth.invalid_credentials", "Invalid credentials"}
+	errUserEmailTaken          = apiError{"auth.email_taken", "User with this email already exists"}
+	errPasswordTooShort        = apiError{"auth.password_too_short", "Please, insert a longer password"}
+	errPasswordTooLong         = apiError{"auth.password_too_long", "Please, insert a shorter password"}
+	errSignupNameRequired      = apiError{"auth.name_required", "Name and company name are required"}
+	errSignupNameTooLong       = apiError{"auth.name_too_long", "Name and company name must be at most 120 characters"}
+	errAccessRevoked           = apiError{"auth.access_revoked", "You no longer have access to this business"}
+	errBookingPlanUnpaid       = apiError{"booking.plan_unpaid", "Your plan's payment is open: talk to the business to book again"}
+	errReminderTemplateTooLong = apiError{"reminder.template_too_long", "The message can have at most 600 characters"}
+	errTeamPaused              = apiError{"auth.team_paused", "The business is on the Free plan, which is for one person: only the owner can use it until they subscribe"}
+	errNoCompany               = apiError{"auth.no_company", "Your account is not part of any business anymore"}
+	errTooManyAttempts         = apiError{"auth.too_many_attempts", "Too many attempts. Wait a few minutes and try again"}
+	errUserNotFound            = apiError{"auth.user_not_found", "User not found"}
 
 	errClientNotFound        = apiError{"client.not_found", "Client not found"}
 	errClientEmailTaken      = apiError{"client.email_taken", "A client with this email already exists"}
@@ -133,6 +136,7 @@ var (
 	errTabItemNotFound          = apiError{"tab.item_not_found", "Item not found on this tab"}
 	errTabAppointmentInactive   = apiError{"tab.appointment_inactive", "A cancelled or no-show appointment can't take products"}
 	errTabFull                  = apiError{"tab.full", "This tab already has 50 items"}
+	errTabClosed                = apiError{"tab.closed", "The appointment is completed: only the owner or an admin can change its tab"}
 
 	errClientPlanNotFound             = apiError{"client_plan.not_found", "Plan not found"}
 	errClientPlanNameRequired         = apiError{"client_plan.name_required", "Plan name is required"}

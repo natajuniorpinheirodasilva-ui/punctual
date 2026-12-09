@@ -78,7 +78,7 @@ func Load() (Config, error) {
 		ProxySecret:      os.Getenv("PROXY_SECRET"),
 		VAPIDPublicKey:   strings.TrimSpace(os.Getenv("VAPID_PUBLIC_KEY")),
 		VAPIDPrivateKey:  strings.TrimSpace(os.Getenv("VAPID_PRIVATE_KEY")),
-		VAPIDSubject:     getEnv("VAPID_SUBJECT", "mailto:suporte@bizly.app"),
+		VAPIDSubject:     getEnv("VAPID_SUBJECT", "mailto:natajuniorpinheirodasilva@gmail.com"),
 	}
 
 	port, err := strconv.ParseUint(getEnv("EMBEDDED_PG_PORT", "5433"), 10, 32)

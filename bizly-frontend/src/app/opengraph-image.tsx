@@ -19,7 +19,7 @@ export default function Image() {
                         Seus clientes marcam pelo link. O lembrete vai no WhatsApp.
                     </div>
                     <div style={{ fontSize: 34, color: "#d6deef" }}>
-                        Agenda, clientes, caixa e comissões para barbearias e salões. 14 dias grátis.
+                        Agenda, clientes, caixa e comissões para barbearias e salões. 30 dias grátis.
                     </div>
                 </div>
             </div>

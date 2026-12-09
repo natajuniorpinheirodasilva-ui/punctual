@@ -4,6 +4,31 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 09/12/2026 — Segunda rodada do REVISAR
+
+Mensalidade em aberto bloqueia o agendamento online do assinante (a página mostra o plano, só leitura). Plano Grátis com
+equipe: só o dono continua, a equipe vê "acesso pausado" e o link agenda só com o dono. Lembretes: permissão para o
+profissional ver os da equipe toda e mensagem editável. Botões rápidos do painel seguem a permissão "mexer na agenda
+dos colegas". Pedido de avisos para após 3 recusas. Suporte por e-mail; política de cookies (/cookies); nome do
+concorrente removido da landing. **Verificado:** go vet, go test, testes de ponta a ponta novos (mensalidade, Grátis
+com funcionário bloqueado, lembretes) e todos os antigos (ajustados para marcar a mensalidade), tsc/eslint.
+
+## 09/12/2026 — Respostas do REVISAR: prazo de cancelamento, vender sem estoque, atendimentos sem desfecho
+
+Teste grátis de 30 dias (código, landing, termos). Cada negócio escolhe até quando o cliente cancela/remarca pelo
+link (a página do cliente explica o prazo). Comanda: "Vender mesmo assim" quando o estoque registrado não dá (não mexe
+no estoque). Painel: card "atendimentos passados sem desfecho" com Veio/Faltou. **Verificado:** go vet, go test (mais
+casos dos sumidos), teste de ponta a ponta novo (séries quinzenal/4 semanas, datas ocupadas, sobreposição, virada de
+mês, cancelar em série; sumidos com falta, esquecido, chamado há 15 dias, mesmo dia; prazo; venda sem estoque), os
+antigos, tsc/eslint.
+
+## 09/12/2026 — Comanda: cancelar não apaga, comanda fechada, exportação
+
+Cancelar/falta mantém a comanda e só devolve o estoque (reabrir tira de novo). Atendimento concluído: só dono/admin
+altera a comanda. O PDF de agendamentos tem a coluna Produtos e os totais somam serviço + produtos. **Verificado:** go
+vet, go test, teste de ponta a ponta da comanda (estoque ao cancelar, reabrir, excluir ativo e cancelado, outra empresa
+404), tsc/eslint.
+
 ## 09/12/2026 — "Cliente fixo" vira uma caixa de marcar
 
 No novo agendamento, "Cliente fixo (repetir este horário)" é uma caixa desmarcada; ao marcar aparecem a frequência

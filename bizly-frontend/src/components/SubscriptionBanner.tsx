@@ -8,6 +8,7 @@ type Subscription = {
     status: "FREE" | "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED"
     trial_ends_at: string | null
     access: "full" | "read_only"
+    team_paused?: boolean // free plan with a team left from the trial: only the owner (who sees this) works
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -38,10 +39,10 @@ export default function SubscriptionBanner() {
 
     if (!sub) return null
 
-    if (sub.access === "read_only") {
+    if (sub.team_paused || sub.access === "read_only") {
         return (
             <div role="alert" className="border-b border-danger-border bg-danger-light px-4 py-2.5 text-sm text-danger-dark sm:px-6 lg:px-8">
-                {t("readOnly")}
+                {t("teamPaused")}
             </div>
         )
     }

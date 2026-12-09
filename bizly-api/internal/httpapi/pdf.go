@@ -33,7 +33,7 @@ var pdfTexts = map[string]map[string]string{
 		"appointments.title": "Appointments", "appointments.count": "%d appointments · %d cancelled or no-show",
 		"appointments.money": "Completed: %s · Expected: %s",
 		"appointments.date":  "Date", "appointments.time": "Time", "appointments.client": "Client", "appointments.service": "Service",
-		"appointments.staff": "Professional", "appointments.status": "Status", "appointments.price": "Price",
+		"appointments.staff": "Professional", "appointments.status": "Status", "appointments.price": "Price", "appointments.products": "Products",
 		"SCHEDULED": "Scheduled", "CONFIRMED": "Confirmed", "COMPLETED": "Completed", "CANCELLED": "Cancelled", "NO_SHOW": "No-show",
 	},
 	"pt-BR": {
@@ -46,7 +46,7 @@ var pdfTexts = map[string]map[string]string{
 		"appointments.title": "Agendamentos", "appointments.count": "%d agendamentos · %d cancelados ou faltas",
 		"appointments.money": "Concluídos: %s · Previsto: %s",
 		"appointments.date":  "Data", "appointments.time": "Horário", "appointments.client": "Cliente", "appointments.service": "Serviço",
-		"appointments.staff": "Profissional", "appointments.status": "Status", "appointments.price": "Valor",
+		"appointments.staff": "Profissional", "appointments.status": "Status", "appointments.price": "Valor", "appointments.products": "Produtos",
 		"SCHEDULED": "Agendado", "CONFIRMED": "Confirmado", "COMPLETED": "Concluído", "CANCELLED": "Cancelado", "NO_SHOW": "Faltou",
 	},
 }

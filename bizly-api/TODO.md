@@ -37,7 +37,7 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
   WhatsApp; `/passwordreset` leva ao suporte. Automático por e-mail só quando houver SMTP (ex.: Resend).
 - [x] **Termos de uso e Política de privacidade** (02/12). Texto não revisado por advogado; configurar `SUPPORT_CONTACT`.
 - [x] **Contato de suporte** (03/12): WhatsApp no rodapé, na janela de sugestões e na página de senha.
-- [ ] Pôr `NEXT_PUBLIC_SUPPORT_WHATSAPP` (só dígitos, com 55) na Vercel e fazer novo deploy (sem ele o botão some).
+- [ ] Pôr `NEXT_PUBLIC_SUPPORT_EMAIL` (e-mail de suporte) no deploy; `NEXT_PUBLIC_SUPPORT_WHATSAPP` vira só reserva. Sem nenhum, o botão some.
 - [ ] **Visual do painel** no mesmo estilo da landing (fonte dos títulos, cor de tinta).
 
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.
@@ -58,7 +58,7 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
 - [ ] Recursos do plano (`features`: `staff_reports`, `multi_location`) conferidos quando esses recursos existirem.
 - [ ] Página de escolher plano e trocar de plano; link no aviso do painel.
 - [x] Landing nova com os planos reais (lê `GET /api/v1/plans?currency=BRL`).
-- [x] Teste de 14 dias e cota de 50 no link (04/12).
+- [x] Teste de 14 dias e cota de 50 no link (04/12). Teste passou para 30 dias em 09/12.
 - [ ] **Integração com o Asaas (próximo, feita em casa).** O que já existe: `subscriptions` tem `status`
   (TRIALING/ACTIVE/PAST_DUE/CANCELED), `current_period_end`, `provider`, `provider_customer_id`,
   `provider_subscription_id` e não tem RLS (o webhook lê antes de saber a empresa); `accessFor` já dá 7 dias de
@@ -170,3 +170,5 @@ Referência: `git show python-backend-final:bizly-backend/app/api/<arquivo>.py`
 - [ ] Cobrança automática da mensalidade (Asaas com subconta do negócio, Pix recorrente); hoje o dono marca à mão.
 - [ ] Mostrar o plano na ficha do cliente e permitir assinar por lá.
 - [ ] Avisar o dono dos planos em aberto (sino / "Seu dia").
+- [ ] Ideia do dono (09/12): assinante cria uma conta de cliente para usar o plano (acaba com "quem sabe o telefone
+      usa o plano"). Deixa o sistema mais complexo; pensar antes de fazer.

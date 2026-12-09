@@ -115,7 +115,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                     <SeriesLine appointmentId={apt.id} onCancelled={onSeriesCancelled}
                         canCancel={apt.status === "SCHEDULED" || apt.status === "CONFIRMED"} />
                 )}
-                <TabSection appointmentId={apt.id} inactive={apt.status === "CANCELLED" || apt.status === "NO_SHOW"} money={money} onChange={onTabChange} />
+                <TabSection appointmentId={apt.id} inactive={apt.status === "CANCELLED" || apt.status === "NO_SHOW"} completed={apt.status === "COMPLETED"} money={money} onChange={onTabChange} />
                 {apt.customerId && <LoyaltyLine customerId={apt.customerId} />}
 
                 {apt.notes && (

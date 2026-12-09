@@ -17,6 +17,11 @@ export async function apiFetch(endpoint: string, options: RequestInit = {}) {
   if (response.status === 401 && typeof window !== "undefined" && window.location.pathname.startsWith("/dashboard")) {
     window.location.href = "/login"
   }
+  // a team member while the business is on the Free plan (one person): only the owner keeps working
+  if (response.status === 403 && typeof window !== "undefined" && window.location.pathname.startsWith("/dashboard")) {
+    const body = await response.clone().json().catch(() => null)
+    if (body?.code === "auth.team_paused") window.location.href = "/paused"
+  }
 
   return response
 }

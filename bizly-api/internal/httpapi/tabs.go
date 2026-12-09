@@ -221,6 +221,10 @@ func tabAccess(ctx context.Context, tx pgx.Tx, claims *auth.Claims, appointmentI
 	if err != nil {
 		return a, err
 	}
+	// a completed appointment is in the cash book: only owner/admins change its tab afterwards
+	if a.Status == "COMPLETED" && claims.Role == "STAFF" {
+		return a, newHTTPError(http.StatusForbidden, errTabClosed)
+	}
 	return a, checkOwnSchedule(ctx, tx, claims.Role, claims.Subject, claims.CompanyID, a.StaffID)
 }
 
@@ -284,6 +288,8 @@ func (s *Server) handleGetTab(w http.ResponseWriter, r *http.Request) {
 type tabItemInput struct {
 	ProductID string `json:"productId"`
 	Quantity  int    `json:"quantity"`
+	// sell without taking stock (the count was wrong, e.g. a delivery never entered); asked after "out of stock"
+	SkipStock bool `json:"skipStock"`
 }
 
 // handleAddTabItem: POST /appointments/{id}/items {"productId", "quantity"}. Takes the stock now; refuses when
@@ -329,7 +335,8 @@ func (s *Server) handleAddTabItem(w http.ResponseWriter, r *http.Request) {
 			}
 			return err
 		}
-		if p.Stock != nil {
+		takeStock := p.Stock != nil && !in.SkipStock
+		if takeStock {
 			if *p.Stock < in.Quantity {
 				return newHTTPError(http.StatusConflict, errProductOutOfStock)
 			}
@@ -338,9 +345,9 @@ func (s *Server) handleAddTabItem(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		_, err = tx.Exec(ctx, `
-			INSERT INTO appointment_items (company_id, appointment_id, product_id, name, quantity, unit_price_cents, commission_bps, created_by)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-			claims.CompanyID, id, p.ID, p.Name, in.Quantity, p.PriceCents, p.CommissionBps, claims.Subject)
+			INSERT INTO appointment_items (company_id, appointment_id, product_id, name, quantity, unit_price_cents, commission_bps, created_by, stock_taken)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+			claims.CompanyID, id, p.ID, p.Name, in.Quantity, p.PriceCents, p.CommissionBps, claims.Subject, takeStock)
 		if err != nil {
 			return err
 		}

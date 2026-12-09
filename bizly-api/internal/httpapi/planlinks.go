@@ -140,6 +140,8 @@ type publicPlan struct {
 	MaxPerWeek *int     `json:"maxPerWeek"`
 	// only through a personal link: the client's first name, so the page can skip the contact step
 	ClientName string `json:"clientName,omitempty"`
+	// this period isn't paid: the page shows the plan but doesn't book (the client talks to the business)
+	Unpaid bool `json:"unpaid"`
 }
 
 // handlePublicPlanCheck: POST /public/booking/{slug}/plan with the contact (or the personal link) typed in the
@@ -217,6 +219,7 @@ func (s *Server) handlePublicPlanCheck(w http.ResponseWriter, r *http.Request) {
 		if err != nil || len(subs) == 0 {
 			return err
 		}
+		p.Unpaid = !subs[0].Paid
 		if u := subs[0].Uses; u != nil {
 			left := max(0, *u-subs[0].Used)
 			p.Left = &left

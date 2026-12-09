@@ -19,6 +19,15 @@ func TestWinbackDue(t *testing.T) {
 		{"weekly, 14 days ago: under the minimum", 10, 7, 14, false},
 		{"every 6 months: capped at 90 days", 3, 180, 135, true},
 		{"over a year: gone", 5, 20, 400, false},
+		{"weekly, exactly 21 days: the minimum counts", 10, 7, 21, true},
+		{"every 2 days: clamped to 7, still needs 21", 8, 2, 20, false},
+		{"every 2 days, 21 days ago", 8, 2, 21, true},
+		{"every 6 months, 134 days: under 90*1.5", 3, 180, 134, false},
+		{"two visits 60 days apart, 89 days ago", 2, 60, 89, false},
+		{"two visits 60 days apart, 90 days ago", 2, 60, 90, true},
+		{"exactly a year ago: still listed", 5, 20, 365, true},
+		{"a year and a day: gone", 5, 20, 366, false},
+		{"one visit today: nothing", 1, 0, 0, false},
 	}
 	for _, tt := range tests {
 		if got := winbackDue(tt.visits, tt.gap, tt.daysSince); got != tt.want {

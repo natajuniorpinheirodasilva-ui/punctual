@@ -13,6 +13,7 @@ import (
 type teamPermissions struct {
 	StaffExportClients bool `json:"staffExportClients"` // export the client list as PDF
 	StaffEditOthers    bool `json:"staffEditOthers"`    // create/change/delete colleagues' appointments
+	StaffAllReminders  bool `json:"staffAllReminders"`  // see and send everyone's reminders, not only their own
 }
 
 type queryRower interface {
@@ -22,8 +23,8 @@ type queryRower interface {
 // companies has no RLS: always filter by id
 func loadPermissions(ctx context.Context, db queryRower, companyID string) (teamPermissions, error) {
 	var p teamPermissions
-	err := db.QueryRow(ctx, "SELECT staff_export_clients, staff_edit_others FROM companies WHERE id = $1", companyID).
-		Scan(&p.StaffExportClients, &p.StaffEditOthers)
+	err := db.QueryRow(ctx, "SELECT staff_export_clients, staff_edit_others, staff_all_reminders FROM companies WHERE id = $1", companyID).
+		Scan(&p.StaffExportClients, &p.StaffEditOthers, &p.StaffAllReminders)
 	return p, err
 }
 
@@ -50,8 +51,8 @@ func (s *Server) handlePutPermissions(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, errInvalidBody)
 		return
 	}
-	if _, err := s.db.Exec(r.Context(), "UPDATE companies SET staff_export_clients = $2, staff_edit_others = $3 WHERE id = $1",
-		claims.CompanyID, in.StaffExportClients, in.StaffEditOthers); err != nil {
+	if _, err := s.db.Exec(r.Context(), "UPDATE companies SET staff_export_clients = $2, staff_edit_others = $3, staff_all_reminders = $4 WHERE id = $1",
+		claims.CompanyID, in.StaffExportClients, in.StaffEditOthers, in.StaffAllReminders); err != nil {
 		s.logger.Error("permissions: save", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return

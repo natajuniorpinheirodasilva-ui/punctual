@@ -32,7 +32,7 @@ type Confirmation = { company: string; service: string; staff: string; date: str
 type Moving = { token: string; date: string; time: string; client: string }
 type Step = "contact" | "service" | "staff" | "time" | "details"
 // the client's running plan, found from the contact step (or the personal link)
-type ClientPlan = { name: string; serviceIds: string[]; left: number | null; clientName?: string } // clientName: via the personal link
+type ClientPlan = { name: string; serviceIds: string[]; left: number | null; clientName?: string; unpaid?: boolean } // clientName: via the personal link; unpaid: read-only page
 
 const ANYONE = ""
 const CONTACT_KEY = "bizly_booking_contact" // the client's own details, kept on their device only
@@ -142,7 +142,9 @@ export default function BookingPage() {
         "service", ...(singleStaff ? [] : ["staff" as Step]), "time", "details",
     ]
     // the plan covers this service and still has uses left (the booking re-checks everything)
-    const onPlan = (id: string) => !!plan && plan.serviceIds.includes(id) && plan.left !== 0
+    const onPlan = (id: string) => !!plan && !plan.unpaid && plan.serviceIds.includes(id) && plan.left !== 0
+    // the plan's period isn't paid: the page stays readable but books nothing (the API refuses too)
+    const planBlocked = !!plan?.unpaid
 
     useEffect(() => {
         let ignore = false
@@ -308,6 +310,7 @@ export default function BookingPage() {
     }
 
     function pickService(id: string) {
+        if (planBlocked) return
         setServiceId(id)
         setTime(null)
         setWeekStart(null)
@@ -622,7 +625,12 @@ export default function BookingPage() {
     )
 
     // shown above the services: the client knows up front what the plan covers
-    const planBanner = plan && (
+    const planBanner = plan && (plan.unpaid ? (
+        <div role="alert" className="mb-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-5 py-4 text-foreground">
+            <p className="font-semibold">{t("plan.unpaidTitle", { plan: plan.name })}</p>
+            <p className="mt-0.5 text-sm">{t("plan.unpaidBody", { company: page.company.name })}</p>
+        </div>
+    ) : (
         <div className="mb-5 flex gap-3 rounded-2xl border border-primary-border bg-primary-light px-5 py-4 text-primary-dark">
             <Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={3} />
             <div>
@@ -630,7 +638,7 @@ export default function BookingPage() {
                 <p className="mt-0.5 text-sm">{plan.left === null ? t("plan.unlimited") : plan.left === 0 ? t("plan.usedUp") : t("plan.left", { left: plan.left })}</p>
             </div>
         </div>
-    )
+    ))
 
     // the client's loyalty card, from the contact step
     const loyaltyBanner = loyalty && (
@@ -690,8 +698,8 @@ export default function BookingPage() {
                 <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
                     {page.services.map(s => (
                         <li key={s.id}>
-                            <button type="button" onClick={() => pickService(s.id)}
-                                className={`flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-surface-muted cursor-pointer ${s.id === serviceId ? "bg-primary-light" : ""}`}>
+                            <button type="button" onClick={() => pickService(s.id)} disabled={planBlocked}
+                                className={`flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-surface-muted cursor-pointer disabled:cursor-default disabled:hover:bg-transparent ${s.id === serviceId ? "bg-primary-light" : ""}`}>
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-semibold text-foreground">{s.name}</span>
                                     {s.description && <span className="mt-0.5 block text-sm text-foreground-muted">{s.description}</span>}

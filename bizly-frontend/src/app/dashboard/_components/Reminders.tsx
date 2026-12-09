@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { BellRing, Check, ChevronDown, MessageCircle } from "lucide-react"
 import { apiFetch } from "@/lib/api"
+import { fillReminder } from "@/lib/reminder"
 import PaidFeature, { isPaidOnly } from "@/components/PaidFeature"
 import { whatsappNumber } from "@/lib/whatsapp"
 import type { Appointment } from "../schedule/_components/types"
@@ -15,7 +16,7 @@ type Item = Appointment & { manageToken: string; reminderSentAt: string | null }
 export default function Reminders({ companyName, currency, showStaff }: { companyName: string; currency: string; showStaff: boolean }) {
     const t = useTranslations("dashboard.reminders")
     const locale = useLocale()
-    const [data, setData] = useState<{ date: string; items: Item[] } | null>(null)
+    const [data, setData] = useState<{ date: string; items: Item[]; template?: string | null } | null>(null)
     const [sent, setSent] = useState<Set<string>>(new Set())
     const [open, setOpen] = useState(false)
     const [paidOnly, setPaidOnly] = useState(false)
@@ -44,10 +45,9 @@ export default function Reminders({ companyName, currency, showStaff }: { compan
     function send(it: Item) {
         if (!it.clientPhone) return
         const link = `${window.location.origin}/a/${it.manageToken}`
-        const text = t("message", {
-            name: it.clientName.split(" ")[0], day, time: it.time, company: companyName, service: it.serviceName,
-            staff: it.staffName ?? "", hasStaff: it.staffName ? "yes" : "no", link,
-        })
+        const values = { name: it.clientName.split(" ")[0], day, time: it.time, company: companyName, service: it.serviceName, staff: it.staffName ?? "", link }
+        // the business's own message, or the built-in one
+        const text = data?.template ? fillReminder(data.template, values) : t("message", { ...values, hasStaff: it.staffName ? "yes" : "no" })
         // opened right in the tap, so the browser doesn't block it
         window.open(`https://wa.me/${whatsappNumber(it.clientPhone, currency)}?text=${encodeURIComponent(text)}`, "_blank", "noopener")
         setSent(s => new Set(s).add(it.id))

@@ -8,6 +8,7 @@ import { CircleCheck, Copy, ExternalLink, MessageCircle } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { useSession } from "@/components/Session"
+import ReminderTemplateCard from "./ReminderTemplateCard"
 import OverageToggle, { type BookingUsage } from "./OverageToggle"
 import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
 
@@ -16,6 +17,7 @@ type Settings = {
     slug: string
     leadMinutes: number
     maxDaysAhead: number
+    cancelMinutes: number
     stepMinutes: number
     hasHours: boolean
     hasServices: boolean
@@ -24,6 +26,8 @@ type Settings = {
 }
 
 const LEADS = [0, 30, 60, 120, 240, 720, 1440, 2880]
+// until when the client may cancel/reschedule through their link, before the appointment
+const CANCELS = [0, 60, 120, 180, 360, 720, 1440, 2880]
 const MAX_DAYS = [7, 14, 30, 60, 90]
 const STEPS = [10, 15, 20, 30, 60]
 
@@ -63,7 +67,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
             const res = await apiFetch("/api/v1/settings/booking", {
                 method: "PUT",
                 body: JSON.stringify({
-                    enabled: s.enabled, leadMinutes: s.leadMinutes, maxDaysAhead: s.maxDaysAhead, stepMinutes: s.stepMinutes,
+                    enabled: s.enabled, leadMinutes: s.leadMinutes, maxDaysAhead: s.maxDaysAhead, stepMinutes: s.stepMinutes, cancelMinutes: s.cancelMinutes,
                     staff: s.staff.map(m => ({ id: m.id, bookable: m.bookable })),
                 }),
             })
@@ -135,7 +139,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                         <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} />
                     </div>
 
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <Field label={t("lead")} htmlFor="bk-lead" hint={t("leadHint")}>
                             <select id="bk-lead" className={inputClass} value={s.leadMinutes} onChange={e => setS({ ...s, leadMinutes: Number(e.target.value) })}>
                                 {(LEADS.includes(s.leadMinutes) ? LEADS : [s.leadMinutes, ...LEADS]).map(m => <option key={m} value={m}>{leadLabel(m)}</option>)}
@@ -149,6 +153,13 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                         <Field label={t("step")} htmlFor="bk-step" hint={t("stepHint")}>
                             <select id="bk-step" className={inputClass} value={s.stepMinutes} onChange={e => setS({ ...s, stepMinutes: Number(e.target.value) })}>
                                 {STEPS.map(m => <option key={m} value={m}>{t("leadMinutes", { count: m })}</option>)}
+                            </select>
+                        </Field>
+                        <Field label={t("cancel")} htmlFor="bk-cancel" hint={t("cancelHint")}>
+                            <select id="bk-cancel" className={inputClass} value={s.cancelMinutes} onChange={e => setS({ ...s, cancelMinutes: Number(e.target.value) })}>
+                                {(CANCELS.includes(s.cancelMinutes) ? CANCELS : [s.cancelMinutes, ...CANCELS]).map(m => (
+                                    <option key={m} value={m}>{m === 0 ? t("cancelUntilStart") : t("cancelBefore", { time: leadLabel(m) })}</option>
+                                ))}
                             </select>
                         </Field>
                     </div>
@@ -174,6 +185,8 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
             <Card title={t("usageTitle")} description={s.usage.unlimited ? t("usageUnlimited") : t("usageDescription")}>
                 <OverageToggle usage={s.usage} onChange={usage => setS({ ...s, usage })} />
             </Card>
+
+            <ReminderTemplateCard />
         </div>
     )
 }

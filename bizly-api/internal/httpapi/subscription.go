@@ -11,7 +11,7 @@ import (
 
 const (
 	trialPlanID = "TEAM" // the trial shows the Team plan (Business is for large teams)
-	trialDays   = 14
+	trialDays   = 30
 	// days a PAST_DUE company keeps full access after the period ends
 	pastDueGraceDays = 7
 )
@@ -54,6 +54,8 @@ type subscriptionResponse struct {
 	CurrentPeriodEnd *time.Time `json:"current_period_end"`
 	StaffCount       int        `json:"staff_count"`
 	Access           string     `json:"access"` // "full" or "read_only"
+	// free plan with more people than it allows (left from the trial): only the owner keeps using the account
+	TeamPaused bool `json:"team_paused"`
 	// how much one PDF export may cover (exportlimits.go)
 	ExportLimits exportLimits `json:"export_limits"`
 	ExportsToday int          `json:"exports_today"` // PDFs generated today (counts against per_day)
@@ -91,13 +93,10 @@ func accessFor(status string, trialEndsAt, periodEnd *time.Time, now time.Time) 
 	return accessReadOnly
 }
 
-// freeAccess: the free plan is for one person. A team left from the trial is read-only until the owner
-// removes the extra people (removing members isn't behind requireWriteAccess) or subscribes.
-func freeAccess(maxStaff *int, staffCount int) string {
-	if maxStaff != nil && staffCount > *maxStaff {
-		return accessReadOnly
-	}
-	return accessFull
+// teamOverLimit: the free plan is for one person. A team left from the trial keeps only the owner working
+// (the others are paused in requireAuth) until the owner removes them or subscribes.
+func teamOverLimit(maxStaff *int, staffCount int) bool {
+	return maxStaff != nil && staffCount > *maxStaff
 }
 
 func (s *Server) loadSubscription(ctx context.Context, companyID string) (subscriptionResponse, error) {
@@ -126,7 +125,8 @@ func (s *Server) loadSubscription(ctx context.Context, companyID string) (subscr
 			return sub, err
 		}
 		sub.PlanID, sub.Status = freePlanID, statusFree
-		sub.Access = freeAccess(sub.MaxStaff, sub.StaffCount)
+		sub.Access = accessFull
+		sub.TeamPaused = teamOverLimit(sub.MaxStaff, sub.StaffCount)
 	}
 	sub.ExportLimits = exportLimitsFor(sub.PlanID, sub.Status)
 	return sub, nil

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "description": "Clients book through a link, get a WhatsApp reminder and reschedule on their own. Team schedule, cash and commissions in one place. 14-day free trial, no card.",
+    "description": "Clients book through a link, get a WhatsApp reminder and reschedule on their own. Team schedule, cash and commissions in one place. 30-day free trial, no card.",
     "title": "{brand}: online booking for barbershops and salons with WhatsApp reminders"
   },
   "common": {
@@ -47,10 +47,10 @@
     "signedInAs": "Signed in as"
   },
   "banner": {
-    "readOnly": "The Free plan is for 1 professional. Remove the other people in Team or subscribe to make changes again.",
     "pastDue": "We couldn't process your last payment. Update your payment method to keep full access.",
     "trial": "{days, plural, one {Last day of your free trial.} other {# days left in your free trial.}}",
-    "freeNow": "Your trial ended and the account moved to the Free plan. The schedule and link keep working; reminders, the cash book and client plans are in the paid plans."
+    "freeNow": "Your trial ended and the account moved to the Free plan. The schedule and link keep working; reminders, the cash book and client plans are in the paid plans.",
+    "teamPaused": "The Free plan is for 1 person: only you are using the account. Your team comes back when you subscribe (or remove people in Team)."
   },
   "footer": {
     "rights": "© {year} Punctual. All rights reserved.",
@@ -67,7 +67,8 @@
       "pricing": "Pricing",
       "noShows": "How to reduce no-shows",
       "reminder": "WhatsApp reminder templates"
-    }
+    },
+    "cookies": "Cookies"
   },
   "auth": {
     "fieldsRequired": "Please fill in all fields.",
@@ -97,7 +98,7 @@
       "submitting": "Creating account...",
       "haveAccount": "Already have an account?",
       "login": "Log in",
-      "subtitle": "14 days free on the Team plan. No card needed.",
+      "subtitle": "30 days free on the Team plan. No card needed.",
       "passwordHint": "At least 8 characters.",
       "confirmPassword": "Confirm password",
       "passwordMismatch": "The passwords don't match."
@@ -105,7 +106,7 @@
     "reset": {
       "title": "Forgot your password?",
       "back": "Back to login",
-      "viaSupport": "Message support on WhatsApp: we'll send you a link to set a new password.",
+      "viaSupport": "Contact support: we'll send you a link to create a new password.",
       "talkToSupport": "Contact support",
       "supportMessage": "Hi! I forgot my Punctual password. My e-mail is: "
     },
@@ -235,6 +236,13 @@
       "locked": "On paid plans you see who they are and invite each one back with one tap on WhatsApp.",
       "seePlans": "See plans",
       "message": "Hi {name}! How are you? It's been a while since your last visit to {company}. Shall we book the next one?{hasLink, select, yes { Just pick a time: {link}} other {}}"
+    },
+    "unresolved": {
+      "title": "{count, plural, one {1 past appointment not settled} other {# past appointments not settled}}",
+      "subtitle": "Still marked as scheduled. Until you say, they count as visits (loyalty card and clients who stopped coming).",
+      "came": "Came",
+      "noShow": "No-show",
+      "showAll": "Show {count} more"
     }
   },
   "settings": {
@@ -399,7 +407,11 @@
         "label": "Link address",
         "hint": "3 to 40 lower-case letters, numbers and hyphens. The old address leads to the new one for 30 days, with a notice for clients; update your bio and contacts.",
         "saved": "Link address changed."
-      }
+      },
+      "cancel": "Client cancels or reschedules",
+      "cancelHint": "Through the link they get. After the deadline, they need to contact you.",
+      "cancelUntilStart": "Until the appointment starts",
+      "cancelBefore": "Up to {time} before"
     },
     "plan": {
       "planTitle": "Your plan",
@@ -418,7 +430,6 @@
         "FREE": "Free"
       },
       "trialEnds": "{days, plural, =0 {The trial ends today} one {# day left in the trial} other {# days left in the trial}} (until {date}). During the trial you use the Team plan, with the trial limits below.",
-      "readOnly": "The Free plan is for {max, plural, one {# professional} other {# professionals}}. Remove the other people from the team (in Team) or subscribe to make changes again.",
       "changeSoon": "Choosing and changing plans, and paying online, are coming soon.",
       "teamTitle": "Team",
       "teamCount": "{used} of {max} professionals",
@@ -432,7 +443,8 @@
       "exportsHint": "The count restarts every day.",
       "exportsTrial": "The free trial has smaller PDF limits. Paid plans cover longer periods.",
       "loadFailed": "Couldn't load your plan.",
-      "freeInfo": "Your trial ended and the account is on the Free plan: schedule, clients and booking link for 1 professional. WhatsApp reminders, the cash book and client plans are in the paid plans. Your data stays saved."
+      "freeInfo": "Your trial ended and the account is on the Free plan: schedule, clients and booking link for 1 professional. WhatsApp reminders, the cash book and client plans are in the paid plans. Your data stays saved.",
+      "teamPaused": "The Free plan is for {max, plural, one {# person} other {# people}}: only the owner is using the account and the link only books with them. Your team comes back when you subscribe (or remove people in Team)."
     },
     "permissions": {
       "title": "What professionals can do",
@@ -446,6 +458,10 @@
       "exportClients": {
         "title": "Export the client list as PDF",
         "hint": "The list has the names and phones of every client of the business."
+      },
+      "allReminders": {
+        "title": "See the whole team's reminders",
+        "hint": "Off: each professional sees and sends only their own clients' reminders."
       }
     },
     "loyalty": {
@@ -482,6 +498,17 @@
         "body": "Add products sold during the appointment (pomade, drinks...)."
       },
       "loyaltyNote": "The loyalty card has its own tab, where you turn it on and choose the reward."
+    },
+    "reminder": {
+      "title": "Reminder message",
+      "description": "The text that opens in WhatsApp when you send a reminder. Use the fields in braces: they change for each appointment.",
+      "insert": "Insert:",
+      "preview": "Preview",
+      "reset": "Back to the default text",
+      "saved": "Message saved.",
+      "sampleDay": "Friday, 12/12",
+      "sampleCompany": "Your business",
+      "sampleService": "Haircut"
     }
   },
   "services": {
@@ -627,7 +654,8 @@
       "name_too_long": "Name and company name must have at most 120 characters.",
       "user_not_found": "User not found.",
       "access_revoked": "You no longer have access to this business.",
-      "no_company": "Your account is not part of any business anymore. Ask for a new invitation."
+      "no_company": "Your account is not part of any business anymore. Ask for a new invitation.",
+      "team_paused": "The business is on the Free plan, which is for 1 person: only the owner can use it until they subscribe."
     },
     "client": {
       "not_found": "Client not found.",
@@ -751,7 +779,8 @@
       "keep_service": "Online booking is on: keep at least one active service, or turn online booking off first.",
       "keep_staff": "Online booking is on and this is the last person who takes clients: pick someone else or turn online booking off first.",
       "slug_invalid": "Use 3 to 40 lower-case letters, numbers and hyphens.",
-      "slug_taken": "This address is already in use. Try another one."
+      "slug_taken": "This address is already in use. Try another one.",
+      "plan_unpaid": "Your plan's payment is open. Talk to the business to book again."
     },
     "admin": {
       "bad_request": "Invalid request.",
@@ -818,7 +847,11 @@
       "invalid_quantity": "Quantity must be between 1 and 99.",
       "item_not_found": "That item is no longer on the tab.",
       "appointment_inactive": "A cancelled or no-show appointment can't take products.",
-      "full": "This tab already has 50 items."
+      "full": "This tab already has 50 items.",
+      "closed": "The appointment is completed: only the owner or an admin can change its tab."
+    },
+    "reminder": {
+      "template_too_long": "The message can have at most 600 characters."
     }
   },
   "schedule": {
@@ -994,7 +1027,10 @@
       "remove": "Remove {name} from the tab",
       "total": "Appointment total",
       "noProducts": "No products yet.",
-      "createProducts": "Add products"
+      "createProducts": "Add products",
+      "inactiveNote": "Cancelled: not in the cash book and the stock came back. Reopen it and it counts again.",
+      "noStock": "The recorded stock doesn't have this many. If a delivery wasn't entered, you can sell anyway (the stock won't change).",
+      "sellAnyway": "Sell anyway"
     }
   },
   "team": {
@@ -1429,7 +1465,9 @@
       "title": "{name}, you have the {plan}",
       "left": "{left, plural, one {# use} other {# uses}} left this period. The plan's services are marked.",
       "unlimited": "Your plan has no use limit. The plan's services are marked.",
-      "usedUp": "You've used all uses this period. The next ones are at the normal price."
+      "usedUp": "You've used all uses this period. The next ones are at the normal price.",
+      "unpaidTitle": "Your {plan} payment is open",
+      "unpaidBody": "To book again, talk to {company}. Once the payment is recorded, just come back here."
     },
     "bookingFor": "Booking for {name}, through your personal link.",
     "loyalty": {
@@ -1462,10 +1500,10 @@
       "menuClose": "Close menu"
     },
     "cta": "Start free trial",
-    "ctaNote": "14 days free on the Team plan. No card needed.",
+    "ctaNote": "30 days free on the Team plan. No card needed.",
     "hero": {
       "title": "A client who forgets the appointment is money you don't get back.",
-      "subtitle": "Horim gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
+      "subtitle": "Punctual gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
     },
     "plans": {
       "title": "Pricing",
@@ -1536,14 +1574,14 @@
         }
       },
       "overage": "Went past the month's bookings? You choose: turn on {price} per extra booking or pause the link until the next month. Bookings you add yourself in the dashboard don't count.",
-      "trialNote": "14 days of the full Team plan. Then, if you don't subscribe, the account stays on Free."
+      "trialNote": "30 days of the full Team plan. Then, if you don't subscribe, the account stays on Free."
     },
     "faq": {
       "title": "Questions",
       "items": {
         "card": {
           "q": "Do I need a card to try it?",
-          "a": "No. Create your account and use it for 14 days without a card."
+          "a": "No. Create your account and use it for 30 days without a card."
         },
         "trialEnd": {
           "q": "What happens when the trial ends?",
@@ -1572,7 +1610,7 @@
       }
     },
     "final": {
-      "title": "Try it in your business for 14 days."
+      "title": "Try it in your business for 30 days."
     },
     "band": {
       "title": "Made for anyone who works by appointment",
@@ -1600,7 +1638,7 @@
       "text": "Lucas booked through your link"
     },
     "trust": [
-      "14 days free on the Team plan",
+      "30 days free on the Team plan",
       "No credit card",
       "Cancel anytime",
       "Fixed monthly price"
@@ -1653,7 +1691,7 @@
     "compare": {
       "title": "What changes in your day",
       "before": "Today",
-      "after": "With Horim",
+      "after": "With Punctual",
       "items": {
         "night": {
           "before": "Answering \"any time tomorrow?\" at 11 PM.",
@@ -1724,11 +1762,11 @@
       "items": {
         "support": {
           "title": "Support from people",
-          "text": "Questions or problems? Talk straight to the people who build Horim."
+          "text": "Questions or problems? Send an email or use the suggestions button in the dashboard. The people who build Punctual answer."
         },
         "card": {
           "title": "No card to try it",
-          "text": "14 days with everything unlocked. Don't like it, don't subscribe."
+          "text": "30 days with everything unlocked. Don't like it, don't subscribe."
         },
         "data": {
           "title": "Your data is yours",
@@ -1750,7 +1788,7 @@
     "niches": {
       "barbearia": {
         "metaTitle": "Online booking for barbershops with WhatsApp reminders",
-        "metaDescription": "Barbershop booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per barber, cash and commissions. 14-day free trial.",
+        "metaDescription": "Barbershop booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per barber, cash and commissions. 30-day free trial.",
         "title": "An empty chair is a haircut you don't get back.",
         "subtitle": "Clients book through the link in your bio, get a WhatsApp reminder the day before and reschedule on their own. You see each barber's schedule, the cash and everyone's commission.",
         "faq": {
@@ -1766,7 +1804,7 @@
       },
       "salao": {
         "metaTitle": "Online booking for beauty salons with WhatsApp reminders",
-        "metaDescription": "Salon booking software: a link for clients to book, WhatsApp reminders, schedule per professional, cash and commissions. 14-day free trial.",
+        "metaDescription": "Salon booking software: a link for clients to book, WhatsApp reminders, schedule per professional, cash and commissions. 30-day free trial.",
         "title": "A client who forgets leaves your chair empty.",
         "subtitle": "In a salon every service has its own length. Clients book through the link only at times that fit, get a WhatsApp reminder and reschedule on their own.",
         "faq": {
@@ -1782,7 +1820,7 @@
       },
       "manicure": {
         "metaTitle": "Online booking for nail techs with WhatsApp reminders",
-        "metaDescription": "Nail booking: clients book through your link, get a WhatsApp reminder and reschedule on their own. Cash tracking included. 14-day free trial.",
+        "metaDescription": "Nail booking: clients book through your link, get a WhatsApp reminder and reschedule on their own. Cash tracking included. 30-day free trial.",
         "title": "Stop answering \"any time today?\" between one nail and the next.",
         "subtitle": "Send your link once. Clients pick the service and an open time, get the WhatsApp reminder and reschedule on their own if they need to. You keep working.",
         "faq": {
@@ -1798,7 +1836,7 @@
       },
       "estetica": {
         "metaTitle": "Online booking for esthetic clinics with WhatsApp reminders",
-        "metaDescription": "Esthetics booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per professional, cash and commissions. 14-day free trial.",
+        "metaDescription": "Esthetics booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per professional, cash and commissions. 30-day free trial.",
         "title": "A missed session costs more than a haircut.",
         "subtitle": "Esthetic treatments are long and expensive: each no-show leaves a big empty slot. With a booking link and a WhatsApp reminder the day before, clients confirm or reschedule in time.",
         "faq": {
@@ -1842,7 +1880,7 @@
     },
     "heroReminder": {
       "from": "You, via WhatsApp",
-      "text": "Hi Lucas! Just a reminder of your appointment tomorrow at 3:00 PM at Barbearia Navalha: haircut + beard with Rafael. Need to reschedule or cancel? horim.app/r/…"
+      "text": "Hi Lucas! Just a reminder of your appointment tomorrow at 3:00 PM at Barbearia Navalha: haircut + beard with Rafael. Need to reschedule or cancel? punctual.com.br/a/…"
     },
     "plansPaybackNote": "Assuming an appointment of {price}."
   },
@@ -1877,7 +1915,7 @@
         {
           "h": "Free trial, plans and payment",
           "p": [
-            "Every new account has a 60-day free trial, no card needed. When the trial ends without a subscription, the account moves to the Free plan, with limited features; nothing is deleted because of that.",
+            "Every new account has a 30-day free trial, no card needed. When the trial ends without a subscription, the account moves to the Free plan, with limited features; nothing is deleted because of that.",
             "Plans, prices and limits are on the Punctual home page. Billing is monthly, through the payment method given when subscribing. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
             "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle."
           ]
@@ -1961,7 +1999,8 @@
         {
           "h": "Cookies",
           "p": [
-            "We only use necessary cookies: bizly_session (keeps you logged in; page scripts cannot read it), NEXT_LOCALE (language) and bizly_theme (light or dark theme). No advertising or tracking cookies."
+            "We only use necessary cookies: bizly_session (keeps you logged in; page scripts cannot read it), NEXT_LOCALE (language) and bizly_theme (light or dark theme). No advertising or tracking cookies.",
+            "Full list and how to delete them: see the Cookie policy (/cookies)."
           ]
         },
         {
@@ -1996,6 +2035,49 @@
           "h": "Changes to this policy",
           "p": [
             "We may update this policy. The date at the top shows the current version, and important changes will be announced before they take effect."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "intro": "This page lists everything Punctual keeps in your browser: cookies and data saved on the device itself. We use only what the site needs to work and to remember your choices. Questions: {contact}.",
+      "sections": [
+        {
+          "h": "Summary",
+          "p": [
+            "We don't use advertising, tracking or third-party analytics cookies. Nothing here is sold or shared.",
+            "Because they are needed for the site to work (or only keep a choice of yours), these items don't depend on consent under Brazil's LGPD and the ANPD cookie guide. That's why we don't show a cookie banner."
+          ]
+        },
+        {
+          "h": "Cookies",
+          "p": [
+            "bizly_session: keeps you logged in to the dashboard. Page scripts can't read it. Lasts up to 7 days (renewed while you use it) or until you log out.",
+            "NEXT_LOCALE: the language you chose. Lasts 1 year.",
+            "bizly_theme: light or dark theme, when you pick one. Lasts 1 year.",
+            "bizly_admin: only for Punctual's own team, in the admin area. Lasts 30 minutes."
+          ]
+        },
+        {
+          "h": "Data saved on the device",
+          "p": [
+            "It stays in your browser only; Punctual doesn't receive it this way.",
+            "bizly_booking_contact: on a business's booking page, your name, phone and email, only if you tick \"Remember my details on this device\". Unticking deletes it.",
+            "bizly_booking_moved: used for a moment when a business's address changes, to take you to the new one.",
+            "bizly_app_prompt, bizly_dash_visits, bizly_installed_push_snooze and dismissed notices (such as the monthly quota one): remember that you postponed or closed a notice in the dashboard, so it doesn't repeat."
+          ]
+        },
+        {
+          "h": "How to delete",
+          "p": [
+            "Logging out deletes the session cookie. You can also clear the site's cookies and data in your browser settings; you'll then need to log in again and pick language and theme again."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": [
+            "If we start using something that needs your consent (for example, visit measurement), we'll say so here and ask for your permission first."
           ]
         }
       ]
@@ -2103,7 +2185,7 @@
     "send": "Send",
     "sending": "Sending…",
     "sent": "Got it, thank you! This helps a lot.",
-    "urgent": "Urgent? <link>Talk to us on WhatsApp</link>.",
+    "urgent": "Urgent? <link>Contact support</link>.",
     "supportMessage": "Hi! I need help with Punctual."
   },
   "notifications": {
@@ -2175,7 +2257,10 @@
     "cancelFailed": "Couldn't cancel. Try again.",
     "bookAgain": "Book another time",
     "whatsapp": "Message the business on WhatsApp",
-    "whatsappMessage": "Hi! About my {service} appointment on {day} at {time}:"
+    "whatsappMessage": "Hi! About my {service} appointment on {day} at {time}:",
+    "lockedTitle": "The deadline to change it online has passed",
+    "lockedBody": "{company} asks for at least {hours, plural, one {# hour} other {# hours}} notice to cancel or reschedule. If you need to, contact them.",
+    "deadline": "You can cancel or reschedule here up to {hours, plural, one {# hour} other {# hours}} before."
   },
   "bookingSeo": {
     "title": "{name}: book your appointment online",
@@ -2185,9 +2270,9 @@
   "pricing": {
     "metaTitle": "{brand} pricing: online booking plans",
     "metaTitleFrom": "{brand} pricing: online booking from {price} a month",
-    "metaDescription": "Solo, Team and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. 14-day free trial, no card.",
+    "metaDescription": "Solo, Team and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. 30-day free trial, no card.",
     "title": "{brand} pricing",
-    "subtitle": "Fixed monthly price, no setup fee, no contract. Try it free for 14 days, no card."
+    "subtitle": "Fixed monthly price, no setup fee, no contract. Try it free for 30 days, no card."
   },
   "clientPlans": {
     "title": "Client plans",
@@ -2366,5 +2451,10 @@
       "trackStockHint": "Takes one off each sale and warns when it runs out.",
       "stock": "Quantity in stock"
     }
+  },
+  "paused": {
+    "title": "Your access is paused",
+    "body": "This business went back to the Free plan, which is for 1 person. Your data is kept; access comes back when the owner subscribes.",
+    "logout": "Log out"
   }
 }

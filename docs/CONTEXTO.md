@@ -17,7 +17,7 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 com `series_id`) e aba Recursos (`companies.features_off`, liga/desliga ferramentas opcionais). Netlify saiu (cobra
 crédito); Cloudflare fica para depois. Link de agendamento na barra lateral e Comanda com produtos feitos (`tabs.go`, migration 00030: o atendimento
 guarda `products_cents`/`products_commission_cents`, mantidos por trigger; as somas de dinheiro usam
-`price_cents + products_cents`). **Próximo:** ouvir o dono. Sem API paga externa por enquanto.
+`price_cents + products_cents`). Pegadinha: trigger BEFORE DELETE em `appointments` não pode apagar itens (o trigger deles altera o agendamento e o Postgres dá erro 27000); por isso o estoque volta ali direto (migration 00031). **Próximo:** ouvir o dono. Sem API paga externa por enquanto.
 
 - Deploy: site na Netlify (grátis, uso comercial permitido), API no Render, banco no Neon. O repasse de `/api`
   com o segredo e o IP do visitante fica em `src/proxy.ts` (ativo só com `ORIGIN_SECRET`); não há mais `vercel.json`.
@@ -27,7 +27,7 @@ guarda `products_cents`/`products_commission_cents`, mantidos por trigger; as so
   em `PlansSection.tsx`. Pendências do dono em [MARKETING.md](MARKETING.md).
 
 **Beta com barbeiros (desde 03/12):** o dono vai mandar para alguns barbeiros testarem; ninguém paga agora. Teste de
-14 dias (cota de 50 agendamentos pelo link no teste; foi 60 dias/300 no beta até 04/12), botão "Sugestão ou problema" (lido no admin) e primeiros passos
+30 dias desde 09/12 (cota de 50 agendamentos pelo link no teste; foi 60 dias/300 no beta até 04/12), botão "Sugestão ou problema" (lido no admin) e primeiros passos
 no painel. Agendamento pelo link avisa no sino do painel e por push no celular; o painel instala como app (PWA).
 Cada agendamento tem o link do cliente (`/a/{token}`) para remarcar/cancelar, mandado nos "Lembretes de amanhã"
 (toque abre o WhatsApp, sem API da Meta). Senha esquecida: o admin gera um link em `/admin` e manda por WhatsApp.
@@ -36,7 +36,7 @@ na Netlify (`deploy/free/README.md`).
 Resumo para quem chega agora: [README.md](../README.md).
 
 **Próximo:** ouvir o beta. Depois: pagamento (gateway ainda não escolhido; montar trocável, começando pelo Asaas em
-modo de teste, sem conta por enquanto; ao ligar, o teste volta a 14 dias), colocar numa VPS (`deploy/oracle/` serve para qualquer Ubuntu) e visual do painel no
+modo de teste, sem conta por enquanto; o teste é de 30 dias), colocar numa VPS (`deploy/oracle/` serve para qualquer Ubuntu) e visual do painel no
 estilo da landing. Senha por e-mail só com SMTP; lembrete automático (API da Meta) adiado a pedido do usuário.
 
 Feito em 02–03/12: no ar grátis para demonstração com `deploy/free/` (Neon + Render; o site saiu da Vercel para a Netlify em 07/12 porque a Vercel grátis não permite uso comercial), área de admin com
@@ -86,17 +86,20 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   agendamentos/mês e o rodapé "Agendamento por Punctual". Lembrete no WhatsApp, caixa (`/transactions`), planos de
   clientes e página sem o rodapé só nos pagos. Cobrança ainda manual (Pix) até alguém querer pagar.
 - Relatório e comissão por profissional a partir do Equipe. Várias unidades no Negócio (futuro).
-- **Teste grátis de 14 dias** (cota de 50 agendamentos pelo link) no plano **Equipe** (o Negócio é para os grandes), sem cartão.
+- **Teste grátis de 30 dias** (cota de 50 agendamentos pelo link) no plano **Equipe** (o Negócio é para os grandes), sem cartão.
 - Recursos com custo por uso (SMS, WhatsApp) entram como cota ou pacote extra, nunca ilimitados.
 - Só BRL por enquanto: USD/EUR depois de abrir conta para receber em moeda estrangeira. A landing lê os preços da API.
 - **Implementado** (migration `00002_plans.sql`): planos `SOLO`/`TEAM`/`BUSINESS`, preços por moeda em `plan_prices`
   (BRL preenchido pela `00010`), assinatura `TRIALING` de `trialDays` (60 no beta) no plano Team (Equipe) criada no register.
 - Acesso: `ACTIVE` e teste em andamento = tudo; `PAST_DUE` = tudo por 7 dias após `current_period_end`;
   teste vencido, `CANCELED` e `PAST_DUE` vencido = **plano Grátis** (migration 00026; `FREE` nunca é gravado em
-  `subscriptions`: `loadSubscription` responde `plan_id`/`status` `FREE`). Grátis com mais gente que `max_staff` = só
-  leitura até remover pessoas (remover membro não passa por `requireWriteAccess`). Escrita bloqueada responde **402**,
+  `subscriptions`: `loadSubscription` responde `plan_id`/`status` `FREE`). Grátis com mais gente que `max_staff` = `team_paused`:
+  só o dono usa; os outros levam 403 `auth.team_paused` no `requireAuth` (o front manda para `/paused`) e o link só
+  agenda com o dono. Escrita bloqueada responde **402**,
   via `requireWriteAccess` (toda rota de escrita nova deve usar). Recurso pago: `requireFeature(feature, ...)` responde
-  403 `plan.feature_unavailable`, e o front mostra `PaidFeature`. Regras puras em `accessFor`/`freeAccess`, com teste.
+  403 `plan.feature_unavailable`, e o front mostra `PaidFeature`. Regras puras em `accessFor`/`teamOverLimit`, com teste.
+- Plano de cliente com o período de hoje sem pagamento: `planCoverage` não cobre e o agendamento online do assinante
+  responde 409 `booking.plan_unpaid` (`planUnpaid`). Testes de ponta a ponta com plano precisam marcar o pagamento.
 - `subscriptions` não tem RLS (webhooks leem sem empresa): filtrar sempre por `company_id`.
   O usuário `bizly_app` só pode ler `plans` e `plan_prices`.
 

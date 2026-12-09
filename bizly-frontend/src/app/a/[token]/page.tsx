@@ -17,6 +17,7 @@ type Managed = {
     date: string; time: string; endTime: string; price: number; currency: string
     status: "SCHEDULED" | "CONFIRMED" | "COMPLETED" | "CANCELLED" | "NO_SHOW"
     changeable: boolean; canReschedule: boolean
+    cancelMinutes: number; locked: boolean // locked: still ahead, past the deadline to change it online
 }
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase()
@@ -106,12 +107,15 @@ export default function ManageAppointment() {
 
     let headline = t("title", { name: data.client.split(" ")[0] })
     if (cancelled) headline = t("cancelledTitle")
+    else if (data.locked) headline = t("lockedTitle")
     else if (!data.changeable) headline = t("pastTitle")
 
     return shell(
         <div>
             <h1 className="font-display text-3xl font-bold tracking-tight text-ink">{headline}</h1>
-            {!data.changeable && !cancelled && <p className="mt-2 text-foreground-muted">{t("pastBody")}</p>}
+            {data.locked && <p className="mt-2 text-foreground-muted">{t("lockedBody", { company: data.company, hours: Math.round(data.cancelMinutes / 60) })}</p>}
+            {!data.changeable && !data.locked && !cancelled && <p className="mt-2 text-foreground-muted">{t("pastBody")}</p>}
+            {data.changeable && data.cancelMinutes > 0 && <p className="mt-2 text-sm text-foreground-muted">{t("deadline", { hours: Math.round(data.cancelMinutes / 60) })}</p>}
 
             <div className={`mt-6 overflow-hidden rounded-2xl border border-border bg-surface ${cancelled ? "opacity-60" : ""}`}>
                 <div className="border-b border-dashed border-border-strong px-5 py-5">

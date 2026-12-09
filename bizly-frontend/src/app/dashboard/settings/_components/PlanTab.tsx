@@ -14,6 +14,7 @@ type Subscription = {
     max_staff: number | null
     staff_count: number
     access: "full" | "read_only"
+    team_paused?: boolean
     export_limits: { max_days: number; max_rows: number; per_day: number }
     exports_today: number
 }
@@ -92,7 +93,7 @@ export default function PlanTab() {
                         </p>
                     )}
                     {sub.status === "FREE" && <p className="text-sm text-foreground-muted">{t("freeInfo")}</p>}
-                    {sub.access === "read_only" && <p className="text-sm text-red-500">{t("readOnly", { max: sub.max_staff ?? 1 })}</p>}
+                    {(sub.team_paused || sub.access === "read_only") && <p className="text-sm text-red-500">{t("teamPaused", { max: sub.max_staff ?? 1 })}</p>}
                     <p className="rounded-lg bg-background px-3 py-2 text-xs text-foreground-muted">{t("changeSoon")}</p>
                 </div>
             </Card>

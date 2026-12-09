@@ -48,6 +48,7 @@ export default function PermissionsTab() {
     const rows = [
         ["staffEditOthers", "editOthers"],
         ["staffExportClients", "exportClients"],
+        ["staffAllReminders", "allReminders"],
     ] as const
 
     return (

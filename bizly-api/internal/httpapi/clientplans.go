@@ -81,6 +81,33 @@ func planPeriod(period string, started, day time.Time) (time.Time, time.Time) {
 	return from, from.AddDate(0, 0, days)
 }
 
+// periodPaid: the subscription's period holding today was marked as paid.
+func periodPaid(ctx context.Context, tx pgx.Tx, subID, period string, started time.Time, loc *time.Location) (bool, error) {
+	from, _ := planPeriod(period, started, civil(time.Now().In(loc)))
+	var paid bool
+	err := tx.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM client_plan_payments WHERE subscription_id = $1 AND month_start = $2)",
+		subID, from).Scan(&paid)
+	return paid, err
+}
+
+// planUnpaid: the client has a running subscription whose current period isn't paid.
+func planUnpaid(ctx context.Context, tx pgx.Tx, customerID string, loc *time.Location) (bool, error) {
+	var subID, period string
+	var started time.Time
+	err := tx.QueryRow(ctx, `
+		SELECT sub.id, p.period, sub.started_on FROM client_subscriptions sub JOIN client_plans p ON p.id = sub.plan_id
+		WHERE sub.customer_id = $1 AND sub.canceled_at IS NULL AND sub.started_on <= $2`,
+		customerID, civil(time.Now().In(loc))).Scan(&subID, &period, &started)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	paid, err := periodPaid(ctx, tx, subID, period, started, loc)
+	return !paid, err
+}
+
 // calendarWeek is the Monday-to-Sunday week holding day: [monday, next monday).
 func calendarWeek(day time.Time) (time.Time, time.Time) {
 	day = civil(day)
@@ -146,6 +173,10 @@ func planCoverage(ctx context.Context, tx pgx.Tx, customerID *string, serviceID 
 		return nil, nil
 	}
 	if err != nil {
+		return nil, err
+	}
+	// the current period isn't paid: the plan covers nothing until it is
+	if paid, err := periodPaid(ctx, tx, c.SubscriptionID, period, startedOn, loc); err != nil || !paid {
 		return nil, err
 	}
 	count := func(from, to time.Time) (int, error) {
