@@ -3,6 +3,21 @@
 Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma for decidida, apague a linha
 (se mudar algo, vira tarefa). Mais recentes no topo de cada grupo.
 
+## Comanda (08/12)
+
+- Produto vendido só conta no caixa/comissão quando o atendimento é **concluído** (igual ao serviço).
+- Estoque: sem estoque suficiente, a venda é recusada (não deixa ficar negativo). Estoque é opcional por produto.
+- Cancelar ou marcar falta apaga os itens da comanda e devolve o estoque; voltar o atendimento não traz os itens de volta.
+- Comissão do produto: % por produto, para quem fez o atendimento (sem profissional, sem comissão). Vale o % e o
+  preço do momento da venda.
+- Qualquer pessoa que pode mexer no atendimento lança produtos; só dono/admin cadastram produtos. Produto não é
+  excluído, só arquivado. Recurso pago (Grátis vê o aviso). Máximo de 50 itens por comanda.
+
+## Link na barra lateral (08/12)
+
+- Todos veem o link quando ligado (inclusive o profissional, para mandar aos clientes dele); com o link desligado,
+  só dono/admin veem o atalho "Ativar agendamento online".
+
 ## Lembretes e link do cliente (03/12)
 
 - O cliente cancela ou remarca pelo link até a hora do atendimento (sem antecedência mínima).

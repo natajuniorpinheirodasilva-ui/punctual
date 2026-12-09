@@ -28,7 +28,16 @@
     "closeMenu": "Fechar menu",
     "team": "Equipe",
     "earnings": "Meus ganhos",
-    "plans": "Planos"
+    "plans": "Planos",
+    "booking": {
+      "title": "Seu link de agendamento",
+      "copy": "Copiar",
+      "copied": "Link copiado",
+      "copyFailed": "Não deu para copiar. Toque no link e copie pelo navegador.",
+      "turnOn": "Ativar agendamento online",
+      "whatsappMessage": "Agende seu horário online: {link}"
+    },
+    "products": "Produtos"
   },
   "header": {
     "workspace": "Espaço de trabalho",
@@ -795,6 +804,21 @@
     "tool": {
       "turned_off": "Este recurso está desligado nas configurações.",
       "unknown": "Recurso desconhecido."
+    },
+    "product": {
+      "not_found": "Produto não encontrado.",
+      "name_required": "Informe o nome do produto.",
+      "name_too_long": "O nome pode ter no máximo 80 caracteres.",
+      "invalid_price": "O preço precisa ser entre 0 e 1.000.000.",
+      "invalid_stock": "O estoque precisa ser entre 0 e 100.000.",
+      "invalid_commission": "A comissão precisa ser entre 0 e 100%.",
+      "out_of_stock": "Não tem estoque suficiente desse produto."
+    },
+    "tab": {
+      "invalid_quantity": "A quantidade precisa ser entre 1 e 99.",
+      "item_not_found": "Esse item não está mais na comanda.",
+      "appointment_inactive": "Atendimento cancelado ou com falta não recebe produtos.",
+      "full": "Essa comanda já tem 50 itens."
     }
   },
   "schedule": {
@@ -957,6 +981,20 @@
       "cancelNext": "Cancelar este e os próximos",
       "confirm": "Sim, cancelar",
       "cancelled": "{count, plural, =1 {1 horário cancelado} other {# horários cancelados}}"
+    },
+    "tab": {
+      "title": "Comanda",
+      "add": "Produto",
+      "empty": "Vendeu algo junto? Adicione aqui e entra no caixa.",
+      "product": "Produto",
+      "quantity": "Quantidade",
+      "confirmAdd": "Adicionar",
+      "option": "{name} · {price}",
+      "optionStock": "{name} · {price} ({stock} em estoque)",
+      "remove": "Tirar {name} da comanda",
+      "total": "Total do atendimento",
+      "noProducts": "Nenhum produto cadastrado.",
+      "createProducts": "Cadastrar produtos"
     }
   },
   "team": {
@@ -2291,6 +2329,42 @@
     "loyalty": {
       "title": "Cartão fidelidade",
       "body": "A cada tantas visitas o cliente ganha um prêmio, e vê na página de agendamento quanto falta. Disponível nos planos pagos."
+    },
+    "tabs": {
+      "title": "Comanda e produtos",
+      "body": "Venda pomada, bebida e outros produtos junto com o atendimento, com estoque e comissão. Entra no caixa sozinho. Disponível nos planos pagos."
+    }
+  },
+  "products": {
+    "title": "Produtos",
+    "description": "O que você vende na comanda: pomada, bebida, cera. Entra no caixa quando o atendimento é concluído.",
+    "add": "Novo produto",
+    "empty": "Nenhum produto ainda. Cadastre o primeiro para vender na comanda.",
+    "toolOff": "A comanda está desligada: os produtos não aparecem nos atendimentos.",
+    "turnOn": "Ligar em Recursos",
+    "inactive": "Arquivado",
+    "noStock": "sem controle de estoque",
+    "outOfStock": "sem estoque",
+    "inStock": "{count} em estoque",
+    "commissionShort": "{percent}% de comissão",
+    "editLabel": "Editar {name}",
+    "archiveLabel": "Arquivar {name}",
+    "reactivate": "Reativar",
+    "created": "Produto criado",
+    "saved": "Produto salvo",
+    "archived": "Produto arquivado",
+    "reactivated": "Produto reativado",
+    "newTitle": "Novo produto",
+    "editTitle": "Editar produto",
+    "fields": {
+      "name": "Nome",
+      "namePlaceholder": "Ex.: Pomada modeladora",
+      "price": "Preço ({currency})",
+      "commission": "Comissão (%)",
+      "commissionHint": "Para quem fez o atendimento.",
+      "trackStock": "Controlar estoque",
+      "trackStockHint": "Desconta a cada venda e avisa quando acabar.",
+      "stock": "Quantidade em estoque"
     }
   }
 }

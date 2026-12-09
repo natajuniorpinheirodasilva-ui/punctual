@@ -10,11 +10,14 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+**Asaas:** o trabalho do PC de casa (07/12) está no `git stash` "asaas wip (home PC, 07/12)", feito sobre a
+`ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00031).
+
 **Features novas (08/12), deploy parado:** clientes sumidos, cartão fidelidade, cliente fixo (série de agendamentos
 com `series_id`) e aba Recursos (`companies.features_off`, liga/desliga ferramentas opcionais). Netlify saiu (cobra
-crédito); Cloudflare fica para depois. **Próximo:** link de agendamento fácil de achar (barra lateral: copiar/WhatsApp,
-o `/me` devolveria o slug) e a Comanda com produtos (estoque simples, entra no caixa e na comissão; o interruptor `tabs`
-já existe). Sem API paga externa por enquanto.
+crédito); Cloudflare fica para depois. Link de agendamento na barra lateral e Comanda com produtos feitos (`tabs.go`, migration 00030: o atendimento
+guarda `products_cents`/`products_commission_cents`, mantidos por trigger; as somas de dinheiro usam
+`price_cents + products_cents`). **Próximo:** ouvir o dono. Sem API paga externa por enquanto.
 
 - Deploy: site na Netlify (grátis, uso comercial permitido), API no Render, banco no Neon. O repasse de `/api`
   com o segredo e o IP do visitante fica em `src/proxy.ts` (ativo só com `ORIGIN_SECRET`); não há mais `vercel.json`.
@@ -195,6 +198,8 @@ O backend Python foi removido. Para consultar uma regra antiga:
   acentos: apagar `.data/pg` (nos dois PCs). A pasta de dados não pode ter acento no caminho.
 - Testar com `curl` no Git Bash manda acentos fora do UTF-8 (vira `�`): para textos com acento, usar o frontend ou `node`.
 - Depois de um `git pull` com dependência nova no frontend: `npm ci` em `bizly-frontend`.
+- Teste de ponta a ponta com `next dev`: abrir por `http://localhost:PORTA`, não `127.0.0.1` (o Next dev bloqueia os
+  scripts e a página não carrega dados). Só um `next dev` por pasta: com o do dono na 3000 aberto, o segundo não sobe.
 - `next dev` bloqueia acesso de outros endereços (túnel, celular na rede): para isso usar `next start` (ver `deploy/local-tunnel`).
 - Sem compilador C: nada de `-race`.
 - Ao acrescentar textos em `messages/*.json`, **misture** no objeto existente (`o.x = {...o.x, novo}`): atribuir um

@@ -122,6 +122,18 @@ var (
 	errLoyaltyRewardTooLong  = apiError{"loyalty.reward_too_long", "The reward must have at most 80 characters"}
 	errLoyaltyNotReady       = apiError{"loyalty.not_ready", "This client hasn't completed the card yet"}
 
+	errProductNotFound          = apiError{"product.not_found", "Product not found"}
+	errProductNameRequired      = apiError{"product.name_required", "Product name is required"}
+	errProductNameTooLong       = apiError{"product.name_too_long", "Product name must have at most 80 characters"}
+	errProductInvalidPrice      = apiError{"product.invalid_price", "Price must be between 0 and 1,000,000"}
+	errProductInvalidStock      = apiError{"product.invalid_stock", "Stock must be between 0 and 100,000"}
+	errProductInvalidCommission = apiError{"product.invalid_commission", "Commission must be between 0 and 100%"}
+	errProductOutOfStock        = apiError{"product.out_of_stock", "Not enough of this product in stock"}
+	errTabInvalidQuantity       = apiError{"tab.invalid_quantity", "Quantity must be between 1 and 99"}
+	errTabItemNotFound          = apiError{"tab.item_not_found", "Item not found on this tab"}
+	errTabAppointmentInactive   = apiError{"tab.appointment_inactive", "A cancelled or no-show appointment can't take products"}
+	errTabFull                  = apiError{"tab.full", "This tab already has 50 items"}
+
 	errClientPlanNotFound             = apiError{"client_plan.not_found", "Plan not found"}
 	errClientPlanNameRequired         = apiError{"client_plan.name_required", "Plan name is required"}
 	errClientPlanNameTooLong          = apiError{"client_plan.name_too_long", "Plan name must have at most 80 characters"}

@@ -22,6 +22,7 @@ export type Appointment = {
     reminderSentAt?: string | null
     coveredByPlan?: boolean // the client's monthly plan covers it (price 0)
     seriesId?: string | null // one of a regular client's recurring appointments
+    products?: number // products on the tab (comanda), on top of price
 }
 
 export type Client = { id: string; name: string; email: string | null; phone: string | null }

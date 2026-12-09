@@ -2,7 +2,8 @@ import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import Logo from "@/components/Logo"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Users, Scissors, Calendar, Settings, X, BarChart3, UserCog, Wallet, Repeat } from "lucide-react"
+import { LayoutDashboard, Users, Scissors, Calendar, Settings, X, BarChart3, UserCog, Wallet, Repeat, Package, Copy, MessageCircle, CalendarPlus } from "lucide-react"
+import { toast } from "sonner"
 import { useTranslations } from "next-intl"
 import { useSession } from "@/components/Session"
 
@@ -18,6 +19,7 @@ const navItems = [
     { labelKey: "clients", href: "/dashboard/clients", icon: Users, show: "all" },
     { labelKey: "services", href: "/dashboard/services", icon: Scissors, show: "all" },
     { labelKey: "plans", href: "/dashboard/plans", icon: Repeat, show: "manager" },
+    { labelKey: "products", href: "/dashboard/products", icon: Package, show: "manager" },
     { labelKey: "earnings", href: "/dashboard/earnings", icon: Wallet, show: "staff" },
     { labelKey: "team", href: "/dashboard/team", icon: UserCog, show: "manager" },
     { labelKey: "analytics", href: "/dashboard/analytics", icon: BarChart3, show: "manager" },
@@ -78,13 +80,57 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                                 {t(item.labelKey)}
                             </Link>
                         )
-                        // settings sits apart, at the bottom of the panel
+                        // settings sits apart, at the bottom of the panel, under the booking link
                         return item.labelKey === "settings"
-                            ? <div key={item.href} className="mt-auto border-t border-border pt-4">{link}</div>
+                            ? <div key={item.href} className="mt-auto space-y-4 border-t border-border pt-4">
+                                <BookingLink onNavigate={() => setIsOpen(false)} />
+                                {link}
+                            </div>
                             : link
                     })}
                 </nav>
             </aside>
         </>
+    )
+}
+
+// The public booking link, always at hand: copy it or send it on WhatsApp.
+// While it is off, managers get a shortcut to turn it on; staff see nothing.
+function BookingLink({ onNavigate }: { onNavigate: () => void }) {
+    const t = useTranslations("nav.booking")
+    const { me, isManager } = useSession()
+    if (!me) return null
+    if (!me.booking_slug) {
+        if (!isManager) return null
+        return (
+            <Link href="/dashboard/settings?tab=booking" onClick={onNavigate}
+                className="flex items-center gap-3 rounded-lg border border-dashed border-border px-3 py-2.5 text-sm font-medium text-primary hover:bg-surface-hover">
+                <CalendarPlus className="h-5 w-5" />{t("turnOn")}
+            </Link>
+        )
+    }
+    const link = `${window.location.origin}/book/${me.booking_slug}`
+    async function copy() {
+        try {
+            await navigator.clipboard.writeText(link)
+            toast.success(t("copied"))
+        } catch {
+            toast.error(t("copyFailed"))
+        }
+    }
+    const button = "flex flex-1 items-center justify-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1.5 text-xs font-medium text-foreground hover:bg-surface-hover cursor-pointer"
+    return (
+        <div className="rounded-lg bg-primary/5 p-3">
+            <p className="text-xs font-medium text-foreground">{t("title")}</p>
+            <a href={link} target="_blank" rel="noreferrer" className="mt-0.5 block truncate text-xs text-primary hover:underline" title={link}>
+                {link.replace(/^https?:\/\//, "")}
+            </a>
+            <div className="mt-2 flex gap-2">
+                <button type="button" onClick={copy} className={button}><Copy className="h-3.5 w-3.5" />{t("copy")}</button>
+                <a href={`https://wa.me/?text=${encodeURIComponent(t("whatsappMessage", { link }))}`} target="_blank" rel="noreferrer" className={button}>
+                    <MessageCircle className="h-3.5 w-3.5" />WhatsApp
+                </a>
+            </div>
+        </div>
     )
 }

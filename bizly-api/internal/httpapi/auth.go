@@ -36,6 +36,7 @@ type userResponse struct {
 	Locale    string `json:"locale"`
 	// only filled by GET /auth/me, for the header
 	CompanyName string `json:"company_name,omitempty"`
+	BookingSlug string `json:"booking_slug,omitempty"` // only while online booking is on: the sidebar shares the link
 }
 
 type updateMeRequest struct {
@@ -63,10 +64,10 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 	user := userResponse{ID: claims.Subject, Role: claims.Role, CompanyID: claims.CompanyID}
 	// users and companies have no RLS: both filtered by the token's ids
 	err := s.db.QueryRow(r.Context(), `
-		SELECT u.name, u.email, u.locale, c.name
+		SELECT u.name, u.email, u.locale, c.name, CASE WHEN c.booking_enabled THEN c.slug ELSE '' END
 		FROM users u, companies c
 		WHERE u.id = $1 AND c.id = $2`, claims.Subject, claims.CompanyID).
-		Scan(&user.Name, &user.Email, &user.Locale, &user.CompanyName)
+		Scan(&user.Name, &user.Email, &user.Locale, &user.CompanyName, &user.BookingSlug)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusNotFound, errUserNotFound)
 		return

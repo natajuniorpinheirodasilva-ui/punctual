@@ -8,6 +8,7 @@ import { formatDay } from "./dates"
 import StatusBadge from "./StatusBadge"
 import LoyaltyLine from "./LoyaltyLine"
 import SeriesLine from "./SeriesLine"
+import TabSection from "./TabSection"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
 
 // The next step for each status gets the big button; the other changes stay small.
@@ -20,7 +21,7 @@ const SECONDARY: Record<AppointmentStatus, AppointmentStatus[]> = {
     CANCELLED: ["SCHEDULED"],
 }
 
-export default function AppointmentDetails({ apt, money, onClose, onEdit, onStatus, onDelete, onSeriesCancelled }: {
+export default function AppointmentDetails({ apt, money, onClose, onEdit, onStatus, onDelete, onSeriesCancelled, onTabChange }: {
     apt: Appointment
     money: (v: number) => string
     onClose: () => void
@@ -28,6 +29,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
     onStatus: (status: AppointmentStatus) => void
     onDelete: () => void
     onSeriesCancelled: () => void
+    onTabChange: () => void // products added or removed: the schedule's totals change
 }) {
     const t = useTranslations("schedule")
     const tCommon = useTranslations("common")
@@ -113,6 +115,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                     <SeriesLine appointmentId={apt.id} onCancelled={onSeriesCancelled}
                         canCancel={apt.status === "SCHEDULED" || apt.status === "CONFIRMED"} />
                 )}
+                <TabSection appointmentId={apt.id} inactive={apt.status === "CANCELLED" || apt.status === "NO_SHOW"} money={money} onChange={onTabChange} />
                 {apt.customerId && <LoyaltyLine customerId={apt.customerId} />}
 
                 {apt.notes && (

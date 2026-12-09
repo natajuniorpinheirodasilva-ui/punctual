@@ -36,6 +36,7 @@ const (
 	featureNoBranding  = "no_branding"
 	featureWinback     = "winback"
 	featureLoyalty     = "loyalty"
+	featureTabs        = "tabs"
 )
 
 var errNoSubscription = errors.New("company has no subscription")

@@ -28,7 +28,16 @@
     "closeMenu": "Close menu",
     "team": "Team",
     "earnings": "My earnings",
-    "plans": "Plans"
+    "plans": "Plans",
+    "booking": {
+      "title": "Your booking link",
+      "copy": "Copy",
+      "copied": "Link copied",
+      "copyFailed": "Couldn't copy. Open the link and copy it from the browser.",
+      "turnOn": "Turn on online booking",
+      "whatsappMessage": "Book your appointment online: {link}"
+    },
+    "products": "Products"
   },
   "header": {
     "workspace": "Workspace",
@@ -795,6 +804,21 @@
     "tool": {
       "turned_off": "This tool is turned off in settings.",
       "unknown": "Unknown tool."
+    },
+    "product": {
+      "not_found": "Product not found.",
+      "name_required": "Enter the product name.",
+      "name_too_long": "The name can have at most 80 characters.",
+      "invalid_price": "The price must be between 0 and 1,000,000.",
+      "invalid_stock": "Stock must be between 0 and 100,000.",
+      "invalid_commission": "Commission must be between 0 and 100%.",
+      "out_of_stock": "Not enough of this product in stock."
+    },
+    "tab": {
+      "invalid_quantity": "Quantity must be between 1 and 99.",
+      "item_not_found": "That item is no longer on the tab.",
+      "appointment_inactive": "A cancelled or no-show appointment can't take products.",
+      "full": "This tab already has 50 items."
     }
   },
   "schedule": {
@@ -957,6 +981,20 @@
       "cancelNext": "Cancel this and the next ones",
       "confirm": "Yes, cancel",
       "cancelled": "{count, plural, =1 {1 appointment cancelled} other {# appointments cancelled}}"
+    },
+    "tab": {
+      "title": "Tab",
+      "add": "Product",
+      "empty": "Sold something with it? Add it here and it goes into the cash book.",
+      "product": "Product",
+      "quantity": "Quantity",
+      "confirmAdd": "Add",
+      "option": "{name} · {price}",
+      "optionStock": "{name} · {price} ({stock} in stock)",
+      "remove": "Remove {name} from the tab",
+      "total": "Appointment total",
+      "noProducts": "No products yet.",
+      "createProducts": "Add products"
     }
   },
   "team": {
@@ -2291,6 +2329,42 @@
     "loyalty": {
       "title": "Loyalty card",
       "body": "Every so many visits the client earns a reward, and sees on the booking page how many are left. Available on paid plans."
+    },
+    "tabs": {
+      "title": "Tab and products",
+      "body": "Sell pomade, drinks and other products with the appointment, with stock and commission. It goes into the cash book by itself. Available on paid plans."
+    }
+  },
+  "products": {
+    "title": "Products",
+    "description": "What you sell on the tab: pomade, drinks, wax. It goes into the cash book when the appointment is completed.",
+    "add": "New product",
+    "empty": "No products yet. Add the first one to sell it on the tab.",
+    "toolOff": "The tab is turned off: products don't show up on appointments.",
+    "turnOn": "Turn it on in Tools",
+    "inactive": "Archived",
+    "noStock": "stock not tracked",
+    "outOfStock": "out of stock",
+    "inStock": "{count} in stock",
+    "commissionShort": "{percent}% commission",
+    "editLabel": "Edit {name}",
+    "archiveLabel": "Archive {name}",
+    "reactivate": "Reactivate",
+    "created": "Product created",
+    "saved": "Product saved",
+    "archived": "Product archived",
+    "reactivated": "Product reactivated",
+    "newTitle": "New product",
+    "editTitle": "Edit product",
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "E.g. Styling pomade",
+      "price": "Price ({currency})",
+      "commission": "Commission (%)",
+      "commissionHint": "For whoever did the appointment.",
+      "trackStock": "Track stock",
+      "trackStockHint": "Takes one off each sale and warns when it runs out.",
+      "stock": "Quantity in stock"
     }
   }
 }

@@ -189,8 +189,8 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
         const active = visible.filter(a => !isInactive(a.status))
         return {
             count: active.length,
-            expected: active.filter(a => a.status !== "COMPLETED").reduce((s, a) => s + a.price, 0),
-            completed: active.filter(a => a.status === "COMPLETED").reduce((s, a) => s + a.price, 0),
+            expected: active.filter(a => a.status !== "COMPLETED").reduce((s, a) => s + a.price + (a.products ?? 0), 0),
+            completed: active.filter(a => a.status === "COMPLETED").reduce((s, a) => s + a.price + (a.products ?? 0), 0),
         }
     }, [visible])
 
@@ -480,6 +480,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
                     onStatus={s => requestStatus(selected, s)}
                     onDelete={() => { if (!blocked(selected)) setToDelete(selected) }}
                     onSeriesCancelled={() => { setSelected(null); setReloadKey(k => k + 1) }}
+                    onTabChange={() => setReloadKey(k => k + 1)}
                 />
             )}
 

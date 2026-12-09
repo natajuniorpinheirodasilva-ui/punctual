@@ -4,7 +4,7 @@ import Link from "next/link"
 import { Lock } from "lucide-react"
 import { useTranslations } from "next-intl"
 
-export type PaidFeatureName = "reminders" | "finance" | "clientPlans" | "loyalty"
+export type PaidFeatureName = "reminders" | "finance" | "clientPlans" | "loyalty" | "tabs"
 
 // The API answered 403 plan.feature_unavailable: say what the feature does and where to get it.
 export default function PaidFeature({ feature, compact = false }: { feature: PaidFeatureName; compact?: boolean }) {

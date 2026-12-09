@@ -4,6 +4,22 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 08/12/2026 — Comanda com produtos
+
+Nova tela Produtos (preço, estoque opcional, comissão em %). No atendimento, a Comanda lança produtos vendidos; o
+total entra no caixa, no financeiro e na comissão de quem atendeu quando o atendimento é concluído. Tirar um item,
+cancelar, marcar falta ou excluir o atendimento devolve o estoque. Plano pago; desliga na aba Recursos.
+**Verificado:** go vet, go test, tsc, eslint; teste de ponta a ponta da API (45 checagens: estoque, último item
+disputado, cancelar/excluir, caixa, comissão, outra empresa, profissional, recurso desligado, Grátis) e das telas
+(produtos e comanda no computador e no celular).
+
+## 08/12/2026 — Link de agendamento na barra lateral
+
+O link de agendamento fica sempre à mão na barra lateral (também no menu do celular), com "Copiar" e "WhatsApp".
+Desligado: dono/admin veem "Ativar agendamento online" (abre a aba Agendamento); o profissional não vê nada.
+**Verificado:** go vet, tsc, eslint; teste de ponta a ponta (desligado/ligado sem recarregar, cópia, WhatsApp,
+endereço novo, outra empresa não vê, profissional, celular).
+
 ## 08/12/2026 — Cliente fixo e aba Recursos
 
 Ao marcar, "Cliente fixo": repetir toda semana (ou a cada 2 ou 4) por até 26 vezes; datas ocupadas ou fora do

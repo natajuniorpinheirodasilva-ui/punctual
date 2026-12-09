@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useState } from "react"
 import { apiFetch } from "@/lib/api"
 
 export type Role = "OWNER" | "ADMIN" | "STAFF"
@@ -12,6 +12,7 @@ export type Me = {
     role: Role
     company_id: string
     company_name?: string
+    booking_slug?: string // only while online booking is on
     locale: string
 }
 
@@ -20,12 +21,16 @@ type Session = {
     // owner and admins manage the business; staff only use schedule and clients.
     // This only hides screens: the API enforces the same rule on every request.
     isManager: boolean
+    // reload /me after changing something it shows (e.g. turning the booking link on)
+    refresh: () => void
 }
 
-const SessionContext = createContext<Session>({ me: null, isManager: false })
+const SessionContext = createContext<Session>({ me: null, isManager: false, refresh: () => {} })
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
     const [me, setMe] = useState<Me | null>(null)
+    const [version, setVersion] = useState(0)
+    const refresh = useCallback(() => setVersion(v => v + 1), [])
 
     useEffect(() => {
         let ignore = false
@@ -34,10 +39,10 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
             .then(data => { if (!ignore) setMe(data) })
             .catch(() => {})
         return () => { ignore = true }
-    }, [])
+    }, [version])
 
     const isManager = me?.role === "OWNER" || me?.role === "ADMIN"
-    return <SessionContext.Provider value={{ me, isManager }}>{children}</SessionContext.Provider>
+    return <SessionContext.Provider value={{ me, isManager, refresh }}>{children}</SessionContext.Provider>
 }
 
 export function useSession() {

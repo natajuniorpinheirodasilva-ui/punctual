@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl"
 import { CircleCheck, Copy, ExternalLink, MessageCircle } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
+import { useSession } from "@/components/Session"
 import OverageToggle, { type BookingUsage } from "./OverageToggle"
 import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
 
@@ -32,6 +33,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
     const t = useTranslations("settings.booking")
     const tCommon = useTranslations("common")
     const apiError = useApiError()
+    const { refresh } = useSession() // the sidebar shows the link while it is on
     const [s, setS] = useState<Settings | null>(null)
     const [isSaving, setIsSaving] = useState(false)
     // "all set" shows when the tab opens; after a save it goes away (the list comes back only if something is missing)
@@ -71,6 +73,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                 return
             }
             setS(data)
+            refresh()
             setShowOk(false)
             toast.success(t("saved"))
         } catch {
@@ -129,7 +132,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                             </div>
                         </div>
                         {!s.enabled && <p className="text-xs text-foreground-muted">{t("linkOff")}</p>}
-                        <SlugEditor slug={s.slug} onSaved={slug => setS({ ...s, slug })} />
+                        <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} />
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">

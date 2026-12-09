@@ -74,6 +74,9 @@ func (m moneyTotals) summary() moneySummary {
 	}
 }
 
+// commissionSQL: an appointment's commission, service plus tab products (products only when someone did it).
+const commissionSQL = "COALESCE(commission_cents, 0) + CASE WHEN staff_user_id IS NULL THEN 0 ELSE products_commission_cents END"
+
 // sumMoney adds up revenue, expenses and commissions of [start, end). Entries have a date, appointments
 // a time, so both bounds must be midnights in the company's time zone.
 func sumMoney(ctx context.Context, tx pgx.Tx, start, end time.Time) (moneyTotals, error) {
@@ -81,9 +84,9 @@ func sumMoney(ctx context.Context, tx pgx.Tx, start, end time.Time) (moneyTotals
 	var income int64
 	err := tx.QueryRow(ctx, `
 		SELECT
-			(SELECT COALESCE(sum(price_cents), 0) FROM appointments
+			(SELECT COALESCE(sum(price_cents + products_cents), 0) FROM appointments
 			 WHERE status = 'COMPLETED' AND starts_at >= $1 AND starts_at < $2),
-			(SELECT COALESCE(sum(commission_cents), 0) FROM appointments
+			(SELECT COALESCE(sum(`+commissionSQL+`), 0) FROM appointments
 			 WHERE status = 'COMPLETED' AND starts_at >= $1 AND starts_at < $2),
 			(SELECT COALESCE(sum(amount_cents) FILTER (WHERE type = 'INCOME'), 0)
 			 FROM transactions WHERE occurred_on >= $3::date AND occurred_on < $4::date),
@@ -153,8 +156,8 @@ func (s *Server) handleDashboardStats(w http.ResponseWriter, r *http.Request) {
 			SELECT
 				(SELECT count(*) FROM customers),
 				count(*) FILTER (WHERE status NOT IN ('CANCELLED', 'NO_SHOW')),
-				COALESCE(sum(price_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED') AND ends_at > $3), 0),
-				COALESCE(sum(price_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED') AND ends_at <= $3), 0),
+				COALESCE(sum(price_cents + products_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED') AND ends_at > $3), 0),
+				COALESCE(sum(price_cents + products_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED') AND ends_at <= $3), 0),
 				count(*) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED') AND ends_at <= $3)
 			FROM appointments
 			WHERE starts_at >= $1 AND starts_at < $2`, today, tomorrow, now).
@@ -340,9 +343,9 @@ func (s *Server) handleAnalytics(w http.ResponseWriter, r *http.Request) {
 			SELECT to_char(starts_at AT TIME ZONE $1, 'YYYY-MM'),
 			       count(*) FILTER (WHERE status NOT IN ('CANCELLED', 'NO_SHOW')),
 			       count(*) FILTER (WHERE status IN ('CANCELLED', 'NO_SHOW')),
-			       COALESCE(sum(price_cents) FILTER (WHERE status = 'COMPLETED'), 0),
-			       COALESCE(sum(price_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0),
-			       COALESCE(sum(commission_cents) FILTER (WHERE status = 'COMPLETED'), 0)
+			       COALESCE(sum(price_cents + products_cents) FILTER (WHERE status = 'COMPLETED'), 0),
+			       COALESCE(sum(price_cents + products_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0),
+			       COALESCE(sum(`+commissionSQL+`) FILTER (WHERE status = 'COMPLETED'), 0)
 			FROM appointments
 			WHERE starts_at >= $2 AND starts_at < $3
 			GROUP BY 1`, tz, start, rangeEnd)

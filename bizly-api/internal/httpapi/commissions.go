@@ -208,10 +208,12 @@ func (s *Server) handleCommissionReport(w http.ResponseWriter, r *http.Request) 
 			WITH agg AS (
 				SELECT staff_user_id,
 				       count(*) FILTER (WHERE status = 'COMPLETED')::int AS n,
-				       COALESCE(sum(price_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS revenue,
-				       COALESCE(sum(commission_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS commission,
+				       COALESCE(sum(price_cents + products_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS revenue,
+				       COALESCE(sum(COALESCE(commission_cents, 0) + products_commission_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS commission,
 				       count(*) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED'))::int AS expected_n,
-				       COALESCE(sum(price_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_revenue
+				       COALESCE(sum(price_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_service,
+				       COALESCE(sum(products_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_products,
+				       COALESCE(sum(products_commission_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_products_commission
 				FROM appointments
 				WHERE staff_user_id IS NOT NULL AND starts_at >= $1 AND starts_at < $2
 				  AND status IN ('COMPLETED', 'SCHEDULED', 'CONFIRMED')
@@ -219,8 +221,9 @@ func (s *Server) handleCommissionReport(w http.ResponseWriter, r *http.Request) 
 			)
 			SELECT u.id, u.name, m.role::text, m.removed_at IS NULL, m.commission_bps,
 			       COALESCE(agg.n, 0), COALESCE(agg.revenue, 0), COALESCE(agg.commission, 0),
-			       COALESCE(agg.expected_n, 0), COALESCE(agg.expected_revenue, 0),
-			       round(COALESCE(agg.expected_revenue, 0) * m.commission_bps / 10000.0)::bigint
+			       COALESCE(agg.expected_n, 0), COALESCE(agg.expected_service + agg.expected_products, 0),
+			       round(COALESCE(agg.expected_service, 0) * m.commission_bps / 10000.0)::bigint
+			           + COALESCE(agg.expected_products_commission, 0)
 			FROM memberships m
 			JOIN users u ON u.id = m.user_id
 			LEFT JOIN agg ON agg.staff_user_id = m.user_id

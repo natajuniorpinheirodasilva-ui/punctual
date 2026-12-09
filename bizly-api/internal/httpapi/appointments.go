@@ -128,6 +128,8 @@ type appointmentRow struct {
 	CoveredByPlan bool `db:"covered_by_plan"`
 	// one of a regular client's recurring appointments
 	SeriesID *string `db:"series_id"`
+	// products sold on the appointment's tab (tabs.go)
+	ProductsCents int64 `db:"products_cents"`
 }
 
 // Field names follow what the schedule screen already reads (camelCase).
@@ -154,6 +156,7 @@ type appointmentResponse struct {
 	ReminderSentAt *time.Time `json:"reminderSentAt"`
 	CoveredByPlan  bool       `json:"coveredByPlan"`
 	SeriesID       *string    `json:"seriesId"`
+	Products       float64    `json:"products"` // products on the tab, on top of price
 }
 
 func (r appointmentRow) response(loc *time.Location) appointmentResponse {
@@ -181,6 +184,7 @@ func (r appointmentRow) response(loc *time.Location) appointmentResponse {
 		ReminderSentAt: r.ReminderSentAt,
 		CoveredByPlan:  r.CoveredByPlan,
 		SeriesID:       r.SeriesID,
+		Products:       centsToAmount(r.ProductsCents),
 	}
 }
 
@@ -191,7 +195,7 @@ const appointmentSelect = `
 	       a.service_id, s.name AS service_name,
 	       a.staff_user_id AS staff_id, u.name AS staff_name,
 	       a.starts_at, a.ends_at, a.price_cents, a.status, a.notes, a.source, a.reminder_sent_at,
-	       a.client_subscription_id IS NOT NULL AS covered_by_plan, a.series_id
+	       a.client_subscription_id IS NOT NULL AS covered_by_plan, a.series_id, a.products_cents
 	FROM appointments a
 	JOIN services s ON s.id = a.service_id
 	LEFT JOIN customers c ON c.id = a.customer_id

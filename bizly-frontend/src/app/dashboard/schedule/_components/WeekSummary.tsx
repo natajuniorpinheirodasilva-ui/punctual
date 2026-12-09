@@ -30,7 +30,7 @@ export default function WeekSummary({ days, appointments, hours, staffCount, tod
                 const capacity = open * Math.max(1, staffCount)
                 const booked = items.reduce((s, a) => s + a.duration, 0)
                 const pct = capacity > 0 ? Math.min(100, Math.round((booked / capacity) * 100)) : 0
-                const expected = items.reduce((s, a) => s + a.price, 0)
+                const expected = items.reduce((s, a) => s + a.price + (a.products ?? 0), 0)
                 const isToday = day === today
                 return (
                     <button key={day} type="button" onClick={() => onOpenDay(day)}

@@ -39,7 +39,7 @@ export default function ClientHistory({ clientId }: { clientId: string }) {
         <div className="rounded-xl bg-background px-4 py-3">
             <dl className="grid grid-cols-3 gap-2 text-center">
                 <div><dt className="text-xs text-foreground-muted">{t("visits")}</dt><dd className="font-semibold text-foreground">{completed.length}</dd></div>
-                <div><dt className="text-xs text-foreground-muted">{t("spent")}</dt><dd className="font-semibold text-foreground">{money.format(completed.reduce((s, a) => s + a.price, 0))}</dd></div>
+                <div><dt className="text-xs text-foreground-muted">{t("spent")}</dt><dd className="font-semibold text-foreground">{money.format(completed.reduce((s, a) => s + a.price + (a.products ?? 0), 0))}</dd></div>
                 <div><dt className="text-xs text-foreground-muted">{t("last")}</dt><dd className="font-semibold text-foreground">{completed[0] ? day(completed[0].date) : "—"}</dd></div>
             </dl>
             {noShows > 0 && <p className="mt-2 text-center text-xs text-amber-700 dark:text-amber-400">{t("noShows", { count: noShows })}</p>}
