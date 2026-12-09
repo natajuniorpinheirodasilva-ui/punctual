@@ -37,6 +37,12 @@
       "turnOn": "Ativar agendamento online",
       "whatsappMessage": "Agende seu horário online: {link}"
     },
+    "shortcuts": {
+      "title": "Atalhos",
+      "hours": "Horário de funcionamento",
+      "onlineBooking": "Agendamento online",
+      "loyalty": "Fidelidade"
+    },
     "products": "Produtos"
   },
   "header": {
@@ -242,7 +248,8 @@
       "subtitle": "Ainda estão como marcados. Até você dizer, contam como visita (cartão fidelidade e clientes sumidos).",
       "came": "Veio",
       "noShow": "Faltou",
-      "showAll": "Ver mais {count}"
+      "showAll": "Ver mais {count}",
+      "showLess": "Ver menos"
     }
   },
   "settings": {
@@ -261,27 +268,21 @@
     },
     "business": {
       "profileTitle": "Dados do negócio",
-      "profileDescription": "Como o seu negócio aparece nos relatórios e PDFs.",
+      "profileDescription": "O nome aparece nos relatórios e PDFs; telefone e endereço, na sua página de agendamento.",
       "preferencesTitle": "Preferências",
       "preferencesDescription": "Moeda, fuso horário e a duração padrão dos novos agendamentos.",
       "fields": {
         "name": "Nome do negócio",
-        "email": "Email de contato",
         "phone": "Telefone",
         "address": "Endereço",
-        "website": "Site",
-        "taxId": "CNPJ / CPF",
         "currency": "Moeda",
         "timezone": "Fuso horário",
         "defaultDuration": "Duração padrão do agendamento"
       },
       "placeholders": {
         "name": "Barbearia do Zé",
-        "email": "contato@barbearia.com",
         "phone": "(11) 99999-0000",
-        "address": "Rua, número, cidade - UF",
-        "website": "https://barbearia.com",
-        "taxId": "00.000.000/0001-00"
+        "address": "Rua, número, cidade - UF"
       },
       "currencies": {
         "BRL": "Real (R$)",
@@ -347,7 +348,9 @@
       "languageTitle": "Idioma",
       "languageDescription": "O idioma do app e dos PDFs que você exporta. Fica salvo na sua conta.",
       "deviceTitle": "Este aparelho",
-      "deviceDescription": "Vale só para o celular ou computador que você está usando agora."
+      "deviceDescription": "Vale só para o celular ou computador que você está usando agora.",
+      "legalTitle": "Termos e políticas",
+      "legalDescription": "Os documentos que valem para o uso do Punctual."
     },
     "booking": {
       "title": "Agendamento online",
@@ -605,7 +608,7 @@
     },
     "confirmDelete": {
       "title": "Excluir este cliente?",
-      "body": "Essa ação não pode ser desfeita. Os agendamentos antigos mantêm o nome do cliente.",
+      "body": "Essa ação não pode ser desfeita. Os dados do cliente são apagados; os atendimentos antigos ficam nos relatórios como \"Cliente excluído\", sem nome nem observações.",
       "confirm": "Sim, excluir",
       "cancel": "Não, manter"
     },
@@ -707,7 +710,7 @@
       "not_found": "Negócio não encontrado.",
       "name_required": "Informe o nome do negócio.",
       "name_too_long": "O nome do negócio pode ter no máximo 120 caracteres.",
-      "field_too_long": "Telefone e CNPJ/CPF podem ter até 30 caracteres; endereço e site, até 200.",
+      "field_too_long": "Telefone pode ter até 30 caracteres; endereço, até 200.",
       "invalid_timezone": "Fuso horário inválido.",
       "invalid_duration": "A duração padrão precisa ser entre 5 e 480 minutos."
     },
@@ -1474,7 +1477,8 @@
       "progress": "{left, plural, one {Falta # visita} other {Faltam # visitas}} para você ganhar {reward}",
       "ready": "Você ganhou {reward}! Avise no atendimento.",
       "count": "{stamps} de {goal} visitas"
-    }
+    },
+    "privacyNotice": "Seus dados vão para {company}, só para cuidar deste agendamento. <link>Política de privacidade</link>."
   },
   "bookingQuota": {
     "warning": "Você já usou {used} dos {quota} agendamentos online incluídos neste mês.",
@@ -1891,7 +1895,7 @@
     "dark": "escuro"
   },
   "legal": {
-    "updated": "Última atualização: 2 de dezembro de 2026.",
+    "updated": "Última atualização: 9 de dezembro de 2026.",
     "contactFallback": "o contato de suporte informado no site",
     "terms": {
       "title": "Termos de uso",
@@ -1917,7 +1921,8 @@
           "p": [
             "Toda conta nova tem 30 dias de teste grátis, sem cartão. Ao fim do teste, sem assinatura, a conta passa para o plano Grátis, com recursos limitados; nada é apagado por causa disso.",
             "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal, no meio de pagamento informado ao assinar. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
-            "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte."
+            "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte.",
+            "Se você assinar um plano pago e desistir em até 7 dias depois do primeiro pagamento, devolvemos o valor integral (Código de Defesa do Consumidor, art. 49). Depois disso, você pode cancelar quando quiser, sem multa; o plano vale até o fim do período já pago."
           ]
         },
         {
@@ -1932,7 +1937,8 @@
           "p": [
             "Os dados que você cadastra sobre os seus clientes (nome, telefone, e-mail, observações, agendamentos) pertencem ao seu negócio. Você é o controlador desses dados pela LGPD e o Punctual atua como operador, tratando-os só para prestar o serviço.",
             "Cabe a você ter motivo legítimo para guardar esses dados e informar seus clientes sobre isso. Não cadastre dados sensíveis (como informações de saúde detalhadas) além do necessário para o atendimento.",
-            "Relatórios e listas exportados em PDF saem do Punctual e passam a ficar sob a sua responsabilidade: guarde, compartilhe e descarte esses arquivos com o mesmo cuidado que os dados exigem. O Punctual não responde por vazamento ou uso indevido de dados a partir de arquivos exportados, nem por exportações feitas por pessoas a quem você deu acesso."
+            "Relatórios e listas exportados em PDF saem do Punctual e passam a ficar sob a sua responsabilidade: guarde, compartilhe e descarte esses arquivos com o mesmo cuidado que os dados exigem. O Punctual não responde por vazamento ou uso indevido de dados a partir de arquivos exportados, nem por exportações feitas por pessoas a quem você deu acesso.",
+            "Dados de crianças e adolescentes só devem ser cadastrados com autorização de um dos pais ou do responsável (LGPD, art. 14)."
           ]
         },
         {
@@ -1977,10 +1983,11 @@
           "h": "Dados que guardamos",
           "p": [
             "Conta: nome, e-mail, senha (guardada só em forma criptografada com argon2id, que não pode ser revertida), idioma e cargo na equipe.",
-            "Negócio: nome, moeda, fuso horário, horário de funcionamento, serviços, lançamentos financeiros e comissões.",
+            "Negócio: nome, telefone e endereço (os dois últimos aparecem na sua página de agendamento), moeda, fuso horário, horário de funcionamento, serviços, produtos, lançamentos financeiros e comissões.",
             "Clientes do negócio: nome, telefone, e-mail, observações e histórico de agendamentos.",
             "Agendamento online: nome, telefone e, se informado, e-mail de quem agenda.",
-            "Dados técnicos: endereço IP e navegador de cada sessão de login, e os cookies descritos abaixo."
+            "Dados técnicos: endereço IP e navegador de cada sessão de login; registros de acesso (IP, data e hora) de logins, troca de senha, agendamentos e cancelamentos online; o endereço de notificação do navegador, se você ativar as notificações; e os cookies descritos abaixo.",
+            "Mensagens que você nos manda pelo botão de feedback do painel."
           ]
         },
         {
@@ -2007,6 +2014,7 @@
           "h": "Com quem compartilhamos",
           "p": [
             "Com provedores que hospedam o sistema e o banco de dados, que só processam os dados para manter o Punctual funcionando. Alguns ficam fora do Brasil; nesses casos exigimos padrões de segurança compatíveis com a LGPD.",
+            "Notificações no navegador passam pelo serviço de notificações do próprio navegador (Google, Mozilla ou Apple). O conteúdo vai criptografado e esses serviços não conseguem lê-lo.",
             "Com autoridades, só quando a lei obrigar."
           ]
         },
@@ -2021,7 +2029,10 @@
         {
           "h": "Por quanto tempo guardamos",
           "p": [
-            "Enquanto a conta existir. Registros de login são apagados até 30 dias depois que a sessão expira. Ao pedir a exclusão da conta, apagamos os dados em até 30 dias, exceto o que a lei obrigar a guardar; cópias de segurança são sobrescritas no ciclo normal."
+            "Enquanto a conta existir. Sessões de login são apagadas até 30 dias depois que expiram, e as notificações do painel, depois de 90 dias.",
+            "Registros de acesso (IP, data e hora) são guardados por 6 meses, como exige o Marco Civil da Internet (Lei 12.965/2014, art. 15), mesmo que a conta seja excluída antes, e só são entregues a terceiros por ordem judicial. Depois disso, são apagados.",
+            "Quando o negócio exclui um cliente, os dados dele são apagados; os atendimentos antigos continuam nos relatórios do negócio, sem nome nem observações.",
+            "Ao pedir a exclusão da conta, apagamos os dados em até 30 dias, exceto o que a lei obrigar a guardar; cópias de segurança são sobrescritas no ciclo normal."
           ]
         },
         {

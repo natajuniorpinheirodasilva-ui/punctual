@@ -37,6 +37,12 @@
       "turnOn": "Turn on online booking",
       "whatsappMessage": "Book your appointment online: {link}"
     },
+    "shortcuts": {
+      "title": "Shortcuts",
+      "hours": "Business hours",
+      "onlineBooking": "Online booking",
+      "loyalty": "Loyalty"
+    },
     "products": "Products"
   },
   "header": {
@@ -242,7 +248,8 @@
       "subtitle": "Still marked as scheduled. Until you say, they count as visits (loyalty card and clients who stopped coming).",
       "came": "Came",
       "noShow": "No-show",
-      "showAll": "Show {count} more"
+      "showAll": "Show {count} more",
+      "showLess": "Show less"
     }
   },
   "settings": {
@@ -261,27 +268,21 @@
     },
     "business": {
       "profileTitle": "Business profile",
-      "profileDescription": "How your business appears on reports and PDFs.",
+      "profileDescription": "The name shows on reports and PDFs; phone and address on your booking page.",
       "preferencesTitle": "Preferences",
       "preferencesDescription": "Currency, time zone and the default length of new appointments.",
       "fields": {
         "name": "Business name",
-        "email": "Contact email",
         "phone": "Phone",
         "address": "Address",
-        "website": "Website",
-        "taxId": "Tax ID (CNPJ / CPF / VAT)",
         "currency": "Currency",
         "timezone": "Time zone",
         "defaultDuration": "Default appointment length"
       },
       "placeholders": {
         "name": "Joe's Barbershop",
-        "email": "contact@barbershop.com",
         "phone": "+1 555 123 4567",
-        "address": "Street, number, city",
-        "website": "https://barbershop.com",
-        "taxId": "00.000.000/0001-00"
+        "address": "Street, number, city"
       },
       "currencies": {
         "BRL": "Brazilian real (R$)",
@@ -347,7 +348,9 @@
       "languageTitle": "Language",
       "languageDescription": "The language of the app and of the PDFs you export. Saved in your account.",
       "deviceTitle": "This device",
-      "deviceDescription": "Only for the phone or computer you're using now."
+      "deviceDescription": "Only for the phone or computer you're using now.",
+      "legalTitle": "Terms and policies",
+      "legalDescription": "The documents that apply to your use of Punctual."
     },
     "booking": {
       "title": "Online booking",
@@ -605,7 +608,7 @@
     },
     "confirmDelete": {
       "title": "Delete this client?",
-      "body": "This action cannot be undone. Past appointments keep the client's name.",
+      "body": "This action cannot be undone. The client's data is erased; past appointments stay in your reports as \"Cliente excluído\" (deleted client), without name or notes.",
       "confirm": "Yes, delete",
       "cancel": "No, keep it"
     },
@@ -707,7 +710,7 @@
       "not_found": "Business not found.",
       "name_required": "Enter the business name.",
       "name_too_long": "The business name can have at most 120 characters.",
-      "field_too_long": "Phone and tax ID can have up to 30 characters; address and website up to 200.",
+      "field_too_long": "Phone can have up to 30 characters; address up to 200.",
       "invalid_timezone": "Invalid time zone.",
       "invalid_duration": "The default length must be between 5 and 480 minutes."
     },
@@ -1474,7 +1477,8 @@
       "progress": "{left, plural, one {# more visit} other {# more visits}} to earn {reward}",
       "ready": "You earned {reward}! Tell them at your appointment.",
       "count": "{stamps} of {goal} visits"
-    }
+    },
+    "privacyNotice": "Your details go to {company}, only to handle this booking. <link>Privacy policy</link>."
   },
   "bookingQuota": {
     "warning": "You've used {used} of the {quota} online bookings included this month.",
@@ -1891,7 +1895,7 @@
     "dark": "dark"
   },
   "legal": {
-    "updated": "Last updated: December 2, 2026.",
+    "updated": "Last updated: December 9, 2026.",
     "contactFallback": "the support contact shown on the website",
     "terms": {
       "title": "Terms of use",
@@ -1917,7 +1921,8 @@
           "p": [
             "Every new account has a 30-day free trial, no card needed. When the trial ends without a subscription, the account moves to the Free plan, with limited features; nothing is deleted because of that.",
             "Plans, prices and limits are on the Punctual home page. Billing is monthly, through the payment method given when subscribing. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
-            "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle."
+            "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle.",
+            "If you subscribe to a paid plan and change your mind within 7 days of the first payment, we refund it in full (Brazil's Consumer Defense Code, art. 49). After that you can cancel at any time, with no fee; the plan stays active until the end of the period already paid."
           ]
         },
         {
@@ -1932,7 +1937,8 @@
           "p": [
             "The data you enter about your clients (name, phone, email, notes, appointments) belongs to your business. Under Brazil's LGPD you are the controller of that data and Punctual is the processor, handling it only to provide the service.",
             "You must have a legitimate reason to keep that data and inform your clients about it. Do not store sensitive data (such as detailed health information) beyond what the service requires.",
-            "Reports and lists exported as PDF leave Punctual and become your responsibility: store, share and dispose of these files with the care the data requires. Punctual is not liable for leaks or misuse of data from exported files, nor for exports made by people you gave access to."
+            "Reports and lists exported as PDF leave Punctual and become your responsibility: store, share and dispose of these files with the care the data requires. Punctual is not liable for leaks or misuse of data from exported files, nor for exports made by people you gave access to.",
+            "Data about children and teenagers should only be entered with the authorization of a parent or guardian (LGPD, art. 14)."
           ]
         },
         {
@@ -1977,10 +1983,11 @@
           "h": "Data we keep",
           "p": [
             "Account: name, email, password (stored only as an irreversible argon2id hash), language and team role.",
-            "Business: name, currency, time zone, opening hours, services, financial entries and commissions.",
+            "Business: name, phone and address (the last two show on your booking page), currency, time zone, opening hours, services, products, financial entries and commissions.",
             "The business's clients: name, phone, email, notes and appointment history.",
             "Online booking: name, phone and, if given, email of the person booking.",
-            "Technical data: IP address and browser of each login session, and the cookies described below."
+            "Technical data: IP address and browser of each login session; access records (IP, date and time) of logins, password resets, online bookings and cancellations; your browser's notification address, if you turn notifications on; and the cookies described below.",
+            "Messages you send us through the feedback button in the dashboard."
           ]
         },
         {
@@ -2007,6 +2014,7 @@
           "h": "Who we share it with",
           "p": [
             "Providers that host the system and the database, which process data only to keep Punctual running. Some are outside Brazil; in those cases we require security standards compatible with the LGPD.",
+            "Browser notifications go through the browser's own push service (Google, Mozilla or Apple). The content is encrypted and those services cannot read it.",
             "Authorities, only when required by law."
           ]
         },
@@ -2021,7 +2029,10 @@
         {
           "h": "How long we keep it",
           "p": [
-            "As long as the account exists. Login records are deleted up to 30 days after the session expires. When you ask to delete the account, we delete the data within 30 days, except what the law requires us to keep; backups are overwritten in their normal cycle."
+            "As long as the account exists. Login sessions are deleted up to 30 days after they expire, and dashboard notifications after 90 days.",
+            "Access records (IP, date and time) are kept for 6 months, as Brazil's Marco Civil da Internet requires (Law 12.965/2014, art. 15), even if the account is deleted earlier, and are only handed to third parties under a court order. After that they are deleted.",
+            "When a business deletes a client, the client's data is erased; past appointments stay in the business's reports, without name or notes.",
+            "When you ask to delete the account, we delete the data within 30 days, except what the law requires us to keep; backups are overwritten in their normal cycle."
           ]
         },
         {

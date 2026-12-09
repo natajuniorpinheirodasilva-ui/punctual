@@ -894,6 +894,7 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.notifyBookingEvent(push)
+	s.logAccess(ctx, r, accessBooking, "", c.id)
 	writeJSON(w, http.StatusCreated, conf)
 }
 

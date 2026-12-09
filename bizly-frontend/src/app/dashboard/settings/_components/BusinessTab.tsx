@@ -9,18 +9,15 @@ import { Card, Field, inputClass, primaryButtonClass } from "./ui"
 
 type Company = {
     name: string
-    email: string
     phone: string
     address: string
-    website: string
-    taxId: string
     currency: string
     timezone: string
     defaultDuration: number
 }
 
 const EMPTY: Company = {
-    name: "", email: "", phone: "", address: "", website: "", taxId: "",
+    name: "", phone: "", address: "",
     currency: "BRL", timezone: "America/Sao_Paulo", defaultDuration: 60,
 }
 
@@ -112,17 +109,13 @@ export default function BusinessTab() {
     return (
         <form id="business-form" onSubmit={handleSave} className="space-y-6">
             <Card title={t("profileTitle")} description={t("profileDescription")}>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <div className="sm:col-span-2">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                    <div className="sm:col-span-3">
                         <Field label={t("fields.name")} htmlFor="biz-name">
                             <input id="biz-name" className={inputClass} disabled={isLoading} maxLength={120}
                                 value={form.name} onChange={e => set("name", e.target.value)} placeholder={t("placeholders.name")} />
                         </Field>
                     </div>
-                    <Field label={t("fields.email")} htmlFor="biz-email">
-                        <input id="biz-email" type="email" className={inputClass} disabled={isLoading}
-                            value={form.email} onChange={e => set("email", e.target.value)} placeholder={t("placeholders.email")} />
-                    </Field>
                     <Field label={t("fields.phone")} htmlFor="biz-phone">
                         <input id="biz-phone" type="tel" className={inputClass} disabled={isLoading} maxLength={30}
                             value={form.phone} onChange={e => set("phone", e.target.value)} placeholder={t("placeholders.phone")} />
@@ -133,14 +126,6 @@ export default function BusinessTab() {
                                 value={form.address} onChange={e => set("address", e.target.value)} placeholder={t("placeholders.address")} />
                         </Field>
                     </div>
-                    <Field label={t("fields.website")} htmlFor="biz-website">
-                        <input id="biz-website" className={inputClass} disabled={isLoading} maxLength={200}
-                            value={form.website} onChange={e => set("website", e.target.value)} placeholder={t("placeholders.website")} />
-                    </Field>
-                    <Field label={t("fields.taxId")} htmlFor="biz-tax">
-                        <input id="biz-tax" className={inputClass} disabled={isLoading} maxLength={30}
-                            value={form.taxId} onChange={e => set("taxId", e.target.value)} placeholder={t("placeholders.taxId")} />
-                    </Field>
                 </div>
             </Card>
 

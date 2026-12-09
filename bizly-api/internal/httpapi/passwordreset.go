@@ -148,11 +148,13 @@ func (s *Server) handlePasswordReset(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	ctx := r.Context()
+	var resetUser string
 	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 		userID, _, err := resetFor(r, tx, true)
 		if err != nil {
 			return err
 		}
+		resetUser = userID
 		if _, err := tx.Exec(ctx, "UPDATE users SET password_hash = $1 WHERE id = $2", hash, userID); err != nil {
 			return err
 		}
@@ -171,5 +173,6 @@ func (s *Server) handlePasswordReset(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}
+	s.logAccess(ctx, r, accessPasswordReset, resetUser, "")
 	w.WriteHeader(http.StatusNoContent)
 }

@@ -21,11 +21,8 @@ var companyCurrencies = map[string]bool{"BRL": true, "USD": true, "EUR": true, "
 // companyInput uses the names the settings screen already sends.
 type companyInput struct {
 	Name            string `json:"name"`
-	Email           string `json:"email"`
 	Phone           string `json:"phone"`
 	Address         string `json:"address"`
-	Website         string `json:"website"`
-	TaxID           string `json:"taxId"`
 	Currency        string `json:"currency"`
 	Timezone        string `json:"timezone"`
 	DefaultDuration int    `json:"defaultDuration"`
@@ -33,11 +30,8 @@ type companyInput struct {
 
 func (in *companyInput) normalize() {
 	in.Name = strings.TrimSpace(in.Name)
-	in.Email = strings.ToLower(strings.TrimSpace(in.Email))
 	in.Phone = strings.TrimSpace(in.Phone)
 	in.Address = strings.TrimSpace(in.Address)
-	in.Website = strings.TrimSpace(in.Website)
-	in.TaxID = strings.TrimSpace(in.TaxID)
 	in.Currency = strings.ToUpper(strings.TrimSpace(in.Currency))
 	in.Timezone = strings.TrimSpace(in.Timezone)
 }
@@ -48,10 +42,7 @@ func (in companyInput) validate() error {
 		return errCompanyNameRequired
 	case utf8.RuneCountInString(in.Name) > 120:
 		return errCompanyNameTooLong
-	case in.Email != "" && !validEmail(in.Email):
-		return errInvalidEmail
-	case utf8.RuneCountInString(in.Phone) > 30, utf8.RuneCountInString(in.TaxID) > 30,
-		utf8.RuneCountInString(in.Address) > 200, utf8.RuneCountInString(in.Website) > 200:
+	case utf8.RuneCountInString(in.Phone) > 30, utf8.RuneCountInString(in.Address) > 200:
 		return errCompanyFieldTooLong
 	case !companyCurrencies[in.Currency]:
 		return errInvalidCurrency
@@ -93,13 +84,11 @@ func (s *Server) handleUpdateCompany(w http.ResponseWriter, r *http.Request) {
 	var c companyResponse
 	err := s.db.QueryRow(r.Context(), `
 		UPDATE companies
-		SET name = $1, email = $2, phone = $3, address = $4, website = $5, tax_id = $6,
-		    currency = $7, timezone = $8, default_duration_min = $9
-		WHERE id = $10
-		RETURNING name, email, phone, address, website, tax_id, currency, timezone, default_duration_min`,
-		in.Name, nullIfEmpty(in.Email), nullIfEmpty(in.Phone), nullIfEmpty(in.Address), nullIfEmpty(in.Website),
-		nullIfEmpty(in.TaxID), in.Currency, in.Timezone, in.DefaultDuration, claims.CompanyID).
-		Scan(&c.Name, &c.Email, &c.Phone, &c.Address, &c.Website, &c.TaxID, &c.Currency, &c.Timezone, &c.DefaultDuration)
+		SET name = $1, phone = $2, address = $3, currency = $4, timezone = $5, default_duration_min = $6
+		WHERE id = $7
+		RETURNING name, phone, address, currency, timezone, default_duration_min`,
+		in.Name, nullIfEmpty(in.Phone), nullIfEmpty(in.Address), in.Currency, in.Timezone, in.DefaultDuration, claims.CompanyID).
+		Scan(&c.Name, &c.Phone, &c.Address, &c.Currency, &c.Timezone, &c.DefaultDuration)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusNotFound, errCompanyNotFound)
 		return

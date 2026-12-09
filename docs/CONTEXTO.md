@@ -7,6 +7,7 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 - Tarefas: [bizly-api/TODO.md](../bizly-api/TODO.md)
 - Decisões pendentes do dono: [REVISAR.md](REVISAR.md)
 - Histórico curto do que mudou: [PROGRESSO.md](PROGRESSO.md)
+- Conformidade legal (LGPD, Marco Civil, CDC) e o que falta: [LEGAL.md](LEGAL.md)
 
 ## Onde paramos
 
@@ -121,6 +122,9 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 
 ## Regras já decididas
 
+- **Dados pessoais:** só guardar o que alguma tela ou regra usa. Mudou o que é guardado, por quanto tempo ou com quem
+  é compartilhado: atualizar a Política de privacidade (`legal.privacy`, data em `legal.updated`) e o [LEGAL.md](LEGAL.md).
+  Log nunca leva URL, token, e-mail ou telefone (o log de requisições grava o modelo da rota).
 - **Clientes:** nome obrigatório (1 a 120). Email e telefone opcionais, mas **ao menos um**.
   Email único por empresa, em minúsculas; vazio vira `NULL`.
 - **Services:** serviço já usado em agendamento é **desativado** (`is_active = false`), não apagado.
@@ -199,6 +203,8 @@ O backend Python foi removido. Para consultar uma regra antiga:
 
 ## Ambiente e pegadinhas
 
+- Postgres: `DELETE ... WHERE coluna` exige permissão de SELECT na coluna. Em tabela só de escrita (`access_logs`),
+  liberar `SELECT (coluna)` só da usada no filtro.
 - Primeira vez: `cp bizly-api/.env.example bizly-api/.env` e preencher as senhas do banco e o `JWT_SECRET`
   (mínimo 32 caracteres; gerar com `openssl rand -base64 48`).
 - Rodar: `cd bizly-api && go run ./cmd/api`. O Postgres sobe junto.

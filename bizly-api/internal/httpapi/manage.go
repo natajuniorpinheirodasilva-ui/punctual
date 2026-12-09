@@ -207,6 +207,7 @@ func (s *Server) handleCancelManaged(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.notifyBookingEvent(event)
+	s.logAccess(ctx, r, accessBookingCancel, "", companyID)
 	w.WriteHeader(http.StatusNoContent)
 }
 

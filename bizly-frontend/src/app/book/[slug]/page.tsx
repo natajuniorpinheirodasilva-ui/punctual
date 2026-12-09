@@ -873,6 +873,13 @@ export default function BookingPage() {
                     <button type="submit" disabled={isBooking} className={primaryButton}>
                         {isBooking ? t("booking") : moving ? t("moving.submit") : onPlan(service.id) ? t("confirmOnPlan") : t("confirmWithPrice", { price: money(service.price) })}
                     </button>
+                    {/* LGPD notice: who receives the data and why (no checkbox: the booking itself is the legal basis) */}
+                    <p className="text-center text-xs text-foreground-muted">
+                        {t.rich("privacyNotice", {
+                            company: page.company.name,
+                            link: (chunks) => <Link href="/privacy" target="_blank" className="underline hover:text-foreground">{chunks}</Link>,
+                        })}
+                    </p>
                 </form>
             </>
         )

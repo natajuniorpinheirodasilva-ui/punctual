@@ -4,6 +4,29 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 09/12/2026 — Auditoria legal (LGPD, Marco Civil, CDC)
+
+Auditoria completa em [LEGAL.md](LEGAL.md). Feito: registros de acesso guardados 6 meses (login, agendamento e
+cancelamento online, troca de senha), log sem tokens, aviso de privacidade na página de agendamento, excluir cliente
+apaga nome e observações dos atendimentos, Privacidade e Termos atualizados (7 dias de arrependimento, menores).
+Verificado com go vet, go test, tsc, eslint e e2e (todos os scripts, mais um novo para estes itens).
+
+## 09/12/2026 — Dados do negócio só o que é usado
+
+CNPJ/CPF, e-mail e site do negócio saíram da tela, da API e do banco (eram guardados sem uso; LGPD). Ficam nome,
+telefone e endereço, que aparecem na página de agendamento. Verificado com go vet, go test, tsc, eslint e e2e da aba Negócio.
+
+## 09/12/2026 — Atalhos de configuração na barra lateral
+
+Dono/admin vê na barra lateral, acima de Configurações, atalhos para Horário de funcionamento, Agendamento online e
+Fidelidade. Configurações > Conta ganhou o card "Termos e políticas" (para todos). A lista de pendências do painel
+ganhou "Ver menos". Verificado com tsc e eslint.
+
+## 09/12/2026 — Pendências do painel carregam o resto
+
+Ao marcar todos os atendimentos sem desfecho que vieram na lista, o painel busca os que faltavam (antes sumiam até
+recarregar a página). Verificado com tsc e eslint.
+
 ## 09/12/2026 — Segunda rodada do REVISAR
 
 Mensalidade em aberto bloqueia o agendamento online do assinante (a página mostra o plano, só leitura). Plano Grátis com

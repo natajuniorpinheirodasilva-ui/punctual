@@ -79,6 +79,9 @@ func nullIfEmpty(s string) *string {
 	return &s
 }
 
+// deletedClientName replaces the name on a deleted client's past appointments.
+const deletedClientName = "Cliente excluído"
+
 func (s *Server) handleDeleteClient(w http.ResponseWriter, r *http.Request) {
 	var affected int64
 
@@ -93,6 +96,11 @@ func (s *Server) handleDeleteClient(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		// LGPD erasure: the appointments stay for the money reports, but without the client's name and notes
+		if _, err := tx.Exec(ctx,
+			"UPDATE appointments SET client_name = $2, notes = NULL WHERE customer_id = $1", id, deletedClientName); err != nil {
+			return err
+		}
 		tag, err := tx.Exec(ctx, `
 			DELETE FROM customers WHERE id = $1
 		`, id)

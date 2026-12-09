@@ -15,11 +15,10 @@ func TestCompanyInputValidate(t *testing.T) {
 	}{
 		{"valid", func(*companyInput) {}, nil},
 		{"all optional fields", func(in *companyInput) {
-			in.Email, in.Phone, in.Address, in.Website, in.TaxID = "contato@barbearia.com", "(11) 99999-0000", "Rua A, 1", "https://barbearia.com", "00.000.000/0001-00"
+			in.Phone, in.Address = "(11) 99999-0000", "Rua A, 1"
 		}, nil},
 		{"no name", func(in *companyInput) { in.Name = "" }, errCompanyNameRequired},
 		{"name 121 chars", func(in *companyInput) { in.Name = strings.Repeat("é", 121) }, errCompanyNameTooLong},
-		{"bad email", func(in *companyInput) { in.Email = "contato@" }, errInvalidEmail},
 		{"long phone", func(in *companyInput) { in.Phone = strings.Repeat("9", 31) }, errCompanyFieldTooLong},
 		{"long address", func(in *companyInput) { in.Address = strings.Repeat("a", 201) }, errCompanyFieldTooLong},
 		{"unknown currency", func(in *companyInput) { in.Currency = "JPY" }, errInvalidCurrency},
@@ -43,9 +42,9 @@ func TestCompanyInputValidate(t *testing.T) {
 }
 
 func TestCompanyInputNormalize(t *testing.T) {
-	in := companyInput{Name: "  Zé  ", Email: " Contato@Barbearia.COM ", Currency: " brl ", Timezone: " UTC "}
+	in := companyInput{Name: "  Zé  ", Phone: " (11) 9999-0000 ", Currency: " brl ", Timezone: " UTC "}
 	in.normalize()
-	if in.Name != "Zé" || in.Email != "contato@barbearia.com" || in.Currency != "BRL" || in.Timezone != "UTC" {
+	if in.Name != "Zé" || in.Phone != "(11) 9999-0000" || in.Currency != "BRL" || in.Timezone != "UTC" {
 		t.Errorf("unexpected normalize result: %+v", in)
 	}
 }

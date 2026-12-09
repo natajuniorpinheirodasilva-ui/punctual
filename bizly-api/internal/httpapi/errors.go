@@ -173,7 +173,7 @@ var (
 	errCompanyNotFound        = apiError{"company.not_found", "Company not found"}
 	errCompanyNameRequired    = apiError{"company.name_required", "Business name is required"}
 	errCompanyNameTooLong     = apiError{"company.name_too_long", "Business name must have at most 120 characters"}
-	errCompanyFieldTooLong    = apiError{"company.field_too_long", "Phone and tax ID can have up to 30 characters; address and website up to 200"}
+	errCompanyFieldTooLong    = apiError{"company.field_too_long", "Phone can have up to 30 characters; address up to 200"}
 	errCompanyInvalidTimezone = apiError{"company.invalid_timezone", "Invalid time zone"}
 	errCompanyInvalidDuration = apiError{"company.invalid_duration", "Default length must be between 5 and 480 minutes"}
 

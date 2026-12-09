@@ -11,6 +11,13 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (09/12)
 
+- Legal (detalhes em [LEGAL.md](LEGAL.md)): escrevi nos Termos que, depois dos 7 dias, o cancelamento é sem multa e o
+  plano vale até o fim do período pago. Confirme se é essa a regra.
+- Cliente excluído aparece como "Cliente excluído" (em português, também para quem usa o painel em inglês).
+- Contas Grátis abandonadas: apagar depois de quanto tempo sem login (com aviso antes)? Hoje ficam para sempre.
+- Botão "Excluir conta" e exportação em CSV: faço? Hoje a exclusão é por e-mail e a exportação, só em PDF.
+- Atalhos na barra lateral: escolhi Horário de funcionamento, Agendamento online e Fidelidade, só para dono/admin.
+  Troco ou acrescento (Recursos, Negócio...) se preferir.
 - Mensalidade em aberto: a regra é "o período de hoje foi marcado como pago". Plano recém-assinado já bloqueia até o
   dono marcar o primeiro pagamento. A equipe no painel ainda agenda o assinante, mas pelo preço normal (sem plano).
 - Grátis com equipe: os outros veem "acesso pausado" e saem; os atendimentos marcados com eles continuam na agenda

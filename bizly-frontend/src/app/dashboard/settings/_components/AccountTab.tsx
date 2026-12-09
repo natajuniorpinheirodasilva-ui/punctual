@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { useTranslations } from "next-intl"
+import Link from "next/link"
+import { ExternalLink } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import RoleBadge from "@/components/RoleBadge"
@@ -13,6 +15,7 @@ import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } fro
 
 export default function AccountTab() {
     const t = useTranslations("settings.account")
+    const tFooter = useTranslations("footer")
     const tCommon = useTranslations("common")
     const apiError = useApiError()
 
@@ -199,6 +202,17 @@ export default function AccountTab() {
                 <button type="button" onClick={logoutOthers} disabled={isEndingOthers} className={secondaryButtonClass}>
                     {isEndingOthers ? t("loggingOut") : t("logoutOthers")}
                 </button>
+            </Card>
+
+            {/* terms and policies, reachable while logged in (new tab: the dashboard stays open) */}
+            <Card title={t("legalTitle")} description={t("legalDescription")}>
+                <div className="flex flex-wrap gap-2">
+                    {(["terms", "privacy", "cookies"] as const).map(page => (
+                        <Link key={page} href={`/${page}`} target="_blank" className={`inline-flex items-center gap-1.5 ${secondaryButtonClass}`}>
+                            {tFooter(page)}<ExternalLink className="h-3.5 w-3.5" />
+                        </Link>
+                    ))}
+                </div>
             </Card>
         </div>
     )

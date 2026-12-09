@@ -32,7 +32,14 @@ export default function Settings({ searchParams }: { searchParams: Promise<{ tab
     const t = useTranslations("settings")
     const { me, isManager } = useSession()
     const { tab } = use(searchParams)
-    const [chosenTab, setChosenTab] = useState<TabId | null>(() => TABS.find(x => x.id === tab)?.id ?? null)
+    const fromUrl = TABS.find(x => x.id === tab)?.id ?? null
+    const [chosenTab, setChosenTab] = useState<TabId | null>(fromUrl)
+    // a sidebar shortcut changes ?tab= while this page stays mounted: follow it
+    const [lastUrlTab, setLastUrlTab] = useState(fromUrl)
+    if (fromUrl !== lastUrlTab) {
+        setLastUrlTab(fromUrl)
+        if (fromUrl) setChosenTab(fromUrl)
+    }
     // until /me loads, show only the account tab
     const tabs = TABS.filter(tab => !tab.managerOnly || (me && isManager))
     const activeTab = tabs.find(tab => tab.id === chosenTab)?.id ?? tabs[0].id

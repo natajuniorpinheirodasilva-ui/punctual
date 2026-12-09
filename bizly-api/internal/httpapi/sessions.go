@@ -37,6 +37,8 @@ func (s *Server) startSession(ctx context.Context, w http.ResponseWriter, r *htt
 	if _, err := s.db.Exec(ctx, "DELETE FROM sessions WHERE user_id = $1 AND expires_at < now() - interval '30 days'", user.ID); err != nil {
 		s.logger.Error("sessions: cleanup", "err", err)
 	}
+	s.logAccess(ctx, r, accessLogin, user.ID, user.CompanyID)
+	s.purgeAccessLogs(ctx)
 
 	token, err := auth.IssueToken(sessionID, user.ID, user.Email, user.Role, user.CompanyID, s.jwtSecret, tokenTTL)
 	if err != nil {

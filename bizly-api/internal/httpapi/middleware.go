@@ -43,6 +43,15 @@ func cors(next http.Handler) http.Handler {
 	})
 }
 
+// logRoute is the matched pattern ("GET /api/v1/password-reset/{token}"), never the real path: paths carry
+// secret tokens (password reset, invitations, a client's booking link) that must not end up in the logs.
+func logRoute(r *http.Request) string {
+	if r.Pattern != "" {
+		return r.Pattern
+	}
+	return r.Method + " (no route)"
+}
+
 // status logger
 func (rec *statusRecorder) WriteHeader(code int) {
 	rec.status = code
@@ -56,7 +65,7 @@ func (s *Server) logRequests(next http.Handler) http.Handler {
 
 		next.ServeHTTP(rec, r)
 
-		s.logger.Info("request", "method", r.Method, "path", r.URL.Path, "status", rec.status, "duration", time.Since(start))
+		s.logger.Info("request", "route", logRoute(r), "status", rec.status, "duration", time.Since(start))
 	})
 }
 

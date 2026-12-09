@@ -2,7 +2,7 @@ import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import Logo from "@/components/Logo"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, Users, Scissors, Calendar, Settings, X, BarChart3, UserCog, Wallet, Repeat, Package, Copy, MessageCircle, CalendarPlus } from "lucide-react"
+import { LayoutDashboard, Users, Scissors, Calendar, Settings, X, BarChart3, UserCog, Wallet, Repeat, Package, Copy, MessageCircle, CalendarPlus, Clock, Gift } from "lucide-react"
 import { toast } from "sonner"
 import { useTranslations } from "next-intl"
 import { useSession } from "@/components/Session"
@@ -84,6 +84,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                         return item.labelKey === "settings"
                             ? <div key={item.href} className="mt-auto space-y-4 border-t border-border pt-4">
                                 <BookingLink onNavigate={() => setIsOpen(false)} />
+                                <Shortcuts onNavigate={() => setIsOpen(false)} />
                                 {link}
                             </div>
                             : link
@@ -91,6 +92,30 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                 </nav>
             </aside>
         </>
+    )
+}
+
+// Settings a business owner looks for most, one tap from any page (they open that settings tab).
+const shortcuts = [
+    { labelKey: "hours", tab: "hours", icon: Clock },
+    { labelKey: "onlineBooking", tab: "booking", icon: CalendarPlus },
+    { labelKey: "loyalty", tab: "loyalty", icon: Gift },
+] as const
+
+function Shortcuts({ onNavigate }: { onNavigate: () => void }) {
+    const t = useTranslations("nav.shortcuts")
+    const { me, isManager } = useSession()
+    if (!me || !isManager) return null
+    return (
+        <div>
+            <p className="px-3 pb-1 text-xs font-medium text-foreground-muted">{t("title")}</p>
+            {shortcuts.map(s => (
+                <Link key={s.tab} href={`/dashboard/settings?tab=${s.tab}`} onClick={onNavigate}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground-muted hover:bg-surface-hover hover:text-foreground">
+                    <s.icon className="h-4 w-4" />{t(s.labelKey)}
+                </Link>
+            ))}
+        </div>
     )
 }
 

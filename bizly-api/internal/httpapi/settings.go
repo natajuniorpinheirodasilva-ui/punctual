@@ -13,11 +13,8 @@ import (
 // companies has no RLS (it is read at login); every query filters by the token's company id.
 type companyResponse struct {
 	Name            string  `json:"name"`
-	Email           *string `json:"email"`
 	Phone           *string `json:"phone"`
 	Address         *string `json:"address"`
-	Website         *string `json:"website"`
-	TaxID           *string `json:"taxId"`
 	Currency        string  `json:"currency"`
 	Timezone        string  `json:"timezone"`
 	DefaultDuration int     `json:"defaultDuration"`
@@ -32,9 +29,9 @@ func (s *Server) handleGetCompany(w http.ResponseWriter, r *http.Request) {
 
 	var c companyResponse
 	err := s.db.QueryRow(r.Context(), `
-		SELECT name, email, phone, address, website, tax_id, currency, timezone, default_duration_min
+		SELECT name, phone, address, currency, timezone, default_duration_min
 		FROM companies WHERE id = $1`, claims.CompanyID).
-		Scan(&c.Name, &c.Email, &c.Phone, &c.Address, &c.Website, &c.TaxID, &c.Currency, &c.Timezone, &c.DefaultDuration)
+		Scan(&c.Name, &c.Phone, &c.Address, &c.Currency, &c.Timezone, &c.DefaultDuration)
 	if isNotFound(err) {
 		writeError(w, http.StatusNotFound, errCompanyNotFound)
 		return

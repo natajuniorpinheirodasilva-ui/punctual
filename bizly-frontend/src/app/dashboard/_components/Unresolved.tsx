@@ -24,16 +24,20 @@ export default function Unresolved() {
     const [all, setAll] = useState(false)
     const [busy, setBusy] = useState<string | null>(null)
 
+    // The API sends only the newest batch; when that batch runs out but the count says more are left,
+    // fetch again so the rest show up.
+    const needsMore = !!data && data.items.length === 0 && data.count > 0
     useEffect(() => {
+        if (data && !needsMore) return
         let ignore = false
         apiFetch("/api/v1/appointments/unresolved")
             .then(res => res.ok ? res.json() : null)
             .then(d => { if (!ignore && d) setData(d) })
             .catch(() => undefined)
         return () => { ignore = true }
-    }, [])
+    }, [data, needsMore])
 
-    if (!data || data.count === 0) return null
+    if (!data || data.count === 0 || data.items.length === 0) return null
 
     async function settle(apt: Appointment, status: "COMPLETED" | "NO_SHOW") {
         setBusy(apt.id)
@@ -83,9 +87,9 @@ export default function Unresolved() {
                     </li>
                 ))}
             </ul>
-            {!all && data.items.length > SHOWN && (
-                <button type="button" onClick={() => setAll(true)} className="w-full border-t border-border px-5 py-2.5 text-sm font-medium text-primary hover:bg-surface-hover cursor-pointer">
-                    {t("showAll", { count: data.items.length - SHOWN })}
+            {data.items.length > SHOWN && (
+                <button type="button" onClick={() => setAll(v => !v)} className="w-full border-t border-border px-5 py-2.5 text-sm font-medium text-primary hover:bg-surface-hover cursor-pointer">
+                    {all ? t("showLess") : t("showAll", { count: data.items.length - SHOWN })}
                 </button>
             )}
         </section>
