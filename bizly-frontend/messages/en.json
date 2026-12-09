@@ -940,13 +940,13 @@
       "booked": "Appointment booked.",
       "saveChanges": "Save changes",
       "book": "Book appointment",
-      "repeat": "Regular client",
-      "repeatOnce": "Just this once",
+      "repeat": "Regular client (repeat this time)",
       "repeatEvery": "{weeks, plural, =1 {Every week} other {Every # weeks}}",
       "repeatTimes": "times",
       "repeatHint": "Same weekday and time. Busy dates or dates outside opening hours are skipped.",
       "seriesBooked": "{count} appointments booked",
-      "seriesSkipped": "Skipped these dates (busy or outside opening hours): {dates}"
+      "seriesSkipped": "Skipped these dates (busy or outside opening hours): {dates}",
+      "repeatFrequency": "How often"
     },
     "summaryCount": "<b>{count}</b> {count, plural, one {appointment} other {appointments}}",
     "othersDialog": {

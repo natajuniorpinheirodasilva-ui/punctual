@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 09/12/2026 — "Cliente fixo" vira uma caixa de marcar
+
+No novo agendamento, "Cliente fixo (repetir este horário)" é uma caixa desmarcada; ao marcar aparecem a frequência
+(toda semana, a cada 2 ou 4) e quantas vezes. Saiu a opção "Só desta vez". **Verificado:** tsc, eslint.
+
 ## 08/12/2026 — Comanda com produtos
 
 Nova tela Produtos (preço, estoque opcional, comissão em %). No atendimento, a Comanda lança produtos vendidos; o

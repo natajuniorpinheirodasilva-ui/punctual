@@ -353,24 +353,26 @@ export default function AppointmentForm({ initial, clients, services, members, c
 
                         {!editing && recurringOn && (
                             <div className="rounded-lg border border-border p-3">
-                                <label htmlFor="apt-repeat" className="flex items-center gap-2 text-sm font-medium text-foreground">
+                                {/* off = a one-off appointment; on = pick how often and how many times */}
+                                <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
+                                    <input type="checkbox" className="h-4 w-4 accent-primary" checked={everyWeeks > 0}
+                                        onChange={e => setEveryWeeks(e.target.checked ? 1 : 0)} />
                                     <Repeat className="h-4 w-4 text-primary" /> {t("form.repeat")}
                                 </label>
-                                <div className="mt-2 flex flex-wrap items-center gap-2">
-                                    <select id="apt-repeat" className={`${inputClass} w-auto`} value={everyWeeks} onChange={e => setEveryWeeks(Number(e.target.value))}>
-                                        <option value={0}>{t("form.repeatOnce")}</option>
-                                        <option value={1}>{t("form.repeatEvery", { weeks: 1 })}</option>
-                                        <option value={2}>{t("form.repeatEvery", { weeks: 2 })}</option>
-                                        <option value={4}>{t("form.repeatEvery", { weeks: 4 })}</option>
-                                    </select>
-                                    {everyWeeks > 0 && (
+                                {everyWeeks > 0 && (
+                                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                                        <select aria-label={t("form.repeatFrequency")} className={`${inputClass} w-auto`} value={everyWeeks} onChange={e => setEveryWeeks(Number(e.target.value))}>
+                                            <option value={1}>{t("form.repeatEvery", { weeks: 1 })}</option>
+                                            <option value={2}>{t("form.repeatEvery", { weeks: 2 })}</option>
+                                            <option value={4}>{t("form.repeatEvery", { weeks: 4 })}</option>
+                                        </select>
                                         <label className="flex items-center gap-2 text-sm text-foreground-muted">
                                             <input type="number" min={2} max={26} className={`${inputClass} w-20`} value={repeatCount}
                                                 onChange={e => setRepeatCount(Math.min(26, Math.max(2, Number(e.target.value) || 2)))} />
                                             {t("form.repeatTimes")}
                                         </label>
-                                    )}
-                                </div>
+                                    </div>
+                                )}
                                 {everyWeeks > 0 && <p className="mt-2 text-xs text-foreground-muted">{t("form.repeatHint")}</p>}
                             </div>
                         )}
