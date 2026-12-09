@@ -29,6 +29,6 @@ e [bizly-api/TODO.md](bizly-api/TODO.md).
 
 ## Rodar e testar
 
-- Antes de subir a API ou rodar teste de ponta a ponta, veja se as portas 8080 (API) e 5433 (Postgres)
-  estão ocupadas. Se estiverem, provavelmente é um `go run` meu: não desligue sem perguntar.
+- Antes de subir a API ou rodar teste de ponta a ponta, veja se as portas 3000 (site), 8080 (API) e 5433 (Postgres)
+  estão ocupadas. Se estiverem, provavelmente é coisa minha: se estiverem no caminho, avise e derrube (não fique travado esperando).
 - Não há compilador C na máquina: não use `-race` nem dependências com cgo.

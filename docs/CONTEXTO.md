@@ -251,7 +251,7 @@ O backend Python foi removido. Para consultar uma regra antiga:
   pergunta à API da 8080 e dá 404). O admin é `/admin`, não `/admin-area`.
 - Prints: Playwright do Python com `channel="msedge"` (não baixa navegador). No Edge headless puro, larguras abaixo de
   500 px saem cortadas; no Playwright 390 px funciona.
-- No fim, derrubar 3001/8091/5444 e apagar `tmp/`. Nunca derrubar 8080/5433 sem perguntar. Matar a API com
+- No fim, derrubar 3001/8091/5444 e apagar `tmp/`. 3000/8080/5433 são do dono: se estiverem no caminho, avisar e derrubar. Matar a API com
   `taskkill /F` deixa o Postgres dela vivo na 5444: derrubar também.
 - Push: o Edge aberto pelo Playwright recusa inscrição ("permission denied"). Abrir o Edge à mão com
   `--headless=new --remote-debugging-port=9333 --user-data-dir=<scratch>` e usar `connect_over_cdp`; aí a inscrição é
