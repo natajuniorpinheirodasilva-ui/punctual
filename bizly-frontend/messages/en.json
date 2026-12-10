@@ -74,7 +74,8 @@
       "noShows": "How to reduce no-shows",
       "reminder": "WhatsApp reminder templates"
     },
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "help": "Help"
   },
   "auth": {
     "fieldsRequired": "Please fill in all fields.",
@@ -1731,7 +1732,8 @@
       "steps": {
         "pick": {
           "title": "Picks the service",
-          "text": "With price and length, right from the phone."
+          "text": "With price and length, right from the phone.",
+          "alt": "Booking page: list of services with price and length"
         },
         "remind": {
           "title": "Gets the reminder",
@@ -1740,6 +1742,26 @@
         "reschedule": {
           "title": "Picks the professional and time",
           "text": "Only times that fit the service show up."
+        },
+        "who": {
+          "title": "Picks who",
+          "text": "A favorite professional or whoever is free.",
+          "alt": "Booking page: choosing the professional"
+        },
+        "time": {
+          "title": "Picks the day and time",
+          "text": "Only open times that fit the service show up.",
+          "alt": "Booking page: days of the week and open times"
+        },
+        "details": {
+          "title": "Leaves name and WhatsApp",
+          "text": "No sign-up, no password. Checks everything before confirming.",
+          "alt": "Booking page: name, WhatsApp and confirm button"
+        },
+        "done": {
+          "title": "Booked",
+          "text": "It's in your schedule right away. They get a link to reschedule or cancel.",
+          "alt": "Booking confirmation with the link to reschedule"
         }
       },
       "chat": {
@@ -2477,5 +2499,313 @@
     "title": "Your access is paused",
     "body": "This business went back to the Free plan, which is for 1 person. Your data is kept; access comes back when the owner subscribes.",
     "logout": "Log out"
+  },
+  "helpDocs": {
+    "metaTitle": "Help center",
+    "metaDescription": "How to use Punctual: schedule, booking link, clients, finances, team, plans and settings.",
+    "title": "Help center",
+    "intro": "Everything Punctual does and how to use it, screen by screen. Can't find what you need? Use the \"Feedback\" button in the dashboard or contact support.",
+    "toc": "On this page",
+    "paidNote": "Features marked \"Paid\" are in the Solo, Team and Business plans and in the free trial.",
+    "paid": "Paid",
+    "sections": [
+      {
+        "id": "comecar",
+        "title": "Getting started",
+        "items": [
+          {
+            "h": "Create your account",
+            "p": "Sign up with your name, email and business name. You start with a 30-day free trial of the Team plan, no card needed."
+          },
+          {
+            "h": "Get ready to take bookings",
+            "p": "The dashboard shows a short checklist: add services, set your opening hours, invite your team (if any) and turn on the booking link. Then share the link with your clients."
+          },
+          {
+            "h": "Who's who",
+            "p": "Owner: created the account, sees and changes everything. Admin: runs the day like the owner, but can't change the plan. Professional: sees the schedule, clients and their own earnings, but not revenue or reports. Client: has no account and books through your booking page."
+          },
+          {
+            "h": "Use it as an app",
+            "p": "On a phone or computer, the dashboard can be installed as an app and notify you of new bookings. It offers this from your second visit."
+          }
+        ]
+      },
+      {
+        "id": "painel",
+        "title": "Your day",
+        "items": [
+          {
+            "h": "Next appointment",
+            "p": "The first screen shows your next client, the service, their notes and how long until it starts. Message them on WhatsApp, call, confirm or complete right there."
+          },
+          {
+            "h": "Timeline",
+            "p": "Today's appointments with the free slots between them, plus a preview of tomorrow. Switch between \"Mine\" and \"Team\"."
+          },
+          {
+            "h": "Unresolved appointments",
+            "p": "Past appointments nobody closed. Tap \"Came\" or \"No-show\" to settle them."
+          },
+          {
+            "h": "Tomorrow's reminders",
+            "paid": true,
+            "p": "One tap opens WhatsApp with the reminder ready, including a link for the client to reschedule or cancel. You can edit the message in settings."
+          },
+          {
+            "h": "Missing clients",
+            "paid": true,
+            "p": "Regulars who are overdue for a visit. Tap \"Invite back\" to message them; they leave the list for 14 days."
+          }
+        ]
+      },
+      {
+        "id": "agenda",
+        "title": "Schedule",
+        "items": [
+          {
+            "h": "Day or week",
+            "p": "View by day or week, one column per professional. On a phone the schedule becomes a list with free slots."
+          },
+          {
+            "h": "Book an appointment",
+            "p": "Tap a free slot or \"New appointment\". Search the client by name or phone (accents don't matter), add a new one on the spot or book without a record. If the time is outside opening hours or on a day off, you're warned first."
+          },
+          {
+            "h": "No double booking",
+            "p": "A professional can never have two clients at the same time."
+          },
+          {
+            "h": "Status",
+            "p": "Scheduled, confirmed, completed, cancelled or no-show. Only completed appointments count as revenue."
+          },
+          {
+            "h": "Regular client",
+            "p": "For clients who come on the same day and time: repeat every week, every 2 or every 4 weeks, for 1 to 6 months. Before saving you see how many appointments will be booked and until when. Later you can \"Cancel this and the next ones\"."
+          },
+          {
+            "h": "Tab",
+            "paid": true,
+            "p": "Add products sold during the appointment. When it's completed, the amount goes to your cash flow, stock goes down and the professional's commission is calculated."
+          },
+          {
+            "h": "Schedule PDF",
+            "p": "Download the schedule for a period as a PDF. The longest period depends on your plan."
+          }
+        ]
+      },
+      {
+        "id": "link",
+        "title": "Booking link",
+        "items": [
+          {
+            "h": "What the client sees",
+            "p": "The client opens your link on their phone, picks the service, the professional (or \"anyone\"), the day and time, and enters their name and WhatsApp. No app, no account."
+          },
+          {
+            "h": "Only times that fit",
+            "p": "The link only offers times that fit the service length, your opening hours, each professional's hours and days off."
+          },
+          {
+            "h": "Reschedule and cancel",
+            "p": "After booking, the client gets a link to reschedule or cancel on their own, up to the deadline you choose (for example, 2 hours before)."
+          },
+          {
+            "h": "Set it up",
+            "p": "In Settings > Online booking: turn it on or off, minimum notice, how far ahead, slot interval, cancellation deadline and who takes bookings."
+          },
+          {
+            "h": "Share it",
+            "p": "Copy the link or send it on WhatsApp from the sidebar. For the front desk, download the QR code and print it: scanning it opens your page."
+          },
+          {
+            "h": "Services off the link",
+            "p": "A service can be hidden from the page (for example, one that needs a chat first) and still be booked from the dashboard."
+          },
+          {
+            "h": "Monthly limit",
+            "p": "Each plan includes a number of link bookings per month. Past it, you choose to pay a small fee per extra booking or pause the link until next month. Bookings you make in the dashboard never count."
+          }
+        ]
+      },
+      {
+        "id": "clientes",
+        "title": "Clients",
+        "items": [
+          {
+            "h": "Records",
+            "p": "Name, phone, email and notes. Notes show up on their next appointment."
+          },
+          {
+            "h": "History",
+            "p": "Open a client to see all their appointments and their loyalty card."
+          },
+          {
+            "h": "Delete",
+            "p": "Only the owner and admins can delete. The client's data is erased; old appointments stay in reports as \"Deleted client\"."
+          },
+          {
+            "h": "Client list PDF",
+            "p": "Export the client list. Professionals can export only if the owner allows it."
+          }
+        ]
+      },
+      {
+        "id": "servicos",
+        "title": "Services and products",
+        "items": [
+          {
+            "h": "Services",
+            "p": "Name, length and price. A service that was already used is deactivated instead of deleted, so history stays intact, and can be turned back on."
+          },
+          {
+            "h": "Products",
+            "paid": true,
+            "p": "Price, optional stock and seller commission. Added to an appointment's tab."
+          }
+        ]
+      },
+      {
+        "id": "planos-clientes",
+        "title": "Client memberships",
+        "items": [
+          {
+            "h": "Memberships",
+            "paid": true,
+            "p": "Create plans like \"4 haircuts a month\" or \"unlimited haircuts\", billed weekly, every two weeks or monthly, and choose the services included."
+          },
+          {
+            "h": "Members",
+            "paid": true,
+            "p": "Add clients and mark each period as paid; the amount goes to your finances. Covered appointments show \"On plan\". With an unpaid period, the client can't use the plan through the link."
+          },
+          {
+            "h": "Personal link",
+            "paid": true,
+            "p": "Each member gets their own booking link to send on WhatsApp."
+          }
+        ]
+      },
+      {
+        "id": "financeiro",
+        "title": "Finances and commissions",
+        "items": [
+          {
+            "h": "Income and expenses",
+            "paid": true,
+            "p": "Add rent, utilities, supplies and other expenses, including ones scheduled for future months. Completed appointments are added automatically."
+          },
+          {
+            "h": "Profit",
+            "paid": true,
+            "p": "Profit and margin for the period, with 3, 6 or 12-month charts. Anything not yet completed shows as expected."
+          },
+          {
+            "h": "Commissions",
+            "paid": true,
+            "p": "Set each professional's percentage. It's recorded on every completed appointment, and each professional sees their own in \"My earnings\". The per-professional report is on Team and above."
+          }
+        ]
+      },
+      {
+        "id": "equipe",
+        "title": "Team",
+        "items": [
+          {
+            "h": "Invite",
+            "p": "Create an invite link and choose the role (admin or professional). Removing someone ends their access immediately."
+          },
+          {
+            "h": "Individual hours",
+            "p": "Each professional can have their own days, hours and break, plus days off and vacations. The booking link follows all of it."
+          },
+          {
+            "h": "Permissions",
+            "p": "In Settings > Team, the owner decides whether professionals can export clients, edit colleagues' appointments and see everyone's reminders."
+          }
+        ]
+      },
+      {
+        "id": "avisos",
+        "title": "Notifications",
+        "items": [
+          {
+            "h": "Bell",
+            "p": "Tells you when a client books, reschedules or cancels through the link. Tap it to open the schedule on that day."
+          },
+          {
+            "h": "On your phone",
+            "p": "Turn on notifications in Settings > Account to get them on your phone or computer, even with the dashboard closed."
+          }
+        ]
+      },
+      {
+        "id": "configuracoes",
+        "title": "Settings",
+        "items": [
+          {
+            "h": "Business",
+            "p": "Name, phone and address (shown on the booking page), currency, time zone and default appointment length."
+          },
+          {
+            "h": "Opening hours",
+            "p": "The days and hours you're open."
+          },
+          {
+            "h": "Features",
+            "p": "Turn missing clients, regular clients and tabs on or off to keep the dashboard the way you like."
+          },
+          {
+            "h": "Loyalty",
+            "paid": true,
+            "p": "Every so many visits, a reward (for example, \"1 free haircut\"). One visit counts per day served."
+          },
+          {
+            "h": "Account",
+            "p": "Name, email, password, language, notifications and \"log out of all other devices\". Terms and policies are here too."
+          }
+        ]
+      },
+      {
+        "id": "planos",
+        "title": "Plans and billing",
+        "items": [
+          {
+            "h": "Plans",
+            "p": "Free: 1 professional and 100 link bookings a month. Solo: 1 professional, 200 link bookings and every paid feature. Team: up to 5 professionals, 1,000 link bookings and per-professional reports. Business: up to 15 professionals and unlimited link bookings. Prices are on the pricing page."
+          },
+          {
+            "h": "Free trial",
+            "p": "30 days of the Team plan, no card, with up to 50 link bookings."
+          },
+          {
+            "h": "When a plan ends",
+            "p": "Nothing is deleted. The account moves to Free: the owner keeps using it and the team's access is paused until a plan is chosen."
+          },
+          {
+            "h": "Usage",
+            "p": "In Settings > Plan and usage you see your plan, trial days left, team size and how much of the link quota is used."
+          }
+        ]
+      },
+      {
+        "id": "seguranca",
+        "title": "Security and privacy",
+        "items": [
+          {
+            "h": "Your data is yours",
+            "p": "Each business only sees its own data, enforced by the database itself, not just the screen."
+          },
+          {
+            "h": "Access",
+            "p": "Passwords are stored securely. Changing your password signs out other devices, and you can sign out of all of them anytime."
+          },
+          {
+            "h": "Privacy",
+            "p": "We only keep data that some screen uses. Details in the terms of use and privacy policy."
+          }
+        ]
+      }
+    ]
   }
 }

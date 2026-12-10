@@ -74,7 +74,8 @@
       "noShows": "Como diminuir faltas",
       "reminder": "Modelos de lembrete no WhatsApp"
     },
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "help": "Ajuda"
   },
   "auth": {
     "fieldsRequired": "Preencha todos os campos.",
@@ -1731,7 +1732,8 @@
       "steps": {
         "pick": {
           "title": "Escolhe o serviço",
-          "text": "Com preço e duração, direto do celular."
+          "text": "Com preço e duração, direto do celular.",
+          "alt": "Página de agendamento: lista de serviços com preço e duração"
         },
         "remind": {
           "title": "Recebe o lembrete",
@@ -1740,6 +1742,26 @@
         "reschedule": {
           "title": "Escolhe o profissional e o horário",
           "text": "Só aparecem os horários que cabem no serviço."
+        },
+        "who": {
+          "title": "Escolhe com quem",
+          "text": "Um profissional preferido ou quem estiver livre.",
+          "alt": "Página de agendamento: escolha do profissional"
+        },
+        "time": {
+          "title": "Escolhe o dia e o horário",
+          "text": "Só aparecem os horários livres que cabem no serviço.",
+          "alt": "Página de agendamento: dias da semana e horários livres"
+        },
+        "details": {
+          "title": "Deixa nome e WhatsApp",
+          "text": "Sem cadastro e sem senha. Confere tudo antes de confirmar.",
+          "alt": "Página de agendamento: nome, WhatsApp e botão de confirmar"
+        },
+        "done": {
+          "title": "Horário marcado",
+          "text": "Na hora, já está na sua agenda. Ele recebe um link para remarcar ou cancelar.",
+          "alt": "Confirmação do horário marcado com o link para remarcar"
         }
       },
       "chat": {
@@ -2477,5 +2499,313 @@
     "title": "Seu acesso está pausado",
     "body": "Este negócio voltou para o plano Grátis, que é para 1 pessoa. Seus dados continuam guardados; o acesso volta quando o dono assinar um plano.",
     "logout": "Sair"
+  },
+  "helpDocs": {
+    "metaTitle": "Central de ajuda",
+    "metaDescription": "Como usar o Punctual: agenda, link de agendamento, clientes, financeiro, equipe, planos e configurações.",
+    "title": "Central de ajuda",
+    "intro": "Tudo o que o Punctual faz e como usar, tela por tela. Não achou o que procurava? Use o botão \"Sugestão ou problema\" no painel ou fale com o suporte.",
+    "toc": "Nesta página",
+    "paidNote": "Recursos com o selo \"Pago\" existem nos planos Solo, Equipe e Negócio e no teste grátis.",
+    "paid": "Pago",
+    "sections": [
+      {
+        "id": "comecar",
+        "title": "Primeiros passos",
+        "items": [
+          {
+            "h": "Criar a conta",
+            "p": "Cadastre-se com nome, e-mail e o nome do negócio. A conta começa com 30 dias de teste grátis do plano Equipe, sem cartão."
+          },
+          {
+            "h": "Deixar pronto para agendar",
+            "p": "O painel mostra uma lista de primeiros passos: cadastrar serviços, definir o horário de funcionamento, chamar a equipe (se tiver) e ligar o link de agendamento. Depois é só mandar o link para os clientes."
+          },
+          {
+            "h": "Quem é quem",
+            "p": "Dono: quem criou a conta, vê e muda tudo. Administrador: cuida do dia a dia como o dono, mas não mexe no plano. Profissional: atende, vê a agenda, os clientes e os próprios ganhos, sem faturamento nem relatórios. Cliente: não tem conta; marca pela página de agendamento."
+          },
+          {
+            "h": "Usar como app",
+            "p": "No celular ou no computador, o painel pode ser instalado como app e avisar quando chega um agendamento. O próprio painel oferece isso a partir da segunda visita."
+          }
+        ]
+      },
+      {
+        "id": "painel",
+        "title": "Seu dia",
+        "items": [
+          {
+            "h": "Próximo atendimento",
+            "p": "A primeira tela mostra quem é o próximo cliente, o serviço, as observações e quanto falta. Dá para chamar no WhatsApp, ligar, confirmar ou concluir ali mesmo."
+          },
+          {
+            "h": "Linha do tempo",
+            "p": "Os atendimentos de hoje com os horários livres entre eles, e uma prévia de amanhã. Alterne entre \"Meus\" e \"Equipe\"."
+          },
+          {
+            "h": "Atendimentos sem desfecho",
+            "p": "Atendimentos que já passaram e ninguém marcou se o cliente veio. Toque em \"Veio\" ou \"Faltou\" para fechar."
+          },
+          {
+            "h": "Lembretes de amanhã",
+            "paid": true,
+            "p": "Um toque abre o WhatsApp com a mensagem de lembrete pronta, com o link para o cliente remarcar ou cancelar. A mensagem pode ser editada nas configurações."
+          },
+          {
+            "h": "Clientes sumidos",
+            "paid": true,
+            "p": "Quem vinha sempre e passou do tempo de costume sem voltar. Toque em \"Chamar\" para mandar uma mensagem; quem foi chamado sai da lista por 14 dias."
+          }
+        ]
+      },
+      {
+        "id": "agenda",
+        "title": "Agenda",
+        "items": [
+          {
+            "h": "Ver o dia ou a semana",
+            "p": "Veja por dia ou por semana, com uma coluna por profissional. No celular a agenda vira uma lista com os horários livres."
+          },
+          {
+            "h": "Marcar um atendimento",
+            "p": "Toque num horário livre ou em \"Novo agendamento\". Busque o cliente pelo nome ou telefone (acento não importa), cadastre um novo ali mesmo ou marque sem cadastro. Se o horário estiver fora do expediente ou na folga do profissional, o sistema avisa antes."
+          },
+          {
+            "h": "Sem horário duplicado",
+            "p": "O mesmo profissional nunca fica com dois clientes no mesmo horário."
+          },
+          {
+            "h": "Status",
+            "p": "Agendado, confirmado, concluído, cancelado ou faltou. Só atendimentos concluídos entram no faturamento."
+          },
+          {
+            "h": "Cliente fixo",
+            "p": "Para quem vem sempre no mesmo dia e horário: escolha repetir toda semana, a cada 2 ou a cada 4 semanas, por 1 a 6 meses. Antes de salvar você vê quantos horários serão marcados e até quando. Depois dá para \"Cancelar este e os próximos\"."
+          },
+          {
+            "h": "Comanda",
+            "paid": true,
+            "p": "Lance os produtos vendidos durante o atendimento. Ao concluir, o valor entra no caixa, o estoque baixa e a comissão de quem atendeu é calculada."
+          },
+          {
+            "h": "PDF da agenda",
+            "p": "Baixe a agenda de um período em PDF. O período máximo depende do plano."
+          }
+        ]
+      },
+      {
+        "id": "link",
+        "title": "Link de agendamento",
+        "items": [
+          {
+            "h": "Como funciona para o cliente",
+            "p": "O cliente abre o seu link pelo celular, escolhe o serviço, o profissional (ou \"qualquer um\"), o dia e o horário, e informa nome e WhatsApp. Não precisa baixar app nem criar conta."
+          },
+          {
+            "h": "Só horários que cabem",
+            "p": "O link só oferece horários que cabem na duração do serviço, no horário de funcionamento, no horário de cada profissional e fora das folgas."
+          },
+          {
+            "h": "Remarcar e cancelar",
+            "p": "Depois de marcar, o cliente recebe um link do atendimento para remarcar ou cancelar sozinho, até o prazo que você escolher (por exemplo, 2 horas antes)."
+          },
+          {
+            "h": "Configurar",
+            "p": "Em Configurações > Agendamento online: ligar e desligar, antecedência mínima, até quantos dias à frente, intervalo entre horários, prazo para cancelar e quem atende pelo link."
+          },
+          {
+            "h": "Divulgar",
+            "p": "Copie o link ou mande pelo WhatsApp direto da barra lateral. Para o balcão, baixe o QR code e imprima: ao escanear, o cliente cai na sua página."
+          },
+          {
+            "h": "Serviço fora do link",
+            "p": "Um serviço pode ficar fora da página (por exemplo, química que precisa ser combinada antes) e continuar marcável pelo painel."
+          },
+          {
+            "h": "Limite por mês",
+            "p": "Cada plano tem uma quantidade de agendamentos pelo link por mês. Se passar, você escolhe pagar R$ 0,15 por agendamento extra ou pausar o link até o mês virar. O que você marca pelo painel nunca conta."
+          }
+        ]
+      },
+      {
+        "id": "clientes",
+        "title": "Clientes",
+        "items": [
+          {
+            "h": "Cadastro",
+            "p": "Nome, telefone, e-mail e observações (por exemplo, \"prefere máquina 2\"). As observações aparecem no próximo atendimento."
+          },
+          {
+            "h": "Histórico",
+            "p": "Ao abrir um cliente você vê todos os atendimentos dele e o cartão fidelidade."
+          },
+          {
+            "h": "Excluir",
+            "p": "Só o dono e os administradores excluem. Os dados do cliente são apagados; os atendimentos antigos continuam nos relatórios como \"Cliente excluído\"."
+          },
+          {
+            "h": "PDF da lista",
+            "p": "Exporte a lista de clientes. O profissional só exporta se o dono permitir."
+          }
+        ]
+      },
+      {
+        "id": "servicos",
+        "title": "Serviços e produtos",
+        "items": [
+          {
+            "h": "Serviços",
+            "p": "Nome, duração e preço. Um serviço que já foi usado é desativado em vez de apagado, para não estragar o histórico, e pode ser reativado."
+          },
+          {
+            "h": "Produtos",
+            "paid": true,
+            "p": "Preço, estoque (opcional) e comissão de quem vende. São lançados na comanda do atendimento."
+          }
+        ]
+      },
+      {
+        "id": "planos-clientes",
+        "title": "Planos para clientes",
+        "items": [
+          {
+            "h": "Mensalidade",
+            "paid": true,
+            "p": "Crie planos como \"4 cortes por mês por R$ 99,90\" ou \"corte ilimitado\", com cobrança semanal, quinzenal ou mensal, e escolha os serviços que entram."
+          },
+          {
+            "h": "Assinantes",
+            "paid": true,
+            "p": "Coloque clientes no plano e marque cada período como pago; o valor entra no financeiro. Atendimento coberto aparece como \"Pelo plano\". Com a mensalidade em aberto, o cliente não consegue usar o plano pelo link."
+          },
+          {
+            "h": "Link pessoal",
+            "paid": true,
+            "p": "Cada assinante tem um link de agendamento só dele, para mandar pelo WhatsApp."
+          }
+        ]
+      },
+      {
+        "id": "financeiro",
+        "title": "Financeiro e comissões",
+        "items": [
+          {
+            "h": "Entradas e despesas",
+            "paid": true,
+            "p": "Lance aluguel, luz, produtos e outras despesas, inclusive programadas para os próximos meses. Atendimentos concluídos entram sozinhos."
+          },
+          {
+            "h": "Lucro",
+            "paid": true,
+            "p": "Lucro e margem do período, com gráficos de 3, 6 ou 12 meses. O que ainda não foi concluído aparece como previsto."
+          },
+          {
+            "h": "Comissões",
+            "paid": true,
+            "p": "Defina o percentual de cada profissional. A comissão é gravada em cada atendimento concluído, e cada profissional vê os próprios ganhos em \"Meus ganhos\". O relatório por profissional é do plano Equipe para cima."
+          }
+        ]
+      },
+      {
+        "id": "equipe",
+        "title": "Equipe",
+        "items": [
+          {
+            "h": "Convidar",
+            "p": "Gere um convite por link e escolha o cargo (administrador ou profissional). Remover alguém corta o acesso na hora."
+          },
+          {
+            "h": "Horário de cada um",
+            "p": "Cada profissional pode ter dias, horas e intervalo próprios, além de folgas e férias. O link de agendamento respeita tudo isso."
+          },
+          {
+            "h": "Permissões",
+            "p": "Em Configurações > Equipe, o dono decide se o profissional pode exportar clientes, mexer na agenda dos colegas e ver os lembretes de todos."
+          }
+        ]
+      },
+      {
+        "id": "avisos",
+        "title": "Avisos",
+        "items": [
+          {
+            "h": "Sino",
+            "p": "Avisa quando um cliente marca, remarca ou cancela pelo link. Tocar no aviso abre a agenda naquele dia."
+          },
+          {
+            "h": "No celular",
+            "p": "Ative os avisos em Configurações > Conta para receber notificações no celular ou no computador, mesmo com o painel fechado."
+          }
+        ]
+      },
+      {
+        "id": "configuracoes",
+        "title": "Configurações",
+        "items": [
+          {
+            "h": "Negócio",
+            "p": "Nome, telefone e endereço (aparecem na página de agendamento), moeda, fuso horário e duração padrão dos atendimentos."
+          },
+          {
+            "h": "Horário de funcionamento",
+            "p": "Os dias e horas em que o negócio abre."
+          },
+          {
+            "h": "Recursos",
+            "p": "Ligue ou desligue clientes sumidos, cliente fixo e comanda, para deixar o painel do seu jeito."
+          },
+          {
+            "h": "Fidelidade",
+            "paid": true,
+            "p": "A cada tantas visitas, um prêmio (por exemplo, \"1 corte grátis\"). Conta uma visita por dia atendido."
+          },
+          {
+            "h": "Conta",
+            "p": "Nome, e-mail, senha, idioma, avisos e \"sair de todos os outros aparelhos\". Os termos e políticas também ficam aqui."
+          }
+        ]
+      },
+      {
+        "id": "planos",
+        "title": "Planos e pagamento",
+        "items": [
+          {
+            "h": "Planos",
+            "p": "Grátis: 1 profissional e 100 agendamentos pelo link por mês. Solo (R$ 49,90/mês): 1 profissional, 200 pelo link e todos os recursos pagos. Equipe (R$ 99,90/mês): até 5 profissionais, 1.000 pelo link e relatório por profissional. Negócio (R$ 179,90/mês): até 15 profissionais e link sem limite."
+          },
+          {
+            "h": "Teste grátis",
+            "p": "30 dias do plano Equipe, sem cartão, com até 50 agendamentos pelo link."
+          },
+          {
+            "h": "Quando o plano acaba",
+            "p": "Nada é apagado. A conta passa para o Grátis: o dono continua usando e a equipe fica com o acesso pausado até um plano ser escolhido."
+          },
+          {
+            "h": "Uso",
+            "p": "Em Configurações > Plano e uso você vê o plano, os dias de teste, o tamanho da equipe e quanto da cota do link já foi usada."
+          }
+        ]
+      },
+      {
+        "id": "seguranca",
+        "title": "Segurança e privacidade",
+        "items": [
+          {
+            "h": "Seus dados são só seus",
+            "p": "Cada negócio só enxerga os próprios dados; isso é garantido pelo banco de dados, não só pela tela."
+          },
+          {
+            "h": "Acesso",
+            "p": "Senhas guardadas de forma segura. Trocar a senha desconecta os outros aparelhos, e dá para sair de todos quando quiser."
+          },
+          {
+            "h": "LGPD",
+            "p": "Guardamos só os dados que alguma tela usa. Detalhes nos termos de uso e na política de privacidade."
+          }
+        ]
+      }
+    ]
   }
 }

@@ -126,6 +126,8 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 
 ## Regras já decididas
 
+- **Central de ajuda** (`/docs`, textos em `messages/*.json` → `helpDocs`): recurso novo ou mudado entra lá também, em pt e en, com os mesmos rótulos das telas.
+
 - **Dados pessoais:** só guardar o que alguma tela ou regra usa. Mudou o que é guardado, por quanto tempo ou com quem
   é compartilhado: atualizar a Política de privacidade (`legal.privacy`, data em `legal.updated`) e o [LEGAL.md](LEGAL.md).
   Log nunca leva URL, token, e-mail ou telefone (o log de requisições grava o modelo da rota).

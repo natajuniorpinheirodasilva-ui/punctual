@@ -1,215 +1,224 @@
 # Punctual
 
-> Nome interno do código (pastas, pacotes, banco): **bizly**. A marca pública é **Punctual**.
+**English** | [Português](README.pt-BR.md)
 
-**Agenda, clientes, caixa e comissões para negócios que trabalham com hora marcada.**
-O cliente marca sozinho por um link, e o horário cai direto na agenda do dono.
+> Internal code name (folders, packages, database): **bizly**. The public brand is **Punctual**.
 
-![Landing page do Punctual](docs/screenshots/landing.png)
+**Schedule, clients, cash flow and commissions for appointment-based businesses.**
+Clients book themselves through a link, and the appointment lands straight in the owner's schedule.
 
----
-
-## Para quem é
-
-Pequenos negócios de serviço com horário marcado, de **1 a 15 profissionais**: barbearia, salão, manicure,
-estética, tatuagem, pilates, fisioterapia, consultório. Hoje a maioria organiza tudo em caderno, WhatsApp e
-planilha: o dono não sabe quanto ganhou no mês, quanto deve de comissão nem quais horários estão livres sem
-abrir três lugares diferentes.
-
-O Punctual junta a **agenda** com o **dinheiro**: a mesma tela que mostra os horários mostra quanto entrou, quanto
-saiu e quanto cada profissional tem a receber.
-
-**Validação até agora:** conversa com um dono de barbearia, que disse que pagaria **R$ 80/mês** pela agenda e
-**até R$ 150** com o link de agendamento e lembrete no WhatsApp. A próxima etapa é conversar com mais donos e
-colocar os primeiros negócios para usar.
+![Punctual landing page](docs/screenshots/landing.png)
 
 ---
 
-## O que já funciona
+## Who it's for
 
-O MVP está pronto para demonstração e uso real em teste grátis.
+Small appointment-based service businesses with **1 to 15 professionals**: barbershops, hair salons, nail studios,
+aesthetics, tattoo, pilates, physiotherapy, clinics. Most of them run on a notebook, WhatsApp and a spreadsheet: the
+owner can't tell how much they made this month, how much commission they owe or which slots are free without
+checking three places.
 
-| Área | O que faz |
+Punctual puts the **schedule** and the **money** together: the screen that shows appointments also shows what came
+in, what went out and what each professional is owed.
+
+**Validation so far:** a barbershop owner said they would pay **R$ 80/month** for the schedule and **up to R$ 150**
+with the booking link and WhatsApp reminders. Next step: talk to more owners and onboard the first businesses.
+
+---
+
+## What works today
+
+The MVP is ready for demos and real use on the free trial. The full user guide, screen by screen, is the site's
+**/docs** page ([source](bizly-frontend/src/app/docs/page.tsx)).
+
+| Area | What it does |
 |---|---|
-| **Agenda** | Visão de dia e semana, uma coluna por profissional. O banco não deixa marcar dois clientes no mesmo horário com o mesmo profissional. Status: agendado, confirmado, concluído, cancelado, faltou. |
-| **Link de agendamento** | Página pública (`/book/nome-do-negocio`) onde o cliente escolhe serviço, profissional (ou "qualquer um") e horário pelo celular, sem baixar app. Só mostra horários que cabem na duração do serviço e no horário de funcionamento. |
-| **Clientes** | Cadastro com telefone, e-mail e observações, com busca e paginação. |
-| **Serviços** | Preço e duração de cada serviço; serviço já usado é desativado, nunca apagado. |
-| **Financeiro** | Entradas e despesas, lucro e margem do período, gráficos de 3, 6 ou 12 meses, despesas programadas para meses futuros. Faturamento conta só atendimento concluído; o resto aparece como "previsto". |
-| **Comissões** | Percentual por profissional, gravado em cada atendimento concluído. O dono vê o relatório de todos; cada profissional vê só "Meus ganhos". |
-| **Equipe e permissões** | Convite por link. Três papéis: dono, administrador e profissional. O profissional não vê faturamento, relatórios nem equipe. |
-| **Relatórios em PDF** | Agenda e lista de clientes do período escolhido, com limites por plano. |
-| **Configurações** | Dados do negócio, horário de funcionamento, moeda e fuso, conta, senha, plano e uso. |
-| **Idiomas e tema** | Português e inglês; tema claro, escuro ou igual ao aparelho. |
+| **Schedule** | Day and week views, one column per professional. The database never allows two clients at the same time with the same professional. Statuses: scheduled, confirmed, completed, cancelled, no-show. Regular clients with repeating appointments. |
+| **Booking link** | Public page (`/book/business-name`) where clients pick service, professional (or "anyone") and time on their phone, no app needed. Only offers times that fit the service length, opening hours and each professional's hours. Clients reschedule or cancel on their own. QR code to print. |
+| **Clients** | Phone, email and notes, history, accent-insensitive search and pagination. |
+| **Services and products** | Price and length; a service can be kept off the link. Used services are deactivated, never deleted. Product sales on the appointment tab, with stock. |
+| **Client memberships** | Recurring plans (e.g. unlimited haircuts), tracking who paid. |
+| **Finances** | Income and expenses, profit and margin, 3/6/12-month charts, expenses scheduled for future months. Revenue counts only completed appointments; the rest shows as "expected". |
+| **Commissions** | Percentage per professional, recorded on each completed appointment. The owner sees everyone's report; each professional sees only "My earnings". |
+| **Team and permissions** | Invite by link. Three roles: owner, admin and professional. Professionals don't see revenue, reports or the team. |
+| **Your day** | Next appointment, today's timeline, unresolved appointments, WhatsApp reminders for tomorrow and missing regulars. |
+| **Notifications** | Bell and web push when a client books, reschedules or cancels through the link. Installable as an app. |
+| **PDF reports** | Schedule and client list for a chosen period, with per-plan limits. |
+| **Settings** | Business info, opening hours, booking link, loyalty card, currency and time zone, account, password, plan and usage. |
+| **Languages and theme** | Portuguese and English; light, dark or system theme. |
 
 <table>
   <tr>
-    <td width="68%"><img src="docs/screenshots/agenda.png" alt="Agenda da semana com três profissionais"></td>
-    <td width="32%"><img src="docs/screenshots/agendamento-online.png" alt="Página de agendamento no celular"></td>
+    <td width="68%"><img src="docs/screenshots/agenda.png" alt="Week schedule with three professionals"></td>
+    <td width="32%"><img src="docs/screenshots/agendamento-online.png" alt="Booking page on a phone"></td>
   </tr>
   <tr>
-    <td>Agenda da semana (dados de demonstração)</td>
-    <td>Página de agendamento do cliente</td>
+    <td>Week schedule (demo data)</td>
+    <td>Client booking page</td>
   </tr>
 </table>
 
-![Financeiro com lucro, faturamento e gráficos](docs/screenshots/financeiro.png)
+![Finances with profit, revenue and charts](docs/screenshots/financeiro.png)
 
 ---
 
-## Planos
+## Plans
 
-Preço fixo por mês. O que muda entre os planos é o tamanho da equipe e quantos agendamentos chegam pelo link.
+Flat monthly price. Plans differ by team size and how many bookings come through the link.
 
-| | **Solo** | **Equipe** | **Negócio** |
-|---|---|---|---|
-| Preço | **R$ 49,90**/mês | **R$ 99,90**/mês | **R$ 179,90**/mês |
-| Profissionais | 1 | até 5 | até 15 |
-| Agendamentos pelo link, por mês | 200 | 1.000 | sem limite |
-| Comissões por profissional | — | ✓ | ✓ |
-| Período de cada PDF | até 1 mês | até 3 meses | até 1 ano |
-| Agenda, clientes, serviços e financeiro | ✓ | ✓ | ✓ |
+| | **Free** | **Solo** | **Team** | **Business** |
+|---|---|---|---|---|
+| Price | R$ 0 | **R$ 49.90**/month | **R$ 99.90**/month | **R$ 179.90**/month |
+| Professionals | 1 | 1 | up to 5 | up to 15 |
+| Link bookings per month | 100 | 200 | 1,000 | unlimited |
+| Per-professional commission report | — | — | ✓ | ✓ |
+| Period per PDF | up to 1 month | up to 1 month | up to 3 months | up to 1 year |
+| Schedule, clients, services and finances | ✓ | ✓ | ✓ | ✓ |
 
-- **Teste grátis de 30 dias** no plano Equipe, sem cartão (até 50 agendamentos pelo link). Quando o teste acaba,
-  nada é apagado: a conta fica só para consulta até escolher um plano.
-- Passou da cota de agendamentos pelo link? O dono escolhe entre pagar **R$ 0,15 por agendamento extra** ou pausar o
-  link até o mês virar. Agendamentos feitos no painel nunca contam.
-- Os preços ficam no banco (`plan_prices`), por moeda. Hoje só BRL; USD, EUR e GBP já são suportados pelo sistema.
+On Free, the booking page shows the Punctual brand.
 
-**Custo de operação:** API em Go e Postgres numa VPS de 4 GB (cerca de **R$ 54/mês**) devem aguentar centenas de negócios.
-Medido: um agendamento online custa ~3 ms de CPU e ~3 KB no banco.
+- **30-day free trial** on Team, no card (up to 50 link bookings). When it ends nothing is deleted: the account
+  moves to Free.
+- Over the link quota? The owner chooses to pay **R$ 0.15 per extra booking** or pause the link until next month.
+  Bookings made in the dashboard never count.
+- Prices live in the database (`plan_prices`), per currency. BRL today; USD, EUR and GBP are already supported.
+
+**Running cost:** Go API and Postgres on a 4 GB VPS (about **R$ 54/month**) should handle hundreds of businesses.
+Measured: one online booking costs ~3 ms of CPU and ~3 KB in the database.
 
 ---
 
-## Como é feito
+## How it's built
 
-| Parte | Tecnologia |
+| Part | Technology |
 |---|---|
-| API | **Go 1.27** com a biblioteca padrão (`net/http`), sem framework |
-| Banco | **PostgreSQL 17**, migrations com goose embutidas no binário |
+| API | **Go 1.27** with the standard library (`net/http`), no framework |
+| Database | **PostgreSQL 17**, goose migrations embedded in the binary |
 | Frontend | **Next.js 16** (App Router), React 19, TypeScript, Tailwind CSS 4, next-intl |
-| Hospedagem | Uma máquina Linux: Caddy (HTTPS automático) → Next → API → Postgres |
+| Hosting | One Linux machine: Caddy (automatic HTTPS) → Next → API → Postgres |
 
-**Segurança e isolamento entre empresas**
+**Security and tenant isolation**
 
-- **Row Level Security** no Postgres: cada consulta roda escopada a uma empresa, e o usuário de banco da API não
-  tem como pular essa regra. Um erro no código não vaza dados de outro negócio.
-- Senhas com **argon2id** (parâmetros da OWASP).
-- Sessão em **cookie HttpOnly** (scripts da página não leem o token) e **revogável**: sair encerra o aparelho na
-  hora, trocar a senha derruba os outros aparelhos, e existe "sair de todos os outros aparelhos".
-- **Limite de tentativas** no login, no cadastro e no agendamento público.
-- Permissões conferidas na API a cada requisição (o frontend só esconde botões).
-- Dinheiro sempre em centavos inteiros; datas no fuso de cada empresa.
+- **Row Level Security** in Postgres: every query is scoped to one company, and the API's database user can't bypass
+  it. A bug in the code doesn't leak another business's data.
+- **LGPD** (Brazil's data protection law): terms and privacy policy on the site and in the account, only data some
+  screen uses, deleted clients are anonymized in appointments, access logs kept 6 months (Marco Civil), no personal
+  data in logs. See [docs/LEGAL.md](docs/LEGAL.md).
+- Passwords with **argon2id** (OWASP parameters).
+- Session in an **HttpOnly cookie** (page scripts can't read the token) and **revocable**: logging out ends that
+  device at once, changing the password signs out the others, and there's "log out of all other devices".
+- **Rate limits** on login, sign-up and public booking.
+- Permissions checked by the API on every request (the frontend only hides buttons).
+- Money always in integer cents; dates in each company's time zone.
 
-**Qualidade:** 52 testes automatizados na API (regras de negócio, cálculo de horários, isolamento entre empresas,
-migrations), checagem de tipos e lint no frontend, e testes de ponta a ponta a cada mudança (registrados em
-[docs/PROGRESSO.md](docs/PROGRESSO.md)).
-
----
-
-## Estado e próximos passos
-
-**Pronto:** tudo da seção "O que já funciona", landing page, preços e o kit de deploy.
-
-**Falta para começar a cobrar:**
-
-1. **Pagamento** (Asaas ou Stripe): sem isso, quem termina o teste não consegue assinar.
-2. **Termos de uso e política de privacidade** (LGPD).
-3. **Colocar no ar** numa VPS com domínio, backup diário e contato de suporte.
-
-**Depois:**
-
-- Lembrete automático no WhatsApp (API oficial da Meta, com cota por plano).
-- Recuperação de senha por e-mail.
-- Histórico do cliente na tela de clientes e busca de cliente ao agendar.
-- Visual do painel no mesmo estilo da landing page.
+**Quality:** 78 automated Go tests (business rules, slot calculation, tenant isolation, migrations), an end-to-end
+suite in Python (`python e2e/run_all.py`, see [bizly-api/e2e](bizly-api/e2e/README.md)), type checking and lint on the
+frontend. Every change and how it was verified is logged in [docs/PROGRESSO.md](docs/PROGRESSO.md).
 
 ---
 
-## Rodar o projeto
+## Status and next steps
 
-Pré-requisitos: Go 1.27 e Node 22 ou mais novo. O Postgres de desenvolvimento sobe sozinho junto com a API.
+**Missing before charging:**
+
+1. **Payments** (Asaas): without it, nobody can subscribe after the trial.
+2. **Company registration (CNPJ)** and provider details in the terms (open items in [docs/LEGAL.md](docs/LEGAL.md)).
+3. **Go live** with a domain, a tested daily backup (actually restored) and a support contact.
+4. Update `next` (critical `npm audit` finding).
+
+**After that:** automatic WhatsApp reminders (Meta's official API, with a per-plan quota). Full list in
+[docs/TODO.md](docs/TODO.md).
+
+---
+
+## Running the project
+
+Requirements: Go 1.27 and Node 22 or newer. The development Postgres starts on its own with the API.
 
 ```bash
-# API (porta 8080)
+# API (port 8080)
 cd bizly-api
-cp .env.example .env        # preencher as senhas e o JWT_SECRET
+cp .env.example .env        # fill in the passwords and JWT_SECRET
 go run ./cmd/api
 
-# Frontend (porta 3000), em outro terminal
+# Frontend (port 3000), in another terminal
 cd bizly-frontend
 npm install
 npm run dev
 ```
 
-Abrir <http://localhost:3000>.
+Open <http://localhost:3000>.
 
-- **Mostrar pela internet a partir do próprio PC** (grátis, sem conta): [deploy/local-tunnel](deploy/local-tunnel/README.md)
-- **Colocar no ar grátis, sem servidor** (Neon + Render + Netlify): [deploy/free](deploy/free/README.md)
-- **Colocar num servidor Linux** com HTTPS e backup: [deploy/oracle](deploy/oracle/README.md)
+- **Show it over the internet from your own PC** (free, no account): [deploy/local-tunnel](deploy/local-tunnel/README.md)
+- **Host it for free, no server** (Neon + Render + Netlify): [deploy/free](deploy/free/README.md)
+- **Host it on a Linux server** with HTTPS and backups: [deploy/oracle](deploy/oracle/README.md)
 
 ---
 
-## Área de administrador
+## Admin area
 
-Em `/admin` (sem link no site): números das assinaturas, lista de empresas, troca de plano/status/datas (com
-motivo obrigatório) e histórico de ações. Para quem não é admin, `/admin` é igual a qualquer endereço que não existe
-(mesma página 404, mesmo status), e a API também responde "não encontrado".
+At `/admin` (not linked anywhere): subscription numbers, company list, plan/status/date changes (with a mandatory
+reason) and an action log. For non-admins, `/admin` looks exactly like any missing page (same 404 page and status),
+and the API also answers "not found".
 
-Para entrar é preciso **as três coisas**: estar logado no Punctual com uma conta cujo e-mail está em `ADMIN_EMAILS`,
-e o **código de 6 dígitos** de um app autenticador (Google Authenticator, 1Password, Authy...).
+Getting in takes **all three**: being logged in with an account whose email is in `ADMIN_EMAILS`, and the **6-digit
+code** from an authenticator app (Google Authenticator, 1Password, Authy...).
 
-**Configurar (uma vez):**
+**Setup (once):**
 
-1. Gere o segredo do código, no PC, na pasta `bizly-api`:
+1. Generate the secret on your PC, in the `bizly-api` folder:
 
    ```bash
-   go run ./cmd/admin-totp seu@email.com
+   go run ./cmd/admin-totp you@email.com
    ```
 
-   Ele mostra uma linha `ADMIN_TOTP_SECRET=...` e um link `otpauth://...`.
-2. No celular, abra o app autenticador → adicionar conta → **digitar chave** e cole o segredo
-   (ou abra o link `otpauth://` no celular). Vai aparecer "Punctual admin" com um código que muda a cada 30 s.
-3. Coloque as duas variáveis no servidor da API (no Render: serviço → **Environment**; rodando no PC: em
-   `bizly-api/.env`):
+   It prints an `ADMIN_TOTP_SECRET=...` line and an `otpauth://...` link.
+2. On your phone, open the authenticator app → add account → **enter key** and paste the secret (or open the
+   `otpauth://` link on the phone). "Punctual admin" appears with a code that changes every 30 s.
+3. Set both variables on the API server (on Render: service → **Environment**; on your PC: in `bizly-api/.env`):
 
    ```
-   ADMIN_EMAILS=seu@email.com
-   ADMIN_TOTP_SECRET=o-segredo-gerado
+   ADMIN_EMAILS=you@email.com
+   ADMIN_TOTP_SECRET=the-generated-secret
    ```
 
-   `ADMIN_EMAILS` aceita vários e-mails separados por vírgula. Reinicie a API: o log mostra `admin area on`.
-4. **Nunca** coloque o segredo no git, em print ou em mensagem. Quem tiver o segredo e a sua senha entra.
+   `ADMIN_EMAILS` accepts several emails separated by commas. Restart the API: the log shows `admin area on`.
+4. **Never** put the secret in git, a screenshot or a message. Anyone with the secret and your password gets in.
 
-**Entrar:** faça login normal no Punctual com esse e-mail, abra `https://seu-site/admin` e digite o código do app.
-O acesso de admin dura 30 minutos (depois pede o código de novo) e acaba se você sair da conta.
+**Signing in:** log in to Punctual normally with that email, open `https://your-site/admin` and type the app's code.
+Admin access lasts 30 minutes (then asks for the code again) and ends when you log out.
 
-**Perdeu o celular?** Gere um segredo novo (passo 1), troque `ADMIN_TOTP_SECRET` no servidor e reinicie:
-o segredo antigo para de funcionar na hora.
+**Lost your phone?** Generate a new secret (step 1), replace `ADMIN_TOTP_SECRET` on the server and restart: the old
+secret stops working at once.
 
 ---
 
-## Estrutura do repositório
+## Repository layout
 
 ```
 Bizly/
-├── bizly-api/              API em Go
-│   ├── cmd/api/            ponto de entrada
-│   ├── internal/httpapi/   rotas, regras de negócio, permissões, PDFs
-│   ├── internal/database/  migrations, conexão, transações por empresa (RLS)
-│   ├── internal/auth/      senhas e tokens
-│   └── db/migrations/      esquema do banco e políticas de RLS
+├── bizly-api/              Go API
+│   ├── cmd/api/            entry point
+│   ├── internal/httpapi/   routes, business rules, permissions, PDFs
+│   ├── internal/database/  migrations, connection, per-company transactions (RLS)
+│   ├── internal/auth/      passwords and tokens
+│   ├── db/migrations/      schema and RLS policies
+│   └── e2e/                end-to-end tests (Python)
 ├── bizly-frontend/         Next.js
-│   ├── src/app/            páginas (landing, login, painel, agendamento público)
-│   ├── src/components/     componentes
-│   └── messages/           textos em português e inglês
-├── deploy/                 scripts de deploy e de demonstração
-└── docs/                   decisões, histórico e prints
+│   ├── src/app/            pages (landing, login, dashboard, public booking, help center)
+│   ├── src/components/     components
+│   └── messages/           Portuguese and English texts
+├── deploy/                 deploy and demo scripts
+└── docs/                   decisions, history and screenshots
 ```
 
-## Documentação
+## Documentation (in Portuguese)
 
-- [docs/CONTEXTO.md](docs/CONTEXTO.md): decisões de produto e regras de negócio
-- [docs/PROGRESSO.md](docs/PROGRESSO.md): histórico curto de cada mudança e como foi verificada
-- [docs/REVISAR.md](docs/REVISAR.md): decisões tomadas sem confirmação, à espera de revisão
-- [docs/TODO.md](docs/TODO.md): tarefas abertas
+- [docs/README.md](docs/README.md): index of the docs folder
+- [docs/CONTEXTO.md](docs/CONTEXTO.md): product decisions and business rules
+- [docs/PROGRESSO.md](docs/PROGRESSO.md): short history of each change and how it was verified
+- [docs/REVISAR.md](docs/REVISAR.md): decisions made without confirmation, awaiting review
+- [docs/TODO.md](docs/TODO.md): open tasks
+- [docs/LEGAL.md](docs/LEGAL.md): LGPD, consumer law and Marco Civil audit
+- [docs/MARKETING.md](docs/MARKETING.md): marketing and SEO
+- [docs/PROMPT_AUDITORIA.md](docs/PROMPT_AUDITORIA.md): step-by-step audit script

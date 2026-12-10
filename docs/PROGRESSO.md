@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 10/12/2026 — Central de ajuda (/docs) e README em inglês
+
+Página pública `/docs` (pt e en) explicando cada tela para os usuários, com índice; link no rodapé do site e ícone de
+ajuda no cabeçalho do painel. README da raiz agora em inglês, com a versão em `README.pt-BR.md`, plano Grátis, recursos
+novos, LGPD, testes e próximos passos. Índice novo em `docs/README.md`. Verificado com tsc e eslint; rótulos citados
+na ajuda conferidos com os textos das telas. Landing: voltaram 13 textos dos passos do cliente apagados por engano.
+
 ## 10/12/2026 — Busca de clientes, sem acento, QR code e serviços fora do link
 
 A agenda acha qualquer cliente ao digitar (antes só os 100 mais recentes). Busca de clientes e lançamentos ignora

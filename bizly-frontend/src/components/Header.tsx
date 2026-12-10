@@ -1,4 +1,5 @@
-import { Menu, LogOut } from "lucide-react"
+import { Menu, LogOut, CircleHelp } from "lucide-react"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState, useRef, useEffect } from "react"
 import { useTranslations } from "next-intl"
@@ -66,6 +67,11 @@ export default function Header({ setIsOpen }: HeaderProps) {
             </div>
 
             <div className="relative flex items-center gap-2" ref={dropdownRef}>
+                {/* help center in a new tab: the dashboard stays open */}
+                <Link href="/docs" target="_blank" title={t("footer.help")} aria-label={t("footer.help")}
+                    className="flex items-center rounded-lg p-2 text-foreground-muted transition-colors hover:bg-background hover:text-foreground">
+                    <CircleHelp className="h-4 w-4" />
+                </Link>
                 <FeedbackButton />
                 <NotificationBell />
                 <ThemeToggle />
