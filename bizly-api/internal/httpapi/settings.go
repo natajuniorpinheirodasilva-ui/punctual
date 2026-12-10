@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"regexp"
 	"sort"
+	"time"
 
 	"bizly-api/internal/database"
 
@@ -18,6 +19,7 @@ type companyResponse struct {
 	Currency        string  `json:"currency"`
 	Timezone        string  `json:"timezone"`
 	DefaultDuration int     `json:"defaultDuration"`
+	LogoURL         *string `json:"logoUrl"` // read only (pictures.go)
 }
 
 func (s *Server) handleGetCompany(w http.ResponseWriter, r *http.Request) {
@@ -28,10 +30,12 @@ func (s *Server) handleGetCompany(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var c companyResponse
+	var logoAt *time.Time
 	err := s.db.QueryRow(r.Context(), `
-		SELECT name, phone, address, currency, timezone, default_duration_min
+		SELECT name, phone, address, currency, timezone, default_duration_min,
+			(SELECT updated_at FROM company_logos WHERE company_id = companies.id)
 		FROM companies WHERE id = $1`, claims.CompanyID).
-		Scan(&c.Name, &c.Phone, &c.Address, &c.Currency, &c.Timezone, &c.DefaultDuration)
+		Scan(&c.Name, &c.Phone, &c.Address, &c.Currency, &c.Timezone, &c.DefaultDuration, &logoAt)
 	if isNotFound(err) {
 		writeError(w, http.StatusNotFound, errCompanyNotFound)
 		return
@@ -41,6 +45,7 @@ func (s *Server) handleGetCompany(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}
+	c.LogoURL = pictureURL("company", claims.CompanyID, logoAt)
 	writeJSON(w, http.StatusOK, c)
 }
 

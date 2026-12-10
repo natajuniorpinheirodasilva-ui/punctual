@@ -299,7 +299,8 @@
       "save": "Save changes",
       "saved": "Business settings saved.",
       "saveFailed": "Couldn't save the business settings.",
-      "loadFailed": "Couldn't load the business settings."
+      "loadFailed": "Couldn't load the business settings.",
+      "logoHint": "Shown on your booking page. A square image looks best."
     },
     "hours": {
       "title": "Business hours",
@@ -352,7 +353,8 @@
       "deviceTitle": "This device",
       "deviceDescription": "Only for the phone or computer you're using now.",
       "legalTitle": "Terms and policies",
-      "legalDescription": "The documents that apply to your use of Punctual."
+      "legalDescription": "The documents that apply to your use of Punctual.",
+      "photoHint": "Shown in the dashboard and, if you take bookings through the link, when clients pick a professional."
     },
     "booking": {
       "title": "Online booking",
@@ -863,6 +865,9 @@
     },
     "reminder": {
       "template_too_long": "The message can have at most 600 characters."
+    },
+    "picture": {
+      "invalid": "Send a JPG or PNG image up to 2 MB."
     }
   },
   "schedule": {
@@ -2748,6 +2753,14 @@
             "p": "Name, phone and address (shown on the booking page), currency, time zone and default appointment length."
           },
           {
+            "h": "Business photo",
+            "p": "In Settings > Business, pick your logo or a storefront photo. It shows on your booking page."
+          },
+          {
+            "h": "Your photo",
+            "p": "In Settings > Account, each person picks their own photo. It shows in the dashboard and, for people who take bookings through the link, when clients pick a professional."
+          },
+          {
             "h": "Opening hours",
             "p": "The days and hours you're open."
           },
@@ -2807,5 +2820,15 @@
         ]
       }
     ]
+  },
+  "photo": {
+    "choose": "Choose photo",
+    "change": "Change photo",
+    "remove": "Remove",
+    "sending": "Uploading…",
+    "saved": "Photo saved.",
+    "removed": "Photo removed.",
+    "saveFailed": "Couldn't save the photo.",
+    "unreadable": "Couldn't open this image. Try a JPG or PNG photo."
   }
 }

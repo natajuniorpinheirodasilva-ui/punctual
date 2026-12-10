@@ -81,9 +81,12 @@ export default function Header({ setIsOpen }: HeaderProps) {
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     className="flex items-center gap-3 rounded-full py-1 pl-1 pr-1 transition-colors hover:bg-background sm:pr-3 cursor-pointer"
                 >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-link">
-                        {me ? initials(me.name) : ""}
-                    </span>
+                    {me?.photo_url
+                        // eslint-disable-next-line @next/next/no-img-element -- small versioned API image
+                        ? <img src={me.photo_url} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
+                        : <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-link">
+                            {me ? initials(me.name) : ""}
+                        </span>}
                     {me && (
                         <span className="hidden min-w-0 flex-col items-start text-left sm:flex">
                             <span className="max-w-40 truncate text-sm font-medium leading-tight text-foreground">{me.name}</span>

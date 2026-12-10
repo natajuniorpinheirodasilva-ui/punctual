@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import { useTranslations } from "next-intl"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
+import PhotoPicker from "@/components/PhotoPicker"
 import { Card, Field, inputClass, primaryButtonClass } from "./ui"
 
 type Company = {
@@ -38,6 +39,7 @@ export default function BusinessTab() {
     const apiError = useApiError()
     const [form, setForm] = useState<Company>(EMPTY)
     const [savedCurrency, setSavedCurrency] = useState("BRL")
+    const [logo, setLogo] = useState<string | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const [isSaving, setIsSaving] = useState(false)
 
@@ -53,11 +55,9 @@ export default function BusinessTab() {
                 }
                 const data = await res.json()
                 if (ignore) return
-                // null -> "" so inputs stay controlled
-                setForm({
-                    ...EMPTY,
-                    ...Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v ?? ""])),
-                })
+                // only the form's own fields (the PUT refuses unknown ones); null -> "" so inputs stay controlled
+                setForm(Object.fromEntries(Object.keys(EMPTY).map(k => [k, data[k] ?? EMPTY[k as keyof Company]])) as Company)
+                setLogo(data.logoUrl ?? null)
                 setSavedCurrency(data.currency)
             } catch {
                 if (!ignore) toast.error(tCommon("unexpectedError"))
@@ -109,6 +109,11 @@ export default function BusinessTab() {
     return (
         <form id="business-form" onSubmit={handleSave} className="space-y-6">
             <Card title={t("profileTitle")} description={t("profileDescription")}>
+                <div className="mb-6 border-b border-border pb-6">
+                    <PhotoPicker endpoint="/api/v1/settings/company/logo" field="logo_url" url={logo} name={form.name}
+                        hint={t("logoHint")} disabled={isLoading} onChange={setLogo}
+                        avatarClass="h-20 w-20 bg-ink font-display text-2xl font-bold text-background" />
+                </div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
                     <div className="sm:col-span-3">
                         <Field label={t("fields.name")} htmlFor="biz-name">

@@ -13,6 +13,7 @@ export type Me = {
     company_id: string
     company_name?: string
     booking_slug?: string // only while online booking is on
+    photo_url?: string
     locale: string
 }
 

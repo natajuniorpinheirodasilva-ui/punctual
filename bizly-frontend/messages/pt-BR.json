@@ -299,7 +299,8 @@
       "save": "Salvar alterações",
       "saved": "Dados do negócio salvos.",
       "saveFailed": "Não foi possível salvar os dados do negócio.",
-      "loadFailed": "Não foi possível carregar os dados do negócio."
+      "loadFailed": "Não foi possível carregar os dados do negócio.",
+      "logoHint": "Aparece na sua página de agendamento. Uma imagem quadrada fica melhor."
     },
     "hours": {
       "title": "Horário de funcionamento",
@@ -352,7 +353,8 @@
       "deviceTitle": "Este aparelho",
       "deviceDescription": "Vale só para o celular ou computador que você está usando agora.",
       "legalTitle": "Termos e políticas",
-      "legalDescription": "Os documentos que valem para o uso do Punctual."
+      "legalDescription": "Os documentos que valem para o uso do Punctual.",
+      "photoHint": "Aparece no painel e, se você atende pelo link, na escolha do profissional."
     },
     "booking": {
       "title": "Agendamento online",
@@ -863,6 +865,9 @@
     },
     "reminder": {
       "template_too_long": "A mensagem pode ter até 600 caracteres."
+    },
+    "picture": {
+      "invalid": "Envie uma imagem JPG ou PNG de até 2 MB."
     }
   },
   "schedule": {
@@ -2748,6 +2753,14 @@
             "p": "Nome, telefone e endereço (aparecem na página de agendamento), moeda, fuso horário e duração padrão dos atendimentos."
           },
           {
+            "h": "Foto do negócio",
+            "p": "Em Configurações > Negócio, escolha o logo ou uma foto da fachada. Ela aparece na sua página de agendamento."
+          },
+          {
+            "h": "Sua foto",
+            "p": "Em Configurações > Conta, cada pessoa escolhe a própria foto. Ela aparece no painel e, para quem atende pelo link, na escolha do profissional."
+          },
+          {
             "h": "Horário de funcionamento",
             "p": "Os dias e horas em que o negócio abre."
           },
@@ -2807,5 +2820,15 @@
         ]
       }
     ]
+  },
+  "photo": {
+    "choose": "Escolher foto",
+    "change": "Trocar foto",
+    "remove": "Remover",
+    "sending": "Enviando…",
+    "saved": "Foto salva.",
+    "removed": "Foto removida.",
+    "saveFailed": "Não foi possível salvar a foto.",
+    "unreadable": "Não deu para abrir essa imagem. Tente uma foto em JPG ou PNG."
   }
 }

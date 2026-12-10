@@ -82,13 +82,15 @@ func (s *Server) handleUpdateCompany(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var c companyResponse
+	var logoAt *time.Time
 	err := s.db.QueryRow(r.Context(), `
 		UPDATE companies
 		SET name = $1, phone = $2, address = $3, currency = $4, timezone = $5, default_duration_min = $6
 		WHERE id = $7
-		RETURNING name, phone, address, currency, timezone, default_duration_min`,
+		RETURNING name, phone, address, currency, timezone, default_duration_min,
+			(SELECT updated_at FROM company_logos WHERE company_id = companies.id)`,
 		in.Name, nullIfEmpty(in.Phone), nullIfEmpty(in.Address), in.Currency, in.Timezone, in.DefaultDuration, claims.CompanyID).
-		Scan(&c.Name, &c.Phone, &c.Address, &c.Currency, &c.Timezone, &c.DefaultDuration)
+		Scan(&c.Name, &c.Phone, &c.Address, &c.Currency, &c.Timezone, &c.DefaultDuration, &logoAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusNotFound, errCompanyNotFound)
 		return
@@ -98,6 +100,7 @@ func (s *Server) handleUpdateCompany(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}
+	c.LogoURL = pictureURL("company", claims.CompanyID, logoAt)
 	writeJSON(w, http.StatusOK, c)
 }
 

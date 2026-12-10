@@ -40,6 +40,7 @@ python e2e/money.py             # um só
 | `timezones.py` | Empresa em Auckland e Lisboa: "hoje", virada do dia e do mês, horário de verão, recorrência |
 | `notifications.py` | Sino e push: quem é avisado, endereços de push aceitos |
 | `search_services.py` | Busca sem acento (clientes, lançamentos) e serviços fora do link de agendamento |
+| `pictures.py` | Logo e fotos: imagem recodificada, quem pode trocar o quê, página pública, remover |
 | `perf.py` | Empresa com 15 pessoas, 5 mil clientes e 2 anos de agenda (`perfseed/`); falha acima de 1 s |
 
 Os `--limits` precisam de uma API **sem** `NO_RATE_LIMITS`. `auth_session.py` termina travando o 2FA do admin por

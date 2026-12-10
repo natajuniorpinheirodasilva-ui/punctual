@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 10/12/2026 — Foto do negócio e foto de perfil
+
+Dono e admin escolhem o logo em Configurações > Negócio; cada pessoa escolhe a própria foto em Conta. O logo aparece
+na página de agendamento; a foto, no cabeçalho do painel e na escolha do profissional pelo link. A API recodifica toda
+imagem (256 px, JPEG) e recusa SVG, arquivo forjado e imagem gigante. Verificado com go vet, go test (teste novo da
+imagem), tsc, eslint e e2e (`pictures.py` novo, 29 checagens).
+
 ## 10/12/2026 — Central de ajuda (/docs) e README em inglês
 
 Página pública `/docs` (pt e en) explicando cada tela para os usuários, com índice; link no rodapé do site e ícone de

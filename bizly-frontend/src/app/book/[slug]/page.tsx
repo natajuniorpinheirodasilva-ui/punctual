@@ -7,14 +7,15 @@ import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { ArrowLeft, CalendarPlus, Check, Copy, Download, ChevronLeft, ChevronRight, Clock, MapPin, MessageCircle, Phone, Plus, RefreshCw, Gift } from "lucide-react"
 import LocaleSwitcher from "@/components/LocaleSwitcher"
+import Avatar from "@/components/Avatar"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { whatsappNumber } from "@/lib/whatsapp"
 
 type Service = { id: string; name: string; description: string | null; duration: number; price: number }
-type Staff = { id: string; name: string }
+type Staff = { id: string; name: string; photo?: string | null }
 type Page = {
-    company: { name: string; phone: string | null; address: string | null }
+    company: { name: string; phone: string | null; address: string | null; logo?: string | null }
     currency: string
     timeZone: string
     today: string
@@ -43,7 +44,6 @@ const addDays = (iso: string, n: number) => {
     const [y, m, d] = iso.split("-").map(Number)
     return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
 }
-const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase()
 const period = (time: string) => (time < "12:00" ? "morning" : time < "18:00" ? "afternoon" : "evening")
 
 
@@ -397,9 +397,7 @@ export default function BookingPage() {
             <header className="border-b border-border bg-surface">
                 <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4 sm:px-6">
                     {company ? (
-                        <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink font-display text-base font-bold text-background">
-                            {initials(company.name)}
-                        </span>
+                        <Avatar src={company.logo} name={company.name} className="h-11 w-11 bg-ink font-display text-base font-bold text-background" />
                     ) : <span className="h-11 w-11 shrink-0 animate-pulse rounded-full bg-surface-muted" />}
                     <div className="min-w-0 flex-1">
                         <p className="truncate font-display text-lg font-bold leading-tight text-ink">{company?.name ?? ""}</p>
@@ -723,7 +721,7 @@ export default function BookingPage() {
             </>
         )
     } else if (step === "staff") {
-        const people = [{ id: ANYONE, name: t("anyone"), hint: t("anyoneHint") }, ...page.staff.map(s => ({ ...s, hint: "" }))]
+        const people = [{ id: ANYONE, name: t("anyone"), hint: t("anyoneHint"), photo: null }, ...page.staff.map(s => ({ ...s, hint: "" }))]
         content = (
             <>
                 {heading(t("steps.staff"))}
@@ -733,9 +731,9 @@ export default function BookingPage() {
                         <li key={p.id || "anyone"}>
                             <button type="button" onClick={() => pickStaff(p.id)}
                                 className={`flex h-full w-full flex-col items-center rounded-2xl border bg-surface px-3 py-5 text-center transition-colors hover:border-primary cursor-pointer ${staffId === p.id ? "border-primary ring-2 ring-primary/20" : "border-border"}`}>
-                                <span aria-hidden="true" className={`flex h-14 w-14 items-center justify-center rounded-full font-display text-lg font-bold ${p.id ? "bg-primary-light text-primary-dark" : "border-2 border-dashed border-border-strong text-foreground-muted"}`}>
-                                    {p.id ? initials(p.name) : "?"}
-                                </span>
+                                {p.id
+                                    ? <Avatar src={p.photo} name={p.name} className="h-14 w-14 bg-primary-light font-display text-lg font-bold text-primary-dark" />
+                                    : <span aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-border-strong font-display text-lg font-bold text-foreground-muted">?</span>}
                                 <span className="mt-3 font-semibold text-foreground">{p.name}</span>
                                 {p.hint && <span className="mt-0.5 text-xs text-foreground-muted">{p.hint}</span>}
                             </button>

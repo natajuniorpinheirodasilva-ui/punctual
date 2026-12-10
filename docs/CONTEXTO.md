@@ -211,6 +211,13 @@ O backend Python foi removido. Para consultar uma regra antiga:
 
 ## Ambiente e pegadinhas
 
+- e2e no Windows: quando a API recusa um pedido **com corpo** antes de lê-lo (403, 401, 413), o Go fecha a conexão
+  (o Python manda `Connection: close`) e o Windows devolve `ConnectionResetError`. Não é bug da API (navegador mantém
+  a conexão e não vê isso). Acontece em `paid_access`, `public_booking`, `tabs` e `auth_session`; `pictures.py` aceita
+  o reset como recusa. `notifications.py` falha sem as chaves VAPID.
+- Fotos (`pictures.go`): o navegador manda JPEG quadrado; a API decodifica, recorta, reduz para 256 px e recodifica
+  tudo (some metadado e arquivo forjado). URL com `?v=` muda a cada envio, então a imagem é cacheada para sempre.
+
 - Busca de texto: use `search_text(coluna) ILIKE search_text($n)` (migração 00036, extensão `unaccent`, que é
   "trusted": o dono do banco cria sem superusuário, inclusive no Neon). Telefone fica com `ILIKE` puro.
 - Postgres: `DELETE ... WHERE coluna` exige permissão de SELECT na coluna. Em tabela só de escrita (`access_logs`),

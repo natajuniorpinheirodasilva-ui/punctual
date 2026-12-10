@@ -9,6 +9,16 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Criar um e-mail de suporte e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL` no deploy (a landing promete suporte por e-mail).
 - No deploy: `SITE_URL` com o domínio real.
 
+## Novas (10/12)
+
+- **Fotos guardadas no Postgres** (tabelas `company_logos` e `user_photos`, 256 px, ~15 KB cada): o backup diário já leva
+  as fotos e não precisa de serviço de arquivos. Se um dia pesar, mover para um storage (R2) é trocar só `pictures.go`.
+- **Fotos são públicas por endereço** (`/api/v1/public/pictures/...`): o logo e as fotos de quem atende aparecem na página
+  de agendamento. O endereço leva um id aleatório; o de quem não atende pelo link não aparece em lugar nenhum público.
+  A dica embaixo do botão avisa onde a foto aparece. Para a política de privacidade: foto é dado pessoal enviado pela
+  própria pessoa, removível a qualquer momento ("Remover").
+- Funcionário escolhe a própria foto; só dono e admin trocam o logo.
+
 ## Novas (09/12)
 
 - Serviço fora do link (10/12): se um cliente tentar remarcar pelo link um atendimento desse serviço, a página não

@@ -6,7 +6,7 @@ auth_session.py runs last: it ends by locking the admin's 2FA for 15 minutes, wh
 import subprocess, sys, time
 
 SCRIPTS = ["rls_isolation", "paid_access", "public_booking", "money", "tabs", "client_plans", "timezones",
-           "notifications", "search_services", "auth_session"]
+           "notifications", "search_services", "pictures", "auth_session"]
 
 if "--perf" in sys.argv:
     SCRIPTS.insert(-1, "perf")

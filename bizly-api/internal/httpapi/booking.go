@@ -251,6 +251,7 @@ func (s *Server) handlePutBookingSettings(w http.ResponseWriter, r *http.Request
 type publicCompany struct {
 	id, name, currency string
 	phone, address     *string
+	logoAt             *time.Time // nil: no logo
 	loc                *time.Location
 	lead               time.Duration
 	maxDays, stepMin   int
@@ -269,9 +270,10 @@ func (s *Server) loadPublicCompany(ctx context.Context, slug string) (publicComp
 	var leadMin int
 	// companies has no RLS: read by slug
 	err := s.db.QueryRow(ctx, `
-		SELECT id, name, currency, phone, address, timezone, booking_enabled, booking_lead_min, booking_max_days, booking_step_min
+		SELECT id, name, currency, phone, address, timezone, booking_enabled, booking_lead_min, booking_max_days, booking_step_min,
+			(SELECT updated_at FROM company_logos WHERE company_id = companies.id)
 		FROM companies WHERE slug = $1`, strings.ToLower(slug)).
-		Scan(&c.id, &c.name, &c.currency, &c.phone, &c.address, &tz, &enabled, &leadMin, &c.maxDays, &c.stepMin)
+		Scan(&c.id, &c.name, &c.currency, &c.phone, &c.address, &tz, &enabled, &leadMin, &c.maxDays, &c.stepMin, &c.logoAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return c, false, nil
 	}
@@ -328,8 +330,9 @@ type publicService struct {
 }
 
 type publicStaff struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+	ID    string  `json:"id"`
+	Name  string  `json:"name"`
+	Photo *string `json:"photo"` // nil: initials
 }
 
 type publicBookingPage struct {
@@ -337,6 +340,7 @@ type publicBookingPage struct {
 		Name    string  `json:"name"`
 		Phone   *string `json:"phone"`
 		Address *string `json:"address"`
+		Logo    *string `json:"logo"` // nil: initials
 	} `json:"company"`
 	Currency     string `json:"currency"`
 	TimeZone     string `json:"timeZone"` // IANA name, for "add to calendar"
@@ -382,13 +386,20 @@ func (s *Server) loadMovedLink(ctx context.Context, slug string) (*movedLink, er
 // bookableStaff: active members that take clients (only the owner while the team is paused).
 func bookableStaff(ctx context.Context, tx pgx.Tx, c publicCompany) ([]publicStaff, error) {
 	rows, err := tx.Query(ctx, `
-		SELECT u.id, u.name FROM memberships m JOIN users u ON u.id = m.user_id
+		SELECT u.id, u.name, (SELECT updated_at FROM user_photos WHERE user_id = u.id)
+		FROM memberships m JOIN users u ON u.id = m.user_id
 		WHERE m.company_id = $1 AND m.removed_at IS NULL AND m.bookable AND (NOT $2 OR m.role = 'OWNER')
 		ORDER BY u.name, u.id`, c.id, c.ownerOnly)
 	if err != nil {
 		return nil, err
 	}
-	return pgx.CollectRows(rows, pgx.RowToStructByPos[publicStaff])
+	return pgx.CollectRows(rows, func(row pgx.CollectableRow) (publicStaff, error) {
+		var st publicStaff
+		var photoAt *time.Time
+		err := row.Scan(&st.ID, &st.Name, &photoAt)
+		st.Photo = pictureURL("user", st.ID, photoAt)
+		return st, err
+	})
 }
 
 // handlePublicBookingPage: GET /public/booking/{slug}.
@@ -423,6 +434,7 @@ func (s *Server) handlePublicBookingPage(w http.ResponseWriter, r *http.Request)
 		// contact info, and the page says to contact the business, without telling why
 		off := publicBookingPage{Currency: c.currency, OpenDays: []int{}, Services: []publicService{}, Staff: []publicStaff{}}
 		off.Company.Name, off.Company.Phone, off.Company.Address = c.name, c.phone, c.address
+		off.Company.Logo = pictureURL("company", c.id, c.logoAt)
 		writeJSON(w, http.StatusOK, off)
 		return
 	}
@@ -430,6 +442,7 @@ func (s *Server) handlePublicBookingPage(w http.ResponseWriter, r *http.Request)
 	page := publicBookingPage{Currency: c.currency, TimeZone: c.loc.String(), MaxDaysAhead: c.maxDays, Today: time.Now().In(c.loc).Format(dateLayout),
 		Branding: c.branding}
 	page.Company.Name, page.Company.Phone, page.Company.Address = c.name, c.phone, c.address
+	page.Company.Logo = pictureURL("company", c.id, c.logoAt)
 	err = database.WithTenant(ctx, s.db, c.id, func(tx pgx.Tx) error {
 		usage, err := s.loadBookingUsage(ctx, tx, c.id)
 		if err != nil {

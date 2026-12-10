@@ -37,6 +37,7 @@ type userResponse struct {
 	// only filled by GET /auth/me, for the header
 	CompanyName string `json:"company_name,omitempty"`
 	BookingSlug string `json:"booking_slug,omitempty"` // only while online booking is on: the sidebar shares the link
+	PhotoURL    *string `json:"photo_url,omitempty"`
 }
 
 type updateMeRequest struct {
@@ -62,12 +63,14 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 
 	// role is fresh (requireAuth reads it from memberships); name and locale are read here
 	user := userResponse{ID: claims.Subject, Role: claims.Role, CompanyID: claims.CompanyID}
+	var photoAt *time.Time
 	// users and companies have no RLS: both filtered by the token's ids
 	err := s.db.QueryRow(r.Context(), `
-		SELECT u.name, u.email, u.locale, c.name, CASE WHEN c.booking_enabled THEN c.slug ELSE '' END
+		SELECT u.name, u.email, u.locale, c.name, CASE WHEN c.booking_enabled THEN c.slug ELSE '' END,
+			(SELECT updated_at FROM user_photos WHERE user_id = u.id)
 		FROM users u, companies c
 		WHERE u.id = $1 AND c.id = $2`, claims.Subject, claims.CompanyID).
-		Scan(&user.Name, &user.Email, &user.Locale, &user.CompanyName, &user.BookingSlug)
+		Scan(&user.Name, &user.Email, &user.Locale, &user.CompanyName, &user.BookingSlug, &photoAt)
 	if errors.Is(err, pgx.ErrNoRows) {
 		writeError(w, http.StatusNotFound, errUserNotFound)
 		return
@@ -77,6 +80,7 @@ func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}
+	user.PhotoURL = pictureURL("user", claims.Subject, photoAt)
 
 	writeJSON(w, http.StatusOK, user)
 }

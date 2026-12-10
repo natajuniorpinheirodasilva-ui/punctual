@@ -10,7 +10,8 @@ import { useApiError } from "@/lib/apiError"
 import RoleBadge from "@/components/RoleBadge"
 import LocaleSwitcher from "@/components/LocaleSwitcher"
 import ThisDevice from "@/components/ThisDevice"
-import type { Role } from "@/components/Session"
+import PhotoPicker from "@/components/PhotoPicker"
+import { useSession, type Role } from "@/components/Session"
 import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
 
 export default function AccountTab() {
@@ -18,6 +19,7 @@ export default function AccountTab() {
     const tFooter = useTranslations("footer")
     const tCommon = useTranslations("common")
     const apiError = useApiError()
+    const { me, refresh } = useSession()
 
     const [profile, setProfile] = useState({ name: "", email: "" })
     // the saved email: changing it asks for the current password
@@ -149,6 +151,12 @@ export default function AccountTab() {
                         </button>
                     }
                 >
+                    <div className="mb-6 border-b border-border pb-6">
+                        {/* the header avatar reads /me: refresh it after a change */}
+                        <PhotoPicker endpoint="/api/v1/settings/account/photo" field="photo_url" url={me?.photo_url ?? null}
+                            name={profile.name} hint={t("photoHint")} disabled={isLoading} onChange={() => refresh()}
+                            avatarClass="h-20 w-20 bg-primary/10 text-2xl font-semibold text-link" />
+                    </div>
                     {role && (
                         <p className="mb-4 flex items-center gap-2 text-sm text-foreground-muted">
                             {t("role")} <RoleBadge role={role} />
