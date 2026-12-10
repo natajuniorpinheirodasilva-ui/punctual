@@ -126,7 +126,7 @@ como subir a API de teste está no README da pasta).
 | Etapa | Corrigido | Fica com o dono |
 |---|---|---|
 | 1. Isolamento entre empresas | PDF de clientes dava erro 500 para todo mundo | — |
-| 2. Login e permissões | Trocar e-mail pede a senha atual | STAFF pode excluir cliente? |
+| 2. Login e permissões | Trocar e-mail pede a senha atual; excluir cliente só dono e admin (10/12) | — |
 | 3. Página pública | Corrida na cota mensal | — |
 | 4. Planos e acesso pago | Nada (35 tentativas de usar recurso pago sem pagar, todas barradas) | — |
 | 5. Dinheiro e comanda | Comissão prevista ignorava atendimentos cobertos por plano | — |
@@ -144,7 +144,7 @@ de 165 ms.
 
 1. **Testar a restauração de um backup no VPS antes do primeiro cliente.** Na auditoria não deu: o Postgres local
    não traz o `pg_dump`.
-2. **STAFF pode excluir cliente.** Recomendação: deixar só dono e admin.
+2. ~~**STAFF pode excluir cliente.**~~ Decidido em 10/12: só dono e admin.
 3. **Contraste abaixo do mínimo de acessibilidade (WCAG):**
    - o cinza claro "subtle" dá 2,97; recomendação: `#6b7285`, que dá 4,52;
    - no tema escuro, texto branco no botão azul dá 4,32.

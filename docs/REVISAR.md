@@ -23,7 +23,6 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
   suporte quando ele existir.
 
 - Trocar o e-mail da conta agora pede a senha atual (o campo aparece só quando o e-mail muda).
-- STAFF pode excluir cliente (`DELETE /clients/{id}` não confere cargo). Recomendo só dono/admin. Decida.
 - Limite de login por e-mail (10 em 15 min): quem errar a senha de outra pessoa 10 vezes trava o login dela por 15 min
   (até com a senha certa). Deixei assim (é o comum); a saída seria um CAPTCHA depois de alguns erros.
 

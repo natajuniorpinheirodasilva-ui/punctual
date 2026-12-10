@@ -159,9 +159,10 @@ def main():
         st, body = S.call(m, p, b)
         check(f"STAFF {m} {p} -> 403", st in (403, 404), (st, body))
 
-    # STAFF deleting a client: allowed today (open question to the owner, see docs/REVISAR.md)
+    # deleting a client erases their data: owner and admin only
     _, cli = A.call("POST", "/clients", {"name": "Cliente X", "email": "", "phone": "11955554444", "notes": ""})
-    print("INFO STAFF DELETE /clients/{id} ->", S.call("DELETE", f"/clients/{cli['id']}")[0])
+    check("STAFF deletes a client -> 403", S.call("DELETE", f"/clients/{cli['id']}")[0] == 403)
+    check("the client is still there", any(c["id"] == cli["id"] for c in A.call("GET", "/clients")[1]["items"]))
 
     # --- ADMIN can't touch the owner or make an owner
     _, inv3 = A.call("POST", "/team/invitations", {"email": f"adm-{RUN}@audit.test", "role": "ADMIN"})

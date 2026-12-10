@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 10/12/2026 — Excluir cliente só para dono e admin
+
+A API recusa a exclusão vinda de STAFF (403) e o item "Excluir" some do menu para ele (decisão do dono, vinda da
+auditoria). **Verificado:** go vet, go test, tsc, eslint e `e2e/auth_session.py` (antes dava 204).
+
 ## 09/12/2026 — Auditoria, etapas 3 a 11
 
 Corrigido: agendamentos online simultâneos furavam a cota mensal; comissão prevista ignorava atendimentos do plano;

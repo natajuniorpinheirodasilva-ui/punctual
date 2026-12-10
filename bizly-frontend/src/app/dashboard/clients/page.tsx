@@ -389,13 +389,16 @@ export default function ClientsPage() {
                                                             <span>{tCommon("edit")}</span>
                                                         </DropdownMenuItem>
 
-                                                        <DropdownMenuItem
-                                                            onClick={() => waitingConfirmation(client.id)}
-                                                            className="cursor-pointer text-red-500 focus:bg-red-500/10 focus:text-red-500"
-                                                        >
-                                                            <Trash />
-                                                            <span>{tCommon("delete")}</span>
-                                                        </DropdownMenuItem>
+                                                        {/* owner and admin only (the API refuses staff too) */}
+                                                        {isManager && (
+                                                            <DropdownMenuItem
+                                                                onClick={() => waitingConfirmation(client.id)}
+                                                                className="cursor-pointer text-red-500 focus:bg-red-500/10 focus:text-red-500"
+                                                            >
+                                                                <Trash />
+                                                                <span>{tCommon("delete")}</span>
+                                                            </DropdownMenuItem>
+                                                        )}
                                                     </DropdownMenuContent>
                                                 </DropdownMenu>
                                             </td>

@@ -98,7 +98,8 @@ func (s *Server) Routes() http.Handler {
 	// writes need an active subscription; reads keep working when it lapses
 	mux.HandleFunc("POST /api/v1/clients", s.requireAuth(s.requireWriteAccess(s.handleCreateClient)))
 	mux.HandleFunc("PUT /api/v1/clients/{id}", s.requireAuth(s.requireWriteAccess(s.handleUpdateClient)))
-	mux.HandleFunc("DELETE /api/v1/clients/{id}", s.requireAuth(s.requireWriteAccess(s.handleDeleteClient)))
+	// deleting a client erases their data (LGPD): owner and admin only
+	mux.HandleFunc("DELETE /api/v1/clients/{id}", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handleDeleteClient))))
 	// clients who stopped coming (free plan: only the count)
 	// loyalty card: the whole team sees it and marks the reward as used; settings are for managers
 	mux.HandleFunc("GET /api/v1/clients/{id}/loyalty", s.requireAuth(s.handleGetClientLoyalty))
