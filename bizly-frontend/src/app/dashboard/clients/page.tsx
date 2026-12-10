@@ -1,14 +1,14 @@
 'use client'
 
 import { useEffect, useState } from "react"
-import { Search, Plus, MoreHorizontal, Trash, Edit, X, Download, Gift } from "lucide-react"
+import { Search, Plus, MoreHorizontal, Trash, Edit, X, Download, Gift, Eye } from "lucide-react"
 import Pagination from "@/components/ui/Pagination"
 import { usePermissions } from "@/lib/usePermissions"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import ExportDialog from "@/components/ExportDialog"
-import ClientHistory from "./_components/ClientHistory"
+import ClientDetails from "./_components/ClientDetails"
 import { useSession } from "@/components/Session"
 import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
@@ -60,6 +60,8 @@ export default function ClientsPage() {
 
     // null = creating; a client = editing it (same popup for both)
     const [editing, setEditing] = useState<Client | null>(null)
+    // the read-only client card (history, loyalty); editing is a separate step
+    const [viewing, setViewing] = useState<Client | null>(null)
 
     const [deleteDialogOpen, setDeleteDialogOpen] = useState<boolean>(false)
     const [clientToDelete, setClientToDelete] = useState<string | null>(null)
@@ -341,7 +343,7 @@ export default function ClientsPage() {
                                 clients.map((client) => (
                                         <tr key={client.id} className="transition-colors hover:bg-background/50">
                                             <td className="px-3 py-4 sm:px-6">
-                                                <span className="block font-medium capitalize text-foreground">{client.name}</span>
+                                                <button type="button" onClick={() => setViewing(client)} className="block text-left font-medium capitalize text-foreground hover:text-link hover:underline cursor-pointer">{client.name}</button>
                                                 {/* phones: no contact column, the phone (or email) goes under the name */}
                                                 {(client.phone || client.email) && (
                                                     <span className="block max-w-[14rem] truncate text-xs text-foreground-muted sm:hidden">{client.phone || client.email}</span>
@@ -383,8 +385,12 @@ export default function ClientsPage() {
 
                                                     <DropdownMenuContent
                                                         align="end"
-                                                        className="w-32"
+                                                        className="w-40"
                                                     >
+                                                        <DropdownMenuItem onClick={() => setViewing(client)} className="cursor-pointer">
+                                                            <Eye />
+                                                            <span>{t("details.open")}</span>
+                                                        </DropdownMenuItem>
                                                         <DropdownMenuItem
                                                             onClick={() => startEditing(client)}
                                                             className="cursor-pointer"
@@ -415,6 +421,11 @@ export default function ClientsPage() {
                         summary={t("pagination", { page, totalPages, total })} />
                 </div>
             </section>
+
+            {viewing && (
+                <ClientDetails client={viewing} onClose={() => setViewing(null)}
+                    onEdit={() => { const c = viewing; setViewing(null); startEditing(c) }} />
+            )}
 
             {/* create / edit client popup */}
             {isModalOpen && (
@@ -489,12 +500,6 @@ export default function ClientsPage() {
                                     <p className="mt-1.5 text-xs text-foreground-muted">{t("fields.notesHint")}</p>
                                 </div>
 
-                                {editing && (
-                                    <div>
-                                        <p className="mb-2 text-sm font-medium text-foreground">{t("history.title")}</p>
-                                        <ClientHistory clientId={editing.id} />
-                                    </div>
-                                )}
 
                                 {editing && (
                                     <div>

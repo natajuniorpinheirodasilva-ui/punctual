@@ -636,10 +636,18 @@
       "spent": "Spent",
       "last": "Last visit",
       "noShows": "{count, plural, one {Missed # time} other {Missed # times}}",
-      "more": "{count, plural, one {and # more appointment} other {and # more appointments}}"
+      "more": "{count, plural, one {Show # more appointment} other {Show # more appointments}}",
+      "showLess": "Show less"
     },
     "loyaltyStamps": "{stamps}/{goal} visits",
-    "loyaltyReady": "Reward unlocked"
+    "loyaltyReady": "Reward unlocked",
+    "details": {
+      "call": "Call",
+      "rewardReady": "Reward unlocked: it can be used at the next appointment.",
+      "loyaltyProgress": "Loyalty card: {stamps} of {goal} visits",
+      "notes": "Notes",
+      "open": "View client"
+    }
   },
   "errors": {
     "internal_error": "Something went wrong on our side. Please try again.",
@@ -2643,7 +2651,7 @@
           },
           {
             "h": "History",
-            "p": "Open a client to see all their appointments and their loyalty card."
+            "p": "Tap a client's name to open their card: phone with WhatsApp and call, notes, loyalty card (with a note when the reward is unlocked) and every appointment. To change something, use \"Edit\"."
           },
           {
             "h": "Delete",

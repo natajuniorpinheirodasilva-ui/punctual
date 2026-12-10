@@ -636,10 +636,18 @@
       "spent": "Gastou",
       "last": "Última vez",
       "noShows": "{count, plural, one {Faltou # vez} other {Faltou # vezes}}",
-      "more": "{count, plural, one {e mais # atendimento} other {e mais # atendimentos}}"
+      "more": "{count, plural, one {Ver mais # atendimento} other {Ver mais # atendimentos}}",
+      "showLess": "Ver menos"
     },
     "loyaltyStamps": "{stamps}/{goal} visitas",
-    "loyaltyReady": "Prêmio liberado"
+    "loyaltyReady": "Prêmio liberado",
+    "details": {
+      "call": "Ligar",
+      "rewardReady": "Prêmio liberado: pode usar no próximo atendimento.",
+      "loyaltyProgress": "Cartão fidelidade: {stamps} de {goal} visitas",
+      "notes": "Observações",
+      "open": "Ver cliente"
+    }
   },
   "errors": {
     "internal_error": "Algo deu errado do nosso lado. Tente novamente.",
@@ -2643,7 +2651,7 @@
           },
           {
             "h": "Histórico",
-            "p": "Ao abrir um cliente você vê todos os atendimentos dele e o cartão fidelidade."
+            "p": "Toque no nome do cliente para ver a ficha: telefone com WhatsApp e ligar, observações, cartão fidelidade (com aviso quando o prêmio está liberado) e todos os atendimentos. Para mudar algo, use \"Editar\"."
           },
           {
             "h": "Excluir",

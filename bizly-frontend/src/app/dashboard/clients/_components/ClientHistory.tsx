@@ -8,12 +8,13 @@ import type { Appointment } from "../../schedule/_components/types"
 
 const SHOWN = 8
 
-// The client's visits in the edit popup: how many, how much they spent, when they last came, latest first.
+// The client's visits in the client card: how many, how much they spent, when they last came, latest first.
 export default function ClientHistory({ clientId }: { clientId: string }) {
     const t = useTranslations("clients.history")
     const locale = useLocale()
     const [items, setItems] = useState<Appointment[] | null>(null)
     const [currency, setCurrency] = useState("BRL")
+    const [all, setAll] = useState(false)
 
     useEffect(() => {
         let ignore = false
@@ -44,7 +45,7 @@ export default function ClientHistory({ clientId }: { clientId: string }) {
             </dl>
             {noShows > 0 && <p className="mt-2 text-center text-xs text-amber-700 dark:text-amber-400">{t("noShows", { count: noShows })}</p>}
             <ul className="mt-3 divide-y divide-border border-t border-border">
-                {items.slice(0, SHOWN).map(a => (
+                {(all ? items : items.slice(0, SHOWN)).map(a => (
                     <li key={a.id} className="flex items-center gap-3 py-2 text-sm">
                         <span className="w-20 shrink-0 tabular-nums text-foreground-muted">{day(a.date)}</span>
                         <span className="min-w-0 flex-1 truncate text-foreground">{a.serviceName}{a.staffName ? ` · ${a.staffName.split(" ")[0]}` : ""}</span>
@@ -52,7 +53,11 @@ export default function ClientHistory({ clientId }: { clientId: string }) {
                     </li>
                 ))}
             </ul>
-            {items.length > SHOWN && <p className="pt-2 text-center text-xs text-foreground-muted">{t("more", { count: items.length - SHOWN })}</p>}
+            {items.length > SHOWN && (
+                <button type="button" onClick={() => setAll(!all)} className="w-full pt-2 text-center text-xs font-medium text-link hover:underline cursor-pointer">
+                    {all ? t("showLess") : t("more", { count: items.length - SHOWN })}
+                </button>
+            )}
         </div>
     )
 }

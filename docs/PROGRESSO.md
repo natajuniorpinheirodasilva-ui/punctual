@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 10/12/2026 — Ficha do cliente sem precisar editar
+
+Tocar no nome do cliente (ou "Ver cliente" no menu) abre a ficha: WhatsApp e ligar, observações, cartão fidelidade
+com aviso de prêmio liberado e o histórico inteiro ("Ver mais"). O editar ficou só com o formulário. Verificado com
+tsc, eslint e print da ficha no celular.
+
 ## 10/12/2026 — Ajustes no celular
 
 Financeiro: os quadros de valores ficam um embaixo do outro (o valor vazava). Clientes: no celular, telefone embaixo do
