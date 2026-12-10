@@ -12,6 +12,14 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
 
 ## Antes de colocar clientes reais
 
+- [ ] **Testar uma restauração de backup** no VPS (`pg_restore`, README do deploy): a auditoria não conseguiu
+  (o Postgres embutido não traz `pg_dump`).
+- [ ] Rodar `bizly-api/e2e/run_all.py` antes de cada deploy (README em `bizly-api/e2e/`).
+- [ ] Sem teste automático ainda: cartão fidelidade (visitas e resgate), clientes sumidos, cancelar série,
+  exclusão de cliente (anonimização), limite diário de PDF, e o frontend inteiro (só tsc/eslint).
+- [ ] Sugestões da auditoria (código): dividir `app/book/[slug]/page.tsx` (889 linhas) e `dashboard/plans/page.tsx`
+  (828); helper único para "meia-noite de hoje no fuso da empresa" (repetido em ~6 lugares).
+
 - [x] **Invalidar tokens no logout e na troca de senha.** Tabela `sessions` (migration 00009), id da sessão no
   `jti` do token, conferido no `requireAuth`. Logout encerra este aparelho; troca de senha e "Sair de todos os outros
   aparelhos" encerram os outros.

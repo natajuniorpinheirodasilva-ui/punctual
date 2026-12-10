@@ -131,9 +131,12 @@ func (s *Server) handleGetAccount(w http.ResponseWriter, r *http.Request) {
 type accountInput struct {
 	Name  string `json:"name"`
 	Email string `json:"email"`
+	// CurrentPassword is needed only to change the email: with a stolen session, a new
+	// email plus "forgot password" would take the whole account
+	CurrentPassword string `json:"currentPassword,omitempty"`
 }
 
-// handleUpdateAccount: PUT /settings/account. Anyone can change their own name and login email.
+// handleUpdateAccount: PUT /settings/account. Anyone can change their own name; the login email also needs the current password.
 func (s *Server) handleUpdateAccount(w http.ResponseWriter, r *http.Request) {
 	claims := claimsFrom(r)
 	if claims == nil {
@@ -156,6 +159,22 @@ func (s *Server) handleUpdateAccount(w http.ResponseWriter, r *http.Request) {
 		return
 	case !validEmail(in.Email):
 		writeError(w, http.StatusBadRequest, errInvalidEmail)
+		return
+	}
+
+	var currentEmail, hash string
+	if err := s.db.QueryRow(r.Context(), "SELECT email, password_hash FROM users WHERE id = $1", claims.Subject).
+		Scan(&currentEmail, &hash); err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			writeError(w, http.StatusNotFound, errUserNotFound)
+			return
+		}
+		s.logger.Error("update account: load", "err", err)
+		writeError(w, http.StatusInternalServerError, errInternal)
+		return
+	}
+	if in.Email != currentEmail && !auth.CheckPassword(hash, in.CurrentPassword) {
+		writeError(w, http.StatusBadRequest, errAccountWrongPassword)
 		return
 	}
 

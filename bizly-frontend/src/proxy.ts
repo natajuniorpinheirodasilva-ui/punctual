@@ -42,6 +42,8 @@ function proxyApi(request: NextRequest): NextResponse | null {
     // the API host routes by its own name, not ours
     headers.delete("host")
     headers.set("x-origin-secret", secret)
+    // only the VPS's Caddy may say which port the visitor used; a value from the visitor is dropped
+    headers.delete("x-client-port")
     if (ip) headers.set("x-forwarded-for", ip)
     else headers.delete("x-forwarded-for")
     const url = new URL(request.nextUrl.pathname + request.nextUrl.search, api)

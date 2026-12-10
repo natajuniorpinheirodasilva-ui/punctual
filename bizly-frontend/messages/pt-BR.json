@@ -327,6 +327,7 @@
         "confirmPassword": "Confirme a nova senha"
       },
       "emailHint": "É com este email que você entra no Punctual.",
+      "emailPasswordHint": "Para trocar o email, confirme sua senha atual.",
       "profileRequired": "Nome e email são obrigatórios.",
       "saveProfile": "Salvar perfil",
       "profileSaved": "Perfil atualizado.",

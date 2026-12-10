@@ -106,6 +106,16 @@ func writePDF(w http.ResponseWriter, filename string, body *bytes.Buffer) {
 	_, _ = w.Write(body.Bytes())
 }
 
+// clientExportQuery reads every column of clientResponse (RowToStructByName fails on a missing one).
+const clientExportQuery = `
+	SELECT id, name, email, phone, notes, status, created_at
+	FROM customers
+	WHERE (name ILIKE $1 OR email ILIKE $1)
+	  AND ($2::timestamptz IS NULL OR created_at >= $2)
+	  AND ($3::timestamptz IS NULL OR created_at < $3)
+	ORDER BY lower(name), id
+	LIMIT $4`
+
 // handleExportClientsPDF: GET /clients/export/pdf?q=&start=&end=. Owner/admin only: it's the client base.
 // start/end (optional) filter by the day the client was registered.
 func (s *Server) handleExportClientsPDF(w http.ResponseWriter, r *http.Request) {
@@ -154,14 +164,7 @@ func (s *Server) handleExportClientsPDF(w http.ResponseWriter, r *http.Request) 
 			next := to.AddDate(0, 0, 1)
 			start, end = &from, &next
 		}
-		res, err := tx.Query(ctx, `
-			SELECT id, name, email, phone, status, created_at
-			FROM customers
-			WHERE (name ILIKE $1 OR email ILIKE $1)
-			  AND ($2::timestamptz IS NULL OR created_at >= $2)
-			  AND ($3::timestamptz IS NULL OR created_at < $3)
-			ORDER BY lower(name), id
-			LIMIT $4`, pattern, start, end, limits.MaxRows+1)
+		res, err := tx.Query(ctx, clientExportQuery, pattern, start, end, limits.MaxRows+1)
 		if err != nil {
 			return err
 		}

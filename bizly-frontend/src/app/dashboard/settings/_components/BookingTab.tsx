@@ -125,7 +125,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                     <div className="space-y-2">
                         <p className="text-sm font-medium text-foreground">{t("link")}</p>
                         <div className="flex flex-col gap-2 sm:flex-row">
-                            <input readOnly value={link} className={`${inputClass} font-mono text-xs`} onFocus={e => e.target.select()} />
+                            <input readOnly value={link} aria-label={t("link")} className={`${inputClass} font-mono text-xs`} onFocus={e => e.target.select()} />
                             <div className="flex gap-2">
                                 <button type="button" onClick={copy} className={secondaryButtonClass}><Copy className="h-4 w-4" />{t("copy")}</button>
                                 <a href={`https://wa.me/?text=${encodeURIComponent(t("whatsappMessage", { link }))}`} target="_blank" rel="noreferrer"

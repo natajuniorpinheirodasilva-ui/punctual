@@ -327,6 +327,7 @@
         "confirmPassword": "Confirm new password"
       },
       "emailHint": "You'll use this email to log in.",
+      "emailPasswordHint": "To change your email, confirm your current password.",
       "profileRequired": "Name and email are required.",
       "saveProfile": "Save profile",
       "profileSaved": "Profile updated.",

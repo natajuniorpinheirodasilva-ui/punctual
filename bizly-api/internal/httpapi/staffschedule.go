@@ -232,12 +232,6 @@ func (s *Server) writeScheduleError(w http.ResponseWriter, err error, action str
 // staffUnavailability adds, as busy time, what each professional doesn't work on that day: outside their
 // own hours, their break, a day off. Runs inside WithTenant. day is midnight in the company's time zone.
 func staffUnavailability(ctx context.Context, tx pgx.Tx, day time.Time, ids []string, busy map[string][]busyInterval) error {
-	allDay := busyInterval{start: day, end: day.AddDate(0, 0, 1)}
-	at := func(hhmm string) time.Time {
-		t, _ := time.ParseInLocation(dateLayout+" "+timeLayout, day.Format(dateLayout)+" "+hhmm, day.Location())
-		return t
-	}
-
 	off := map[string]bool{}
 	rows, err := tx.Query(ctx, `SELECT DISTINCT user_id FROM staff_time_off
 		WHERE user_id = ANY ($1) AND $2::date BETWEEN starts_on AND ends_on`, ids, day.Format(dateLayout))
@@ -273,6 +267,18 @@ func staffUnavailability(ctx context.Context, tx pgx.Tx, day time.Time, ids []st
 		return err
 	}
 
+	applyStaffHours(day, ids, off, custom, today, busy)
+	return nil
+}
+
+// applyStaffHours marks as busy, for one day, what each professional's own hours leave out: the whole day when
+// off (time off, or custom hours without that weekday), before start, after end and the break.
+func applyStaffHours(day time.Time, ids []string, off, custom map[string]bool, today map[string]staffDay, busy map[string][]busyInterval) {
+	allDay := busyInterval{start: day, end: day.AddDate(0, 0, 1)}
+	at := func(hhmm string) time.Time {
+		t, _ := time.ParseInLocation(dateLayout+" "+timeLayout, day.Format(dateLayout)+" "+hhmm, day.Location())
+		return t
+	}
 	for _, id := range ids {
 		row, works := today[id]
 		switch {
@@ -285,5 +291,4 @@ func staffUnavailability(ctx context.Context, tx pgx.Tx, day time.Time, ids []st
 			}
 		}
 	}
-	return nil
 }

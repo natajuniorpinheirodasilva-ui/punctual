@@ -125,6 +125,13 @@ func (s *Server) loadBookingUsage(ctx context.Context, tx pgx.Tx, companyID stri
 	return newBookingUsage(month, used, bookingQuotaFor(planID, status), status == "TRIALING" || status == statusFree, overage, currency), nil
 }
 
+// lockCompany makes online bookings of one business wait for each other until commit: in parallel they would
+// all see the quota's last free spot. Only for the booking itself, never for the page's reads.
+func lockCompany(ctx context.Context, tx pgx.Tx, companyID string) error {
+	_, err := tx.Exec(ctx, "SELECT 1 FROM companies WHERE id = $1 FOR UPDATE", companyID)
+	return err
+}
+
 // checkBookingQuota refuses a public request when the company used its quota and didn't opt in to
 // pay as you go. The client only sees "unavailable"; the owner sees why on the dashboard.
 func (s *Server) checkBookingQuota(ctx context.Context, tx pgx.Tx, companyID string) error {

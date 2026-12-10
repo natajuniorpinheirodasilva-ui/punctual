@@ -164,7 +164,7 @@ export default function AdminPage() {
                 <section className="overflow-hidden rounded-xl border border-border bg-surface">
                     <div className="flex items-center gap-2 border-b border-border p-3">
                         <Search className="ml-2 h-4 w-4 text-foreground-muted" />
-                        <input value={query} onChange={e => { setQuery(e.target.value); setPage(1) }} placeholder={t("search")}
+                        <input value={query} onChange={e => { setQuery(e.target.value); setPage(1) }} placeholder={t("search")} aria-label={t("search")}
                             className="w-full bg-transparent py-1.5 text-sm text-foreground outline-none" />
                     </div>
                     <div className="overflow-x-auto">

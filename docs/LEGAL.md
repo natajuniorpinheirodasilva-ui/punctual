@@ -51,8 +51,8 @@ data/hora (timestamptz, UTC), usuário e empresa quando houver. Gravada em `acce
 6 meses + 7 dias (a cada login). Sem FK: sobrevive à exclusão da conta. A aplicação só insere e apaga; lê apenas
 a coluna da data (necessária para o `DELETE ... WHERE at <`). Entrega só por ordem judicial, consultando o
 banco como dono.
-**Falta:** a porta de origem só é gravada quando o cliente fala direto com a API. Atrás de proxy (Netlify/Cloudflare)
-fica vazia. Ao fechar o deploy, ver se o proxy repassa a porta (ex.: Cloudflare não repassa por padrão) e, se
+**Falta:** a porta de origem é gravada quando o cliente fala direto com a API e, no VPS, atrás do Caddy (ele repassa
+`X-Client-Port`, 09/12). Atrás de outros proxies (Netlify/Cloudflare) fica vazia. Ao fechar o deploy, ver se o proxy repassa a porta (ex.: Cloudflare não repassa por padrão) e, se
 der, gravar. O STJ tem exigido a porta lógica dos provedores.
 
 ### 3. Tokens no log — feito

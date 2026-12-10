@@ -483,74 +483,16 @@ type dayAvailability struct {
 }
 
 func loadDayAvailability(ctx context.Context, tx pgx.Tx, c publicCompany, serviceID, staffID, dateStr string) (dayAvailability, error) {
-	var a dayAvailability
-	date, err := time.ParseInLocation(dateLayout, dateStr, c.loc)
 	now := time.Now().In(c.loc)
-	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, c.loc)
-	if err != nil || date.Before(today) || date.After(today.AddDate(0, 0, c.maxDays)) {
-		return a, newHTTPError(http.StatusBadRequest, errBookingInvalidDate)
-	}
-	a.date = date
-
-	var durMin int
-	err = tx.QueryRow(ctx, "SELECT id, name, duration_min, price_cents FROM services WHERE id = $1 AND is_active", serviceID).
-		Scan(&a.service.id, &a.service.name, &durMin, &a.service.priceCents)
-	if isNotFound(err) {
-		return a, newHTTPError(http.StatusNotFound, errBookingServiceNotFound)
-	}
+	date, err := bookingDay(c, dateStr, now)
 	if err != nil {
-		return a, err
+		return dayAvailability{}, err
 	}
-	a.duration = time.Duration(durMin) * time.Minute
-
-	staff, err := bookableStaff(ctx, tx, c)
+	ar, err := loadAvailabilityRange(ctx, tx, c, serviceID, staffID, date, date.AddDate(0, 0, 1))
 	if err != nil {
-		return a, err
+		return dayAvailability{}, err
 	}
-	a.staffNames = map[string]string{}
-	var ids []string
-	for _, st := range staff {
-		if staffID == "" || st.ID == staffID {
-			ids = append(ids, st.ID)
-			a.staffNames[st.ID] = st.Name
-		}
-	}
-	if staffID != "" && len(ids) == 0 {
-		return a, newHTTPError(http.StatusBadRequest, errBookingStaffNotFound)
-	}
-
-	var open, close string
-	err = tx.QueryRow(ctx, "SELECT to_char(opens_at, 'HH24:MI'), to_char(closes_at, 'HH24:MI') FROM business_hours WHERE day_of_week = $1",
-		int(date.Weekday())).Scan(&open, &close)
-	if errors.Is(err, pgx.ErrNoRows) || len(ids) == 0 {
-		return a, nil // closed that day, or nobody takes clients: no times
-	}
-	if err != nil {
-		return a, err
-	}
-
-	rows, err := tx.Query(ctx, `
-		SELECT staff_user_id, starts_at, ends_at FROM appointments
-		WHERE staff_user_id = ANY ($1) AND status NOT IN ('CANCELLED', 'NO_SHOW')
-		  AND starts_at < $3 AND ends_at > $2`, ids, date, date.AddDate(0, 0, 1))
-	if err != nil {
-		return a, err
-	}
-	a.busy = map[string][]busyInterval{}
-	var id string
-	var b busyInterval
-	if _, err := pgx.ForEachRow(rows, []any{&id, &b.start, &b.end}, func() error {
-		a.busy[id] = append(a.busy[id], b)
-		return nil
-	}); err != nil {
-		return a, err
-	}
-	// professionals' own hours, breaks and days off count as busy
-	if err := staffUnavailability(ctx, tx, date, ids, a.busy); err != nil {
-		return a, err
-	}
-	a.slots = computeSlots(date, open, close, a.duration, time.Duration(c.stepMin)*time.Minute, ids, a.busy, now.Add(c.lead))
-	return a, nil
+	return ar.day(date, now), nil
 }
 
 // handlePublicSlots: GET /public/booking/{slug}/slots?service_id=&date=&staff_id= → {"date", "slots": ["09:00", ...]}
@@ -619,16 +561,17 @@ func (s *Server) handlePublicDays(w http.ResponseWriter, r *http.Request) {
 		}
 		now := time.Now().In(c.loc)
 		today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, c.loc)
+		// the whole window in one go, then day by day in memory (same rules as the slots of one day)
+		ar, err := loadAvailabilityRange(ctx, tx, c, serviceID, staffID, today, today.AddDate(0, 0, c.maxDays+1))
+		if err != nil {
+			return err
+		}
 		for i := 0; i <= c.maxDays; i++ {
 			day := today.AddDate(0, 0, i)
 			if !open[int(day.Weekday())] {
-				continue // closed: skip the queries
+				continue
 			}
-			a, err := loadDayAvailability(ctx, tx, c, serviceID, staffID, day.Format(dateLayout))
-			if err != nil {
-				return err
-			}
-			if len(a.slots) > 0 {
+			if len(ar.day(day, now).slots) > 0 {
 				days = append(days, day.Format(dateLayout))
 			}
 		}
@@ -761,6 +704,8 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 				return err
 			}
 			moved = &m
+		} else if err := lockCompany(ctx, tx, c.id); err != nil {
+			return err
 		} else if err := s.checkBookingQuota(ctx, tx, c.id); err != nil {
 			// the quota is checked in the same transaction as the insert; moving one isn't a new booking
 			return err

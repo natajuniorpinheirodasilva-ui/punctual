@@ -6,6 +6,8 @@
 		# the client's real address, overwriting anything the client sent: Next passes it on and
 		# the API uses it for the per-IP limits (login, sign-up, online booking)
 		header_up X-Forwarded-For {remote_host}
+		# and its source port, which the Marco Civil access records keep (also overwritten here)
+		header_up X-Client-Port {remote_port}
 	}
 
 	header {

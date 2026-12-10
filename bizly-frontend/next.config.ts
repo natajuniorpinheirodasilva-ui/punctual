@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     }));
     return [
+      // every page: no framing by other sites (clickjacking on the dashboard), no MIME sniffing, and links out
+      // don't carry the path (it may hold a token, e.g. /a/{token})
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
       ...noindex,
       {
         // the service worker must always be fetched fresh, and may only load from this site

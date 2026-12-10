@@ -12,7 +12,11 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 ## Onde paramos
 
 **Asaas:** o trabalho do PC de casa (07/12) está no `git stash` "asaas wip (home PC, 07/12)", feito sobre a
-`ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00031).
+`ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00036).
+
+**Auditoria (09/12, `docs/PROMPT_AUDITORIA.md`):** as 11 etapas feitas, sem commit. Resumo e pendências em
+PROGRESSO e REVISAR. Os testes de ponta a ponta ficam em `bizly-api/e2e/` (README lá dentro; `run_all.py` roda
+todos em ~2 min contra a API de teste na 8091).
 
 **Features novas (08/12), deploy parado:** clientes sumidos, cartão fidelidade, cliente fixo (série de agendamentos
 com `series_id`) e aba Recursos (`companies.features_off`, liga/desliga ferramentas opcionais). Netlify saiu (cobra
@@ -251,6 +255,14 @@ O backend Python foi removido. Para consultar uma regra antiga:
   pergunta à API da 8080 e dá 404). O admin é `/admin`, não `/admin-area`.
 - Prints: Playwright do Python com `channel="msedge"` (não baixa navegador). No Edge headless puro, larguras abaixo de
   500 px saem cortadas; no Playwright 390 px funciona.
+- Testes de ponta a ponta no repositório: `bizly-api/e2e/` (Python só com a biblioteca padrão). Como subir a API
+  de teste e o que cada script confere: `bizly-api/e2e/README.md`. `python e2e/run_all.py` roda todos; rode depois de
+  mexer em consulta, rota, dinheiro, agenda pública ou permissão.
+  Pegadinhas: o 2FA do admin trava após 5 tentativas em 15 min (em memória: reinicie a API) e o mesmo código não vale
+  duas vezes (o script espera a próxima janela de 30 s); a cota online conta pela data de **criação** do agendamento.
+- Agenda pública: "dias com horário" e "horários de um dia" usam o mesmo `availabilityRange` (`availability.go`), que
+  lê o período inteiro de uma vez; não volte a consultar dia a dia (eram 640 ms com 15 pessoas, agora 22 ms).
+  A trava da cota (`lockCompany`) é só no agendamento: nas leituras ela enfileiraria todo visitante.
 - No fim, derrubar 3001/8091/5444 e apagar `tmp/`. 3000/8080/5433 são do dono: se estiverem no caminho, avisar e derrubar. Matar a API com
   `taskkill /F` deixa o Postgres dela vivo na 5444: derrubar também.
 - Push: o Edge aberto pelo Playwright recusa inscrição ("permission denied"). Abrir o Edge à mão com

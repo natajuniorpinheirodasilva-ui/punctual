@@ -11,6 +11,22 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (09/12)
 
+- Auditoria: nenhuma página do site pode ser aberta dentro de outro site (iframe). Se quiser oferecer a página de
+  agendamento embutida no site do salão, libero só `/book/*`.
+- Auditoria: limites de tempo da API: 30 s para receber o pedido, 60 s para responder (o PDF mais pesado leva ~0,1 s).
+- Contraste (WCAG AA pede 4,5): no tema claro, o cinza "subtle" (`#8a91a3`) dá 2,97 (placeholders, horário ocupado,
+  textos pequenos); no escuro, texto branco no azul (`#4f73e0`) dá 4,32 e o azul como texto, 3,94. Recomendo escurecer
+  o subtle claro para ~`#6b7285` e, no escuro, usar um azul mais escuro só no fundo dos botões. Mexe no visual: decida.
+- Exemplos dos campos de nome do negócio falam de barbearia ("Barbearia do Centro", "Barbearia do Zé"). Trocar por
+  algo neutro ("Studio Bela Vista") se quiser servir manicure e estética também.
+- `VAPID_SUBJECT` tem como padrão o seu e-mail pessoal (vai para o Google/Apple a cada aviso). Trocar pelo e-mail de
+  suporte quando ele existir.
+
+- Trocar o e-mail da conta agora pede a senha atual (o campo aparece só quando o e-mail muda).
+- STAFF pode excluir cliente (`DELETE /clients/{id}` não confere cargo). Recomendo só dono/admin. Decida.
+- Limite de login por e-mail (10 em 15 min): quem errar a senha de outra pessoa 10 vezes trava o login dela por 15 min
+  (até com a senha certa). Deixei assim (é o comum); a saída seria um CAPTCHA depois de alguns erros.
+
 - Legal (detalhes em [LEGAL.md](LEGAL.md)): escrevi nos Termos que, depois dos 7 dias, o cancelamento é sem multa e o
   plano vale até o fim do período pago. Confirme se é essa a regra.
 - Cliente excluído aparece como "Cliente excluído" (em português, também para quem usa o painel em inglês).

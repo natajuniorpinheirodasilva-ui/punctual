@@ -4,6 +4,27 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 09/12/2026 — Auditoria, etapas 3 a 11
+
+Corrigido: agendamentos online simultâneos furavam a cota mensal; comissão prevista ignorava atendimentos do plano;
+API sem limite de tempo por conexão (corpo lento prendia a conexão para sempre); site sem cabeçalhos contra iframe
+(clickjacking); porta de origem gravada atrás do Caddy (Marco Civil); "dias com horário" 29× mais rápido; 2 campos sem
+rótulo. **Verificado:** go vet, go test, tsc, eslint e `bizly-api/e2e/run_all.py --perf` (10 suítes, todas passando).
+
+## 09/12/2026 — Auditoria, etapa 2: login, sessão e permissões
+
+Tudo resistiu (59 ataques): sessão morta depois de sair, de trocar a senha e da troca de senha pelo link; convite de
+uso único; STAFF barrado nas rotas de dono/admin; membro removido cai na hora; equipe pausada no Grátis; admin com
+2FA sem reuso de código e com log. Corrigido: trocar o e-mail da conta agora pede a senha atual. **Verificado:** go
+vet, go test, tsc, eslint e `bizly-api/e2e/auth_session.py` (falha sem a correção; `--limits` testa os limites).
+
+## 09/12/2026 — Auditoria, etapa 1: isolamento entre empresas
+
+Nenhum vazamento: a empresa B tentou 68 ataques com ids e links da A (clientes, agenda, comanda, produtos, planos,
+links públicos, equipe, PDFs) e nada da A apareceu nem mudou. Corrigido de passagem: o PDF de clientes dava erro 500
+para todo mundo (consulta sem a coluna `notes`). **Verificado:** go vet, go test (teste novo que falha sem a
+correção) e `bizly-api/e2e/rls_isolation.py` contra API de teste.
+
 ## 09/12/2026 — Auditoria legal (LGPD, Marco Civil, CDC)
 
 Auditoria completa em [LEGAL.md](LEGAL.md). Feito: registros de acesso guardados 6 meses (login, agendamento e

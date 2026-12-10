@@ -212,6 +212,8 @@ func (s *Server) handleCommissionReport(w http.ResponseWriter, r *http.Request) 
 				       COALESCE(sum(COALESCE(commission_cents, 0) + products_commission_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS commission,
 				       count(*) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED'))::int AS expected_n,
 				       COALESCE(sum(price_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_service,
+				       -- a plan appointment costs 0 but may pay commission on the service's normal price
+				       COALESCE(sum(COALESCE(commission_base_cents, price_cents)) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_base,
 				       COALESCE(sum(products_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_products,
 				       COALESCE(sum(products_commission_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_products_commission
 				FROM appointments
@@ -222,7 +224,7 @@ func (s *Server) handleCommissionReport(w http.ResponseWriter, r *http.Request) 
 			SELECT u.id, u.name, m.role::text, m.removed_at IS NULL, m.commission_bps,
 			       COALESCE(agg.n, 0), COALESCE(agg.revenue, 0), COALESCE(agg.commission, 0),
 			       COALESCE(agg.expected_n, 0), COALESCE(agg.expected_service + agg.expected_products, 0),
-			       round(COALESCE(agg.expected_service, 0) * m.commission_bps / 10000.0)::bigint
+			       round(COALESCE(agg.expected_base, 0) * m.commission_bps / 10000.0)::bigint
 			           + COALESCE(agg.expected_products_commission, 0)
 			FROM memberships m
 			JOIN users u ON u.id = m.user_id

@@ -36,15 +36,22 @@ func (s *Server) purgeAccessLogs(ctx context.Context) {
 	}
 }
 
-// sourcePort is the client's TCP port when it reached us directly. Behind a proxy we only see the proxy's
-// port, so it is left empty (nil) rather than recorded wrong.
+// sourcePort is the client's TCP port. Direct: the connection's own port. Through the VPS's Caddy (which
+// reaches us via Next on loopback), the X-Client-Port header Caddy sets, overwriting anything the client sent.
+// Behind other proxies (Netlify) we don't know it: left empty (nil) rather than recorded wrong.
 func sourcePort(r *http.Request, ip string) any {
 	host, port, err := net.SplitHostPort(r.RemoteAddr)
-	if err != nil || host != ip {
+	if err != nil {
 		return nil
 	}
+	if host != ip {
+		if a := net.ParseIP(host); a == nil || !a.IsLoopback() {
+			return nil
+		}
+		port = r.Header.Get("X-Client-Port")
+	}
 	p, err := strconv.Atoi(port)
-	if err != nil {
+	if err != nil || p < 0 || p > 65535 {
 		return nil
 	}
 	return p

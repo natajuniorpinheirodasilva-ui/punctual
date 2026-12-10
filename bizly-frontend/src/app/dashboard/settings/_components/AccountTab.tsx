@@ -20,6 +20,10 @@ export default function AccountTab() {
     const apiError = useApiError()
 
     const [profile, setProfile] = useState({ name: "", email: "" })
+    // the saved email: changing it asks for the current password
+    const [savedEmail, setSavedEmail] = useState("")
+    const [emailPassword, setEmailPassword] = useState("")
+    const emailChanged = profile.email.trim().toLowerCase() !== savedEmail
     const [role, setRole] = useState<Role | null>(null)
     const [isLoading, setIsLoading] = useState(true)
     const [isSavingProfile, setIsSavingProfile] = useState(false)
@@ -41,6 +45,7 @@ export default function AccountTab() {
                 const data = await res.json()
                 if (ignore) return
                 setProfile({ name: data.name, email: data.email })
+                setSavedEmail(data.email)
                 setRole(data.role)
             } catch {
                 if (!ignore) toast.error(tCommon("unexpectedError"))
@@ -63,7 +68,7 @@ export default function AccountTab() {
         try {
             const res = await apiFetch("/api/v1/settings/account", {
                 method: "PUT",
-                body: JSON.stringify(profile),
+                body: JSON.stringify(emailChanged ? { ...profile, currentPassword: emailPassword } : profile),
             })
             const data = await res.json().catch(() => null)
             if (!res.ok) {
@@ -71,6 +76,8 @@ export default function AccountTab() {
                 return
             }
             setProfile({ name: data.name, email: data.email })
+            setSavedEmail(data.email)
+            setEmailPassword("")
             toast.success(t("profileSaved"))
         } catch {
             toast.error(tCommon("unexpectedError"))
@@ -156,6 +163,12 @@ export default function AccountTab() {
                             <input id="acc-email" type="email" autoComplete="email" className={inputClass} disabled={isLoading}
                                 value={profile.email} onChange={e => setProfile({ ...profile, email: e.target.value })} />
                         </Field>
+                        {emailChanged && !isLoading && (
+                            <Field label={t("fields.currentPassword")} htmlFor="acc-email-password" hint={t("emailPasswordHint")}>
+                                <input id="acc-email-password" type="password" autoComplete="current-password" required className={inputClass}
+                                    value={emailPassword} onChange={e => setEmailPassword(e.target.value)} />
+                            </Field>
+                        )}
                     </div>
                 </Card>
             </form>
