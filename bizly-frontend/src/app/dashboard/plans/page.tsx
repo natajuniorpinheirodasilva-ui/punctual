@@ -11,6 +11,7 @@ import { useSession } from "@/components/Session"
 import PaidFeature, { isPaidOnly } from "@/components/PaidFeature"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
 import { Field, inputClass, primaryButtonClass, secondaryButtonClass } from "../settings/_components/ui"
+import MoneyInput from "@/components/ui/MoneyInput"
 
 type Period = "WEEK" | "FORTNIGHT" | "MONTH"
 const PERIODS: Period[] = ["WEEK", "FORTNIGHT", "MONTH"]
@@ -440,8 +441,8 @@ export default function PlansPage() {
                                         {PERIODS.map(p => <option key={p} value={p}>{t(`fields.periods.${p}`)}</option>)}
                                     </select>
                                 </Field>
-                                <Field label={t("fields.price", { currency })} htmlFor="plan-price">
-                                    <input id="plan-price" inputMode="decimal" required className={inputClass} placeholder="120"
+                                <Field label={t("fields.price")} htmlFor="plan-price">
+                                    <MoneyInput currency={currency} id="plan-price" required className={inputClass} placeholder="120"
                                         value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
                                 </Field>
                             </div>

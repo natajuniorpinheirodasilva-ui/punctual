@@ -212,4 +212,4 @@ Bizly/
 - [docs/CONTEXTO.md](docs/CONTEXTO.md): decisões de produto e regras de negócio
 - [docs/PROGRESSO.md](docs/PROGRESSO.md): histórico curto de cada mudança e como foi verificada
 - [docs/REVISAR.md](docs/REVISAR.md): decisões tomadas sem confirmação, à espera de revisão
-- [bizly-api/TODO.md](bizly-api/TODO.md): tarefas abertas
+- [docs/TODO.md](docs/TODO.md): tarefas abertas

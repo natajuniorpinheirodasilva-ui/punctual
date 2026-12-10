@@ -50,7 +50,7 @@ export default function Header({ setIsOpen }: HeaderProps) {
     }
 
     return (
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-border bg-surface px-4 shadow-sm sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b border-border bg-surface px-4 shadow-sm sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-4">
                 <button
                     type="button"

@@ -9,6 +9,7 @@ import { apiFetch } from "@/lib/api"
 import PaidFeature, { isPaidOnly } from "@/components/PaidFeature"
 import { useApiError } from "@/lib/apiError"
 import { Field, inputClass, primaryButtonClass } from "../../settings/_components/ui"
+import MoneyInput from "@/components/ui/MoneyInput"
 
 type Kind = "INCOME" | "EXPENSE"
 type Entry = { id: string; type: Kind; category: string; description: string; amount: number; date: string }
@@ -236,8 +237,8 @@ export default function TransactionsCard({ money, currency, onChange }: {
                                 {CATEGORIES[form.type].map(c => <option key={c} value={c}>{categoryLabel(form.type, c)}</option>)}
                             </select>
                         </Field>
-                        <Field label={t("fields.amount", { currency })} htmlFor="tx-amount">
-                            <input id="tx-amount" inputMode="decimal" placeholder="0,00" required className={inputClass}
+                        <Field label={t("fields.amount")} htmlFor="tx-amount">
+                            <MoneyInput currency={currency} id="tx-amount" placeholder="0,00" required className={inputClass}
                                 value={form.amount} onChange={e => setForm({ ...form, amount: e.target.value })} />
                         </Field>
                         <Field label={t("fields.date")} htmlFor="tx-date">

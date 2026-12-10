@@ -4,7 +4,7 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 - Requisitos completos (funcionais, regras de negócio, não funcionais, restrições):
   [Bizly — Requisitos do Produto](https://claude.ai/artifact/51wSdG644krroFyXh6E7sD)
-- Tarefas: [bizly-api/TODO.md](../bizly-api/TODO.md)
+- Tarefas: [TODO.md](TODO.md)
 - Decisões pendentes do dono: [REVISAR.md](REVISAR.md)
 - Histórico curto do que mudou: [PROGRESSO.md](PROGRESSO.md)
 - Conformidade legal (LGPD, Marco Civil, CDC) e o que falta: [LEGAL.md](LEGAL.md)
@@ -209,6 +209,8 @@ O backend Python foi removido. Para consultar uma regra antiga:
 
 ## Ambiente e pegadinhas
 
+- Busca de texto: use `search_text(coluna) ILIKE search_text($n)` (migração 00036, extensão `unaccent`, que é
+  "trusted": o dono do banco cria sem superusuário, inclusive no Neon). Telefone fica com `ILIKE` puro.
 - Postgres: `DELETE ... WHERE coluna` exige permissão de SELECT na coluna. Em tabela só de escrita (`access_logs`),
   liberar `SELECT (coluna)` só da usada no filtro.
 - Primeira vez: `cp bizly-api/.env.example bizly-api/.env` e preencher as senhas do banco e o `JWT_SECRET`

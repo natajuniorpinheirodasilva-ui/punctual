@@ -10,6 +10,7 @@ import { useApiError } from "@/lib/apiError"
 import PaidFeature from "@/components/PaidFeature"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
 import { Field, inputClass, primaryButtonClass, secondaryButtonClass } from "../settings/_components/ui"
+import MoneyInput from "@/components/ui/MoneyInput"
 
 type Product = { id: string; name: string; price: number; stock: number | null; commission: number; is_active: boolean }
 type Form = { name: string; price: string; trackStock: boolean; stock: string; commission: string }
@@ -182,8 +183,8 @@ export default function ProductsPage() {
                                     value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
                             </Field>
                             <div className="grid grid-cols-2 gap-4">
-                                <Field label={t("fields.price", { currency })} htmlFor="prd-price">
-                                    <input id="prd-price" inputMode="decimal" required className={inputClass}
+                                <Field label={t("fields.price")} htmlFor="prd-price">
+                                    <MoneyInput currency={currency} id="prd-price" required className={inputClass}
                                         value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
                                 </Field>
                                 <Field label={t("fields.commission")} htmlFor="prd-commission" hint={t("fields.commissionHint")}>

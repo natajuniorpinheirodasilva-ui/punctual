@@ -39,7 +39,7 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
             {/* mobile backdrop */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm lg:hidden"
+                    className="fixed inset-0 z-[45] bg-black/50 backdrop-blur-sm lg:hidden"
                     onClick={() => setIsOpen(false)}
                 />
             )}

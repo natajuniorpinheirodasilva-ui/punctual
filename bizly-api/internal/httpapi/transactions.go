@@ -161,7 +161,7 @@ func (s *Server) handleListTransactions(w http.ResponseWriter, r *http.Request) 
 		WHERE ($1::text IS NULL OR type::text = $1)
 		  AND ($2::date IS NULL OR occurred_on >= $2::date)
 		  AND ($3::date IS NULL OR occurred_on <= $3::date)
-		  AND description ILIKE $4`
+		  AND search_text(description) ILIKE search_text($4)`
 	args := []any{nullIfEmpty(filter.Type), nullIfEmpty(filter.From), nullIfEmpty(filter.To), pattern}
 
 	ctx := r.Context()

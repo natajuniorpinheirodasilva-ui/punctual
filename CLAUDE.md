@@ -1,7 +1,7 @@
 # Bizly — instruções para o Claude
 
 Antes de começar, leia [docs/CONTEXTO.md](docs/CONTEXTO.md) (decisões, padrões, pegadinhas e onde paramos)
-e [bizly-api/TODO.md](bizly-api/TODO.md).
+e [docs/TODO.md](docs/TODO.md).
 
 ## Como trabalhar comigo
 

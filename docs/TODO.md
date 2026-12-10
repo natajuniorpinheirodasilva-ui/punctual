@@ -1,7 +1,7 @@
 # TODO
 
 Foco do produto: barbearias e salões com poucos funcionários (às vezes só o dono).
-Quem usa: dono e equipe. Página de agendamento para o cliente final fica para depois.
+Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 
 ## Prioridade
 
@@ -15,6 +15,8 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
 - [ ] **Testar uma restauração de backup** no VPS (`pg_restore`, README do deploy): a auditoria não conseguiu
   (o Postgres embutido não traz `pg_dump`).
 - [ ] Rodar `bizly-api/e2e/run_all.py` antes de cada deploy (README em `bizly-api/e2e/`).
+- [ ] **Atualizar o `next`** antes do deploy: o `npm audit` aponta uma falha crítica nele (e outras em dependências
+  de desenvolvimento). Nenhuma veio do `qrcode`.
 - [ ] Sem teste automático ainda: cartão fidelidade (visitas e resgate), clientes sumidos, cancelar série,
   exclusão de cliente (anonimização), limite diário de PDF, e o frontend inteiro (só tsc/eslint).
 - [ ] Sugestões da auditoria (código): dividir `app/book/[slug]/page.tsx` (889 linhas) e `dashboard/plans/page.tsx`
@@ -55,14 +57,13 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
 
 - [x] Planos Solo (1 profissional), Team (até 10) e Business (ilimitado) na migration `00002_plans.sql`.
 - [x] Preços por moeda na tabela `plan_prices` (base + profissionais incluídos + valor por profissional extra).
-- [x] Register cria a assinatura em teste grátis de 14 dias, no plano Business (tudo liberado).
+- [x] Register cria a assinatura em teste grátis (30 dias desde 09/12).
 - [x] Acesso por status: `ACTIVE` e teste em andamento = tudo; `PAST_DUE` = tudo por mais 7 dias após o fim do período;
   teste vencido e `CANCELED` = só leitura. Escritas bloqueadas respondem **402**. Aplicado nas rotas de escrita dos clients.
 - [x] `GET /api/v1/plans?currency=BRL` (público) e `GET /api/v1/subscription`. Aviso de teste/só leitura no painel.
 - [x] **Preços em BRL** (migration 00010): Solo R$ 59,90, Equipe R$ 119,90, Negócio R$ 199,90, fixos por plano.
 - [ ] Preços em USD/EUR: só depois de abrir conta para receber em moeda estrangeira.
 - [ ] Toda rota de escrita nova usa `s.requireAuth(s.requireWriteAccess(...))`.
-- [ ] Aplicar o limite de profissionais (`max_staff`) quando existir o convite de membros.
 - [ ] Recursos do plano (`features`: `staff_reports`, `multi_location`) conferidos quando esses recursos existirem.
 - [ ] Página de escolher plano e trocar de plano; link no aviso do painel.
 - [x] Landing nova com os planos reais (lê `GET /api/v1/plans?currency=BRL`).
@@ -108,17 +109,16 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
 
 - [x] CRUD na API e página própria no frontend (`/dashboard/services`, traduzida). Serviço usado em agendamentos é **desativado**, não apagado,
   e pode ser reativado. Duração de 5 a **480** minutos. Só OWNER/ADMIN alteram.
-- [ ] A página busca a moeda em `/settings/company`, que ainda não existe; até lá mostra os preços em BRL.
 - [ ] O banco aceita duração até 720 (`CHECK` da `00001`); a API limita a 480. Alinhar numa migration se a regra mudar.
 
 ## Agendamento online
 
 - [x] Link público `/book/{slug}`, configurações, horários livres, proteção por IP e campo-armadilha.
 - [x] Endereço próprio do link (escolher o slug).
-- [ ] QR code do link para imprimir.
+- [x] QR code do link para imprimir (10/12, botão na aba Agendamento online, gerado no navegador).
 - [x] Selo "Marcado pelo link" na agenda.
 - [x] Horário e folga por profissional.
-- [ ] Serviços que não aparecem no link (`services.bookable`).
+- [x] Serviços que não aparecem no link (10/12, `services.online`; a equipe ainda marca pelo painel).
 - [x] Cliente cancela/remarca pelo próprio link (`/a/{token}`, assinado; vale até a hora do atendimento).
 - [x] Lembretes de amanhã no painel: um toque abre o WhatsApp com a mensagem e o link do cliente.
 - [ ] Lembrete automático (sem tocar): só com a API oficial do WhatsApp (Meta), que tem custo por conversa.
@@ -127,11 +127,9 @@ Quem usa: dono e equipe. Página de agendamento para o cliente final fica para d
 ## Agenda
 
 - [x] Histórico de atendimentos ao editar o cliente.
-- [ ] Seletor de clientes da agenda carrega só os 100 mais recentes: trocar por busca na API (`/clients?q=`) ao digitar.
+- [x] Seletor de clientes da agenda busca na API ao digitar (10/12); antes só achava os 100 mais recentes.
 - [ ] Calendário com uma coluna por profissional (hoje há o filtro por profissional).
-- [ ] Decidir se STAFF vê a agenda de todos ou só a própria (hoje vê e altera a de todos).
-- [ ] **Configuração do dono:** permitir ou não que o profissional altere atendimentos de outros (regra na API,
-  não só na tela). Hoje há só a pergunta de confirmação na agenda.
+- [x] Configuração do dono: o profissional altera ou não atendimentos dos colegas (permissão, regra na API).
 - [x] Corrigir os 2 erros antigos de `eslint` em `settings/`.
 
 ## Equipe
@@ -171,7 +169,7 @@ Referência: `git show python-backend-final:bizly-backend/app/api/<arquivo>.py`
 - [ ] Entrada da categoria "Serviços" soma com os atendimentos concluídos: avisar na tela para não lançar duas vezes
   o mesmo atendimento, ou tirar essa categoria.
 - [ ] Exportar o financeiro (PDF/CSV) para o contador.
-- [ ] Busca sem acento ("lamina" achar "Lâminas"): extensão `unaccent` no Postgres, para clientes e lançamentos.
+- [x] Busca sem acento (10/12): `search_text()` (extensão `unaccent`) em clientes, exportação de clientes e lançamentos.
 
 ## Planos de clientes: próximos passos
 

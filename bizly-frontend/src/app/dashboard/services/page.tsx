@@ -8,6 +8,7 @@ import { apiFetch } from "@/lib/api"
 import { SheetHandle, useSheetDrag } from "@/components/ui/useSheetDrag"
 import { useApiError } from "@/lib/apiError"
 import { Field, inputClass, primaryButtonClass, secondaryButtonClass } from "../settings/_components/ui"
+import MoneyInput from "@/components/ui/MoneyInput"
 
 type Service = {
     id: string
@@ -16,11 +17,12 @@ type Service = {
     duration: number
     price: number
     is_active: boolean
+    online: boolean
 }
 
-type ServiceForm = { name: string; description: string; duration: number; price: string }
+type ServiceForm = { name: string; description: string; duration: number; price: string; online: boolean }
 
-const EMPTY_FORM: ServiceForm = { name: "", description: "", duration: 60, price: "0" }
+const EMPTY_FORM: ServiceForm = { name: "", description: "", duration: 60, price: "0", online: true }
 
 // active first, then by name
 function sortServices(list: Service[]) {
@@ -78,7 +80,7 @@ export default function ServicesPage() {
 
     function openEdit(s: Service) {
         setEditingId(s.id)
-        setForm({ name: s.name, description: s.description ?? "", duration: s.duration, price: String(s.price) })
+        setForm({ name: s.name, description: s.description ?? "", duration: s.duration, price: String(s.price), online: s.online })
         setModalOpen(true)
     }
 
@@ -196,6 +198,11 @@ export default function ServicesPage() {
                                                 {t("inactive")}
                                             </span>
                                         )}
+                                        {s.is_active && !s.online && (
+                                            <span title={t("offlineHint")} className="shrink-0 rounded-full border border-border px-2 py-0.5 text-xs font-medium text-foreground-muted">
+                                                {t("offline")}
+                                            </span>
+                                        )}
                                     </p>
                                     {s.description && (
                                         <p className="line-clamp-2 text-xs text-foreground-muted sm:truncate">{s.description}</p>
@@ -265,11 +272,19 @@ export default function ServicesPage() {
                                     <input id="svc-duration" type="number" min={5} max={480} step={5} required className={inputClass}
                                         value={form.duration} onChange={e => setForm({ ...form, duration: Number(e.target.value) })} />
                                 </Field>
-                                <Field label={t("fields.price", { currency })} htmlFor="svc-price">
-                                    <input id="svc-price" inputMode="decimal" required className={inputClass}
+                                <Field label={t("fields.price")} htmlFor="svc-price">
+                                    <MoneyInput currency={currency} id="svc-price" required className={inputClass}
                                         value={form.price} onChange={e => setForm({ ...form, price: e.target.value })} />
                                 </Field>
                             </div>
+                            <label className="flex cursor-pointer items-start gap-3">
+                                <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={form.online}
+                                    onChange={e => setForm({ ...form, online: e.target.checked })} />
+                                <span>
+                                    <span className="block text-sm font-medium text-foreground">{t("fields.online")}</span>
+                                    <span className="block text-xs text-foreground-muted">{t("fields.onlineHint")}</span>
+                                </span>
+                            </label>
                             <div className="flex justify-end gap-3 pt-4">
                                 <button type="button" onClick={() => setModalOpen(false)} className={secondaryButtonClass}>
                                     {tCommon("cancel")}

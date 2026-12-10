@@ -28,6 +28,7 @@ type serviceInput struct {
 	Duration    int     `json:"duration"`  // minutes
 	Price       float64 `json:"price"`     // in currency units, stored as cents
 	IsActive    *bool   `json:"is_active"` // optional; nil keeps the current value (active on create)
+	Online      *bool   `json:"online"`    // shown on the public booking link; nil keeps the current value (on at create)
 }
 
 func (in *serviceInput) normalize() {
@@ -59,6 +60,7 @@ type serviceRow struct {
 	DurationMin int     `db:"duration_min"`
 	PriceCents  int64   `db:"price_cents"`
 	IsActive    bool    `db:"is_active"`
+	Online      bool    `db:"online"`
 }
 
 type serviceResponse struct {
@@ -68,9 +70,10 @@ type serviceResponse struct {
 	Duration    int     `json:"duration"`
 	Price       float64 `json:"price"`
 	IsActive    bool    `json:"is_active"`
+	Online      bool    `json:"online"`
 }
 
-const serviceColumns = "id, name, description, duration_min, price_cents, is_active"
+const serviceColumns = "id, name, description, duration_min, price_cents, is_active, online"
 
 func (r serviceRow) response() serviceResponse {
 	return serviceResponse{
@@ -80,6 +83,7 @@ func (r serviceRow) response() serviceResponse {
 		Duration:    r.DurationMin,
 		Price:       centsToAmount(r.PriceCents),
 		IsActive:    r.IsActive,
+		Online:      r.Online,
 	}
 }
 
@@ -143,15 +147,16 @@ func (s *Server) handleCreateService(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	active := in.IsActive == nil || *in.IsActive
+	online := in.Online == nil || *in.Online
 
 	ctx := r.Context()
 	var created serviceRow
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
 		res, err := tx.Query(ctx, `
-			INSERT INTO services (company_id, name, description, duration_min, price_cents, is_active)
-			VALUES ($1, $2, $3, $4, $5, $6)
+			INSERT INTO services (company_id, name, description, duration_min, price_cents, is_active, online)
+			VALUES ($1, $2, $3, $4, $5, $6, $7)
 			RETURNING `+serviceColumns,
-			claims.CompanyID, in.Name, nullIfEmpty(in.Description), in.Duration, amountToCents(in.Price), active)
+			claims.CompanyID, in.Name, nullIfEmpty(in.Description), in.Duration, amountToCents(in.Price), active, online)
 		if err != nil {
 			return err
 		}
@@ -192,10 +197,10 @@ func (s *Server) handleUpdateService(w http.ResponseWriter, r *http.Request) {
 		res, err := tx.Query(ctx, `
 			UPDATE services
 			SET name = $1, description = $2, duration_min = $3, price_cents = $4,
-			    is_active = COALESCE($5, is_active)
+			    is_active = COALESCE($5, is_active), online = COALESCE($7, online)
 			WHERE id = $6
 			RETURNING `+serviceColumns,
-			in.Name, nullIfEmpty(in.Description), in.Duration, amountToCents(in.Price), in.IsActive, id)
+			in.Name, nullIfEmpty(in.Description), in.Duration, amountToCents(in.Price), in.IsActive, id, in.Online)
 		if err != nil {
 			return err
 		}

@@ -5,7 +5,7 @@ Copie tudo abaixo da linha e envie numa sessão nova.
 ---
 
 Quero uma auditoria completa do Punctual, feita **por etapas**. Antes de começar, leia `CLAUDE.md`,
-`docs/CONTEXTO.md`, `docs/LEGAL.md`, `docs/REVISAR.md` e `bizly-api/TODO.md`.
+`docs/CONTEXTO.md`, `docs/LEGAL.md`, `docs/REVISAR.md` e `docs/TODO.md`.
 
 ## Como trabalhar
 

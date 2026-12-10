@@ -401,7 +401,7 @@
         "off": "Turn on \"Accept online bookings\" below and save.",
         "hours": "Set your business hours.",
         "hoursAction": "Set hours",
-        "services": "Add at least one active service.",
+        "services": "Have at least one active service shown on the link.",
         "servicesAction": "Go to services",
         "staff": "Tick at least one professional below who takes clients.",
         "quota": "This month's online booking limit is used up. See the usage below."
@@ -415,7 +415,9 @@
       "cancel": "Client cancels or reschedules",
       "cancelHint": "Through the link they get. After the deadline, they need to contact you.",
       "cancelUntilStart": "Until the appointment starts",
-      "cancelBefore": "Up to {time} before"
+      "cancelBefore": "Up to {time} before",
+      "qr": "Download QR code",
+      "qrHint": "For printing. Scanning it opens your booking page."
     },
     "plan": {
       "planTitle": "Your plan",
@@ -535,7 +537,9 @@
       "description": "Description",
       "descriptionPlaceholder": "Optional",
       "duration": "Duration (min)",
-      "price": "Price ({currency})"
+      "price": "Price",
+      "online": "Shown on the booking link",
+      "onlineHint": "Untick for services you prefer to arrange first (your team can still book them from the dashboard)."
     },
     "validation": {
       "nameRequired": "Service name is required.",
@@ -553,7 +557,9 @@
       "deleted": "Service deleted.",
       "deactivated": "This service has appointments, so it was deactivated instead of deleted.",
       "reactivated": "Service reactivated."
-    }
+    },
+    "offline": "Not on the link",
+    "offlineHint": "Hidden from the booking link; only your team books it from the dashboard."
   },
   "clients": {
     "title": "Clients",
@@ -777,10 +783,10 @@
       "unavailable": "Online booking isn't available right now. Please contact the business.",
       "overage_trial": "Pay as you go needs a paid plan. Subscribe to keep taking online bookings.",
       "needs_hours": "Set your business hours before turning on online booking.",
-      "needs_service": "Add at least one active service before turning on online booking.",
+      "needs_service": "Keep at least one active service shown on the link before turning on online booking.",
       "needs_staff": "Pick at least one professional who takes clients.",
       "keep_hours": "Online booking is on: keep at least one open day, or turn online booking off first.",
-      "keep_service": "Online booking is on: keep at least one active service, or turn online booking off first.",
+      "keep_service": "Online booking is on: keep at least one active service shown on the link, or turn online booking off first.",
       "keep_staff": "Online booking is on and this is the last person who takes clients: pick someone else or turn online booking off first.",
       "slug_invalid": "Use 3 to 40 lower-case letters, numbers and hyphens.",
       "slug_taken": "This address is already in use. Try another one.",
@@ -963,7 +969,7 @@
       "closedDay": "Your business is closed on this day.",
       "outsideHours": "Outside business hours ({start}–{end}).",
       "bookAnyway": "Book anyway",
-      "price": "Price ({currency})",
+      "price": "Price",
       "status": "Status",
       "notes": "Notes",
       "optional": "(optional)",
@@ -977,13 +983,16 @@
       "booked": "Appointment booked.",
       "saveChanges": "Save changes",
       "book": "Book appointment",
-      "repeat": "Regular client (repeat this time)",
+      "repeat": "Regular client",
       "repeatEvery": "{weeks, plural, =1 {Every week} other {Every # weeks}}",
-      "repeatTimes": "times",
-      "repeatHint": "Same weekday and time. Busy dates or dates outside opening hours are skipped.",
+      "repeatHint": "Busy dates or dates outside business hours are skipped. Later you can cancel all the upcoming ones at once.",
       "seriesBooked": "{count} appointments booked",
       "seriesSkipped": "Skipped these dates (busy or outside opening hours): {dates}",
-      "repeatFrequency": "How often"
+      "repeatFrequency": "Repeat",
+      "repeatFor": "For how long",
+      "repeatMonths": "{months, plural, =1 {1 month} other {# months}}",
+      "repeatSummary": "This books <b>{count} visits</b>: {weekday} at {time}, until {last}.",
+      "bookSeries": "Book {count} visits"
     },
     "summaryCount": "<b>{count}</b> {count, plural, one {appointment} other {appointments}}",
     "othersDialog": {
@@ -1249,7 +1258,7 @@
         "descriptionIncome": "e.g. Pomade sales",
         "descriptionExpense": "e.g. Rent",
         "category": "Category",
-        "amount": "Amount ({currency})",
+        "amount": "Amount",
         "date": "Date"
       },
       "categories": {
@@ -2317,7 +2326,7 @@
     "fields": {
       "name": "Plan name",
       "namePlaceholder": "E.g. Haircut plan",
-      "price": "Price ({currency})",
+      "price": "Price",
       "uses": "Uses per {period, select, WEEK {week} FORTNIGHT {fortnight} other {month}}",
       "services": "Services the plan covers",
       "client": "Client",
@@ -2456,7 +2465,7 @@
     "fields": {
       "name": "Name",
       "namePlaceholder": "E.g. Styling pomade",
-      "price": "Price ({currency})",
+      "price": "Price",
       "commission": "Commission (%)",
       "commissionHint": "For whoever did the appointment.",
       "trackStock": "Track stock",

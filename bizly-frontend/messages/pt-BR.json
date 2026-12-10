@@ -401,7 +401,7 @@
         "off": "Ligar a opção \"Aceitar agendamentos online\" abaixo e salvar.",
         "hours": "Definir o horário de funcionamento.",
         "hoursAction": "Definir horários",
-        "services": "Cadastrar pelo menos um serviço ativo.",
+        "services": "Ter pelo menos um serviço ativo e visível no link.",
         "servicesAction": "Ir para serviços",
         "staff": "Marcar abaixo pelo menos um profissional que atende clientes.",
         "quota": "O limite de agendamentos online do mês acabou. Veja o uso abaixo."
@@ -415,7 +415,9 @@
       "cancel": "Cliente cancela ou remarca",
       "cancelHint": "Pelo link que ele recebe. Depois do prazo, ele precisa falar com você.",
       "cancelUntilStart": "Até a hora do atendimento",
-      "cancelBefore": "Até {time} antes"
+      "cancelBefore": "Até {time} antes",
+      "qr": "Baixar QR code",
+      "qrHint": "Para imprimir. Ao escanear, o cliente abre sua página de agendamento."
     },
     "plan": {
       "planTitle": "Seu plano",
@@ -535,7 +537,9 @@
       "description": "Descrição",
       "descriptionPlaceholder": "Opcional",
       "duration": "Duração (min)",
-      "price": "Preço ({currency})"
+      "price": "Preço",
+      "online": "Aparece no link de agendamento",
+      "onlineHint": "Desmarque para serviços que você prefere combinar antes (a equipe ainda marca pelo painel)."
     },
     "validation": {
       "nameRequired": "Informe o nome do serviço.",
@@ -553,7 +557,9 @@
       "deleted": "Serviço excluído.",
       "deactivated": "Este serviço tem agendamentos, então foi desativado em vez de excluído.",
       "reactivated": "Serviço reativado."
-    }
+    },
+    "offline": "Fora do link",
+    "offlineHint": "Não aparece no link de agendamento; só a equipe marca pelo painel."
   },
   "clients": {
     "title": "Clientes",
@@ -777,10 +783,10 @@
       "unavailable": "O agendamento online não está disponível agora. Fale com o estabelecimento.",
       "overage_trial": "O pague pelo uso precisa de um plano pago. Assine para continuar aceitando agendamentos online.",
       "needs_hours": "Defina o horário de funcionamento antes de ligar o agendamento online.",
-      "needs_service": "Cadastre pelo menos um serviço ativo antes de ligar o agendamento online.",
+      "needs_service": "Deixe pelo menos um serviço ativo e visível no link antes de ligar o agendamento online.",
       "needs_staff": "Marque pelo menos um profissional que atende clientes.",
       "keep_hours": "O agendamento online está ligado: deixe pelo menos um dia aberto, ou desligue o agendamento online antes.",
-      "keep_service": "O agendamento online está ligado: mantenha pelo menos um serviço ativo, ou desligue o agendamento online antes.",
+      "keep_service": "O agendamento online está ligado: mantenha pelo menos um serviço ativo e visível no link, ou desligue o agendamento online antes.",
       "keep_staff": "O agendamento online está ligado e essa é a última pessoa que atende clientes: marque outra pessoa ou desligue o agendamento online antes.",
       "slug_invalid": "Use de 3 a 40 letras minúsculas, números e hífen.",
       "slug_taken": "Esse endereço já está em uso. Tente outro.",
@@ -963,7 +969,7 @@
       "closedDay": "Seu negócio está fechado neste dia.",
       "outsideHours": "Fora do horário de funcionamento ({start}–{end}).",
       "bookAnyway": "Agendar mesmo assim",
-      "price": "Preço ({currency})",
+      "price": "Preço",
       "status": "Status",
       "notes": "Observações",
       "optional": "(opcional)",
@@ -977,13 +983,16 @@
       "booked": "Agendamento criado.",
       "saveChanges": "Salvar alterações",
       "book": "Agendar",
-      "repeat": "Cliente fixo (repetir este horário)",
+      "repeat": "Cliente fixo",
       "repeatEvery": "{weeks, plural, =1 {Toda semana} other {A cada # semanas}}",
-      "repeatTimes": "vezes",
-      "repeatHint": "Mesmo dia da semana e horário. Datas ocupadas ou fora do expediente são puladas.",
+      "repeatHint": "Datas ocupadas ou fora do expediente são puladas. Depois, dá para cancelar todos os próximos de uma vez.",
       "seriesBooked": "{count} horários marcados",
       "seriesSkipped": "Pulei estas datas (ocupadas ou fora do expediente): {dates}",
-      "repeatFrequency": "Frequência"
+      "repeatFrequency": "Repetir",
+      "repeatFor": "Por quanto tempo",
+      "repeatMonths": "{months, plural, =1 {1 mês} other {# meses}}",
+      "repeatSummary": "Vai marcar <b>{count} horários</b>: {weekday}, às {time}, até {last}.",
+      "bookSeries": "Marcar {count} horários"
     },
     "summaryCount": "<b>{count}</b> {count, plural, =0 {agendamentos} one {agendamento} other {agendamentos}}",
     "othersDialog": {
@@ -1249,7 +1258,7 @@
         "descriptionIncome": "Ex.: Venda de pomada",
         "descriptionExpense": "Ex.: Aluguel",
         "category": "Categoria",
-        "amount": "Valor ({currency})",
+        "amount": "Valor",
         "date": "Data"
       },
       "categories": {
@@ -2317,7 +2326,7 @@
     "fields": {
       "name": "Nome do plano",
       "namePlaceholder": "Ex.: Plano corte",
-      "price": "Preço ({currency})",
+      "price": "Preço",
       "uses": "Usos por {period, select, WEEK {semana} FORTNIGHT {quinzena} other {mês}}",
       "services": "Serviços que o plano cobre",
       "client": "Cliente",
@@ -2456,7 +2465,7 @@
     "fields": {
       "name": "Nome",
       "namePlaceholder": "Ex.: Pomada modeladora",
-      "price": "Preço ({currency})",
+      "price": "Preço",
       "commission": "Comissão (%)",
       "commissionHint": "Para quem fez o atendimento.",
       "trackStock": "Controlar estoque",

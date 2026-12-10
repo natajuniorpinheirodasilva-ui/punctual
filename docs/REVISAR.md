@@ -11,6 +11,8 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (09/12)
 
+- Serviço fora do link (10/12): se um cliente tentar remarcar pelo link um atendimento desse serviço, a página não
+  acha o serviço; ele precisa cancelar e falar com o negócio. Achei aceitável; posso liberar a remarcação se quiser.
 - Auditoria: nenhuma página do site pode ser aberta dentro de outro site (iframe). Se quiser oferecer a página de
   agendamento embutida no site do salão, libero só `/book/*`.
 - Auditoria: limites de tempo da API: 30 s para receber o pedido, 60 s para responder (o PDF mais pesado leva ~0,1 s).

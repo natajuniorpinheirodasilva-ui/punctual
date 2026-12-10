@@ -3,13 +3,14 @@
 import { useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
 import Link from "next/link"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { AlertTriangle, Repeat, Search, UserPlus, UserRound, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import type { Appointment, AppointmentStatus, BusinessHour, Client, Member, Service } from "./types"
 import { STATUS_ORDER, isInactive } from "./types"
-import { businessHoursIssue, fromMinutes, toMinutes } from "./dates"
+import { addDays, businessHoursIssue, formatDay, fromMinutes, toMinutes } from "./dates"
+import MoneyInput from "@/components/ui/MoneyInput"
 
 type ClientMode = "search" | "existing" | "walkin" | "new"
 
@@ -48,6 +49,9 @@ export default function AppointmentForm({ initial, clients, services, members, c
     const [customerId, setCustomerId] = useState<string | null>(editing?.customerId ?? null)
     const [query, setQuery] = useState(editing?.clientName ?? "")
     const [newClient, setNewClient] = useState({ email: "", phone: "" })
+    // the page preloads only the most recent clients; typing also asks the API, so older clients are found too
+    const [found, setFound] = useState<{ q: string; items: Client[] } | null>(null)
+    const [picked, setPicked] = useState<Client | null>(null)
 
     const [serviceId, setServiceId] = useState(editing?.serviceId ?? firstService?.id ?? "")
     const [staffId, setStaffId] = useState(editing?.staffId ?? currentUserId ?? members[0]?.id ?? "")
@@ -58,9 +62,18 @@ export default function AppointmentForm({ initial, clients, services, members, c
     const [status, setStatus] = useState<AppointmentStatus>(editing?.status ?? "SCHEDULED")
     const [notes, setNotes] = useState(editing?.notes ?? "")
     const [allowOutside, setAllowOutside] = useState(false)
-    // regular client: 0 = once, else every N weeks
+    // regular client: 0 = once, else every N weeks, for a number of months (turned into a count of visits)
     const [everyWeeks, setEveryWeeks] = useState(0)
-    const [repeatCount, setRepeatCount] = useState(8)
+    const [repeatMonths, setRepeatMonths] = useState(3)
+    const locale = useLocale()
+    // same weekday and time, from the chosen date; the API allows 2 to 26 visits
+    const repeatDates = useMemo(() => {
+        if (!everyWeeks || !date) return []
+        const fits = Math.floor((repeatMonths * 30.44) / (7 * everyWeeks)) + 1
+        const count = Math.min(26, Math.max(2, fits))
+        return Array.from({ length: count }, (_, i) => addDays(date, i * 7 * everyWeeks))
+    }, [everyWeeks, repeatMonths, date])
+    const repeatCount = repeatDates.length
     const [recurringOn, setRecurringOn] = useState(true)
 
     useEffect(() => {
@@ -85,17 +98,32 @@ export default function AppointmentForm({ initial, clients, services, members, c
         return [...services, { id: editing.serviceId, name: editing.serviceName, description: null, duration: editing.duration, price: editing.price }]
     }, [services, editing])
 
-    const selectedClient = clients.find(c => c.id === customerId)
+    const selectedClient = clients.find(c => c.id === customerId) ?? (picked?.id === customerId ? picked : undefined)
     const matches = useMemo(() => {
         const q = query.trim().toLowerCase()
-        const list = q
-            ? clients.filter(c =>
-                c.name.toLowerCase().includes(q) ||
-                (c.email ?? "").toLowerCase().includes(q) ||
-                (c.phone ?? "").includes(q))
-            : clients
-        return list.slice(0, 6)
-    }, [clients, query])
+        if (!q) return clients.slice(0, 6)
+        const local = clients.filter(c =>
+            c.name.toLowerCase().includes(q) ||
+            (c.email ?? "").toLowerCase().includes(q) ||
+            (c.phone ?? "").includes(q))
+        // server results first (whole client list), then any local ones it did not return
+        const remote = found?.q === query.trim() ? found.items : []
+        const seen = new Set(remote.map(c => c.id))
+        return [...remote, ...local.filter(c => !seen.has(c.id))].slice(0, 6)
+    }, [clients, query, found])
+
+    useEffect(() => {
+        const q = query.trim()
+        if (mode !== "search" || q.length < 2) return
+        let ignore = false
+        const timer = setTimeout(() => {
+            apiFetch(`/api/v1/clients?q=${encodeURIComponent(q)}&limit=6`)
+                .then(res => res.ok ? res.json() : null)
+                .then(d => { if (!ignore && d) setFound({ q, items: d.items }) })
+                .catch(() => undefined)
+        }, 250)
+        return () => { ignore = true; clearTimeout(timer) }
+    }, [query, mode])
 
     const issue = isInactive(status) ? null : businessHoursIssue(hours, date, time, duration)
     const issueKey = `${staffId}|${date}|${time}|${duration}|${status}`
@@ -118,6 +146,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
     }
 
     function pickClient(c: Client) {
+        setPicked(c)
         setCustomerId(c.id)
         setQuery(c.name)
         setMode("existing")
@@ -360,20 +389,42 @@ export default function AppointmentForm({ initial, clients, services, members, c
                                     <Repeat className="h-4 w-4 text-link" /> {t("form.repeat")}
                                 </label>
                                 {everyWeeks > 0 && (
-                                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                                        <select aria-label={t("form.repeatFrequency")} className={`${inputClass} w-auto`} value={everyWeeks} onChange={e => setEveryWeeks(Number(e.target.value))}>
-                                            <option value={1}>{t("form.repeatEvery", { weeks: 1 })}</option>
-                                            <option value={2}>{t("form.repeatEvery", { weeks: 2 })}</option>
-                                            <option value={4}>{t("form.repeatEvery", { weeks: 4 })}</option>
-                                        </select>
-                                        <label className="flex items-center gap-2 text-sm text-foreground-muted">
-                                            <input type="number" min={2} max={26} className={`${inputClass} w-20`} value={repeatCount}
-                                                onChange={e => setRepeatCount(Math.min(26, Math.max(2, Number(e.target.value) || 2)))} />
-                                            {t("form.repeatTimes")}
-                                        </label>
+                                    <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                        <div>
+                                            <label htmlFor="apt-repeat-every" className={labelClass}>{t("form.repeatFrequency")}</label>
+                                            <select id="apt-repeat-every" className={inputClass} value={everyWeeks} onChange={e => setEveryWeeks(Number(e.target.value))}>
+                                                <option value={1}>{t("form.repeatEvery", { weeks: 1 })}</option>
+                                                <option value={2}>{t("form.repeatEvery", { weeks: 2 })}</option>
+                                                <option value={4}>{t("form.repeatEvery", { weeks: 4 })}</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label htmlFor="apt-repeat-months" className={labelClass}>{t("form.repeatFor")}</label>
+                                            <select id="apt-repeat-months" className={inputClass} value={repeatMonths} onChange={e => setRepeatMonths(Number(e.target.value))}>
+                                                {[1, 2, 3, 6].map(m => <option key={m} value={m}>{t("form.repeatMonths", { months: m })}</option>)}
+                                            </select>
+                                        </div>
                                     </div>
                                 )}
-                                {everyWeeks > 0 && <p className="mt-2 text-xs text-foreground-muted">{t("form.repeatHint")}</p>}
+                                {/* spell out exactly what will be booked, so nobody books 26 visits by accident */}
+                                {everyWeeks > 0 && repeatCount > 0 && (
+                                    <div className="mt-3 rounded-md bg-primary/5 p-3 text-sm text-foreground">
+                                        <p>
+                                            {t.rich("form.repeatSummary", {
+                                                count: repeatCount,
+                                                weekday: formatDay(date, { weekday: "long" }, locale),
+                                                time,
+                                                last: formatDay(repeatDates[repeatCount - 1], { day: "2-digit", month: "2-digit", year: "numeric" }, locale),
+                                                b: chunks => <span className="font-semibold">{chunks}</span>,
+                                            })}
+                                        </p>
+                                        <p className="mt-1 text-xs text-foreground-muted">
+                                            {repeatDates.slice(0, 6).map(d => formatDay(d, { day: "2-digit", month: "2-digit" }, locale)).join(", ")}
+                                            {repeatCount > 6 && ` … ${formatDay(repeatDates[repeatCount - 1], { day: "2-digit", month: "2-digit" }, locale)}`}
+                                        </p>
+                                        <p className="mt-1 text-xs text-foreground-muted">{t("form.repeatHint")}</p>
+                                    </div>
+                                )}
                             </div>
                         )}
 
@@ -392,8 +443,8 @@ export default function AppointmentForm({ initial, clients, services, members, c
 
                         <div className="grid grid-cols-2 gap-3">
                             <div>
-                                <label htmlFor="apt-price" className={labelClass}>{t("form.price", { currency })}</label>
-                                <input id="apt-price" inputMode="decimal" className={inputClass} value={price} onChange={e => setPrice(e.target.value)} />
+                                <label htmlFor="apt-price" className={labelClass}>{t("form.price")}</label>
+                                <MoneyInput currency={currency} id="apt-price" className={inputClass} value={price} onChange={e => setPrice(e.target.value)} />
                             </div>
                             <div>
                                 <label htmlFor="apt-status" className={labelClass}>{t("form.status")}</label>
@@ -425,7 +476,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
                         </button>
                         <button type="submit" disabled={isSaving}
                             className="rounded-lg bg-primary px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
-                            {isSaving ? tCommon("saving") : editing ? t("form.saveChanges") : t("form.book")}
+                            {isSaving ? tCommon("saving") : editing ? t("form.saveChanges") : everyWeeks && repeatCount ? t("form.bookSeries", { count: repeatCount }) : t("form.book")}
                         </button>
                     </div>
                 </form>

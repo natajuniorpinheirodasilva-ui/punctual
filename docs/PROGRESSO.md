@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 10/12/2026 — Busca de clientes, sem acento, QR code e serviços fora do link
+
+A agenda acha qualquer cliente ao digitar (antes só os 100 mais recentes). Busca de clientes e lançamentos ignora
+acento ("joao" acha "João"). Botão "Baixar QR code" do link de agendamento. Serviço pode ficar fora do link e
+continuar marcável pelo painel. Campos de preço mostram o símbolo da moeda dentro do campo. Cliente fixo: escolhe "por quanto tempo" (meses) e vê a frase com quantos horários, dia e até quando. TODO movido para `docs/` e limpo. Verificado com go vet, go test, tsc, eslint e e2e
+(`search_services.py` novo).
+
 ## 10/12/2026 — Contraste das cores (acessibilidade)
 
 Cinza "subtle" mais escuro no tema claro; no escuro, botão azul mais escuro e links num azul mais claro (token novo

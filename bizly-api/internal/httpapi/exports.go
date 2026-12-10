@@ -110,7 +110,7 @@ func writePDF(w http.ResponseWriter, filename string, body *bytes.Buffer) {
 const clientExportQuery = `
 	SELECT id, name, email, phone, notes, status, created_at
 	FROM customers
-	WHERE (name ILIKE $1 OR email ILIKE $1)
+	WHERE (search_text(name) ILIKE search_text($1) OR search_text(email) ILIKE search_text($1))
 	  AND ($2::timestamptz IS NULL OR created_at >= $2)
 	  AND ($3::timestamptz IS NULL OR created_at < $3)
 	ORDER BY lower(name), id

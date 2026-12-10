@@ -143,7 +143,7 @@ func (s *Server) loadBookingSettings(ctx context.Context, companyID string) (boo
 	err := database.WithTenant(ctx, s.db, companyID, func(tx pgx.Tx) error {
 		err := tx.QueryRow(ctx, `
 			SELECT booking_enabled, slug, booking_lead_min, booking_max_days, booking_step_min, cancel_min_minutes,
-			       EXISTS (SELECT 1 FROM business_hours), EXISTS (SELECT 1 FROM services WHERE is_active)
+			       EXISTS (SELECT 1 FROM business_hours), EXISTS (SELECT 1 FROM services WHERE is_active AND online)
 			FROM companies WHERE id = $1`, companyID).
 			Scan(&b.Enabled, &b.Slug, &b.LeadMinutes, &b.MaxDaysAhead, &b.StepMinutes, &b.CancelMinutes, &b.HasHours, &b.HasServices)
 		if err != nil {
@@ -436,7 +436,7 @@ func (s *Server) handlePublicBookingPage(w http.ResponseWriter, r *http.Request)
 			return err
 		}
 		page.Accepting = usage.Accepting
-		rows, err := tx.Query(ctx, "SELECT id, name, description, duration_min, price_cents FROM services WHERE is_active ORDER BY name, id")
+		rows, err := tx.Query(ctx, "SELECT id, name, description, duration_min, price_cents FROM services WHERE is_active AND online ORDER BY name, id")
 		if err != nil {
 			return err
 		}

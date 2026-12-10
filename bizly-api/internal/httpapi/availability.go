@@ -34,7 +34,7 @@ func loadAvailabilityRange(ctx context.Context, tx pgx.Tx, c publicCompany, serv
 		sched: map[string]map[int]staffDay{}}
 
 	var durMin int
-	err := tx.QueryRow(ctx, "SELECT id, name, duration_min, price_cents FROM services WHERE id = $1 AND is_active", serviceID).
+	err := tx.QueryRow(ctx, "SELECT id, name, duration_min, price_cents FROM services WHERE id = $1 AND is_active AND online", serviceID).
 		Scan(&ar.service.id, &ar.service.name, &durMin, &ar.service.priceCents)
 	if isNotFound(err) {
 		return nil, newHTTPError(http.StatusNotFound, errBookingServiceNotFound)

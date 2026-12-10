@@ -21,7 +21,7 @@ func loadBookingGaps(ctx context.Context, tx pgx.Tx, companyID string) (enabled 
 	err = tx.QueryRow(ctx, `
 		SELECT booking_enabled,
 		       NOT EXISTS (SELECT 1 FROM business_hours),
-		       NOT EXISTS (SELECT 1 FROM services WHERE is_active),
+		       NOT EXISTS (SELECT 1 FROM services WHERE is_active AND online),
 		       NOT EXISTS (SELECT 1 FROM memberships WHERE company_id = $1 AND removed_at IS NULL AND bookable)
 		FROM companies WHERE id = $1`, companyID).Scan(&enabled, &g.hours, &g.service, &g.staff)
 	return enabled, g, err

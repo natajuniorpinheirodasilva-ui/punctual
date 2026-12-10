@@ -301,7 +301,7 @@ func (s *Server) handleListClients(w http.ResponseWriter, r *http.Request) {
 	err = database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
 		err := tx.QueryRow(ctx, `
 			SELECT count(*) FROM customers
-			WHERE (name ILIKE $1 OR email ILIKE $1 OR phone ILIKE $1) AND ($2 = 'ALL' OR status::text = $2)
+			WHERE (search_text(name) ILIKE search_text($1) OR search_text(email) ILIKE search_text($1) OR phone ILIKE $1) AND ($2 = 'ALL' OR status::text = $2)
 		`, pattern, status).Scan(&total)
 		if err != nil {
 			return err
@@ -310,7 +310,7 @@ func (s *Server) handleListClients(w http.ResponseWriter, r *http.Request) {
 		rows, err := tx.Query(ctx, `
 			SELECT id, name, email, phone, notes, status, created_at
 			FROM customers
-			WHERE (name ILIKE $1 OR email ILIKE $1 OR phone ILIKE $1) AND ($4 = 'ALL' OR status::text = $4)
+			WHERE (search_text(name) ILIKE search_text($1) OR search_text(email) ILIKE search_text($1) OR phone ILIKE $1) AND ($4 = 'ALL' OR status::text = $4)
 			ORDER BY created_at DESC, id DESC
 			LIMIT $2 OFFSET $3`,
 			pattern, limit, offset, status)

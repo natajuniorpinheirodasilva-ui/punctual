@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { useTranslations } from "next-intl"
-import { CircleCheck, Copy, ExternalLink, MessageCircle } from "lucide-react"
+import { CircleCheck, Copy, ExternalLink, QrCode, MessageCircle, Link2 } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { useSession } from "@/components/Session"
@@ -125,7 +125,14 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                     <div className="space-y-2">
                         <p className="text-sm font-medium text-foreground">{t("link")}</p>
                         <div className="flex flex-col gap-2 sm:flex-row">
-                            <input readOnly value={link} aria-label={t("link")} className={`${inputClass} font-mono text-xs`} onFocus={e => e.target.select()} />
+                            {/* shown, not edited: the address changes only through "change address" below */}
+                            <p title={link} className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm">
+                                <Link2 className="h-4 w-4 shrink-0 text-link" aria-hidden="true" />
+                                <span className="min-w-0 truncate select-all">
+                                    <span className="text-foreground-muted">{link.replace(/^https?:\/\//, "").replace(/[^/]+$/, "")}</span>
+                                    <span className="font-semibold text-foreground">{s.slug}</span>
+                                </span>
+                            </p>
                             <div className="flex gap-2">
                                 <button type="button" onClick={copy} className={secondaryButtonClass}><Copy className="h-4 w-4" />{t("copy")}</button>
                                 <a href={`https://wa.me/?text=${encodeURIComponent(t("whatsappMessage", { link }))}`} target="_blank" rel="noreferrer"
@@ -136,6 +143,11 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                             </div>
                         </div>
                         {!s.enabled && <p className="text-xs text-foreground-muted">{t("linkOff")}</p>}
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <button type="button" onClick={() => downloadQR(link, s.slug).catch(() => toast.error(tCommon("unexpectedError")))}
+                                className={secondaryButtonClass}><QrCode className="h-4 w-4" />{t("qr")}</button>
+                            <span className="text-xs text-foreground-muted">{t("qrHint")}</span>
+                        </div>
                         <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} />
                     </div>
 
@@ -234,6 +246,16 @@ function Readiness({ s, goTo, showOk }: { s: Settings; goTo?: (tab: "hours") => 
 }
 
 // The link's address ("/book/navalha"): the owner can pick a short one. The old address stops working.
+// A print-ready PNG of the booking link's QR code (made in the browser; the library loads only on click).
+async function downloadQR(link: string, slug: string) {
+    const QRCode = (await import("qrcode")).default
+    const url = await QRCode.toDataURL(link, { width: 1024, margin: 2, errorCorrectionLevel: "M" })
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `qr-${slug}.png`
+    a.click()
+}
+
 function SlugEditor({ slug, onSaved }: { slug: string; onSaved: (slug: string) => void }) {
     const t = useTranslations("settings.booking.slug")
     const tCommon = useTranslations("common")

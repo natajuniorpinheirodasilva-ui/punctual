@@ -26,7 +26,7 @@ type Range = "day" | "week" | "month"
 
 const VIEW_RANGES: Record<View, Range[]> = { calendar: ["day", "week"], list: ["week", "month"] }
 
-// the client picker searches locally among the most recent clients
+// preloaded for the client picker (it also searches the API while typing)
 const CLIENTS_FOR_PICKER = 100
 
 function computeRange(range: Range, anchor: string): [string, string] {
