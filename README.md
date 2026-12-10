@@ -7,7 +7,7 @@
 **Schedule, clients, cash flow and commissions for appointment-based businesses.**
 Clients book themselves through a link, and the appointment lands straight in the owner's schedule.
 
-![Punctual landing page](docs/screenshots/landing.png)
+![Punctual landing page](docs/screenshots/landing-2026-12.png)
 
 ---
 
@@ -49,8 +49,8 @@ The MVP is ready for demos and real use on the free trial. The full user guide, 
 
 <table>
   <tr>
-    <td width="68%"><img src="docs/screenshots/agenda.png" alt="Week schedule with three professionals"></td>
-    <td width="32%"><img src="docs/screenshots/agendamento-online.png" alt="Booking page on a phone"></td>
+    <td width="68%"><img src="docs/screenshots/agenda-2026-12.png" alt="Week schedule with three professionals"></td>
+    <td width="32%"><img src="docs/screenshots/agendamento-online-2026-12.png" alt="Booking page on a phone"></td>
   </tr>
   <tr>
     <td>Week schedule (demo data)</td>
@@ -58,7 +58,7 @@ The MVP is ready for demos and real use on the free trial. The full user guide, 
   </tr>
 </table>
 
-![Finances with profit, revenue and charts](docs/screenshots/financeiro.png)
+![Finances with profit, revenue and charts](docs/screenshots/financeiro-2026-12.png)
 
 ---
 

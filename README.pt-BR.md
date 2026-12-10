@@ -7,7 +7,7 @@
 **Agenda, clientes, caixa e comissões para negócios que trabalham com hora marcada.**
 O cliente marca sozinho por um link, e o horário cai direto na agenda do dono.
 
-![Landing page do Punctual](docs/screenshots/landing.png)
+![Landing page do Punctual](docs/screenshots/landing-2026-12.png)
 
 ---
 
@@ -48,8 +48,8 @@ O MVP está pronto para demonstração e uso real em teste grátis. Guia complet
 
 <table>
   <tr>
-    <td width="68%"><img src="docs/screenshots/agenda.png" alt="Agenda da semana com três profissionais"></td>
-    <td width="32%"><img src="docs/screenshots/agendamento-online.png" alt="Página de agendamento no celular"></td>
+    <td width="68%"><img src="docs/screenshots/agenda-2026-12.png" alt="Agenda da semana com três profissionais"></td>
+    <td width="32%"><img src="docs/screenshots/agendamento-online-2026-12.png" alt="Página de agendamento no celular"></td>
   </tr>
   <tr>
     <td>Agenda da semana (dados de demonstração)</td>
@@ -57,7 +57,7 @@ O MVP está pronto para demonstração e uso real em teste grátis. Guia complet
   </tr>
 </table>
 
-![Financeiro com lucro, faturamento e gráficos](docs/screenshots/financeiro.png)
+![Financeiro com lucro, faturamento e gráficos](docs/screenshots/financeiro-2026-12.png)
 
 ---
 
