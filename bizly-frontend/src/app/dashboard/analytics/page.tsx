@@ -44,9 +44,9 @@ type Period = (typeof PERIODS)[number]
 
 function StatTile({ label, value, detail }: { label: string; value: string; detail?: string }) {
     return (
-        <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+        <div className="min-w-0 rounded-2xl border border-border bg-surface p-5 shadow-sm">
             <p className="text-sm text-foreground-muted">{label}</p>
-            <p className="mt-1 text-2xl font-semibold text-foreground">{value}</p>
+            <p className="mt-1 break-words text-2xl font-semibold text-foreground">{value}</p>
             {detail && <p className="mt-1 text-xs text-foreground-muted">{detail}</p>}
         </div>
     )
@@ -191,7 +191,7 @@ export default function AnalyticsPage() {
                         />
                     </section>
 
-                    <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         <StatTile
                             label={t("tiles.expenses")}
                             value={fmt.money(totals.expenses)}
