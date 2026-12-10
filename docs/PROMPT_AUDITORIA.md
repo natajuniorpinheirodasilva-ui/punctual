@@ -100,3 +100,65 @@ Uma tabela com todas as etapas: o que foi corrigido, o que ficou pendente e o qu
 prioridade para colocar o Punctual à venda.
 
 Comece pela Etapa 1.
+
+---
+
+## Resultado da auditoria (09/12/2026)
+
+Não faz parte do prompt: se for reenviar, copie só até "Comece pela Etapa 1."
+
+As 11 etapas foram feitas no commit `0b0eb42`. Foram 9 correções, cada uma com um teste que falhava antes, e
+nenhum vazamento entre empresas. Os testes de ponta a ponta ficaram em `bizly-api/e2e/` (`python e2e/run_all.py`;
+como subir a API de teste está no README da pasta).
+
+### O que mais importava
+
+1. **Agendamentos online simultâneos furavam a cota do mês.** Com 1 vaga sobrando, 8 pedidos ao mesmo tempo geravam 4
+   agendamentos. Agora só 1 entra.
+2. **Quem pegasse uma sessão aberta podia tomar a conta.** Bastava trocar o e-mail (não pedia senha) e depois a senha
+   pelo novo e-mail. Agora a troca de e-mail pede a senha atual.
+3. **Uma conexão lenta podia prender a API para sempre.** Agora há limite de tempo por conexão.
+4. **Outro site podia abrir o painel escondido dentro dele** (clickjacking). Agora o site manda os cabeçalhos que
+   impedem isso.
+
+### Tabela das etapas
+
+| Etapa | Corrigido | Fica com o dono |
+|---|---|---|
+| 1. Isolamento entre empresas | PDF de clientes dava erro 500 para todo mundo | — |
+| 2. Login e permissões | Trocar e-mail pede a senha atual | STAFF pode excluir cliente? |
+| 3. Página pública | Corrida na cota mensal | — |
+| 4. Planos e acesso pago | Nada (35 tentativas de usar recurso pago sem pagar, todas barradas) | — |
+| 5. Dinheiro e comanda | Comissão prevista ignorava atendimentos cobertos por plano | — |
+| 6. Datas e fusos | Nada (Auckland, horário de verão em Lisboa, virada de dia e de mês) | — |
+| 7. Produção | Limite de tempo na API; cabeçalhos contra iframe; porta de origem gravada atrás do Caddy (Marco Civil) | Testar uma restauração de backup |
+| 8. Performance | "Dias com horário" na página pública: 640 ms → 22 ms | — |
+| 9. Testes | 10 suítes no repositório com `run_all.py`; planos de clientes ganharam teste | — |
+| 10. Código | Nada a corrigir (sem código morto, erros tratados) | Sugestões no TODO |
+| 11. Textos e acessibilidade | 2 campos sem rótulo para leitor de tela | Contraste de duas cores |
+
+Na etapa 8, a empresa de teste tinha 15 pessoas, 5 mil clientes e 2 anos de agenda, e todas as rotas ficaram abaixo
+de 165 ms.
+
+### Decisões pendentes (por prioridade)
+
+1. **Testar a restauração de um backup no VPS antes do primeiro cliente.** Na auditoria não deu: o Postgres local
+   não traz o `pg_dump`.
+2. **STAFF pode excluir cliente.** Recomendação: deixar só dono e admin.
+3. **Contraste abaixo do mínimo de acessibilidade (WCAG):**
+   - o cinza claro "subtle" dá 2,97; recomendação: `#6b7285`, que dá 4,52;
+   - no tema escuro, texto branco no botão azul dá 4,32.
+4. **Iframe bloqueado no site inteiro.** Para embutir a página de agendamento no site do salão, liberar só `/book`.
+5. **Travar o login de outra pessoa:** quem erra a senha dela 10 vezes bloqueia o login por 15 minutos. Recomendação:
+   deixar assim por ora.
+6. **Detalhes menores:**
+   - os exemplos dos campos de nome do negócio falam de barbearia;
+   - `VAPID_SUBJECT` usa o e-mail pessoal do dono como padrão; trocar pelo de suporte quando ele existir.
+
+As decisões também estão em `docs/REVISAR.md`.
+
+### Não feito
+
+- Análise automática com `staticcheck` (baixar a ferramenta foi bloqueado); o código morto foi procurado à mão.
+- As telas novas (campo de senha na troca de e-mail e os rótulos) passaram no `tsc` e no `eslint`, mas não foram
+  abertas no navegador.
