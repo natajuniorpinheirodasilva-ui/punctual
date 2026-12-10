@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 10/12/2026 — Ajustes no celular
+
+Financeiro: os quadros de valores ficam um embaixo do outro (o valor vazava). Clientes: no celular, telefone embaixo do
+nome e o botão de ações sempre visível (antes ficava fora da tela, com e-mail cortado). Configurações: a aba aberta fica
+visível na fileira de abas. Verificado varrendo todas as telas do painel e as públicas em 390 px no Chrome sem janela
+(prints e checagem de elementos fora da tela), mais tsc e eslint.
+
 ## 10/12/2026 — Foto do negócio e foto de perfil
 
 Dono e admin escolhem o logo em Configurações > Negócio; cada pessoa escolhe a própria foto em Conta. O logo aparece

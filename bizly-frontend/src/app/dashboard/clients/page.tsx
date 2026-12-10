@@ -282,23 +282,23 @@ export default function ClientsPage() {
                     <table className="w-full text-left text-sm">
                         <thead className="border-b border-border bg-background/50">
                             <tr>
-                                <th className="px-6 py-4 font-medium text-foreground-muted">
+                                <th className="px-3 py-4 sm:px-6 font-medium text-foreground-muted">
                                     {t("columns.name")}
                                 </th>
 
-                                <th className="px-6 py-4 font-medium text-foreground-muted">
+                                <th className="hidden px-3 py-4 sm:px-6 font-medium text-foreground-muted sm:table-cell">
                                     {t("columns.contact")}
                                 </th>
 
-                                <th className="px-6 py-4 font-medium text-foreground-muted">
+                                <th className="hidden px-3 py-4 sm:px-6 font-medium text-foreground-muted md:table-cell">
                                     {t("columns.status")}
                                 </th>
 
-                                <th className="px-6 py-4 font-medium text-foreground-muted">
+                                <th className="hidden px-3 py-4 sm:px-6 font-medium text-foreground-muted md:table-cell">
                                     {t("columns.added")}
                                 </th>
 
-                                <th className="px-6 py-4 text-right font-medium text-foreground-muted">
+                                <th className="px-3 py-4 sm:px-6 text-right font-medium text-foreground-muted">
                                     {t("columns.actions")}
                                 </th>
                             </tr>
@@ -308,23 +308,23 @@ export default function ClientsPage() {
                                 // loading skeleton
                                 Array.from({ length: 3 }).map((_, i) => (
                                     <tr key={i} className="animate-pulse">
-                                        <td className="px-6 py-4">
+                                        <td className="px-3 py-4 sm:px-6">
                                             <div className="h-4 w-32 rounded bg-border" />
                                         </td>
 
-                                        <td className="px-6 py-4">
+                                        <td className="hidden px-3 py-4 sm:table-cell sm:px-6">
                                             <div className="h-4 w-40 rounded bg-border" />
                                         </td>
 
-                                        <td className="px-6 py-4">
+                                        <td className="hidden px-3 py-4 sm:px-6 md:table-cell">
                                             <div className="h-6 w-16 rounded-full bg-border" />
                                         </td>
 
-                                        <td className="px-6 py-4">
+                                        <td className="hidden px-3 py-4 sm:px-6 md:table-cell">
                                             <div className="h-4 w-24 rounded bg-border" />
                                         </td>
 
-                                        <td className="px-6 py-4 text-right">
+                                        <td className="px-3 py-4 sm:px-6 text-right">
                                             <div className="ml-auto h-8 w-8 rounded bg-border" />
                                         </td>
                                     </tr>
@@ -340,8 +340,12 @@ export default function ClientsPage() {
                                 // actual data
                                 clients.map((client) => (
                                         <tr key={client.id} className="transition-colors hover:bg-background/50">
-                                            <td className="px-6 py-4">
+                                            <td className="px-3 py-4 sm:px-6">
                                                 <span className="block font-medium capitalize text-foreground">{client.name}</span>
+                                                {/* phones: no contact column, the phone (or email) goes under the name */}
+                                                {(client.phone || client.email) && (
+                                                    <span className="block max-w-[14rem] truncate text-xs text-foreground-muted sm:hidden">{client.phone || client.email}</span>
+                                                )}
                                                 {client.loyalty && (
                                                     <span className={`mt-1 inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${client.loyalty.stamps >= client.loyalty.goal ? "bg-primary text-white" : "bg-primary-light text-link"}`}>
                                                         <Gift className="h-3 w-3" aria-hidden="true" />
@@ -351,16 +355,16 @@ export default function ClientsPage() {
                                                     </span>
                                                 )}
                                                 {client.notes && (
-                                                    <span title={client.notes} className="mt-0.5 block max-w-xs truncate text-xs text-foreground-muted">{client.notes}</span>
+                                                    <span title={client.notes} className="mt-0.5 block max-w-[10rem] truncate text-xs text-foreground-muted sm:max-w-xs">{client.notes}</span>
                                                 )}
                                             </td>
-                                            <td className="px-6 py-4">
-                                                <div className="flex flex-col">
-                                                    <span className="text-foreground">{client.email}</span>
+                                            <td className="hidden px-3 py-4 sm:table-cell sm:px-6">
+                                                <div className="flex min-w-0 flex-col">
+                                                    <span title={client.email ?? undefined} className="max-w-[9.5rem] truncate text-foreground sm:max-w-none">{client.email}</span>
                                                     <span className="mt-0.5 text-xs text-foreground-muted">{client.phone}</span>
                                                 </div>
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="hidden px-3 py-4 sm:px-6 md:table-cell">
                                                 <span className={`inline-flex items-center rounded-full border px-2 py-1 text-xs font-medium ${client.status === 'ACTIVE'
                                                     ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-500'
                                                     : 'border-red-500/20 bg-red-500/10 text-red-500'
@@ -368,10 +372,10 @@ export default function ClientsPage() {
                                                     {client.status === "ACTIVE" ? t("status.ACTIVE") : t("status.INACTIVE")}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-foreground-muted">
+                                            <td className="hidden px-3 py-4 sm:px-6 text-foreground-muted md:table-cell">
                                                 {new Date(client.created_at).toLocaleDateString(locale)}
                                             </td>
-                                            <td className="px-6 py-4 text-right">
+                                            <td className="px-3 py-4 sm:px-6 text-right">
                                                 <DropdownMenu>
                                                     <DropdownMenuTrigger aria-label={t("rowActions", { name: client.name })} className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-foreground-muted outline-none transition-colors hover:bg-border hover:text-foreground focus:ring-2 focus:ring-primary/50">
                                                         <MoreHorizontal className="h-4 w-4" />

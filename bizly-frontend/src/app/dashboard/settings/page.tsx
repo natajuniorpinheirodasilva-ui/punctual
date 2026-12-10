@@ -1,6 +1,6 @@
 'use client'
 
-import { use, useState } from "react"
+import { use, useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import { Building2, CalendarPlus, Clock, Gauge, Gift, SlidersHorizontal, UserCircle, Users } from "lucide-react"
 import { useSession } from "@/components/Session"
@@ -45,6 +45,15 @@ export default function Settings({ searchParams }: { searchParams: Promise<{ tab
     const activeTab = tabs.find(tab => tab.id === chosenTab)?.id ?? tabs[0].id
     const setActiveTab = setChosenTab
     const ActiveComponent = TABS.find(tab => tab.id === activeTab)!.component
+    // on phones the tab row scrolls sideways: keep the open tab in view (e.g. opened from a sidebar shortcut)
+    const tabList = useRef<HTMLElement>(null)
+    useEffect(() => {
+        const nav = tabList.current
+        const active = nav?.querySelector<HTMLElement>('[aria-selected="true"]')
+        if (!nav || !active) return
+        const n = nav.getBoundingClientRect(), a = active.getBoundingClientRect()
+        nav.scrollTo({ left: nav.scrollLeft + a.left - n.left - (n.width - a.width) / 2, behavior: "smooth" })
+    }, [activeTab, tabs.length])
 
     return (
         <main className="space-y-6">
@@ -61,6 +70,7 @@ export default function Settings({ searchParams }: { searchParams: Promise<{ tab
             </section>
 
             <nav
+                ref={tabList}
                 role="tablist"
                 aria-label={t("sections")}
                 className="flex gap-1 overflow-x-auto rounded-xl border border-border bg-surface p-1 shadow-sm"
