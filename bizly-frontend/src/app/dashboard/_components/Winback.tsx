@@ -45,7 +45,7 @@ export default function Winback({ companyName, currency }: { companyName: string
         <section className="rounded-2xl border border-border bg-surface shadow-sm">
             <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
                 className="flex w-full items-center gap-3 px-5 py-4 text-left cursor-pointer">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-link">
                     <UserRoundX className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export default function Winback({ companyName, currency }: { companyName: string
             {open && (data.locked ? (
                 <div className="border-t border-border px-5 py-4 text-sm">
                     <p className="text-foreground-muted">{t("locked")}</p>
-                    <Link href="/dashboard/settings?tab=plan" className="mt-2 inline-block font-semibold text-primary hover:underline">{t("seePlans")}</Link>
+                    <Link href="/dashboard/settings?tab=plan" className="mt-2 inline-block font-semibold text-link hover:underline">{t("seePlans")}</Link>
                 </div>
             ) : (
                 <>
@@ -75,7 +75,7 @@ export default function Winback({ companyName, currency }: { companyName: string
                                 {!c.phone ? (
                                     <span className="shrink-0 text-xs text-foreground-subtle">{t("noPhone")}</span>
                                 ) : sent.has(c.id) ? (
-                                    <span className="shrink-0 text-xs font-medium text-primary">{t("sent")}</span>
+                                    <span className="shrink-0 text-xs font-medium text-link">{t("sent")}</span>
                                 ) : (
                                     <button type="button" onClick={() => send(c)}
                                         className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover cursor-pointer">

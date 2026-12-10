@@ -12,13 +12,13 @@ export default function PaidFeature({ feature, compact = false }: { feature: Pai
     return (
         <section className={`rounded-2xl border border-border bg-surface shadow-sm ${compact ? "p-5" : "px-6 py-10 text-center"}`}>
             <div className={compact ? "flex gap-3" : "mx-auto max-w-md"}>
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary ${compact ? "" : "mx-auto mb-4"}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-link ${compact ? "" : "mx-auto mb-4"}`}>
                     <Lock className="h-4 w-4" />
                 </span>
                 <div>
                     <h2 className="font-semibold text-foreground">{t(`${feature}.title`)}</h2>
                     <p className="mt-1 text-sm text-foreground-muted">{t(`${feature}.body`)}</p>
-                    <Link href="/dashboard/settings?tab=plan" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+                    <Link href="/dashboard/settings?tab=plan" className="mt-3 inline-block text-sm font-semibold text-link hover:underline">
                         {t("cta")}
                     </Link>
                 </div>

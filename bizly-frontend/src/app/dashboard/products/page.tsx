@@ -123,7 +123,7 @@ export default function ProductsPage() {
             {!status.on && (
                 <p className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground-muted">
                     {t("toolOff")}{" "}
-                    <Link href="/dashboard/settings?tab=tools" className="font-medium text-primary hover:underline">{t("turnOn")}</Link>
+                    <Link href="/dashboard/settings?tab=tools" className="font-medium text-link hover:underline">{t("turnOn")}</Link>
                 </p>
             )}
 
@@ -157,7 +157,7 @@ export default function ProductsPage() {
                                     </div>
                                 ) : (
                                     <button onClick={() => setActive(p, true)} disabled={busy}
-                                        className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-primary hover:bg-primary/10 cursor-pointer">
+                                        className="flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-link hover:bg-primary/10 cursor-pointer">
                                         <RotateCcw className="h-4 w-4" />{t("reactivate")}
                                     </button>
                                 )}

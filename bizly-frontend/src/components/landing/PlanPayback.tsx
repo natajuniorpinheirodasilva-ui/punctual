@@ -9,7 +9,7 @@ export function PaybackCount({ planPrice }: { planPrice: number | null }) {
     const price = useCalcPrice()
     if (!planPrice) return <>—</>
     return (
-        <span className="font-semibold text-primary">
+        <span className="font-semibold text-link">
             {t("plansPayback", { count: Math.max(1, Math.ceil(planPrice / price)) })}
         </span>
     )

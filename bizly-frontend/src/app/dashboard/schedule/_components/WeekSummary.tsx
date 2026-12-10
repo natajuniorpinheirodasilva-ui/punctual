@@ -36,7 +36,7 @@ export default function WeekSummary({ days, appointments, hours, staffCount, tod
                     <button key={day} type="button" onClick={() => onOpenDay(day)}
                         className={`group flex flex-col rounded-xl border bg-surface p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md focus-visible:outline-2 focus-visible:outline-primary cursor-pointer ${isToday ? "border-primary" : "border-border"} ${closed ? "opacity-60" : ""}`}>
                         <span className="block text-sm text-foreground-muted first-letter:uppercase">{formatDay(day, { weekday: "long" }, locale)}</span>
-                        <span className={`font-display text-3xl font-bold ${isToday ? "text-primary" : "text-foreground"}`}>{formatDay(day, { day: "numeric" }, locale)}</span>
+                        <span className={`font-display text-3xl font-bold ${isToday ? "text-link" : "text-foreground"}`}>{formatDay(day, { day: "numeric" }, locale)}</span>
                         {closed ? (
                             <span className="mt-4 text-sm text-foreground-muted">{t("closed")}</span>
                         ) : (
@@ -53,7 +53,7 @@ export default function WeekSummary({ days, appointments, hours, staffCount, tod
                                 )}
                             </>
                         )}
-                        <span className="mt-3 text-xs font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">{t("open")}</span>
+                        <span className="mt-3 text-xs font-medium text-link opacity-0 transition-opacity group-hover:opacity-100">{t("open")}</span>
                     </button>
                 )
             })}

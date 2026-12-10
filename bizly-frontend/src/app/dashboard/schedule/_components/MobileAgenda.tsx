@@ -75,7 +75,7 @@ export default function MobileAgenda({ anchor, today, appointments, members, sta
                         const count = appointments.filter(a => a.date === d && !isInactive(a.status) && (staff === "ALL" || a.staffId === staff)).length
                         return (
                             <button key={d} onClick={() => onDay(d)} aria-pressed={selected}
-                                className={`flex flex-col items-center rounded-xl py-1.5 transition-colors cursor-pointer ${selected ? "bg-primary text-white" : d === today ? "text-primary" : "text-foreground"}`}>
+                                className={`flex flex-col items-center rounded-xl py-1.5 transition-colors cursor-pointer ${selected ? "bg-primary text-white" : d === today ? "text-link" : "text-foreground"}`}>
                                 <span className={`text-[11px] capitalize ${selected ? "text-white/80" : "text-foreground-muted"}`}>{formatDay(d, { weekday: "short" }, locale).replace(".", "")}</span>
                                 <span className="text-base font-semibold">{formatDay(d, { day: "numeric" }, locale)}</span>
                                 <span className={`mt-0.5 h-1.5 w-1.5 rounded-full ${count ? (selected ? "bg-white" : "bg-primary") : "bg-transparent"}`} />
@@ -103,7 +103,7 @@ export default function MobileAgenda({ anchor, today, appointments, members, sta
             {rows.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-border p-6 text-center">
                     <p className="text-sm text-foreground-muted">{t("mobile.empty")}</p>
-                    <button onClick={() => onCreate(anchor)} className="mt-3 text-sm font-semibold text-primary cursor-pointer">{t("newAppointment")}</button>
+                    <button onClick={() => onCreate(anchor)} className="mt-3 text-sm font-semibold text-link cursor-pointer">{t("newAppointment")}</button>
                 </div>
             ) : (
                 <ul className="space-y-2">
@@ -112,7 +112,7 @@ export default function MobileAgenda({ anchor, today, appointments, members, sta
                             <button onClick={() => onCreate(anchor, fromMinutes(row.start))}
                                 className="flex w-full items-center justify-between rounded-xl border border-dashed border-border px-4 py-3 text-sm text-foreground-muted active:bg-surface-muted cursor-pointer">
                                 <span>{t("mobile.free", { start: fromMinutes(row.start), end: fromMinutes(row.end) })}</span>
-                                <Plus className="h-4 w-4 text-primary" />
+                                <Plus className="h-4 w-4 text-link" />
                             </button>
                         </li>
                     ) : (
@@ -127,7 +127,7 @@ export default function MobileAgenda({ anchor, today, appointments, members, sta
                                 <span className="min-w-0 flex-1">
                                     <span className={`flex items-center gap-1.5 truncate font-semibold text-foreground ${isInactive(row.apt.status) ? "line-through" : ""}`}>
                                         <span className="truncate">{row.apt.clientName}</span>
-                                        {row.apt.source === "ONLINE" && <Globe className="h-3.5 w-3.5 shrink-0 text-primary" aria-label={t("details.online")} />}
+                                        {row.apt.source === "ONLINE" && <Globe className="h-3.5 w-3.5 shrink-0 text-link" aria-label={t("details.online")} />}
                                     </span>
                                     <span className="block truncate text-sm text-foreground-muted">
                                         {row.apt.serviceName}{staff === "ALL" && row.apt.staffName ? ` · ${row.apt.staffName.split(" ")[0]}` : ""}
@@ -146,7 +146,7 @@ export default function MobileAgenda({ anchor, today, appointments, members, sta
                     <button onClick={() => onDay(addDays(anchor, -1))} aria-label={t("previous")} className="rounded-full p-2.5 text-foreground active:bg-surface-muted cursor-pointer">
                         <ChevronLeft className="h-5 w-5" />
                     </button>
-                    <button onClick={() => onDay(today)} className={`min-w-24 px-1 text-center text-sm font-semibold first-letter:uppercase cursor-pointer ${anchor === today ? "text-primary" : "text-foreground"}`}>
+                    <button onClick={() => onDay(today)} className={`min-w-24 px-1 text-center text-sm font-semibold first-letter:uppercase cursor-pointer ${anchor === today ? "text-link" : "text-foreground"}`}>
                         {anchor === today ? t("today") : formatDay(anchor, { weekday: "short", day: "numeric" }, locale)}
                     </button>
                     <button onClick={() => onDay(addDays(anchor, 1))} aria-label={t("next")} className="rounded-full p-2.5 text-foreground active:bg-surface-muted cursor-pointer">

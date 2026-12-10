@@ -36,7 +36,7 @@ export default function SeriesLine({ appointmentId, canCancel, onCancelled }: {
 
     return (
         <div className="mx-6 mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-foreground-muted">
-            <span className="flex items-center gap-2"><Repeat className="h-4 w-4 shrink-0 text-primary" />{t("label")}</span>
+            <span className="flex items-center gap-2"><Repeat className="h-4 w-4 shrink-0 text-link" />{t("label")}</span>
             {canCancel && (confirming ? (
                 <span className="flex items-center gap-2">
                     <button type="button" disabled={busy} onClick={cancel}

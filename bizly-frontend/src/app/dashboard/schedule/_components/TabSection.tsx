@@ -99,9 +99,9 @@ export default function TabSection({ appointmentId, inactive, completed, money, 
     return (
         <div className="mx-6 mt-3 rounded-xl border border-border px-4 py-3">
             <div className="flex items-center justify-between gap-3">
-                <p className="flex items-center gap-2 text-sm font-semibold text-foreground"><Package className="h-4 w-4 text-primary" />{t("title")}</p>
+                <p className="flex items-center gap-2 text-sm font-semibold text-foreground"><Package className="h-4 w-4 text-link" />{t("title")}</p>
                 {canEdit && !adding && (
-                    <button type="button" onClick={openAdd} className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-primary hover:bg-primary/10 cursor-pointer">
+                    <button type="button" onClick={openAdd} className="flex items-center gap-1 rounded-md px-2 py-1 text-sm font-medium text-link hover:bg-primary/10 cursor-pointer">
                         <Plus className="h-4 w-4" />{t("add")}
                     </button>
                 )}
@@ -130,7 +130,7 @@ export default function TabSection({ appointmentId, inactive, completed, money, 
                 products && products.length === 0 ? (
                     <p className="mt-2 text-sm text-foreground-muted">
                         {t("noProducts")}{" "}
-                        {isManager && <Link href="/dashboard/products" className="font-medium text-primary hover:underline">{t("createProducts")}</Link>}
+                        {isManager && <Link href="/dashboard/products" className="font-medium text-link hover:underline">{t("createProducts")}</Link>}
                     </p>
                 ) : (
                     <form onSubmit={add} className="mt-2 flex flex-wrap items-center gap-2">

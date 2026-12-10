@@ -145,7 +145,7 @@ export default function HoursTab() {
                                     <button
                                         type="button"
                                         onClick={() => copyToAll(day)}
-                                        className="text-xs font-medium text-primary hover:underline cursor-pointer"
+                                        className="text-xs font-medium text-link hover:underline cursor-pointer"
                                     >
                                         {t("copyToAll")}
                                     </button>

@@ -14,9 +14,6 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Auditoria: nenhuma página do site pode ser aberta dentro de outro site (iframe). Se quiser oferecer a página de
   agendamento embutida no site do salão, libero só `/book/*`.
 - Auditoria: limites de tempo da API: 30 s para receber o pedido, 60 s para responder (o PDF mais pesado leva ~0,1 s).
-- Contraste (WCAG AA pede 4,5): no tema claro, o cinza "subtle" (`#8a91a3`) dá 2,97 (placeholders, horário ocupado,
-  textos pequenos); no escuro, texto branco no azul (`#4f73e0`) dá 4,32 e o azul como texto, 3,94. Recomendo escurecer
-  o subtle claro para ~`#6b7285` e, no escuro, usar um azul mais escuro só no fundo dos botões. Mexe no visual: decida.
 - Exemplos dos campos de nome do negócio falam de barbearia ("Barbearia do Centro", "Barbearia do Zé"). Trocar por
   algo neutro ("Studio Bela Vista") se quiser servir manicure e estética também.
 - `VAPID_SUBJECT` tem como padrão o seu e-mail pessoal (vai para o Google/Apple a cada aviso). Trocar pelo e-mail de

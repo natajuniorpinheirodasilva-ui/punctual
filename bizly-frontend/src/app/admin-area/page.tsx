@@ -108,7 +108,7 @@ export default function AdminPage() {
         return (
             <main className="flex min-h-screen items-center justify-center bg-background p-4">
                 <form onSubmit={verify} className="w-full max-w-sm rounded-2xl border border-border bg-surface p-8">
-                    <ShieldCheck className="h-8 w-8 text-primary" />
+                    <ShieldCheck className="h-8 w-8 text-link" />
                     <h1 className="mt-4 font-display text-2xl font-bold text-foreground">{t("codeTitle")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("codeHint")}</p>
                     <input value={code} onChange={e => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -267,7 +267,7 @@ function EditDialog({ company, onClose, onSaved, onAuthLost }: { company: Compan
                     <button type="button" onClick={onClose} aria-label={t("cancel")} className="text-foreground-muted hover:text-foreground cursor-pointer"><X className="h-5 w-5" /></button>
                 </div>
                 <button type="button" onClick={() => setForm({ ...form, planId: "SOLO", status: "ACTIVE", currentPeriodEnd: plusDays(30), reason: form.reason || t("quickReason") })}
-                    className="w-full rounded-lg border border-dashed border-primary px-3 py-2 text-sm font-medium text-primary hover:bg-primary-light cursor-pointer">
+                    className="w-full rounded-lg border border-dashed border-primary px-3 py-2 text-sm font-medium text-link hover:bg-primary-light cursor-pointer">
                     {t("quickSolo")}
                 </button>
                 <div className="grid grid-cols-2 gap-3">
@@ -327,7 +327,7 @@ function PasswordLink({ onAuthLost, onDone }: { onAuthLost: () => void; onDone: 
 
     return (
         <section className="rounded-xl border border-border bg-surface p-5">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground"><KeyRound className="h-5 w-5 text-primary" /> {t("title")}</h2>
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-foreground"><KeyRound className="h-5 w-5 text-link" /> {t("title")}</h2>
             <p className="mt-1 text-sm text-foreground-muted">{t("hint")}</p>
             <form onSubmit={create} className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
                 <label className="text-sm text-foreground-muted">{t("email")}

@@ -136,7 +136,7 @@ export default function CalendarView({ columns, appointments, hours, onSlotClick
                     <div className="sticky left-0 z-10 bg-surface" />
                     {columns.map(col => (
                         <div key={col.key} className="border-l border-border px-3 py-2.5">
-                            <p className={`truncate text-sm font-semibold ${col.highlight ? "text-primary" : "text-foreground"}`}>{col.title}</p>
+                            <p className={`truncate text-sm font-semibold ${col.highlight ? "text-link" : "text-foreground"}`}>{col.title}</p>
                             <p className="h-4 truncate text-xs text-foreground-muted">{col.subtitle}</p>
                         </div>
                     ))}

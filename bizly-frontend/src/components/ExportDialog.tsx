@@ -139,7 +139,7 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
                                     <button key={key} type="button" disabled={over} onClick={() => setRange(r)}
                                         title={over ? t("presetOverLimit") : undefined}
                                         className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${active
-                                            ? "border-primary bg-primary/10 text-primary"
+                                            ? "border-primary bg-primary/10 text-link"
                                             : "border-border text-foreground-muted hover:text-foreground"}`}>
                                         {t(`presets.${key}`)}
                                     </button>
@@ -172,7 +172,7 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
                 </p>
                 <p className="rounded-lg border border-border px-3 py-2 text-xs text-foreground-muted">{t("responsibility")}</p>
                 {isTrial && (
-                    <p className="rounded-lg bg-primary/10 px-3 py-2 text-xs text-primary">{t("trialNote")}</p>
+                    <p className="rounded-lg bg-primary/10 px-3 py-2 text-xs text-link">{t("trialNote")}</p>
                 )}
 
                 <div className="flex justify-end gap-3">

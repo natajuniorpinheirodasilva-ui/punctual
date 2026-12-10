@@ -88,7 +88,7 @@ export default function Unresolved() {
                 ))}
             </ul>
             {data.items.length > SHOWN && (
-                <button type="button" onClick={() => setAll(v => !v)} className="w-full border-t border-border px-5 py-2.5 text-sm font-medium text-primary hover:bg-surface-hover cursor-pointer">
+                <button type="button" onClick={() => setAll(v => !v)} className="w-full border-t border-border px-5 py-2.5 text-sm font-medium text-link hover:bg-surface-hover cursor-pointer">
                     {all ? t("showLess") : t("showAll", { count: data.items.length - SHOWN })}
                 </button>
             )}

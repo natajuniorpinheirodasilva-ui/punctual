@@ -426,7 +426,7 @@ export default function BookingPage() {
                 <div className="min-w-0">
                     {moving && !done && (
                         <p role="status" className="mb-5 flex items-start gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm text-foreground">
-                            <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                            <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-link" />
                             {t("moving.banner", { day: formatDay(moving.date, { weekday: "long", day: "numeric", month: "long" }), time: moving.time })}
                         </p>
                     )}
@@ -441,7 +441,7 @@ export default function BookingPage() {
             </main>
             {page?.branding !== false && (
                 <footer className="pb-8 text-center text-xs text-foreground-subtle">
-                    {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-primary">{chunks}</Link> })}
+                    {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-link">{chunks}</Link> })}
                 </footer>
             )}
         </div>
@@ -519,7 +519,7 @@ export default function BookingPage() {
                     <p className="text-sm font-medium">{t("done.manageTitle")}</p>
                     <p className="mt-0.5 text-sm text-foreground-muted">{t("done.manageText")}</p>
                     <div className="mt-3 flex items-center gap-2">
-                        <a href={manageUrl} className="min-w-0 flex-1 truncate rounded-lg bg-background px-3 py-2 text-sm text-primary underline-offset-2 hover:underline">{manageUrl.replace(/^https?:\/\//, "")}</a>
+                        <a href={manageUrl} className="min-w-0 flex-1 truncate rounded-lg bg-background px-3 py-2 text-sm text-link underline-offset-2 hover:underline">{manageUrl.replace(/^https?:\/\//, "")}</a>
                         <button type="button" aria-label={t("done.copy")} title={t("done.copy")}
                             onClick={() => navigator.clipboard?.writeText(manageUrl).then(() => toast.success(t("done.copied")), () => undefined)}
                             className="shrink-0 rounded-lg border border-border p-2 text-foreground-muted hover:bg-background hover:text-foreground cursor-pointer">
@@ -547,7 +547,7 @@ export default function BookingPage() {
                             <MessageCircle className="h-5 w-5" />{t("done.whatsapp")}
                         </a>
                     )}
-                    <button type="button" onClick={bookAgain} className="w-full py-3 text-sm font-semibold text-primary hover:underline cursor-pointer">{t("done.again")}</button>
+                    <button type="button" onClick={bookAgain} className="w-full py-3 text-sm font-semibold text-link hover:underline cursor-pointer">{t("done.again")}</button>
                 </div>
             </div>,
         )
@@ -605,7 +605,7 @@ export default function BookingPage() {
                             {p.extra && <dd className="text-xs text-foreground-muted">{p.extra}</dd>}
                         </div>
                         {p.step !== step && (
-                            <button type="button" onClick={() => go(p.step)} className="shrink-0 text-xs font-semibold text-primary hover:underline cursor-pointer">{t("summary.change")}</button>
+                            <button type="button" onClick={() => go(p.step)} className="shrink-0 text-xs font-semibold text-link hover:underline cursor-pointer">{t("summary.change")}</button>
                         )}
                     </div>
                 ))}
@@ -620,7 +620,7 @@ export default function BookingPage() {
                 <span className="font-medium">{service.name}</span>
                 <span className="text-foreground-muted"> · {t("minutes", { minutes: service.duration })} · {onPlan(service.id) ? t("plan.badge") : money(service.price)}{step === "time" && !singleStaff && staffName ? ` · ${staffName}` : ""}</span>
             </p>
-            <button type="button" onClick={() => go("service")} className="shrink-0 font-semibold text-primary hover:underline cursor-pointer">{t("summary.change")}</button>
+            <button type="button" onClick={() => go("service")} className="shrink-0 font-semibold text-link hover:underline cursor-pointer">{t("summary.change")}</button>
         </div>
     )
 
@@ -643,7 +643,7 @@ export default function BookingPage() {
     // the client's loyalty card, from the contact step
     const loyaltyBanner = loyalty && (
         <div className="mb-5 flex gap-3 rounded-2xl border border-border bg-surface px-5 py-4">
-            <Gift className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <Gift className="mt-0.5 h-5 w-5 shrink-0 text-link" />
             <div className="min-w-0">
                 <p className="font-semibold">{loyalty.ready ? t("loyalty.ready", { reward: loyalty.reward }) : t("loyalty.progress", { left: loyalty.goal - loyalty.stamps, reward: loyalty.reward })}</p>
                 <div className="mt-2 flex flex-wrap gap-1" aria-label={t("loyalty.count", { stamps: Math.min(loyalty.stamps, loyalty.goal), goal: loyalty.goal })}>
@@ -709,12 +709,12 @@ export default function BookingPage() {
                                     {onPlan(s.id) ? (
                                         <span className="block">
                                             <span className="block text-xs text-foreground-muted line-through tabular-nums">{money(s.price)}</span>
-                                            <span className="block font-semibold text-primary">{t("plan.badge")}</span>
+                                            <span className="block font-semibold text-link">{t("plan.badge")}</span>
                                         </span>
                                     ) : (
                                         <span className="block font-semibold tabular-nums text-foreground">{money(s.price)}</span>
                                     )}
-                                    <span className="mt-1 inline-flex items-center text-sm font-semibold text-primary">{t("choose")}<ChevronRight className="h-4 w-4" /></span>
+                                    <span className="mt-1 inline-flex items-center text-sm font-semibold text-link">{t("choose")}<ChevronRight className="h-4 w-4" /></span>
                                 </span>
                             </button>
                         </li>
@@ -813,7 +813,7 @@ export default function BookingPage() {
                                                     <button key={tm} type="button" onClick={() => pickTime(tm)}
                                                         className={`rounded-xl border py-3 text-base font-semibold tabular-nums transition-colors cursor-pointer ${tm === time && day === date
                                                             ? "border-primary bg-primary text-white"
-                                                            : "border-border bg-surface text-foreground hover:border-primary hover:text-primary"}`}>
+                                                            : "border-border bg-surface text-foreground hover:border-primary hover:text-link"}`}>
                                                         {tm}
                                                     </button>
                                                 ))}
@@ -837,12 +837,12 @@ export default function BookingPage() {
                         <p className="text-sm font-medium first-letter:uppercase">{formatDay(date, { weekday: "long", day: "numeric", month: "long" })}</p>
                         <p className="text-sm text-foreground-muted"><span className="rounded bg-primary px-1 font-semibold text-white">{time}</span> · {service.name} · {staffName}</p>
                     </div>
-                    <button type="button" onClick={() => go("time")} className="shrink-0 text-sm font-semibold text-primary hover:underline cursor-pointer">{t("summary.change")}</button>
+                    <button type="button" onClick={() => go("time")} className="shrink-0 text-sm font-semibold text-link hover:underline cursor-pointer">{t("summary.change")}</button>
                 </div>
                 <form onSubmit={handleBook} className="space-y-4">
                     {moving ? (
                         <p className="flex items-start gap-2 rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm">
-                            <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                            <RefreshCw className="mt-0.5 h-4 w-4 shrink-0 text-link" />
                             <span>{t("moving.confirm", { name: moving.client, day: formatDay(moving.date, { weekday: "short", day: "numeric", month: "short" }), time: moving.time })}</span>
                         </p>
                     ) : linkedName ? (
@@ -853,7 +853,7 @@ export default function BookingPage() {
                                 <span className="block font-medium">{form.name.trim()}</span>
                                 <span className="block truncate text-foreground-muted">{[form.phone.trim(), form.email.trim()].filter(Boolean).join(" · ")}</span>
                             </p>
-                            <button type="button" onClick={() => go("contact")} className="shrink-0 font-semibold text-primary hover:underline cursor-pointer">{t("summary.change")}</button>
+                            <button type="button" onClick={() => go("contact")} className="shrink-0 font-semibold text-link hover:underline cursor-pointer">{t("summary.change")}</button>
                         </div>
                     )}
                     {showNotes ? (
@@ -863,7 +863,7 @@ export default function BookingPage() {
                                 value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
                         </label>
                     ) : (
-                        <button type="button" onClick={() => setShowNotes(true)} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline cursor-pointer">
+                        <button type="button" onClick={() => setShowNotes(true)} className="inline-flex items-center gap-1 text-sm font-semibold text-link hover:underline cursor-pointer">
                             <Plus className="h-4 w-4" />{t("addNote")}
                         </button>
                     )}

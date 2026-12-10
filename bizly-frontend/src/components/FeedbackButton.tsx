@@ -66,7 +66,7 @@ export default function FeedbackButton() {
                             className="w-full rounded-xl border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-foreground-subtle focus:border-primary focus:outline-none" />
                         {support && (
                             <p className="text-sm text-foreground-muted">
-                                {t.rich("urgent", { link: chunks => <a href={support} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">{chunks}</a> })}
+                                {t.rich("urgent", { link: chunks => <a href={support} target="_blank" rel="noopener noreferrer" className="font-medium text-link hover:underline">{chunks}</a> })}
                             </p>
                         )}
                         <div className="flex items-center justify-between gap-3">

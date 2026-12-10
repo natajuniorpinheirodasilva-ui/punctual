@@ -45,7 +45,7 @@ export default function LoyaltyLine({ customerId }: { customerId: string }) {
     }
 
     return card.ready ? (
-        <div className="mx-6 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-light px-3 py-2.5 text-sm text-primary">
+        <div className="mx-6 mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-light px-3 py-2.5 text-sm text-link">
             <span className="flex items-center gap-2 font-medium"><Gift className="h-4 w-4 shrink-0" />{t("ready", { reward: card.reward })}</span>
             <button type="button" disabled={busy} onClick={redeem}
                 className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
@@ -54,7 +54,7 @@ export default function LoyaltyLine({ customerId }: { customerId: string }) {
         </div>
     ) : (
         <p className="mx-6 mt-3 flex items-center gap-2 text-sm text-foreground-muted">
-            <Gift className="h-4 w-4 shrink-0 text-primary" />
+            <Gift className="h-4 w-4 shrink-0 text-link" />
             {t("progress", { stamps: card.stamps, goal: card.goal, left: card.goal - card.stamps, reward: card.reward })}
         </p>
     )

@@ -200,6 +200,8 @@ O backend Python foi removido. Para consultar uma regra antiga:
   (formato `{"code", "detail"}`). Erro novo = variável nova em `errors.go` + tradução nos dois `messages/*.json`.
   `validate()` devolve `apiError`, e o handler usa `asAPIError(err)`. Criar = 201, apagar = 204 sem corpo.
 - Frontend: nenhum texto fixo na tela; tudo via `useTranslations`. Datas com o `locale` do `useLocale()`.
+- Cores: texto azul é `text-link` (token `--primary-text`), nunca `text-primary`; `bg-primary` é só fundo de botão.
+  No escuro os dois azuis diferem para ambos passarem de 4,5 (WCAG AA).
 - Sempre tratar o `error` que uma função devolve.
 
 **Frontend:** Next.js 16. Chama a API pelo próprio domínio: o rewrite `/api/*` (`next.config.ts`) leva para `API_URL`

@@ -34,7 +34,7 @@ export default function SiteMenu({ openLabel, closeLabel, groups, links, login, 
     }, [open])
 
     const close = () => setOpen(false)
-    const linkClass = "block py-2 text-foreground transition-colors hover:text-primary"
+    const linkClass = "block py-2 text-foreground transition-colors hover:text-link"
 
     return (
         <div ref={root} className="md:relative">
@@ -71,7 +71,7 @@ export default function SiteMenu({ openLabel, closeLabel, groups, links, login, 
                         ))}
                     </ul>
                     <div className="flex items-center justify-between pt-4">
-                        <Link href={login.href} onClick={close} className="py-2 font-semibold text-primary hover:text-primary-hover">{login.label}</Link>
+                        <Link href={login.href} onClick={close} className="py-2 font-semibold text-link hover:text-primary-hover">{login.label}</Link>
                         {footer}
                     </div>
                 </nav>

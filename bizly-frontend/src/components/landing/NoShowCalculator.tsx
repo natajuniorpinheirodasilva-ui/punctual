@@ -60,7 +60,7 @@ export default function NoShowCalculator({ plans }: Props) {
                             {payback.map(p => (
                                 <li key={p.name}>
                                     <span className="block text-sm text-foreground-muted">{p.name}</span>
-                                    <span className="font-display text-3xl font-extrabold text-primary">{t("paybackCount", { count: p.count })}</span>
+                                    <span className="font-display text-3xl font-extrabold text-link">{t("paybackCount", { count: p.count })}</span>
                                 </li>
                             ))}
                         </ul>
@@ -84,7 +84,7 @@ export default function NoShowCalculator({ plans }: Props) {
                         <dt>{t("receipt.missed", { count: missedMonth })}</dt>
                         <dd>− {money(lost)}</dd>
                     </div>
-                    <div className="flex justify-between gap-4 py-3 text-lg font-bold text-primary">
+                    <div className="flex justify-between gap-4 py-3 text-lg font-bold text-link">
                         <dt>{t("receipt.real")}</dt>
                         <dd>{money(booked - lost)}</dd>
                     </div>
@@ -135,7 +135,7 @@ function Slider(props: {
         <div>
             <div className="flex items-baseline justify-between gap-4">
                 <label htmlFor={id} className="font-medium text-foreground">{props.label}</label>
-                <span className="font-display text-3xl font-bold tabular-nums text-primary">{props.display}</span>
+                <span className="font-display text-3xl font-bold tabular-nums text-link">{props.display}</span>
             </div>
             <input
                 id={id}

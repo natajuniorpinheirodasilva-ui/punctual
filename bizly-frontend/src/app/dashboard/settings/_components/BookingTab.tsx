@@ -263,7 +263,7 @@ function SlugEditor({ slug, onSaved }: { slug: string; onSaved: (slug: string) =
 
     if (!editing) {
         return (
-            <button type="button" onClick={() => { setValue(slug); setEditing(true) }} className="text-xs font-medium text-primary hover:underline cursor-pointer">
+            <button type="button" onClick={() => { setValue(slug); setEditing(true) }} className="text-xs font-medium text-link hover:underline cursor-pointer">
                 {t("change")}
             </button>
         )

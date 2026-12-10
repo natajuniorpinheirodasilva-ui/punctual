@@ -19,7 +19,7 @@ export default function PasswordReset() {
                         <MessageCircle className="h-5 w-5" /> {t("talkToSupport")}
                     </a>
                 )}
-                <Link href="/login" className="text-center font-semibold text-primary hover:underline">{t("back")}</Link>
+                <Link href="/login" className="text-center font-semibold text-link hover:underline">{t("back")}</Link>
             </div>
         </AuthShell>
     )

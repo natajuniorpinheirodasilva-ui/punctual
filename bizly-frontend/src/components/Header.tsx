@@ -75,7 +75,7 @@ export default function Header({ setIsOpen }: HeaderProps) {
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                     className="flex items-center gap-3 rounded-full py-1 pl-1 pr-1 transition-colors hover:bg-background sm:pr-3 cursor-pointer"
                 >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-link">
                         {me ? initials(me.name) : ""}
                     </span>
                     {me && (

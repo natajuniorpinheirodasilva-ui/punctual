@@ -61,7 +61,7 @@ export default function ResetPage() {
     if (invalid) {
         return (
             <AuthShell title={t("invalidTitle")} subtitle={t("invalidBody")}>
-                <Link href="/passwordreset" className="font-semibold text-primary hover:underline">{t("askAgain")}</Link>
+                <Link href="/passwordreset" className="font-semibold text-link hover:underline">{t("askAgain")}</Link>
             </AuthShell>
         )
     }

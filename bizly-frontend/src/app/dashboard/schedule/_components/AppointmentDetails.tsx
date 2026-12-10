@@ -72,7 +72,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                         {apt.clientName}
                         {!apt.customerId && <span className="rounded-full bg-surface-muted px-2 py-0.5 text-xs font-medium text-foreground-muted">{t("walkIn")}</span>}
                         {apt.source === "ONLINE" && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-link">
                                 <Globe className="h-3 w-3" />{t("details.online")}
                             </span>
                         )}
@@ -86,12 +86,12 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                     {(apt.clientPhone || apt.clientEmail) && (
                         <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-sm">
                             {apt.clientPhone && (
-                                <a href={`tel:${apt.clientPhone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-1.5 text-primary hover:underline">
+                                <a href={`tel:${apt.clientPhone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-1.5 text-link hover:underline">
                                     <Phone className="h-3.5 w-3.5" /> {apt.clientPhone}
                                 </a>
                             )}
                             {apt.clientEmail && (
-                                <a href={`mailto:${apt.clientEmail}`} className="flex min-w-0 items-center gap-1.5 text-primary hover:underline">
+                                <a href={`mailto:${apt.clientEmail}`} className="flex min-w-0 items-center gap-1.5 text-link hover:underline">
                                     <Mail className="h-3.5 w-3.5 shrink-0" /> <span className="truncate">{apt.clientEmail}</span>
                                 </a>
                             )}
@@ -108,7 +108,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                             {apt.staffName && <> · {t("details.withStaff", { name: apt.staffName })}</>}
                         </p>
                     </div>
-                    <p className="shrink-0 font-semibold tabular-nums text-foreground">{apt.coveredByPlan ? <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs text-primary">{t("coveredByPlan")}</span> : money(apt.price)}</p>
+                    <p className="shrink-0 font-semibold tabular-nums text-foreground">{apt.coveredByPlan ? <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs text-link">{t("coveredByPlan")}</span> : money(apt.price)}</p>
                 </div>
 
                 {apt.seriesId && (

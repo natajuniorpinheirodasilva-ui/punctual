@@ -71,7 +71,7 @@ export default function InvitePage() {
                         <div className="space-y-4 text-center">
                             <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{t("invalidTitle")}</h1>
                             <p className="text-sm text-foreground-muted">{t("invalidBody")}</p>
-                            <Link href="/login" className="inline-block font-semibold text-primary hover:underline">{t("goToLogin")}</Link>
+                            <Link href="/login" className="inline-block font-semibold text-link hover:underline">{t("goToLogin")}</Link>
                         </div>
                     ) : !invitation ? (
                         <p className="text-center text-sm text-foreground-muted">{t("loading")}</p>

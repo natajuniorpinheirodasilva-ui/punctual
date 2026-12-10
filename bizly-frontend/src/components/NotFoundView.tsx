@@ -29,7 +29,7 @@ export default function NotFoundView({ loggedIn }: { loggedIn: boolean }) {
             <main className="flex flex-1 items-center justify-center px-4 py-14 sm:px-6">
                 <div className="grid w-full max-w-5xl items-center gap-12 md:grid-cols-[1.1fr_1fr]">
                     <div>
-                        <p className="text-sm font-semibold uppercase tracking-widest text-primary">{t("eyebrow")}</p>
+                        <p className="text-sm font-semibold uppercase tracking-widest text-link">{t("eyebrow")}</p>
                         <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-balance text-ink sm:text-5xl">
                             {t("title")}
                         </h1>

@@ -311,7 +311,7 @@ export default function Dashboard() {
                     <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                         <div className="flex items-baseline justify-between gap-2">
                             <h2 className="font-semibold text-foreground">{t("day.title")}</h2>
-                            <Link href="/dashboard/schedule" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+                            <Link href="/dashboard/schedule" className="inline-flex items-center gap-1 text-sm font-medium text-link hover:underline">
                                 {t("day.open")}<ArrowRight className="h-3.5 w-3.5" />
                             </Link>
                         </div>
@@ -326,7 +326,7 @@ export default function Dashboard() {
                                     if (row.kind === "now") {
                                         return (
                                             <li key={`now-${i}`} aria-label={t("day.nowLabel")} className="flex items-center gap-2 py-1">
-                                                <span className="font-mono text-xs font-semibold tabular-nums text-primary">{fromMin(nowMin)}</span>
+                                                <span className="font-mono text-xs font-semibold tabular-nums text-link">{fromMin(nowMin)}</span>
                                                 <span className="h-px flex-1 bg-primary" />
                                             </li>
                                         )
@@ -367,7 +367,7 @@ export default function Dashboard() {
                         {statCards.map(card => (
                             <div key={card.label} className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
                                 <div className="flex items-center gap-2 text-sm font-medium text-foreground-muted">
-                                    <card.icon className="h-4 w-4 text-primary" />{card.label}
+                                    <card.icon className="h-4 w-4 text-link" />{card.label}
                                 </div>
                                 <p className="mt-2 text-2xl font-bold text-foreground" style={card.tone === "negative" ? { color: "var(--chart-negative)" } : undefined}>{card.value}</p>
                                 {card.detail && <p className="mt-0.5 text-xs text-foreground-muted">{card.detail}</p>}
@@ -437,7 +437,7 @@ function AppPromptCard({ kind, push }: { kind: PromptKind; push: ReturnType<type
     return (
         <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-light text-link">
                     {kind === "push" ? <BellRing className="h-5 w-5" /> : <Smartphone className="h-5 w-5" />}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -508,7 +508,7 @@ function FirstSteps({ setup, companyId }: { setup: Setup; companyId: string }) {
                                 <>
                                     <span className="mt-0.5 block text-xs text-foreground-muted">{t(`steps.${step.id}.hint`)}</span>
                                     <span className="mt-2 flex flex-wrap gap-3 text-sm">
-                                        <Link href={step.href} className="font-medium text-primary hover:underline">{t(`steps.${step.id}.action`)}</Link>
+                                        <Link href={step.href} className="font-medium text-link hover:underline">{t(`steps.${step.id}.action`)}</Link>
                                         {step.id === "team" && (
                                             <button type="button" onClick={() => save({ ...local, solo: true })} className="text-foreground-muted hover:text-foreground cursor-pointer">
                                                 {t("solo")}

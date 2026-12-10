@@ -343,7 +343,7 @@ export default function ClientsPage() {
                                             <td className="px-6 py-4">
                                                 <span className="block font-medium capitalize text-foreground">{client.name}</span>
                                                 {client.loyalty && (
-                                                    <span className={`mt-1 inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${client.loyalty.stamps >= client.loyalty.goal ? "bg-primary text-white" : "bg-primary-light text-primary"}`}>
+                                                    <span className={`mt-1 inline-flex w-fit items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${client.loyalty.stamps >= client.loyalty.goal ? "bg-primary text-white" : "bg-primary-light text-link"}`}>
                                                         <Gift className="h-3 w-3" aria-hidden="true" />
                                                         {client.loyalty.stamps >= client.loyalty.goal
                                                             ? t("loyaltyReady")

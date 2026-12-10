@@ -60,7 +60,7 @@ export default function ListView({ appointments, money, onOpen, onEdit, onStatus
                                 <td colSpan={7} className="px-5 py-2 text-xs font-semibold text-foreground">
                                     <span className="capitalize">{formatDay(group.date, { weekday: "long", month: "short", day: "numeric" }, locale)}</span>
                                     {group.date === today && (
-                                        <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-primary">{t("today")}</span>
+                                        <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase text-link">{t("today")}</span>
                                     )}
                                     <span className="ml-2 font-normal text-foreground-muted">
                                         · {t("dayCount", { count: group.items.length })}
@@ -82,7 +82,7 @@ export default function ListView({ appointments, money, onOpen, onEdit, onStatus
                                         <td className="px-5 py-3">
                                             <p className="flex items-center gap-1.5 font-medium text-foreground">
                                                 {apt.clientName}
-                                                {apt.source === "ONLINE" && <Globe className="h-3.5 w-3.5 text-primary" aria-label={t("details.online")} />}
+                                                {apt.source === "ONLINE" && <Globe className="h-3.5 w-3.5 text-link" aria-label={t("details.online")} />}
                                             </p>
                                             {!apt.customerId && <p className="text-xs text-foreground-muted">{t("walkIn")}</p>}
                                             {apt.clientPhone && <p className="text-xs text-foreground-muted">{apt.clientPhone}</p>}

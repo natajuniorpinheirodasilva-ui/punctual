@@ -226,7 +226,7 @@ export default function ServicesPage() {
                                         </>
                                     ) : (
                                         <button onClick={() => handleReactivate(s)} aria-label={t("reactivateLabel", { name: s.name })}
-                                            className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-primary transition-colors hover:bg-primary/10 cursor-pointer">
+                                            className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm text-link transition-colors hover:bg-primary/10 cursor-pointer">
                                             <RotateCcw className="h-4 w-4" />
                                             {t("reactivate")}
                                         </button>

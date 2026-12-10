@@ -253,7 +253,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
                                             <>
                                                 <li>
                                                     <button type="button" onClick={() => setMode("new")}
-                                                        className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-primary transition-colors hover:bg-background cursor-pointer">
+                                                        className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-link transition-colors hover:bg-background cursor-pointer">
                                                         <UserPlus className="h-4 w-4 shrink-0" />
                                                         {t("form.createClient", { name: query.trim() })}
                                                     </button>
@@ -282,7 +282,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
                                                 {mode === "new" && t("form.newClientInfo")}
                                             </p>
                                         </div>
-                                        <button type="button" onClick={resetClient} className="shrink-0 text-xs font-medium text-primary hover:underline cursor-pointer">
+                                        <button type="button" onClick={resetClient} className="shrink-0 text-xs font-medium text-link hover:underline cursor-pointer">
                                             {t("form.change")}
                                         </button>
                                     </div>
@@ -316,7 +316,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
                                 ) : (
                                     <p className="rounded-lg border border-dashed border-border px-3 py-2.5 text-xs text-foreground-muted">
                                         {t("form.noServices")}{" "}
-                                        <Link href="/dashboard/services" className="font-medium text-primary hover:underline">{t("form.addServices")}</Link>
+                                        <Link href="/dashboard/services" className="font-medium text-link hover:underline">{t("form.addServices")}</Link>
                                     </p>
                                 )}
                             </div>
@@ -357,7 +357,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
                                 <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-foreground">
                                     <input type="checkbox" className="h-4 w-4 accent-primary" checked={everyWeeks > 0}
                                         onChange={e => setEveryWeeks(e.target.checked ? 1 : 0)} />
-                                    <Repeat className="h-4 w-4 text-primary" /> {t("form.repeat")}
+                                    <Repeat className="h-4 w-4 text-link" /> {t("form.repeat")}
                                 </label>
                                 {everyWeeks > 0 && (
                                     <div className="mt-2 flex flex-wrap items-center gap-2">

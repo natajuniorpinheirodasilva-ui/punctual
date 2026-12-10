@@ -72,11 +72,11 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                                 href={item.href}
                                 onClick={() => setIsOpen(false)}
                                 className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive
-                                    ? "bg-primary/10 text-primary"
+                                    ? "bg-primary/10 text-link"
                                     : "text-foreground-muted hover:bg-surface-hover hover:text-foreground"
                                     }`}
                             >
-                                <item.icon className={`h-5 w-5 ${isActive ? "text-primary" : "text-foreground-muted"}`} />
+                                <item.icon className={`h-5 w-5 ${isActive ? "text-link" : "text-foreground-muted"}`} />
                                 {t(item.labelKey)}
                             </Link>
                         )
@@ -129,7 +129,7 @@ function BookingLink({ onNavigate }: { onNavigate: () => void }) {
         if (!isManager) return null
         return (
             <Link href="/dashboard/settings?tab=booking" onClick={onNavigate}
-                className="flex items-center gap-3 rounded-lg border border-dashed border-border px-3 py-2.5 text-sm font-medium text-primary hover:bg-surface-hover">
+                className="flex items-center gap-3 rounded-lg border border-dashed border-border px-3 py-2.5 text-sm font-medium text-link hover:bg-surface-hover">
                 <CalendarPlus className="h-5 w-5" />{t("turnOn")}
             </Link>
         )
@@ -147,7 +147,7 @@ function BookingLink({ onNavigate }: { onNavigate: () => void }) {
     return (
         <div className="rounded-lg bg-primary/5 p-3">
             <p className="text-xs font-medium text-foreground">{t("title")}</p>
-            <a href={link} target="_blank" rel="noreferrer" className="mt-0.5 block truncate text-xs text-primary hover:underline" title={link}>
+            <a href={link} target="_blank" rel="noreferrer" className="mt-0.5 block truncate text-xs text-link hover:underline" title={link}>
                 {link.replace(/^https?:\/\//, "")}
             </a>
             <div className="mt-2 flex gap-2">

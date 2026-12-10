@@ -127,7 +127,7 @@ export default function TeamPage() {
                                     <div className="min-w-0 flex-1">
                                         <p className="truncate font-medium text-foreground">
                                             {m.name}
-                                            {isYou && <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">{t("you")}</span>}
+                                            {isYou && <span className="ml-2 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-link">{t("you")}</span>}
                                         </p>
                                         <p className="truncate text-xs text-foreground-muted">{m.email}</p>
                                     </div>

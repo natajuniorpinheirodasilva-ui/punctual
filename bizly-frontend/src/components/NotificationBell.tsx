@@ -155,7 +155,7 @@ export default function NotificationBell() {
 
                     {push.state === "off" && (
                         <div className="flex items-center gap-3 border-t border-border bg-background/60 px-4 py-3">
-                            <BellRing className="h-4 w-4 shrink-0 text-primary" />
+                            <BellRing className="h-4 w-4 shrink-0 text-link" />
                             <p className="min-w-0 flex-1 text-xs text-foreground-muted">{t("pushHint")}</p>
                             <button type="button" disabled={push.busy} onClick={push.enable}
                                 className="shrink-0 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
@@ -165,10 +165,10 @@ export default function NotificationBell() {
                     )}
                     {push.state === "needs-install" && (
                         <div className="flex items-center gap-3 border-t border-border bg-background/60 px-4 py-3">
-                            <BellRing className="h-4 w-4 shrink-0 text-primary" />
+                            <BellRing className="h-4 w-4 shrink-0 text-link" />
                             <p className="min-w-0 flex-1 text-xs text-foreground-muted">{t("pushInstallHint")}</p>
                             <Link href="/dashboard/settings?tab=account" onClick={() => setOpen(false)}
-                                className="shrink-0 text-xs font-semibold text-primary hover:underline">
+                                className="shrink-0 text-xs font-semibold text-link hover:underline">
                                 {t("howTo")}
                             </Link>
                         </div>

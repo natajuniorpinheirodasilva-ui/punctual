@@ -32,7 +32,7 @@ export default function SiteHeader() {
 
                 <div className="flex items-center gap-2 sm:gap-3">
                     <span className="hidden md:inline-flex"><ThemeToggle /></span>
-                    <Link href="/login" className="hidden rounded-lg px-2 py-2 text-sm font-semibold text-foreground hover:text-primary focus-visible:outline-2 focus-visible:outline-primary md:inline-block">
+                    <Link href="/login" className="hidden rounded-lg px-2 py-2 text-sm font-semibold text-foreground hover:text-link focus-visible:outline-2 focus-visible:outline-primary md:inline-block">
                         {t("login")}
                     </Link>
                     <Link href="/register" className="rounded-sm bg-primary px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
@@ -54,7 +54,7 @@ export default function SiteHeader() {
     )
 }
 
-const navLink = "underline-offset-8 decoration-2 decoration-primary transition-colors hover:text-foreground hover:underline"
+const navLink = "underline-offset-8 decoration-2 decoration-link transition-colors hover:text-foreground hover:underline"
 
 // a header link group that opens on hover or keyboard focus (no JS: works in this server component)
 function NavMenu({ label, links }: { label: string; links: { href: string; label: string }[] }) {
@@ -69,7 +69,7 @@ function NavMenu({ label, links }: { label: string; links: { href: string; label
                 <ul className="min-w-56 border border-border bg-surface py-2 shadow-[0_20px_40px_-24px_rgba(27,31,42,0.45)]">
                     {links.map(l => (
                         <li key={l.href}>
-                            <Link href={l.href} className="block px-4 py-2 text-foreground transition-colors hover:bg-primary-light hover:text-primary focus-visible:bg-primary-light focus-visible:text-primary focus-visible:outline-none">
+                            <Link href={l.href} className="block px-4 py-2 text-foreground transition-colors hover:bg-primary-light hover:text-link focus-visible:bg-primary-light focus-visible:text-link focus-visible:outline-none">
                                 {l.label}
                             </Link>
                         </li>

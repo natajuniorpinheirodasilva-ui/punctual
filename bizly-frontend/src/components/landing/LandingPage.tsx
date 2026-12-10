@@ -100,7 +100,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         <ul className="mt-7 grid max-w-lg gap-x-6 gap-y-2.5 text-sm text-foreground sm:grid-cols-2">
                             {(t.raw("trust") as string[]).map(item => (
                                 <li key={item} className="flex items-center gap-2">
-                                    <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                                    <Check className="h-4 w-4 shrink-0 text-link" aria-hidden="true" />
                                     {item}
                                 </li>
                             ))}
@@ -132,7 +132,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("compare.title")}</h2>
                         <div className="mt-10 hidden grid-cols-2 gap-8 border-b-2 border-ink pb-3 font-display text-lg font-bold md:grid">
                             <p className="text-foreground-muted">{t("compare.before")}</p>
-                            <p className="text-primary">{t("compare.after")}</p>
+                            <p className="text-link">{t("compare.after")}</p>
                         </div>
                         <ul className="mt-6 divide-y divide-border md:mt-0">
                             {compareRows.map(row => (
@@ -142,7 +142,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                                         <span className="line-through decoration-foreground-subtle/60">{t(`compare.items.${row}.before`)}</span>
                                     </p>
                                     <p className="flex gap-3 font-medium text-foreground">
-                                        <Check className="mt-1 h-4 w-4 shrink-0 text-primary" aria-label={t("compare.after")} />
+                                        <Check className="mt-1 h-4 w-4 shrink-0 text-link" aria-label={t("compare.after")} />
                                         {t(`compare.items.${row}.after`)}
                                     </p>
                                 </li>
@@ -232,7 +232,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         <h3 className="mt-14 text-base font-semibold text-foreground-muted">{t("othersTitle")}</h3>
                         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-display text-2xl font-bold leading-snug text-ink sm:text-3xl">
                             {(t.raw("band.types") as string[]).slice(3).map(type => (
-                                <span key={type} className="cursor-default underline decoration-primary/0 decoration-2 underline-offset-4 transition-[text-decoration-color] duration-300 hover:decoration-primary">
+                                <span key={type} className="cursor-default underline decoration-link/0 decoration-2 underline-offset-4 transition-[text-decoration-color] duration-300 hover:decoration-link">
                                     {type}
                                 </span>
                             ))}
@@ -262,9 +262,9 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         <div className="divide-y divide-border border-y border-border">
                             {faqList.map(item => (
                                 <details key={item.q} className="group py-1">
-                                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+                                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-foreground transition-colors hover:text-link focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
                                         {item.q}
-                                        <span className="text-xl leading-none text-foreground-subtle transition-transform group-open:rotate-45 group-hover:text-primary" aria-hidden="true">+</span>
+                                        <span className="text-xl leading-none text-foreground-subtle transition-transform group-open:rotate-45 group-hover:text-link" aria-hidden="true">+</span>
                                     </summary>
                                     <p className="max-w-[40rem] pb-5 leading-relaxed text-foreground-muted">{item.a}</p>
                                 </details>
@@ -351,7 +351,7 @@ function AgendaPage({ day, entries, missed, moved }: { day: string; entries: { t
             <div className="border-b-2 border-primary px-6 py-4 pl-16">
                 <p className="font-display text-2xl font-extrabold text-ink">{day}</p>
             </div>
-            <div className="paper-ruled relative pl-16 pr-6 font-hand text-[1.65rem] leading-[2.5rem] text-primary">
+            <div className="paper-ruled relative pl-16 pr-6 font-hand text-[1.65rem] leading-[2.5rem] text-link">
                 {/* the red margin line */}
                 <span className="absolute inset-y-0 left-12 w-px bg-highlight" aria-hidden="true" />
                 <ul>

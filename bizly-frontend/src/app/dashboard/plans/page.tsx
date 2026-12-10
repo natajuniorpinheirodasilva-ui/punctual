@@ -358,7 +358,7 @@ export default function PlansPage() {
                             <li key={s.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:px-6">
                                 <div className="min-w-0 flex-1">
                                     <button type="button" onClick={() => setOpenId(s.id)}
-                                        className="group inline-flex items-center gap-1 text-left font-medium text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary cursor-pointer">
+                                        className="group inline-flex items-center gap-1 text-left font-medium text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link cursor-pointer">
                                         {s.clientName}
                                         <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                                     </button>
@@ -372,7 +372,7 @@ export default function PlansPage() {
                                 <div className="flex flex-wrap items-center gap-2">
                                     {s.paid ? (
                                         <>
-                                            <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs font-semibold text-primary">{t("paid")}</span>
+                                            <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs font-semibold text-link">{t("paid")}</span>
                                             <button disabled={busy === s.id}
                                                 onClick={() => act(s, `/api/v1/client-subscriptions/${s.id}/payment`, "DELETE", t("toasts.unpaid"))}
                                                 className="text-xs text-foreground-muted underline-offset-2 hover:text-foreground hover:underline cursor-pointer disabled:opacity-50">
@@ -661,7 +661,7 @@ function SubscribeModal({ plans, money, onClose, onDone }: {
                             <div className="flex items-center justify-between rounded-lg border border-border bg-background px-4 py-2.5 text-sm">
                                 <span className="text-foreground">{client.name}</span>
                                 <button type="button" onClick={() => { setClient(null); setQuery("") }}
-                                    className="text-primary hover:underline cursor-pointer">{t("change")}</button>
+                                    className="text-link hover:underline cursor-pointer">{t("change")}</button>
                             </div>
                         ) : (
                             <>
@@ -773,7 +773,7 @@ function SubscriberModal({ sub, link, busy, money, shortDate, onClose, onPaid, o
                         </p>
                         {sub.paid ? (
                             <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-primary-light px-4 py-3">
-                                <p className="text-sm font-medium text-primary">{t("paidText", { period: sub.period })}</p>
+                                <p className="text-sm font-medium text-link">{t("paidText", { period: sub.period })}</p>
                                 <button disabled={busy} onClick={onUnpaid} className="text-sm text-foreground-muted underline-offset-2 hover:text-foreground hover:underline cursor-pointer disabled:opacity-50">
                                     {t("undoPaid")}
                                 </button>

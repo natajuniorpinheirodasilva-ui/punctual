@@ -85,7 +85,7 @@ export default function ManageAppointment() {
             </header>
             <main className="mx-auto w-full max-w-md flex-1 px-4 pb-12 pt-6">{children}</main>
             <footer className="pb-8 text-center text-xs text-foreground-subtle">
-                {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-primary">{chunks}</Link> })}
+                {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-link">{chunks}</Link> })}
             </footer>
         </div>
     )
@@ -144,7 +144,7 @@ export default function ManageAppointment() {
 
             {cancelled && (
                 <p role="status" className="mt-4 flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm">
-                    <Check className="h-4 w-4 text-primary" />{t("cancelledBody", { company: data.company })}
+                    <Check className="h-4 w-4 text-link" />{t("cancelledBody", { company: data.company })}
                 </p>
             )}
 

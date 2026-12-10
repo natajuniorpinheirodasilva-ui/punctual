@@ -70,7 +70,7 @@ function Row({ icon, title, text, action }: { icon: React.ReactNode; title: stri
     return (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 gap-3">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">{icon}</span>
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-link">{icon}</span>
                 <div className="min-w-0">
                     <p className="text-sm font-medium text-foreground">{title}</p>
                     <div className="mt-0.5 text-sm text-foreground-muted">{text}</div>
@@ -138,7 +138,7 @@ export default function ThisDevice() {
     let installText: React.ReactNode = null
     let installAction: React.ReactNode = null
     if (env?.installed) {
-        installText = <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" />{t("installed")}</span>
+        installText = <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-link" />{t("installed")}</span>
     } else if (canInstall) {
         installText = t("installText")
         installAction = <button type="button" onClick={() => promptInstall()} className={primary}><Download className="h-4 w-4" />{t("install")}</button>
@@ -199,7 +199,7 @@ function InstalledPushSheetView({ push }: { push: ReturnType<typeof usePush> }) 
                 className="w-full max-w-md rounded-t-2xl border border-border bg-surface pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-2xl sm:pb-6">
                 <SheetHandle {...dragProps} />
                 <div {...dragProps} className="px-6 pt-2 text-center sm:pt-6">
-                    <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-light text-primary">
+                    <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-light text-link">
                         <BellRing className="h-7 w-7" />
                     </span>
                     <h2 id="installed-push-title" className="mt-4 text-lg font-semibold text-foreground">{t("title")}</h2>

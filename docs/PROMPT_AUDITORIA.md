@@ -145,9 +145,7 @@ de 165 ms.
 1. **Testar a restauração de um backup no VPS antes do primeiro cliente.** Na auditoria não deu: o Postgres local
    não traz o `pg_dump`.
 2. ~~**STAFF pode excluir cliente.**~~ Decidido em 10/12: só dono e admin.
-3. **Contraste abaixo do mínimo de acessibilidade (WCAG):**
-   - o cinza claro "subtle" dá 2,97; recomendação: `#6b7285`, que dá 4,52;
-   - no tema escuro, texto branco no botão azul dá 4,32.
+3. ~~**Contraste abaixo do mínimo de acessibilidade (WCAG).**~~ Ajustado em 10/12: todas as cores de texto passam de 4,5.
 4. **Iframe bloqueado no site inteiro.** Para embutir a página de agendamento no site do salão, liberar só `/book`.
 5. **Travar o login de outra pessoa:** quem erra a senha dela 10 vezes bloqueia o login por 15 minutos. Recomendação:
    deixar assim por ora.

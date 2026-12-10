@@ -58,7 +58,7 @@ export default function Reminders({ companyName, currency, showStaff }: { compan
         <section className="rounded-2xl border border-border bg-surface shadow-sm">
             <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
                 className="flex w-full items-center gap-3 px-5 py-4 text-left cursor-pointer">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-link">
                     <BellRing className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -86,7 +86,7 @@ export default function Reminders({ companyName, currency, showStaff }: { compan
                                     <span className="shrink-0 text-xs text-foreground-subtle">{t("noPhone")}</span>
                                 ) : isSent(it) ? (
                                     <button type="button" onClick={() => send(it)} title={t("resend")}
-                                        className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary/10 cursor-pointer">
+                                        className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-link hover:bg-primary/10 cursor-pointer">
                                         <Check className="h-4 w-4" />{t("sent")}
                                     </button>
                                 ) : (

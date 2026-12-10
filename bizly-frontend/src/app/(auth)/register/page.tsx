@@ -78,7 +78,7 @@ export default function Register() {
         <AuthShell
             title={t("register.title")}
             subtitle={t("register.subtitle")}
-            below={<>{t("register.haveAccount")}{" "}<Link href="/login" className="font-semibold text-primary hover:underline">{t("register.login")}</Link></>}
+            below={<>{t("register.haveAccount")}{" "}<Link href="/login" className="font-semibold text-link hover:underline">{t("register.login")}</Link></>}
         >
             <form onSubmit={handleRegister} className="flex flex-col gap-5">
                 <AuthField label={t("register.companyName")} htmlFor="company-name">
@@ -102,8 +102,8 @@ export default function Register() {
 
                 <p className="text-xs leading-relaxed text-foreground-muted">
                     {t.rich("register.terms", {
-                        terms: (chunks) => <Link href="/terms" className="text-primary hover:underline">{chunks}</Link>,
-                        privacy: (chunks) => <Link href="/privacy" className="text-primary hover:underline">{chunks}</Link>,
+                        terms: (chunks) => <Link href="/terms" className="text-link hover:underline">{chunks}</Link>,
+                        privacy: (chunks) => <Link href="/privacy" className="text-link hover:underline">{chunks}</Link>,
                     })}
                 </p>
 

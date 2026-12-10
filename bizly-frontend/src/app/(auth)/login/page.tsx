@@ -59,7 +59,7 @@ export default function Login() {
     return (
         <AuthShell
             title={t("login.title")}
-            below={<>{t("login.noAccount")}{" "}<Link href="/register" className="font-semibold text-primary hover:underline">{t("login.register")}</Link></>}
+            below={<>{t("login.noAccount")}{" "}<Link href="/register" className="font-semibold text-link hover:underline">{t("login.register")}</Link></>}
         >
             <form onSubmit={handleLogin} className="flex flex-col gap-5">
                 <AuthField label={t("email")} htmlFor="email">

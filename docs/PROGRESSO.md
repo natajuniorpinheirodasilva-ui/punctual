@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 10/12/2026 — Contraste das cores (acessibilidade)
+
+Cinza "subtle" mais escuro no tema claro; no escuro, botão azul mais escuro e links num azul mais claro (token novo
+`text-link`). Todas as cores de texto passam do mínimo WCAG AA (4,5). **Verificado:** cálculo das razões, cores lidas
+no navegador nos dois temas, prints do login, tsc e eslint.
+
 ## 10/12/2026 — Excluir cliente só para dono e admin
 
 A API recusa a exclusão vinda de STAFF (403) e o item "Excluir" some do menu para ele (decisão do dono, vinda da

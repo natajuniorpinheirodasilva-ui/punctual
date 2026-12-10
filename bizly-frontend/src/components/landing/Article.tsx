@@ -38,7 +38,7 @@ export default function Article({ path, title, description, published, children 
                         <p>No {BRAND}, o cliente marca pelo link, recebe o lembrete no WhatsApp na véspera e remarca sozinho se não puder ir. Veja na calculadora quanto as faltas custam para você.</p>
                         <div className="mt-6 flex flex-wrap items-center gap-4">
                             <Link href="/register" className={primaryCta}>Testar 30 dias grátis</Link>
-                            <Link href="/" className="font-semibold text-primary hover:underline">Ver a calculadora de faltas</Link>
+                            <Link href="/" className="font-semibold text-link hover:underline">Ver a calculadora de faltas</Link>
                         </div>
                     </div>
                 </article>

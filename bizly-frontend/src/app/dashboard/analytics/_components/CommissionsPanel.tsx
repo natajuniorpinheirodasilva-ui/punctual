@@ -47,7 +47,7 @@ function Tile({ label, value, detail, tone }: { label: string; value: string; de
     return (
         <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
             <p className="text-sm text-foreground-muted">{label}</p>
-            <p className={`mt-1 text-2xl font-semibold ${tone === "primary" ? "text-primary" : "text-foreground"}`}>{value}</p>
+            <p className={`mt-1 text-2xl font-semibold ${tone === "primary" ? "text-link" : "text-foreground"}`}>{value}</p>
             {detail && <p className="mt-1 text-xs text-foreground-muted">{detail}</p>}
         </div>
     )
