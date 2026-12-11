@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 11/12/2026 — Pendências médias e baixas da auditoria (lote 1)
+
+Fotos: lado máximo 2048 px, no máximo 2 processamentos simultâneos (503 se ocupado) e limite de 600 leituras/min por IP
+nas imagens públicas. CORS só fora de produção. "Marcar pago" repetido responde 409. `.env` ignorado na raiz.
+Verificado: go vet e go test.
+
 ## 11/12/2026 — Auditoria pré-deploy e correções críticas
 
 Auditoria completa em `AUDITORIA_PRE_DEPLOY.md` (nota 7/10). Corrigido: Next 16.5.1 (CVE crítica), `shadcn` fora das

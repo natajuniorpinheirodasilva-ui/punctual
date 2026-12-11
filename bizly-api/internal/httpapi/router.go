@@ -23,6 +23,8 @@ type Server struct {
 	publicReads    *rateLimiter
 	publicBookings *rateLimiter
 	planChecks     *rateLimiter // "do I have a plan?" from the contact step: limits guessing other people's phones
+	pictureReads   *rateLimiter // logos and team photos (pictures.go); looser: a page shows several
+	pictureSlots   chan struct{} // uploads decoded at the same time (memory)
 	// password guessing and sign-up abuse, per client IP and per account email (see auth.go)
 	loginByIP    *rateLimiter
 	loginByEmail *rateLimiter
@@ -40,6 +42,8 @@ func NewServer(db *pgxpool.Pool, logger *slog.Logger, jwtSecret string, secureCo
 		publicReads:    newRateLimiter(120, time.Minute),
 		publicBookings: newRateLimiter(5, 10*time.Minute),
 		planChecks:     newRateLimiter(20, 10*time.Minute),
+		pictureReads:   newRateLimiter(600, time.Minute),
+		pictureSlots:   make(chan struct{}, 2),
 		loginByIP:      newRateLimiter(30, 15*time.Minute),
 		loginByEmail:   newRateLimiter(10, 15*time.Minute),
 		signupByIP:     newRateLimiter(10, time.Hour),
@@ -49,7 +53,7 @@ func NewServer(db *pgxpool.Pool, logger *slog.Logger, jwtSecret string, secureCo
 // DisableRateLimits turns off the public, login and sign-up limits (local end-to-end tests only;
 // config refuses it in production). The admin 2FA limits stay on.
 func (s *Server) DisableRateLimits() {
-	for _, l := range []*rateLimiter{s.publicReads, s.publicBookings, s.planChecks, s.loginByIP, s.loginByEmail, s.signupByIP} {
+	for _, l := range []*rateLimiter{s.publicReads, s.publicBookings, s.planChecks, s.pictureReads, s.loginByIP, s.loginByEmail, s.signupByIP} {
 		l.off = true
 	}
 }
@@ -210,7 +214,12 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("PUT /api/v1/settings/permissions", s.requireAuth(s.requireWriteAccess(s.handlePutPermissions)))
 	mux.HandleFunc("GET /api/v1/settings/hours", s.requireAuth(s.handleGetHours))
 	mux.HandleFunc("PUT /api/v1/settings/hours", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutHours))))
-	return s.logRequests(cors(mux))
+	// CORS only for local development (site on :3000, API on :8080); in production the browser reaches the API
+	// through the site's own origin, so no cross-origin header is ever sent
+	if !s.secureCookies {
+		return s.logRequests(cors(mux))
+	}
+	return s.logRequests(mux)
 }
 
 // handleLivez answers without touching the database: for host health checks and keep-alive pings,

@@ -22,13 +22,14 @@ import (
 
 const (
 	pictureMaxUpload = 2 << 20 // bytes accepted from the client
-	pictureMaxSide   = 4096    // larger images are refused before decoding (memory)
+	pictureMaxSide   = 2048    // larger images are refused before decoding (memory); the browser sends 256 px
 	pictureSide      = 256     // stored size, square
 )
 
 var (
 	errPictureInvalid  = apiError{"picture.invalid", "Send a JPEG or PNG image up to 2 MB"}
 	errPictureNotFound = apiError{"picture.not_found", "Picture not found"}
+	errPictureBusy     = apiError{"picture.busy", "Too many photos being sent right now. Try again in a moment"}
 	uuidPattern        = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)
 )
 
@@ -84,11 +85,20 @@ func normalizePicture(raw []byte) ([]byte, error) {
 	return buf.Bytes(), nil
 }
 
-// readPicture reads and normalizes the request body (the raw image bytes).
-func readPicture(w http.ResponseWriter, r *http.Request) ([]byte, error) {
+// readPicture reads and normalizes the request body (the raw image bytes). At most len(pictureSlots) images
+// are decoded at once: a 2048 px image takes ~16 MB and a few hundred ms of CPU.
+func (s *Server) readPicture(w http.ResponseWriter, r *http.Request) ([]byte, error) {
 	raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, pictureMaxUpload))
 	if err != nil || len(raw) == 0 {
 		return nil, errPictureInvalid
+	}
+	select {
+	case s.pictureSlots <- struct{}{}:
+		defer func() { <-s.pictureSlots }()
+	case <-time.After(10 * time.Second):
+		return nil, errPictureBusy
+	case <-r.Context().Done():
+		return nil, r.Context().Err()
 	}
 	return normalizePicture(raw)
 }
@@ -96,7 +106,11 @@ func readPicture(w http.ResponseWriter, r *http.Request) ([]byte, error) {
 func (s *Server) writePictureError(w http.ResponseWriter, what string, err error) {
 	var apiErr apiError
 	if errors.As(err, &apiErr) {
-		writeError(w, http.StatusBadRequest, apiErr)
+		status := http.StatusBadRequest
+		if apiErr == errPictureBusy {
+			status = http.StatusServiceUnavailable
+		}
+		writeError(w, status, apiErr)
 		return
 	}
 	s.logger.Error(what, "err", err)
@@ -110,7 +124,7 @@ func (s *Server) handlePutCompanyLogo(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnauthorized, errNotAuthenticated)
 		return
 	}
-	data, err := readPicture(w, r)
+	data, err := s.readPicture(w, r)
 	if err != nil {
 		s.writePictureError(w, "company logo: read", err)
 		return
@@ -149,7 +163,7 @@ func (s *Server) handlePutAccountPhoto(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnauthorized, errNotAuthenticated)
 		return
 	}
-	data, err := readPicture(w, r)
+	data, err := s.readPicture(w, r)
 	if err != nil {
 		s.writePictureError(w, "account photo: read", err)
 		return
@@ -184,6 +198,11 @@ func (s *Server) handleDeleteAccountPhoto(w http.ResponseWriter, r *http.Request
 // handleGetPicture: GET /public/pictures/{kind}/{id}. Public: logos and team photos show on the booking page.
 // Ids are random UUIDs; a user's id is only public when they take online bookings.
 func (s *Server) handleGetPicture(w http.ResponseWriter, r *http.Request) {
+	if !s.pictureReads.allow(s.clientIP(r)) {
+		w.Header().Set("Retry-After", "60")
+		writeError(w, http.StatusTooManyRequests, errBookingTooManyRequests)
+		return
+	}
 	id := r.PathValue("id")
 	var query string
 	switch r.PathValue("kind") {

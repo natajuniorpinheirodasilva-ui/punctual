@@ -347,8 +347,8 @@ sem modificação). **Nenhuma GPL, AGPL ou SSPL.**
 8. [ ] **M2** Gravar data e versão do aceite dos termos no cadastro.
 9. [ ] **M6** Nomear o provedor da VPS e o país na política de privacidade.
 10. [ ] **M5** Procedimento (ou botão) de exclusão da conta.
-11. [ ] **M3** `pictureMaxSide` 2048 e semáforo no processamento de imagem.
+11. [x] **M3** `pictureMaxSide` 2048 e semáforo no processamento de imagem.
 12. [ ] **M4** Componente `Modal` único com Esc e foco.
-13. [ ] **L1–L9** Itens baixos, quando der: `.gitignore` da raiz, CORS só em desenvolvimento, token fora do corpo do
+13. [ ] **L1–L9** Itens baixos, quando der (feitos 11/12: L1, L2, L4, L7): `.gitignore` da raiz, CORS só em desenvolvimento, token fora do corpo do
     login, limite no endpoint de imagens, 409 no "Marcar pago" duplicado, CSV de portabilidade, regra de contas
     abandonadas.

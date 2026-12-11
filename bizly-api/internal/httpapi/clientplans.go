@@ -685,6 +685,11 @@ func (s *Server) handleMarkPlanPaid(w http.ResponseWriter, r *http.Request) {
 		_, err = tx.Exec(ctx, `
 			INSERT INTO client_plan_payments (company_id, subscription_id, month_start, transaction_id)
 			VALUES ($1, $2, $3, $4)`, claims.CompanyID, r.PathValue("id"), from, txID)
+		// two clicks at once: the second hits the primary key (the whole transaction rolls back)
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
+			return newHTTPError(http.StatusConflict, errClientPlanAlreadyPaid)
+		}
 		return err
 	})
 	if writeHTTPError(w, err) {
