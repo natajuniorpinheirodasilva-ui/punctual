@@ -13,6 +13,8 @@ export default function Paused() {
     async function leave() {
         setBusy(true)
         await logout()
+        // full reload on purpose: drops all signed-in state
+        // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         window.location.href = "/login"
     }
 

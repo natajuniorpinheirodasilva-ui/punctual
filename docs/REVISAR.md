@@ -9,6 +9,15 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Criar um e-mail de suporte e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL` no deploy (a landing promete suporte por e-mail).
 - No deploy: `SITE_URL` com o domínio real.
 
+## Novas (11/12)
+
+- **Backup fora da VPS:** `gpg` simétrico (senha em `/etc/bizly/backup.pass`, gerada no setup) + `rclone` para um
+  bucket S3 (R2 ou B2), 30 dias lá. Escolhido por não precisar de serviço pago nem de chave pública para gerenciar.
+  **Sem a senha guardada fora do servidor, a cópia não serve:** guarde no gerenciador de senhas.
+- `setup.sh` cria 2 GB de swap em máquina com menos de 6 GB sem swap (o build do Next passa de 2 GB).
+- Os 3 `window.location.href` marcados como intencionais para a regra nova do eslint (recarregar a página inteira
+  ao perder a sessão é o objetivo).
+
 ## Novas (10/12)
 
 - **Fotos guardadas no Postgres** (tabelas `company_logos` e `user_photos`, 256 px, ~15 KB cada): o backup diário já leva

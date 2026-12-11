@@ -6,4 +6,6 @@ After=postgresql.service
 [Service]
 Type=oneshot
 User=postgres
+# optional off-site copy settings (BACKUP_REMOTE and rclone keys); missing file = local backup only
+EnvironmentFile=-/etc/bizly/backup.env
 ExecStart=/usr/local/bin/bizly-backup

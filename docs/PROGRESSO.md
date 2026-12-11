@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 11/12/2026 — Auditoria pré-deploy e correções críticas
+
+Auditoria completa em `AUDITORIA_PRE_DEPLOY.md` (nota 7/10). Corrigido: Next 16.5.1 (CVE crítica), `shadcn` fora das
+dependências de produção, Go 1.27.5 (4 CVEs da biblioteca padrão), `setup.sh` funciona em VPS x86 e cria swap,
+backup diário com cópia criptografada fora da VPS (opcional, via rclone). Verificado: `npm audit` e `govulncheck`
+sem achados, tsc, eslint, `npm run build`, go vet, go test, `bash -n` nos scripts.
+
 ## 10/12/2026 — Ficha do cliente sem precisar editar
 
 Tocar no nome do cliente (ou "Ver cliente" no menu) abre a ficha: WhatsApp e ligar, observações, cartão fidelidade

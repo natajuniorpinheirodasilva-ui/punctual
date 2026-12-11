@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# One-time server setup for Bizly on an Oracle Cloud "Always Free" Ampere VM (Ubuntu 24.04, arm64).
+# One-time server setup for Bizly on an Ubuntu 24.04 server: any VPS (x86_64 or arm64), e.g. an Oracle Cloud
+# "Always Free" Ampere VM or a paid 2 vCPU / 4 GB VPS.
 # Installs Postgres 17, Go, Node, Caddy; creates the database roles; builds and starts everything.
 #
 # Usage (as root, repo already cloned to /opt/bizly/app by the bizly user, see README.md):
@@ -8,7 +9,7 @@
 set -euo pipefail
 
 DOMAIN="${1:?usage: setup.sh <domain>}"
-GO_VERSION="1.27.4"
+GO_VERSION="1.27.5"
 NODE_MAJOR="24"
 APP_DIR="/opt/bizly/app"
 HERE="$APP_DIR/deploy/oracle"
@@ -18,10 +19,18 @@ ENV_FILE="/etc/bizly/api.env"
 [ -d "$APP_DIR/.git" ] || { echo "clone the repo to $APP_DIR first (README.md, step 3)"; exit 1; }
 id bizly >/dev/null 2>&1 || { echo "create the bizly user first (README.md, step 3)"; exit 1; }
 
+# the Next.js build needs ~2 GB: small machines without swap get a 2 GB swap file (kept across reboots)
+MEM_MB="$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)"
+if [ "$MEM_MB" -lt 6000 ] && [ -z "$(swapon --show --noheadings)" ]; then
+    echo "==> swap (2 GB, machine has ${MEM_MB} MB of memory)"
+    fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+    grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+fi
+
 echo "==> packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -y
-apt-get install -y curl git ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https postgresql-common iptables-persistent
+apt-get install -y curl git ca-certificates gnupg debian-keyring debian-archive-keyring apt-transport-https postgresql-common iptables-persistent rclone
 
 # Postgres 17 from the official PGDG repository
 if ! command -v /usr/lib/postgresql/17/bin/postgres >/dev/null; then
@@ -45,7 +54,9 @@ fi
 
 # Go (only to build the API)
 if [ "$(/usr/local/go/bin/go version 2>/dev/null | awk '{print $3}')" != "go$GO_VERSION" ]; then
-    curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-arm64.tar.gz" -o /tmp/go.tgz
+    ARCH="$(dpkg --print-architecture)" # amd64 or arm64
+    case "$ARCH" in amd64|arm64) ;; *) echo "unsupported architecture: $ARCH"; exit 1 ;; esac
+    curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-${ARCH}.tar.gz" -o /tmp/go.tgz
     rm -rf /usr/local/go && tar -C /usr/local -xzf /tmp/go.tgz && rm /tmp/go.tgz
 fi
 
@@ -98,6 +109,11 @@ install -m 644 "$HERE/bizly-backup.timer" /etc/systemd/system/bizly-backup.timer
 install -d -o postgres -g postgres -m 700 /var/backups/bizly
 # outside /opt/bizly: the bizly home is not readable by the postgres user
 install -m 755 "$HERE/backup.sh" /usr/local/bin/bizly-backup
+# passphrase of the off-site backups: generated once; save a copy outside the server (README.md, "Backups")
+if [ ! -f /etc/bizly/backup.pass ]; then
+    openssl rand -base64 32 > /etc/bizly/backup.pass
+fi
+chown postgres:postgres /etc/bizly/backup.pass && chmod 600 /etc/bizly/backup.pass
 systemctl daemon-reload
 systemctl enable --now bizly-api bizly-web bizly-backup.timer
 systemctl restart bizly-api bizly-web
