@@ -12,11 +12,11 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 ## Onde paramos
 
 **Asaas:** o trabalho do PC de casa (07/12) está no `git stash` "asaas wip (home PC, 07/12)", feito sobre a
-`ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00040).
+`ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00041).
 
 **Auditoria pré-deploy (11/12):** `AUDITORIA_PRE_DEPLOY.md` na raiz, com checklist. Feitos C1, H1, H2, H4, todos os médios
-menos M6, e L1–L4, L6, L7; H3 com código pronto (falta bucket e teste de restauração). Falta o que depende do dono:
-C2 (identificação do fornecedor), M6 (provedor da VPS), L9 (regra de contas abandonadas). A próxima migration é 00040.
+menos M6, e L1–L4, L6, L7, L9; H3 com código pronto (falta bucket e teste de restauração). Falta o que depende do dono:
+C2 (identificação do fornecedor), M6 (provedor da VPS), A próxima migration é 00041.
 
 **Auditoria (09/12, `docs/PROMPT_AUDITORIA.md`):** as 11 etapas feitas, sem commit. Resumo e pendências em
 PROGRESSO e REVISAR. Os testes de ponta a ponta ficam em `bizly-api/e2e/` (README lá dentro; `run_all.py` roda

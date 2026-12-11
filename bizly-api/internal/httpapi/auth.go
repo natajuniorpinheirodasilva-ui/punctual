@@ -118,7 +118,7 @@ func (s *Server) handleUpdateMe(w http.ResponseWriter, r *http.Request) {
 }
 
 // termsVersion is the date of the Terms/Privacy text shown at sign-up; bump it when they change.
-const termsVersion = "2026-12-09"
+const termsVersion = "2026-12-11"
 
 func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	var req registerRequest

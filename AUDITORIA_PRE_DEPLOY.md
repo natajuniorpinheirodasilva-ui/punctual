@@ -349,6 +349,6 @@ sem modificação). **Nenhuma GPL, AGPL ou SSPL.**
 10. [x] **M5** Procedimento (ou botão) de exclusão da conta. **Feito (11/12):** `deploy/oracle/delete-account.sql`, testado.
 11. [x] **M3** `pictureMaxSide` 2048 e semáforo no processamento de imagem.
 12. [x] **M4** Componente `Modal` único com Esc e foco. **Feito (11/12):** hook `useDialogA11y` nas folhas e formulários (as confirmações simples ainda não).
-13. [ ] **L1–L9** Itens baixos, quando der (feitos 11/12: L1, L2, L3, L4, L6, L7): `.gitignore` da raiz, CORS só em desenvolvimento, token fora do corpo do
+13. [ ] **L1–L9** Itens baixos, quando der (feitos 11/12: L1, L2, L3, L4, L6, L7, L9): `.gitignore` da raiz, CORS só em desenvolvimento, token fora do corpo do
     login, limite no endpoint de imagens, 409 no "Marcar pago" duplicado, CSV de portabilidade, regra de contas
     abandonadas.

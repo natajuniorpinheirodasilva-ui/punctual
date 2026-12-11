@@ -1946,7 +1946,7 @@
     "dark": "dark"
   },
   "legal": {
-    "updated": "Last updated: December 9, 2026.",
+    "updated": "Last updated: December 11, 2026.",
     "contactFallback": "the support contact shown on the website",
     "terms": {
       "title": "Terms of use",
@@ -2080,7 +2080,7 @@
         {
           "h": "How long we keep it",
           "p": [
-            "As long as the account exists. Login sessions are deleted up to 30 days after they expire, and dashboard notifications after 90 days.",
+            "As long as the account exists. A free-plan account with no login and no new appointment for 60 days is marked inactive and warned; if it stays unused for 30 more days, it is deleted with all its data. Paid accounts are never deleted for inactivity. Login sessions are deleted up to 30 days after they expire, and dashboard notifications after 90 days.",
             "Access records (IP, date and time) are kept for 6 months, as Brazil's Marco Civil da Internet requires (Law 12.965/2014, art. 15), even if the account is deleted earlier, and are only handed to third parties under a court order. After that they are deleted.",
             "When a business deletes a client, the client's data is erased; past appointments stay in the business's reports, without name or notes.",
             "When you ask to delete the account, we delete the data within 30 days, except what the law requires us to keep; backups are overwritten in their normal cycle."
@@ -2157,6 +2157,7 @@
     "codeHint": "Enter the 6 digits from your authenticator app.",
     "codeSubmit": "Enter",
     "codeFailed": "Invalid code.",
+    "deletesAt": "Inactive: will be deleted on {date}. Warn the owner.",
     "badge": "Admin",
     "close": "Close admin",
     "kpi": {

@@ -88,6 +88,8 @@ func run(logger *slog.Logger) error {
 		logger.Info("web push on")
 	}
 
+	api.StartCleanup(ctx)
+
 	srv := httpapi.NewHTTPServer(cfg.HTTPAddr, api.Routes())
 
 	serverErr := make(chan error, 1)

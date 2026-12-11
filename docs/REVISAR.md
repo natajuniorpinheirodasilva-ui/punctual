@@ -11,6 +11,11 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (11/12)
 
+- **Limpeza de contas grátis (60 + 30 dias, você decidiu):** "atividade" é login de qualquer pessoa da empresa ou
+  agendamento novo (o link online pode estar em uso sem ninguém logar). O aviso é manual: você vê a marca no
+  /admin e manda WhatsApp. A tarefa roda a cada 6 h dentro da API; a primeira exclusão real só acontece 30 dias
+  depois de a marca aparecer. Teste com banco: `BIZLY_TEST_DB_URL=... go test ./internal/httpapi -run Cleanup`.
+
 - **CSP aplicada direto**, não em report-only (não há para onde mandar relatórios). `script-src` mantém
   `'unsafe-inline'` porque o Next injeta scripts inline; nonces deixariam todas as páginas dinâmicas.
 - **Exclusão de conta é manual**, por pedido no e-mail de suporte, com `deploy/oracle/delete-account.sql`. Um botão

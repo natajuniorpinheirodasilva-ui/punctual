@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 11/12/2026 — Limpeza de contas grátis abandonadas
+
+Conta no plano grátis sem login nem agendamento novo por 60 dias é marcada (aparece em vermelho no /admin, com
+o telefone, para avisar o dono); 30 dias depois, se continuar parada, é apagada. Contas pagas e em teste nunca.
+Política de privacidade atualizada. Verificado: teste Go com banco real (`BIZLY_TEST_DB_URL`), go vet, tsc,
+eslint, e2e (mesmas falhas antigas de conexão no Windows).
+
 ## 11/12/2026 — Pendências da auditoria (lote 2)
 
 Cadastro grava data e versão do aceite dos termos. CSP em todas as páginas. Janelas fecham com Esc e prendem o foco.

@@ -1946,7 +1946,7 @@
     "dark": "escuro"
   },
   "legal": {
-    "updated": "Última atualização: 9 de dezembro de 2026.",
+    "updated": "Última atualização: 11 de dezembro de 2026.",
     "contactFallback": "o contato de suporte informado no site",
     "terms": {
       "title": "Termos de uso",
@@ -2080,7 +2080,7 @@
         {
           "h": "Por quanto tempo guardamos",
           "p": [
-            "Enquanto a conta existir. Sessões de login são apagadas até 30 dias depois que expiram, e as notificações do painel, depois de 90 dias.",
+            "Enquanto a conta existir. Conta no plano grátis sem nenhum acesso nem agendamento novo por 60 dias é marcada como inativa e avisada; se continuar sem uso por mais 30 dias, é apagada com todos os dados. Contas pagas não são apagadas por inatividade. Sessões de login são apagadas até 30 dias depois que expiram, e as notificações do painel, depois de 90 dias.",
             "Registros de acesso (IP, data e hora) são guardados por 6 meses, como exige o Marco Civil da Internet (Lei 12.965/2014, art. 15), mesmo que a conta seja excluída antes, e só são entregues a terceiros por ordem judicial. Depois disso, são apagados.",
             "Quando o negócio exclui um cliente, os dados dele são apagados; os atendimentos antigos continuam nos relatórios do negócio, sem nome nem observações.",
             "Ao pedir a exclusão da conta, apagamos os dados em até 30 dias, exceto o que a lei obrigar a guardar; cópias de segurança são sobrescritas no ciclo normal."
@@ -2157,6 +2157,7 @@
     "codeHint": "Digite os 6 dígitos do seu app autenticador.",
     "codeSubmit": "Entrar",
     "codeFailed": "Código inválido.",
+    "deletesAt": "Inativa: será apagada em {date}. Avise o dono.",
     "badge": "Admin",
     "close": "Fechar admin",
     "kpi": {

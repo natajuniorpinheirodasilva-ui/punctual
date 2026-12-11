@@ -37,6 +37,7 @@ func (s *Server) startSession(ctx context.Context, w http.ResponseWriter, r *htt
 	if _, err := s.db.Exec(ctx, "DELETE FROM sessions WHERE user_id = $1 AND expires_at < now() - interval '30 days'", user.ID); err != nil {
 		s.logger.Error("sessions: cleanup", "err", err)
 	}
+	s.touchLastSeen(ctx, user.ID)
 	s.logAccess(ctx, r, accessLogin, user.ID, user.CompanyID)
 	s.purgeAccessLogs(ctx)
 
@@ -80,12 +81,20 @@ func (s *Server) renewSession(ctx context.Context, w http.ResponseWriter, claims
 		s.logger.Error("sessions: renew", "err", err)
 		return
 	}
+	s.touchLastSeen(ctx, claims.Subject)
 	token, err := auth.IssueToken(claims.ID, claims.Subject, claims.Email, claims.Role, claims.CompanyID, s.jwtSecret, tokenTTL)
 	if err != nil {
 		s.logger.Error("sessions: renew token", "err", err)
 		return
 	}
 	s.setSessionCookie(w, token, expires, persistent)
+}
+
+// touchLastSeen keeps users.last_seen_at for the inactive-account cleanup (cleanup.go). Best effort.
+func (s *Server) touchLastSeen(ctx context.Context, userID string) {
+	if _, err := s.db.Exec(ctx, "UPDATE users SET last_seen_at = now() WHERE id = $1", userID); err != nil {
+		s.logger.Error("sessions: last seen", "err", err)
+	}
 }
 
 func (s *Server) clearSessionCookie(w http.ResponseWriter) {

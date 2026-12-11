@@ -261,6 +261,10 @@ type adminCompany struct {
 	Status           *string    `json:"status"`
 	TrialEndsAt      *time.Time `json:"trialEndsAt"`
 	CurrentPeriodEnd *time.Time `json:"currentPeriodEnd"`
+	// set when the inactive-account cleanup marked it (cleanup.go); deleted at DeletesAt if still unused
+	InactiveWarnedAt *time.Time `json:"inactiveWarnedAt"`
+	DeletesAt        *time.Time `json:"deletesAt"`
+	Phone            *string    `json:"phone"` // the business phone, to warn the owner
 }
 
 // handleAdminCompanies: GET /admin/companies?q=&page=&limit= (company name or owner email).
@@ -280,7 +284,7 @@ func (s *Server) handleAdminCompanies(w http.ResponseWriter, r *http.Request, _ 
 	rows, err := s.db.Query(ctx, `
 		SELECT c.id, c.name, c.created_at, o.name, o.email,
 		       (SELECT count(*) FROM memberships m WHERE m.company_id = c.id AND m.removed_at IS NULL),
-		       s.plan_id, s.status::text, s.trial_ends_at, s.current_period_end
+		       s.plan_id, s.status::text, s.trial_ends_at, s.current_period_end, c.inactive_warned_at, c.phone
 		FROM companies c
 		LEFT JOIN subscriptions s ON s.company_id = c.id
 		LEFT JOIN LATERAL (
@@ -298,7 +302,11 @@ func (s *Server) handleAdminCompanies(w http.ResponseWriter, r *http.Request, _ 
 	items, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (adminCompany, error) {
 		var c adminCompany
 		err := row.Scan(&c.ID, &c.Name, &c.CreatedAt, &c.OwnerName, &c.OwnerEmail, &c.StaffCount,
-			&c.PlanID, &c.Status, &c.TrialEndsAt, &c.CurrentPeriodEnd)
+			&c.PlanID, &c.Status, &c.TrialEndsAt, &c.CurrentPeriodEnd, &c.InactiveWarnedAt, &c.Phone)
+		if c.InactiveWarnedAt != nil {
+			d := c.InactiveWarnedAt.Add(inactiveDeleteAfter)
+			c.DeletesAt = &d
+		}
 		return c, err
 	})
 	if err != nil {

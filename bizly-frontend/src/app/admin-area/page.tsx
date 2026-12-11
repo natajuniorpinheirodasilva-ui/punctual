@@ -18,6 +18,7 @@ type Company = {
     id: string; name: string; createdAt: string; ownerName: string | null; ownerEmail: string | null
     staffCount: number; planId: string | null; status: string | null
     trialEndsAt: string | null; currentPeriodEnd: string | null
+    deletesAt: string | null; phone: string | null // marked by the inactive-account cleanup
 }
 type AuditEntry = { adminEmail: string; action: string; companyName: string | null; details: Record<string, unknown>; ip: string | null; createdAt: string }
 type FeedbackEntry = { companyName: string; userName: string; userEmail: string; page: string; message: string; createdAt: string }
@@ -176,7 +177,12 @@ export default function AdminPage() {
                                 {companies.items.map(c => (
                                     <tr key={c.id} className="hover:bg-background/50">
                                         <td className="px-4 py-3 font-medium text-foreground">{c.name}<span className="block text-xs font-normal text-foreground-muted">{format.dateTime(new Date(c.createdAt), { dateStyle: "short" })}</span></td>
-                                        <td className="px-4 py-3 text-foreground">{c.ownerName}<span className="block text-xs text-foreground-muted">{c.ownerEmail}</span></td>
+                                        <td className="px-4 py-3 text-foreground">{c.ownerName}<span className="block text-xs text-foreground-muted">{c.ownerEmail}</span>
+                                            {c.deletesAt && (
+                                                <span className="mt-1 block text-xs text-red-500">
+                                                    {t("deletesAt", { date: format.dateTime(new Date(c.deletesAt), { dateStyle: "short" }) })}{c.phone ? ` · ${c.phone}` : ""}
+                                                </span>
+                                            )}</td>
                                         <td className="px-4 py-3 text-foreground">{c.planId ? t(`plans.${c.planId}`) : "—"}<span className="block text-xs text-foreground-muted">{c.status ? t(`status.${c.status}`) : ""}</span></td>
                                         <td className="px-4 py-3 text-foreground-muted">{dateOnly(c.status === "TRIALING" ? c.trialEndsAt : c.currentPeriodEnd) || "—"}</td>
                                         <td className="px-4 py-3 text-foreground-muted">{c.staffCount}</td>
