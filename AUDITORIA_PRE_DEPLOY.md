@@ -343,12 +343,12 @@ sem modificação). **Nenhuma GPL, AGPL ou SSPL.**
 4. [x] **H1** Go 1.27.5 local e no `setup.sh`; rodar o `govulncheck` de novo. **Feito (11/12):** `go 1.27.5` no `go.mod`, Dockerfile e `setup.sh`; `govulncheck` sem achados.
 5. [x] **H2** `setup.sh` detectar `amd64`/`arm64` antes de baixar o Go (e o resto). **Feito (11/12):** detecta `amd64`/`arm64`; swap de 2 GB em máquina pequena.
 6. [ ] **H3** Cópia criptografada do backup fora da VPS e uma restauração testada. **Código pronto (11/12):** cópia gpg + rclone; falta criar o bucket, o `/etc/bizly/backup.env` e testar a restauração.
-7. [ ] **M1** CSP em todas as páginas (começar em modo report-only).
-8. [ ] **M2** Gravar data e versão do aceite dos termos no cadastro.
+7. [x] **M1** CSP em todas as páginas (começar em modo report-only). **Feito (11/12):** aplicada direto (não report-only), testada em /, /login, /register e /docs sem bloqueios.
+8. [x] **M2** Gravar data e versão do aceite dos termos no cadastro. **Feito (11/12):** `users.terms_accepted_at` e `terms_version`.
 9. [ ] **M6** Nomear o provedor da VPS e o país na política de privacidade.
-10. [ ] **M5** Procedimento (ou botão) de exclusão da conta.
+10. [x] **M5** Procedimento (ou botão) de exclusão da conta. **Feito (11/12):** `deploy/oracle/delete-account.sql`, testado.
 11. [x] **M3** `pictureMaxSide` 2048 e semáforo no processamento de imagem.
-12. [ ] **M4** Componente `Modal` único com Esc e foco.
-13. [ ] **L1–L9** Itens baixos, quando der (feitos 11/12: L1, L2, L4, L7): `.gitignore` da raiz, CORS só em desenvolvimento, token fora do corpo do
+12. [x] **M4** Componente `Modal` único com Esc e foco. **Feito (11/12):** hook `useDialogA11y` nas folhas e formulários (as confirmações simples ainda não).
+13. [ ] **L1–L9** Itens baixos, quando der (feitos 11/12: L1, L2, L3, L4, L6, L7): `.gitignore` da raiz, CORS só em desenvolvimento, token fora do corpo do
     login, limite no endpoint de imagens, 409 no "Marcar pago" duplicado, CSV de portabilidade, regra de contas
     abandonadas.

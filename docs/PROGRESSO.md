@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 11/12/2026 — Pendências da auditoria (lote 2)
+
+Cadastro grava data e versão do aceite dos termos. CSP em todas as páginas. Janelas fecham com Esc e prendem o foco.
+Exportação de clientes e agenda também em CSV. Login não devolve mais o token no corpo. Script de exclusão de conta
+(`deploy/oracle/delete-account.sql`). Verificado: go vet, go test, tsc, eslint, build, CSP no Chrome sem bloqueios,
+`pictures.py`, migração e script de exclusão num banco de teste.
+
 ## 11/12/2026 — Pendências médias e baixas da auditoria (lote 1)
 
 Fotos: lado máximo 2048 px, no máximo 2 processamentos simultâneos (503 se ocupado) e limite de 600 leituras/min por IP

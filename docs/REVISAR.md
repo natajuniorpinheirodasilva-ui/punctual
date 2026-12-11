@@ -11,6 +11,16 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (11/12)
 
+- **CSP aplicada direto**, não em report-only (não há para onde mandar relatórios). `script-src` mantém
+  `'unsafe-inline'` porque o Next injeta scripts inline; nonces deixariam todas as páginas dinâmicas.
+- **Exclusão de conta é manual**, por pedido no e-mail de suporte, com `deploy/oracle/delete-account.sql`. Um botão
+  no app fica para depois do Asaas (precisa cancelar a cobrança antes).
+- **Aceite dos termos:** só o dono, no cadastro (quem entra por convite fica sem). A versão é a data do texto
+  (`termsVersion` em `auth.go`): mude junto quando alterar Termos ou Privacidade.
+- **CSV:** `;` em pt-BR e `,` em inglês (o que o Excel espera); células que começam com `= + - @` ganham `'` na
+  frente para não virarem fórmula.
+- **Login sem token no corpo:** nenhum cliente usava. Um app nativo no futuro teria que voltar com ele.
+
 - **Backup fora da VPS:** `gpg` simétrico (senha em `/etc/bizly/backup.pass`, gerada no setup) + `rclone` para um
   bucket S3 (R2 ou B2), 30 dias lá. Escolhido por não precisar de serviço pago nem de chave pública para gerenciar.
   **Sem a senha guardada fora do servidor, a cópia não serve:** guarde no gerenciador de senhas.

@@ -875,7 +875,8 @@
       "template_too_long": "A mensagem pode ter até 600 caracteres."
     },
     "picture": {
-      "invalid": "Envie uma imagem JPG ou PNG de até 2 MB."
+      "invalid": "Envie uma imagem JPG ou PNG de até 2 MB.",
+      "busy": "Muitas imagens sendo processadas agora. Tente de novo em alguns segundos."
     }
   },
   "schedule": {
@@ -1368,8 +1369,8 @@
   },
   "export": {
     "title": {
-      "appointments": "Exportar agenda em PDF",
-      "clients": "Exportar clientes em PDF"
+      "appointments": "Exportar agenda",
+      "clients": "Exportar clientes"
     },
     "presets": {
       "thisWeek": "Esta semana",
@@ -1397,6 +1398,11 @@
     "failed": "Não foi possível gerar o PDF.",
     "perDay": "Até {count, plural, one {# PDF} other {# PDFs}} por dia.",
     "trialNote": "No teste grátis, cada PDF cobre até 31 dias. Os planos pagos permitem períodos maiores (até um ano).",
+    "formatLabel": "Formato",
+    "formats": {
+      "pdf": "PDF, para imprimir",
+      "csv": "CSV, para planilha"
+    },
     "responsibility": "O arquivo tem dados pessoais dos seus clientes. Depois de baixado, guardar, compartilhar e apagar com cuidado é responsabilidade sua (LGPD)."
   },
   "booking": {

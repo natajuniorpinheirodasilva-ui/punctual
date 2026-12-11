@@ -875,7 +875,8 @@
       "template_too_long": "The message can have at most 600 characters."
     },
     "picture": {
-      "invalid": "Send a JPG or PNG image up to 2 MB."
+      "invalid": "Send a JPG or PNG image up to 2 MB.",
+      "busy": "Too many images being processed. Try again in a few seconds."
     }
   },
   "schedule": {
@@ -1368,8 +1369,8 @@
   },
   "export": {
     "title": {
-      "appointments": "Export schedule as PDF",
-      "clients": "Export clients as PDF"
+      "appointments": "Export schedule",
+      "clients": "Export clients"
     },
     "presets": {
       "thisWeek": "This week",
@@ -1397,6 +1398,11 @@
     "failed": "Couldn't generate the PDF.",
     "perDay": "Up to {count, plural, one {# PDF} other {# PDFs}} per day.",
     "trialNote": "During the free trial, PDFs cover up to 31 days. Paid plans allow longer periods (up to a year).",
+    "formatLabel": "Format",
+    "formats": {
+      "pdf": "PDF, to print",
+      "csv": "CSV, for spreadsheets"
+    },
     "responsibility": "This file contains your customers' personal data. Once downloaded, storing, sharing and deleting it carefully is your responsibility."
   },
   "booking": {

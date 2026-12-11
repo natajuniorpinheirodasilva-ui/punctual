@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { Download, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { downloadResponse } from "@/lib/download"
+import { useDialogA11y } from "@/components/ui/useDialogA11y"
 
 type Range = { start: string; end: string }
 
@@ -36,7 +37,7 @@ function presets(): Record<string, Range> {
     }
 }
 
-// Asks the period of a PDF export, within the plan's limit, then downloads it.
+// Asks the format (PDF or CSV) and period of an export, within the plan's limit, then downloads it.
 // kind "clients" also allows exporting every client (no period: registration date filter off).
 export default function ExportDialog({ kind, initialRange, path, extraParams, fallbackName, onClose }: {
     kind: "appointments" | "clients"
@@ -48,6 +49,8 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
 }) {
     const t = useTranslations("export")
     const tCommon = useTranslations("common")
+    const dialogRef = useRef<HTMLDivElement>(null)
+    useDialogA11y(dialogRef, onClose)
     const locale = useLocale()
     const apiError = useApiError()
 
@@ -57,6 +60,7 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
     const [range, setRange] = useState<Range>(initialRange)
     const [allClients, setAllClients] = useState(kind === "clients")
     const [isExporting, setIsExporting] = useState(false)
+    const [format, setFormat] = useState<"pdf" | "csv">("pdf")
 
     useEffect(() => {
         let ignore = false
@@ -83,6 +87,7 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
         setIsExporting(true)
         try {
             const params = new URLSearchParams(extraParams)
+            if (format === "csv") params.set("format", "csv")
             if (usesRange) {
                 params.set("start", range.start)
                 params.set("end", range.end)
@@ -92,7 +97,7 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
                 toast.error(apiError(await res.json().catch(() => null), t("failed")))
                 return
             }
-            await downloadResponse(res, fallbackName)
+            await downloadResponse(res, format === "csv" ? fallbackName.replace(/\.pdf$/, ".csv") : fallbackName)
             toast.success(t("done"))
             onClose()
         } catch {
@@ -107,7 +112,7 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
 
     return (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <div role="dialog" aria-modal="true" aria-labelledby="export-title"
+            <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="export-title"
                 className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-2xl">
                 <div className="flex items-start justify-between gap-4">
                     <h3 id="export-title" className="text-lg font-semibold text-foreground">{t(`title.${kind}`)}</h3>
@@ -115,6 +120,16 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
                         <X className="h-5 w-5" />
                     </button>
                 </div>
+
+                <fieldset className="space-y-2">
+                    <legend className="mb-1 text-sm font-medium text-foreground">{t("formatLabel")}</legend>
+                    {(["pdf", "csv"] as const).map(f => (
+                        <label key={f} className={radio}>
+                            <input type="radio" name="export-format" checked={format === f} onChange={() => setFormat(f)} />
+                            {t(`formats.${f}`)}
+                        </label>
+                    ))}
+                </fieldset>
 
                 {kind === "clients" && (
                     <div className="space-y-2">

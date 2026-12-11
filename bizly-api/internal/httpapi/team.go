@@ -450,11 +450,10 @@ func (s *Server) handleAcceptInvitation(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	token, err := s.startSession(ctx, w, r, user, true)
-	if err != nil {
+	if _, err := s.startSession(ctx, w, r, user, true); err != nil {
 		s.logger.Error("accept invitation: start session", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}
-	writeJSON(w, http.StatusCreated, loginResponse{AccessToken: token, TokenType: "bearer", User: user})
+	writeJSON(w, http.StatusCreated, loginResponse{User: user})
 }

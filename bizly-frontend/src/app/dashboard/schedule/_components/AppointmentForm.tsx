@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import Link from "next/link"
 import { useLocale, useTranslations } from "next-intl"
@@ -11,6 +11,7 @@ import type { Appointment, AppointmentStatus, BusinessHour, Client, Member, Serv
 import { STATUS_ORDER, isInactive } from "./types"
 import { addDays, businessHoursIssue, formatDay, fromMinutes, toMinutes } from "./dates"
 import MoneyInput from "@/components/ui/MoneyInput"
+import { useDialogA11y } from "@/components/ui/useDialogA11y"
 
 type ClientMode = "search" | "existing" | "walkin" | "new"
 
@@ -40,6 +41,8 @@ export default function AppointmentForm({ initial, clients, services, members, c
 }) {
     const t = useTranslations("schedule")
     const tCommon = useTranslations("common")
+    const dialogRef = useRef<HTMLDivElement>(null)
+    useDialogA11y(dialogRef, onClose)
     const apiError = useApiError()
 
     const editing = initial.kind === "edit" ? initial.appointment : null
@@ -235,7 +238,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <div role="dialog" aria-modal="true" className="flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-border bg-surface shadow-2xl">
+            <div ref={dialogRef} role="dialog" aria-modal="true" className="flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-border bg-surface shadow-2xl">
                 <div className="flex items-center justify-between border-b border-border px-6 py-4">
                     <h2 className="text-lg font-semibold text-foreground">{editing ? t("form.editTitle") : t("form.newTitle")}</h2>
                     <button onClick={onClose} aria-label={tCommon("close")} className="text-foreground-muted transition-colors hover:text-foreground cursor-pointer">

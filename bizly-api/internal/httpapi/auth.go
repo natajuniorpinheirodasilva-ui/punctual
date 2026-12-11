@@ -35,8 +35,8 @@ type userResponse struct {
 	CompanyID string `json:"company_id"`
 	Locale    string `json:"locale"`
 	// only filled by GET /auth/me, for the header
-	CompanyName string `json:"company_name,omitempty"`
-	BookingSlug string `json:"booking_slug,omitempty"` // only while online booking is on: the sidebar shares the link
+	CompanyName string  `json:"company_name,omitempty"`
+	BookingSlug string  `json:"booking_slug,omitempty"` // only while online booking is on: the sidebar shares the link
 	PhotoURL    *string `json:"photo_url,omitempty"`
 }
 
@@ -44,10 +44,9 @@ type updateMeRequest struct {
 	Locale string `json:"locale"`
 }
 
+// loginResponse carries only the user: the token lives in the HttpOnly cookie, out of reach of page scripts.
 type loginResponse struct {
-	AccessToken string       `json:"access_token"`
-	TokenType   string       `json:"token_type"`
-	User        userResponse `json:"user"`
+	User userResponse `json:"user"`
 }
 
 var dummyHash, _ = auth.HashPassword("dummy-password-for-timing")
@@ -117,6 +116,9 @@ func (s *Server) handleUpdateMe(w http.ResponseWriter, r *http.Request) {
 
 	s.handleMe(w, r)
 }
+
+// termsVersion is the date of the Terms/Privacy text shown at sign-up; bump it when they change.
+const termsVersion = "2026-12-09"
 
 func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	var req registerRequest
@@ -191,8 +193,9 @@ func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 
 	var userID string
 
-	err = tx.QueryRow(ctx, "INSERT INTO users (name, email, password_hash, locale) VALUES ($1, $2, $3, $4) RETURNING id",
-		req.Name, req.Email, hash, normalizeLocale(req.Locale)).Scan(&userID)
+	err = tx.QueryRow(ctx, `INSERT INTO users (name, email, password_hash, locale, terms_accepted_at, terms_version)
+		 VALUES ($1, $2, $3, $4, now(), $5) RETURNING id`,
+		req.Name, req.Email, hash, normalizeLocale(req.Locale), termsVersion).Scan(&userID)
 	if err != nil {
 		var pgErr *pgconn.PgError
 		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
@@ -309,13 +312,12 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	user := userResponse{ID: userID, Name: name, Email: req.Email, Role: role, CompanyID: companyID, Locale: locale}
-	// the browser keeps the token in an HttpOnly cookie; the body still has it for other clients
-	token, err := s.startSession(ctx, w, r, user, req.Remember)
+	_, err = s.startSession(ctx, w, r, user, req.Remember)
 	if err != nil {
 		s.logger.Error("login: start session", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}
 
-	writeJSON(w, http.StatusOK, loginResponse{AccessToken: token, TokenType: "bearer", User: user})
+	writeJSON(w, http.StatusOK, loginResponse{User: user})
 }

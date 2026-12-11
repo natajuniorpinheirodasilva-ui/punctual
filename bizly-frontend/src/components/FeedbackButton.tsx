@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from "react"
+import { useRef, useState } from "react"
+import { useDialogA11y } from "@/components/ui/useDialogA11y"
 import { usePathname } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { MessageSquarePlus, X } from "lucide-react"
@@ -19,6 +20,8 @@ export default function FeedbackButton() {
     const apiError = useApiError()
     const pathname = usePathname()
     const [open, setOpen] = useState(false)
+    const formRef = useRef<HTMLFormElement>(null)
+    useDialogA11y(formRef, () => setOpen(false))
     const [message, setMessage] = useState("")
     const [sending, setSending] = useState(false)
     const support = supportLink(t("supportMessage"))
@@ -49,7 +52,7 @@ export default function FeedbackButton() {
             </button>
             {open && (
                 <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-4" onClick={() => setOpen(false)}>
-                    <form role="dialog" aria-modal="true" aria-labelledby="feedback-title" onSubmit={send} onClick={e => e.stopPropagation()}
+                    <form ref={formRef} role="dialog" aria-modal="true" aria-labelledby="feedback-title" onSubmit={send} onClick={e => e.stopPropagation()}
                         className="w-full max-w-lg space-y-4 rounded-t-2xl border border-border bg-surface p-6 shadow-2xl sm:rounded-2xl">
                         <div className="flex items-start justify-between gap-3">
                             <div>

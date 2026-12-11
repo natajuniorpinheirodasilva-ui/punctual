@@ -1,7 +1,8 @@
 'use client'
 
 import { BRAND } from "@/lib/brand"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { useDialogA11y } from "@/components/ui/useDialogA11y"
 import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import { Clock, Copy, Mail, MessageCircle, Percent, Plus, Trash, X } from "lucide-react"
@@ -257,6 +258,8 @@ function CommissionModal({ member, onClose, onSaved }: {
 }) {
     const t = useTranslations("team")
     const tCommon = useTranslations("common")
+    const formRef = useRef<HTMLFormElement>(null)
+    useDialogA11y(formRef, onClose)
     const locale = useLocale()
     const apiError = useApiError()
 
@@ -297,7 +300,7 @@ function CommissionModal({ member, onClose, onSaved }: {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <form onSubmit={handleSubmit} role="dialog" aria-modal="true"
+            <form ref={formRef} onSubmit={handleSubmit} role="dialog" aria-modal="true"
                 className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-2xl">
                 <div className="flex items-start justify-between gap-4">
                     <div>
@@ -338,6 +341,8 @@ function InviteModal({ companyName, onClose, onCreated }: {
 }) {
     const t = useTranslations("team")
     const tCommon = useTranslations("common")
+    const dialogRef = useRef<HTMLDivElement>(null)
+    useDialogA11y(dialogRef, onClose)
     const apiError = useApiError()
 
     const [email, setEmail] = useState("")
@@ -376,7 +381,7 @@ function InviteModal({ companyName, onClose, onCreated }: {
 
     return (
         <section className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-            <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-border bg-surface shadow-2xl">
+            <div ref={dialogRef} role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-border bg-surface shadow-2xl">
                 <div className="flex items-center justify-between border-b border-border p-6">
                     <h2 className="text-xl font-semibold text-foreground">{created ? t("created.title") : t("modal.title")}</h2>
                     <button onClick={onClose} aria-label={tCommon("close")} className="text-foreground-muted transition-colors hover:text-foreground cursor-pointer">

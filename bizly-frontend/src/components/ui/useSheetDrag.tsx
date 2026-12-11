@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef } from "react"
+import { useDialogA11y } from "./useDialogA11y"
 
 /**
  * Drag-down-to-close for bottom sheets on phones. Put `sheetRef` on the sheet and spread `dragProps` on the
@@ -11,6 +12,7 @@ export function useSheetDrag(onClose: () => void) {
     const sheetRef = useRef<HTMLDivElement>(null)
     const start = useRef<{ y: number; t: number } | null>(null)
     const dy = useRef(0)
+    useDialogA11y(sheetRef, onClose)
 
     const setY = (y: number, animate: boolean) => {
         const el = sheetRef.current

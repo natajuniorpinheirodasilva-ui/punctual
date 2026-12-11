@@ -22,8 +22,8 @@ type Server struct {
 	// public booking page, per client IP (see booking.go)
 	publicReads    *rateLimiter
 	publicBookings *rateLimiter
-	planChecks     *rateLimiter // "do I have a plan?" from the contact step: limits guessing other people's phones
-	pictureReads   *rateLimiter // logos and team photos (pictures.go); looser: a page shows several
+	planChecks     *rateLimiter  // "do I have a plan?" from the contact step: limits guessing other people's phones
+	pictureReads   *rateLimiter  // logos and team photos (pictures.go); looser: a page shows several
 	pictureSlots   chan struct{} // uploads decoded at the same time (memory)
 	// password guessing and sign-up abuse, per client IP and per account email (see auth.go)
 	loginByIP    *rateLimiter

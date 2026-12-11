@@ -7,6 +7,25 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 // API_URL is read on the server; NEXT_PUBLIC_API_URL is the older name, still accepted.
 const apiUrl = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8080";
 
+// Content-Security-Policy for every page. Next injects inline bootstrap scripts, so script-src keeps
+// 'unsafe-inline' (nonces would force every page dynamic); the rest still blocks third-party loads,
+// plugins, <base> hijacking and foreign form posts. Dev needs eval and the HMR websocket.
+const dev = process.env.NODE_ENV !== "production";
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  `connect-src 'self'${dev ? " ws: wss:" : ""}`,
+  "worker-src 'self'",
+  "manifest-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   async headers() {
     // private or one-off pages: links may point here, but they never belong in search results
@@ -23,6 +42,7 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Content-Security-Policy", value: csp },
         ],
       },
       ...noindex,

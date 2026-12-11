@@ -14,7 +14,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// PDF exports. Period and row count are limited by plan, and builds go through s.exports
+// PDF exports (CSV with ?format=csv, see csv.go). Period and row count are limited by plan, and builds go through s.exports
 // (exportlimits.go). The PDF is built in memory first, so an error never sends half a file.
 
 // exportContext is what every export needs: the reader's language and the company's details.
@@ -207,13 +207,7 @@ func (s *Server) handleExportClientsPDF(w http.ResponseWriter, r *http.Request) 
 		report.summary = append(report.summary, fmt.Sprintf(t("truncated"), limits.MaxRows))
 	}
 
-	var buf bytes.Buffer
-	if err := renderPDF(&buf, report); err != nil {
-		s.logger.Error("export clients pdf: render", "err", err)
-		writeError(w, http.StatusInternalServerError, errInternal)
-		return
-	}
-	writePDF(w, pdfFilename(t("clients.title"), report.generated.Format(dateLayout)), &buf)
+	s.writeReport(w, r, report, pdfFilename(t("clients.title"), report.generated.Format(dateLayout)), "export clients")
 }
 
 // handleExportAppointmentsPDF: GET /appointments/export/pdf?start=&end=&staff_id=. Everyone can print the
@@ -348,13 +342,7 @@ func (s *Server) handleExportAppointmentsPDF(w http.ResponseWriter, r *http.Requ
 		report.summary = append(report.summary, fmt.Sprintf(t("truncated"), limits.MaxRows))
 	}
 
-	var buf bytes.Buffer
-	if err := renderPDF(&buf, report); err != nil {
-		s.logger.Error("export appointments pdf: render", "err", err)
-		writeError(w, http.StatusInternalServerError, errInternal)
-		return
-	}
-	writePDF(w, pdfFilename(t("appointments.title"), from.Format(dateLayout), to.Format(dateLayout)), &buf)
+	s.writeReport(w, r, report, pdfFilename(t("appointments.title"), from.Format(dateLayout), to.Format(dateLayout)), "export appointments")
 }
 
 func deref(s *string) string {
