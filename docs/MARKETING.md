@@ -7,7 +7,7 @@ O que já está no código fica no fim. A parte do dono vem primeiro: nada disso
 - [x] **Registrar o domínio** `punctual.com.br` (12/12).
 - [ ] Pedir a marca no INPI (classes 9 e 42).
 - [x] **Colocar o site no domínio** (14/12, VPS).
-- [ ] **Google Search Console:** adicionar o domínio, confirmar a propriedade e enviar `https://punctual.com.br/sitemap.xml`.
+- [x] **Google Search Console:** adicionar o domínio, confirmar a propriedade e enviar `https://punctual.com.br/sitemap.xml`.
 - [ ] **Bing Webmaster Tools:** importar do Search Console. O ChatGPT busca pelo Bing.
 - [ ] **Google Meu Negócio** (Perfil da Empresa) para o Punctual, com o link do site.
 - [ ] **Instagram do Punctual** com o link na bio; postar a calculadora de faltas e os prints do link de agendamento.

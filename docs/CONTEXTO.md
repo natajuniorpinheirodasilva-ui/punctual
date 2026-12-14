@@ -18,6 +18,9 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 `lockCompany`. Tem que ser a primeira trava: em outra ordem, duas transações se travam e o usuário vê erro 500. Toda consulta em
 `memberships` que decide quem vê ou recebe algo precisa de `removed_at IS NULL`.
 
+**Imagens da landing:** ao trocar um arquivo, mude o nome dele. O Next guarda a versão otimizada em cache pela URL e continuaria
+mostrando a antiga. Não apague `public/google2242d4a6245bd063.html`: é a verificação do Search Console.
+
 **Estilo do painel (14/12):** a classe `.panel` (globals.css) deixa os cantos retos em todo o painel, inclusive menus em portal.
 Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.
 
@@ -110,8 +113,7 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 - **Diferencial (hipótese):** custo de operação baixo (Go) + financeiro junto da agenda,
   "a agenda que mostra quanto você está ganhando". Validar conversando com pelo menos 5 donos de barbearia.
 - **Mercados:** Brasil, União Europeia e América do Norte. Moedas BRL, USD, EUR e GBP.
-- **Visual (01/12):** ação em petróleo `#0e6e73`, títulos em café `#2a1f1b`, fundo cinza quente `#f6f5f3`, amarelo
-  marca-texto `#ffe45c` só para "horário marcado". Títulos em Schibsted Grotesk, texto em Geist. Fotos reais de
+- **Visual:** cores e fontes em `globals.css`, logo em `components/Logo.tsx`, ícone em `src/app/icon.svg`. Fotos reais de
   barbearia/salão na landing (`public/landing/`, créditos em `CREDITS.md`). Nunca prova social inventada.
 
 ## Planos

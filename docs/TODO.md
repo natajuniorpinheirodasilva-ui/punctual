@@ -27,7 +27,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [x] Juntos: webhook de produção, chave e token no servidor (14/12). Os Termos no ar já tinham a data de 14/12.
 - [ ] Acompanhar o **primeiro barbeiro que pagar**: pago no Asaas e plano ativo no `/admin`. O dono preferiu não pagar um teste
   (14/12), então pagamento e reembolso só foram vistos no sandbox.
-- [ ] Só depois: `AUTO_DEPLOY=true` no GitHub. O Google Search Console já pode, com o deploy no ar.
+- [ ] Só depois: `AUTO_DEPLOY=true` no GitHub.
 
 ## Prioridade
 
@@ -77,7 +77,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [ ] Pôr `NEXT_PUBLIC_SUPPORT_EMAIL` (e-mail de suporte) no deploy; `NEXT_PUBLIC_SUPPORT_WHATSAPP` vira só reserva. Sem nenhum, o botão some.
 - [x] Landing inteira no estilo da seção de preços (14/12, branch `frontend`); falta o dono ver e ajustar.
 - [x] SEO do site: prévias, títulos, dados estruturados, conteúdo por ramo e guias (14/12, branch `frontend`).
-- [ ] **Google Search Console** (dono, depois do deploy): adicionar `punctual.com.br` como domínio (registro TXT no DNS), enviar
+- [x] **Google Search Console** (feito em 14/12; dono, depois do deploy): adicionar `punctual.com.br` como domínio (registro TXT no DNS), enviar
   `https://punctual.com.br/sitemap.xml` e pedir indexação da home, dos ramos e dos guias. Depois, o mesmo no Bing Webmaster.
 - [ ] SEO contínuo: ver no Search Console o que as pessoas buscam e escrever um guia por mês; pedir link de parceiros e clientes.
 - [x] **Visual do painel** no mesmo estilo da landing (14/12).

@@ -4,13 +4,20 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Atendimento concluído travado para profissional, prints novos, Google
+
+Profissional comum não muda preço, reabre nem apaga atendimento concluído (só dono e gerente); a tela mostra o motivo no lugar dos
+botões. Landing com três prints novos do painel (os antigos tinham o visual velho e clientes "Teste"). Ícone do Horim apagado. Site
+verificado no Google Search Console, sitemap lido (17 páginas). Verificado: `run_all.py` 14/14, testes Go, tsc, eslint, e a tela do
+barbeiro e a do dono no navegador.
+
 ## 14/12/2026 — Caça a brechas com testes de ponta a ponta
 
 Corrigido: aceitando convites ao mesmo tempo, a empresa passava do limite de pessoas do plano; quem saía da equipe continuava
 recebendo no celular os agendamentos com o nome dos clientes; cliente apagado ainda aparecia no financeiro (mensalidades) e no
 sino; dois agendamentos no mesmo instante davam "erro interno" em vez de "horário ocupado"; texto inválido derrubava pedidos com
 erro 500. Verificado: três scripts novos (`fuzz`, `races`, `staff_privacy`), `run_all.py` 14/14, testes com banco real (o dos avisos
-falha sem a correção), go vet. Não testado: pagamento real e os limites por IP (`--limits`).
+falha sem a correção), go vet. Limites por IP conferidos depois (`--limits`). Não testado: pagamento real.
 
 ## 14/12/2026 — Cancelar assinatura à vista e rolagem da aba Conta
 
