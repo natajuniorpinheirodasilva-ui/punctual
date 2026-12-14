@@ -1,9 +1,9 @@
-# Tests on every push to main and every pull request. deploy.yml also calls it before deploying.
+# Tests on every push to main or a feat/ branch, and every pull request. deploy.yml also calls it before deploying.
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
   pull_request:
   workflow_call:
 
