@@ -21,8 +21,8 @@ import (
 //   - A plan is only given when a payment of it is paid. Until then the company keeps what it has.
 //   - Bigger plan inside a paid period: a one-off payment of the difference for the days left; once paid the plan
 //     changes at once. Not paid = nothing changes. Smaller plan: waits for the end of the period already paid.
-//   - Asaas has no documented way to change a subscription's value, so every change makes a new one, due when the
-//     paid period ends, and removes the old one.
+//   - One subscription is one plan (the rules in billingstate.go count on it), so every change makes a new one, due
+//     when the paid period ends, and removes the old one. The card saved in the old one goes on paying the new one.
 //   - CPF/CNPJ and card data are never stored here nor logged.
 
 const (
@@ -170,11 +170,29 @@ func (s *Server) startSubscription(ctx context.Context, companyID string, row bi
 		return row, err
 	}
 	client := s.billing.client
-	subID, err := client.CreateSubscription(ctx, asaas.SubscriptionInput{
+	input := asaas.SubscriptionInput{
 		Customer: *row.CustomerID, BillingType: "UNDEFINED", // the owner picks Pix, boleto or card on the payment page
 		Value: centsToAmount(cents), NextDueDate: firstDue(row, time.Now()).Format(dateLayout), Cycle: "MONTHLY",
 		Description: "Punctual - plano " + billingPlanName(planID), ExternalReference: companyID,
-	})
+	}
+	// only from a subscription still running: who canceled chooses how to pay again
+	if row.running() {
+		card, err := client.SavedCard(ctx, *row.SubscriptionID)
+		if err != nil {
+			return row, err // nothing changed yet; going on would lose the card
+		}
+		if card != "" {
+			input.BillingType, input.CreditCardToken = "CREDIT_CARD", card
+		}
+	}
+	subID, err := client.CreateSubscription(ctx, input)
+	var refused *asaas.Error
+	if input.CreditCardToken != "" && errors.As(err, &refused) && refused.Status == http.StatusBadRequest {
+		// card expired or blocked: the plan changes anyway, with an invoice to pay
+		s.logger.Warn("billing: saved card refused", "company", companyID, "err", err)
+		input.BillingType, input.CreditCardToken = "UNDEFINED", ""
+		subID, err = client.CreateSubscription(ctx, input)
+	}
 	if err != nil {
 		return row, err
 	}

@@ -84,12 +84,19 @@ type SubscriptionInput struct {
 	Cycle             string  `json:"cycle"`
 	Description       string  `json:"description"`
 	ExternalReference string  `json:"externalReference"`
+	// with BillingType CREDIT_CARD: a card this customer already used (Subscription.CreditCard)
+	CreditCardToken string `json:"creditCardToken,omitempty"`
 }
 
 type Subscription struct {
 	ID                string `json:"id"`
 	ExternalReference string `json:"externalReference"`
 	Deleted           bool   `json:"deleted"`
+	BillingType       string `json:"billingType"`
+	// set once an invoice is paid by card. The token charges it: never store nor log it
+	CreditCard struct {
+		Token string `json:"creditCardToken"`
+	} `json:"creditCard"`
 }
 
 type Payment struct {
@@ -132,6 +139,19 @@ func (c *Client) CreateSubscription(ctx context.Context, in SubscriptionInput) (
 		return "", errors.New("asaas: subscription created without id")
 	}
 	return out.ID, nil
+}
+
+// SavedCard is the token of the card that pays a subscription by itself; empty when it is paid by Pix or boleto.
+func (c *Client) SavedCard(ctx context.Context, subscriptionID string) (string, error) {
+	var out Subscription
+	err := c.do(ctx, http.MethodGet, "/subscriptions/"+url.PathEscape(subscriptionID), nil, &out)
+	if isNotFound(err) {
+		return "", nil
+	}
+	if err != nil || out.Deleted || out.BillingType != "CREDIT_CARD" {
+		return "", err
+	}
+	return out.CreditCard.Token, nil
 }
 
 // DeleteSubscription ends it and removes its unpaid payments. Already gone counts as done.

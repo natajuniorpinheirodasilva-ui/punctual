@@ -5,9 +5,9 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 
 ## Em casa (dono, anotado em 14/12)
 
-1. [ ] No PC de casa: `git fetch` e `git pull` na `frontend` (ela e a `main` estão iguais).
-2. [ ] Guardar `/etc/bizly/backup.pass` da VPS no gerenciador de senhas. Sem ela, um backup copiado para fora não abre.
-3. [ ] Cadastrar a chave SSH do PC de casa na VPS, para conseguir entrar de lá.
+1. [x] No PC de casa: `git fetch` e `git pull` na `frontend` (ela e a `main` estão iguais).
+2. [x] Guardar `/etc/bizly/backup.pass` da VPS no gerenciador de senhas. Sem ela, um backup copiado para fora não abre.
+3. [x] Cadastrar a chave SSH do PC de casa na VPS, para conseguir entrar de lá.
 4. [ ] Ver o visual novo e anotar o que não gostar, no computador e no celular. Não conferidos: Serviços, Planos, Produtos e as
    janelas de cadastro.
 5. [ ] Ler os três guias novos (comissão, plano mensal, link de agendamento) e corrigir o que não for verdade.
@@ -21,8 +21,8 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 A `main` foi para deploy em 14/12 e a `/precos` já diz que aceita Pix, boleto e cartão, mas o pagamento está desligado. Quem se
 cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar. Mire em terminar antes do Natal.
 
-- [ ] Confirmar que o deploy de 14/12 terminou bem (`punctual.com.br/guia` abre).
-- [ ] Claude: trocar de plano sem perder o cartão salvo.
+- [x] Confirmar que o deploy de 14/12 terminou bem (`punctual.com.br/guia` abre).
+- [x] Claude: trocar de plano sem perder o cartão salvo (14/12).
 - [ ] Dono: itens 6 e 7 da lista acima.
 - [ ] Juntos: webhook de produção, chave e token no servidor, `termsVersion` e `legal.updated` (detalhes em "Planos").
 - [ ] Pagar uma assinatura de verdade, de valor baixo, e reembolsar.
@@ -112,8 +112,8 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [ ] Cobrar os agendamentos extras do link (R$ 0,15): hoje são contados, mas não entram na fatura.
 - [x] Cobrança automática no cartão: quem paga a primeira fatura com cartão fica com ele salvo no Asaas, que cobra os meses
   seguintes (sandbox, pela API, 14/12; a cobrança do 2º mês ainda não foi vista acontecendo).
-- [ ] **Antes de ligar o Asaas em produção:** trocar de plano cria outra assinatura e perde o cartão salvo. Reaproveitar o
-  `creditCardToken` na nova, ou testar se o `PUT` da assinatura aceita `value`.
+- [x] Trocar de plano mantém o cartão salvo (14/12). Conferir de novo na conta real, no teste da assinatura de valor baixo: a
+  documentação pede `remoteIp` junto com o cartão, e o sandbox aceitou sem.
 - [ ] Com cartão salvo, mostrar "renova sozinho no cartão final 1234" em Plano e uso e esconder "Pagar agora".
 - [ ] Pix Automático: só com conta CNPJ no Asaas (a de hoje é CPF). Com CNPJ e chave Pix, as assinaturas já oferecem sozinhas.
 

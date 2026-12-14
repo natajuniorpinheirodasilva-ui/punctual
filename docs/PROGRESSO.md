@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Trocar de plano mantém o cartão (branch `feat/asaas`)
+
+Quem paga com cartão não precisa digitar de novo ao mudar de plano: a assinatura nova já nasce com ele. Cartão recusado não
+impede a troca, só volta a ter fatura para pagar. Verificado no sandbox do Asaas (Solo, Negócio e Equipe com cartão de teste) e
+em teste com banco real que falha sem a mudança; go vet, go test. Testes de ponta a ponta não rodados.
+
 ## 14/12/2026 — Deploy automático, desligado por enquanto
 
 Todo push na `main` pode publicar sozinho depois dos testes. Só liga com a variável `AUTO_DEPLOY=true` no GitHub; o botão

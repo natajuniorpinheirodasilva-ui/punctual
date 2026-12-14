@@ -26,6 +26,8 @@ type fakeAsaas struct {
 	n        int
 	subs     map[string]asaas.SubscriptionInput // live ones
 	payments map[string][]asaas.Payment         // by subscription
+	cards    map[string]string                  // saved card token, by subscription
+	noCards  bool                               // refuses saved cards
 	down     bool
 }
 
@@ -47,7 +49,14 @@ func (f *fakeAsaas) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case r.Method == "POST" && r.URL.Path == "/subscriptions":
 		var in asaas.SubscriptionInput
 		_ = json.NewDecoder(r.Body).Decode(&in)
+		if (in.BillingType == "CREDIT_CARD") != (in.CreditCardToken != "") || in.CreditCardToken != "" && f.noCards {
+			writeJSON(w, 400, map[string]any{"errors": []map[string]string{{"code": "invalid_creditCard"}}})
+			return
+		}
 		id := fmt.Sprintf("sub_%d_%d", time.Now().UnixNano(), f.n)
+		if in.CreditCardToken != "" {
+			f.cards[id] = in.CreditCardToken
+		}
 		f.subs[id] = in
 		f.payments[id] = []asaas.Payment{{ID: "pay_" + id, Subscription: id, Status: "PENDING", Value: in.Value,
 			DueDate: in.NextDueDate, OriginalDueDate: in.NextDueDate, InvoiceURL: "https://sandbox.asaas.com/i/" + id}}
@@ -59,6 +68,13 @@ func (f *fakeAsaas) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			data = append(data, asaas.Subscription{ID: id, ExternalReference: in.ExternalReference})
 		}
 		writeJSON(w, 200, map[string]any{"data": data})
+	case r.Method == "GET" && strings.HasPrefix(r.URL.Path, "/subscriptions/"):
+		id := strings.TrimPrefix(r.URL.Path, "/subscriptions/")
+		sub := asaas.Subscription{ID: id, BillingType: f.subs[id].BillingType}
+		if token := f.cards[id]; token != "" {
+			sub.BillingType, sub.CreditCard.Token = "CREDIT_CARD", token
+		}
+		writeJSON(w, 200, sub)
 	case r.Method == "DELETE" && strings.HasPrefix(r.URL.Path, "/subscriptions/"):
 		id := strings.TrimPrefix(r.URL.Path, "/subscriptions/")
 		if _, ok := f.subs[id]; !ok {
@@ -134,7 +150,7 @@ func TestBillingFlowDB(t *testing.T) {
 	}
 	defer pool.Close()
 
-	fake := &fakeAsaas{subs: map[string]asaas.SubscriptionInput{}, payments: map[string][]asaas.Payment{}}
+	fake := &fakeAsaas{subs: map[string]asaas.SubscriptionInput{}, payments: map[string][]asaas.Payment{}, cards: map[string]string{}}
 	gateway := httptest.NewServer(fake)
 	defer gateway.Close()
 
@@ -297,6 +313,8 @@ func TestBillingFlowDB(t *testing.T) {
 	_, body = call(a, "POST", "/billing/subscribe", map[string]string{"plan_id": "BUSINESS"}, nil)
 	want("upgrade again", state(body), "upgrade BUSINESS")
 	up := upgradeID()
+	const card = "card-token-of-a"
+	fake.cards[solo] = card // the first invoice was paid by card
 	fake.setStatus(up, "RECEIVED")
 	for range 2 {
 		want("upgrade paid", fmt.Sprint(hookPayment(call, up, token)), "204")
@@ -309,6 +327,7 @@ func TestBillingFlowDB(t *testing.T) {
 	if fake.subs[subs[0]].Value != 179.9 || fake.subs[subs[0]].NextDueDate < time.Now().AddDate(0, 0, trialDays+20).Format(dateLayout) {
 		t.Fatalf("next months after the upgrade: %+v", fake.subs[subs[0]])
 	}
+	want("the saved card pays the new plan", fake.cards[subs[0]], card)
 	want("late event of the old subscription", fmt.Sprint(hook("PAYMENT_RECEIVED", solo, token)), "204")
 	want("doesn't bring the old plan back", plan(a), "BUSINESS ACTIVE")
 
@@ -316,9 +335,14 @@ func TestBillingFlowDB(t *testing.T) {
 	_, body = call(a, "POST", "/billing/subscribe", map[string]string{"plan_id": "TEAM"}, nil)
 	want("scheduled", state(body), "scheduled TEAM")
 	want("bigger plan until the end", plan(a), "BUSINESS ACTIVE")
+	want("the saved card pays the smaller plan", fake.cards[fake.live(aID)[0]], card)
+	fake.noCards = true // expired meanwhile: the change goes on, with an invoice to pay
 	_, body = call(a, "POST", "/billing/subscribe", map[string]string{"plan_id": "BUSINESS"}, nil)
 	want("stay", state(body), "running BUSINESS")
 	business := fake.live(aID)[0]
+	want("card refused: the owner picks how to pay", fake.subs[business].BillingType, "UNDEFINED")
+	fake.noCards = false
+	fake.cards[business] = card
 	fake.setStatus(business, "CONFIRMED")
 	if st, _ := call(a, "POST", "/billing/refresh", nil, nil); st != 200 {
 		t.Fatalf("refresh: %d", st)
@@ -332,6 +356,7 @@ func TestBillingFlowDB(t *testing.T) {
 	want("came back", state(body), "running BUSINESS")
 	want("active again", plan(a), "BUSINESS ACTIVE")
 	business = fake.live(aID)[0]
+	want("canceling forgets the card", fake.subs[business].BillingType+fake.cards[business], "UNDEFINED")
 	fake.setStatus(business, "CONFIRMED")
 
 	// --- another company's subscription survives everything done here
@@ -363,8 +388,8 @@ func TestBillingFlowDB(t *testing.T) {
 		want("admin on "+route, code(call(b, method, path, map[string]string{"plan_id": "SOLO"}, nil)), "403 billing.owner_only")
 	}
 
-	if strings.Contains(logs.String(), "529982247") || strings.Contains(logs.String(), token) {
-		t.Error("CPF or webhook token in the log")
+	if strings.Contains(logs.String(), "529982247") || strings.Contains(logs.String(), token) || strings.Contains(logs.String(), card) {
+		t.Error("CPF, webhook token or card token in the log")
 	}
 }
 

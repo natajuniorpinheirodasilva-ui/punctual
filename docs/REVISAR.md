@@ -20,6 +20,8 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
   Parceiro e manda falar com o contador; as contas usam valores de exemplo.
 - **Preços novos:** o controle de equipe saiu da calculadora e foi para os planos, começando em 2 profissionais (antes 1), então o Equipe aparece indicado de
   cara. `/precos` já diz que aceita Pix, boleto e cartão: só publique junto com o Asaas ligado.
+- **Cartão salvo na troca de plano:** o plano novo cobra sozinho no mesmo cartão. Quem cancelou e voltou escolhe de novo como
+  pagar: não cobro um cartão de antes do cancelamento.
 - **Reembolso em 7 dias é manual:** você devolve pelo painel do Asaas e o plano cai sozinho no Punctual. Boleto o
   Asaas não estorna: devolva por Pix e mude o plano em `/admin`.
 

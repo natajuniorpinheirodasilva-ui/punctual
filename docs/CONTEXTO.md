@@ -28,7 +28,8 @@ reinstalado pelo `setup.sh`, não pelo `update.sh`. Falta: backup fora da VPS (H
 
 **Asaas (14/12):** `billing.go` (rotas), `billingstate.go` (regras, sem I/O), `billingwebhook.go`,
 `internal/asaas` (cliente). O webhook nunca muda nada sozinho: só manda reler as cobranças no Asaas (`syncBilling`), e uma
-rotina faz o mesmo a cada 6 h. Trocar de plano cria outra assinatura, porque a API deles não documenta mudar o valor. A chave começa
+rotina faz o mesmo a cada 6 h. Trocar de plano cria outra assinatura (uma assinatura = um
+plano) já com o cartão salvo da antiga, lido do Asaas na hora e nunca guardado nem posto no log. A chave começa
 com `$`: no `.env` vai entre aspas simples. Chave do sandbox só em desenvolvimento e a real só em produção (a API recusa o
 contrário). O stash "asaas wip (home PC, 07/12)" não foi usado e pode ser descartado quando isto estiver no ar.
 
