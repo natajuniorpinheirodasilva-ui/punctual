@@ -51,6 +51,9 @@ Se for fazer mais uma feature antes: lembrete automático no WhatsApp (precisa d
 - Deploy: site na Netlify (grátis, uso comercial permitido), API no Render, banco no Neon. O repasse de `/api`
   com o segredo e o IP do visitante fica em `src/proxy.ts` (ativo só com `ORIGIN_SECRET`); não há mais `vercel.json`.
 
+- Página pública nova: metadados por `pageMetadata` (`lib/seo.ts`; sem ele some a imagem da prévia) e entrada em
+  `app/sitemap.ts`. Guia novo: `lib/guides.ts` + pasta em `app/guia`. Textos que só o painel usa ficam em `panelOnly`
+  (`i18n/messages.ts`); componente público que usar um deles aparece sem texto.
 - SEO: `SITE_URL` (frontend) define canonical, sitemap e prévia; páginas privadas levam `X-Robots-Tag: noindex`
   em `next.config.ts`. A landing é `components/landing/LandingPage.tsx` (também nas páginas por ramo); os planos
   em `PlansSection.tsx`. Pendências do dono em [MARKETING.md](MARKETING.md).

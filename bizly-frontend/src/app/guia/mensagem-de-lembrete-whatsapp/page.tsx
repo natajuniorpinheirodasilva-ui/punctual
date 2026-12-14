@@ -1,16 +1,8 @@
-import type { Metadata } from "next"
-import Article from "@/components/landing/Article"
+import Link from "next/link"
+import Article, { guideMetadata } from "@/components/landing/Article"
 
-const path = "/guia/mensagem-de-lembrete-whatsapp"
-const title = "Mensagem de lembrete de horário para WhatsApp: modelos prontos"
-const description = "Modelos de mensagem para lembrar clientes do horário marcado, confirmar presença e remarcar, para barbearia, salão, manicure e estética."
-
-export const metadata: Metadata = {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: path },
-    openGraph: { title, description, type: "article" },
-}
+const slug = "mensagem-de-lembrete-whatsapp"
+export const generateMetadata = () => guideMetadata(slug)
 
 // one template, shown as a quotable block
 function Template({ children }: { children: string }) {
@@ -19,7 +11,7 @@ function Template({ children }: { children: string }) {
 
 export default function Page() {
     return (
-        <Article path={path} title={title} description={description} published="2026-12-07">
+        <Article slug={slug} next={["como-diminuir-faltas", "link-de-agendamento-instagram-whatsapp", "plano-mensal-para-barbearia"]}>
             <h2>O que um bom lembrete precisa ter</h2>
             <ul>
                 <li>O nome do cliente, para não parecer mensagem em massa.</li>
@@ -47,7 +39,8 @@ export default function Page() {
             <h2>Dica: não precisa digitar um por um</h2>
             <p>
                 Copiar e colar dezenas de mensagens toma tempo. Num sistema de agendamento, a lista de lembretes do dia
-                seguinte já sai pronta, com nome, horário e o link para o cliente remarcar sozinho.
+                seguinte já sai pronta, com nome, horário e o link para o cliente remarcar sozinho. Se as faltas continuarem, veja{" "}
+                <Link href="/guia/como-diminuir-faltas">outros jeitos de diminuir as faltas</Link>.
             </p>
         </Article>
     )

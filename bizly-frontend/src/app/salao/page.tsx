@@ -1,15 +1,10 @@
-import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import LandingPage from "@/components/landing/LandingPage"
+import { pageMetadata } from "@/lib/seo"
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata() {
     const t = await getTranslations("landing.niches.salao")
-    return {
-        title: t("metaTitle"),
-        description: t("metaDescription"),
-        alternates: { canonical: "/salao" },
-        openGraph: { title: t("metaTitle"), description: t("metaDescription") },
-    }
+    return pageMetadata({ title: t("metaTitle"), description: t("metaDescription"), path: "/salao" })
 }
 
 export default function Page() {

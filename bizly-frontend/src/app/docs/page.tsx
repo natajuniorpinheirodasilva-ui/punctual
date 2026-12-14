@@ -2,13 +2,14 @@ import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
 import Footer from "@/components/Footer"
+import { pageMetadata } from "@/lib/seo"
 
 type Item = { h: string; p: string; paid?: boolean }
 type Section = { id: string; title: string; items: Item[] }
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("helpDocs")
-    return { title: t("metaTitle"), description: t("metaDescription"), alternates: { canonical: "/docs" } }
+    return pageMetadata({ title: t("metaTitle"), description: t("metaDescription"), path: "/docs" })
 }
 
 // Public help center: what the product does, screen by screen. Text lives in messages/*.json (helpDocs).

@@ -7,8 +7,11 @@ import NoShowCalculator from "@/components/landing/NoShowCalculator"
 import ClientSteps from "@/components/landing/ClientSteps"
 import { Phone } from "@/components/landing/PhoneFrames"
 import PlansSection, { navyCta, planIds } from "@/components/landing/PlansSection"
+import JsonLd from "@/components/JsonLd"
 import Footer from "@/components/Footer"
 import { BRAND } from "@/lib/brand"
+import { guides, type GuideSlug } from "@/lib/guides"
+import { breadcrumbLd, organizationLd } from "@/lib/seo"
 import { SITE_URL } from "@/lib/site"
 import { getPlans } from "@/lib/serverApi"
 
@@ -31,6 +34,13 @@ const clientSteps = [
 ] as const
 const trustItems = ["support", "card", "data", "beta"] as const
 const faqs = ["card", "trialEnd", "app", "fit", "staff", "quota", "data"] as const
+// the guide that answers that trade's next question
+const nicheGuide: Record<Niche, GuideSlug> = {
+    barbearia: "comissao-de-barbeiro",
+    salao: "como-diminuir-faltas",
+    manicure: "link-de-agendamento-instagram-whatsapp",
+    estetica: "mensagem-de-lembrete-whatsapp",
+}
 const sectionTitle = "max-w-3xl text-balance font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl"
 
 // Trade pages (/barbearia, /salao...) reuse the landing with their own headline and extra questions.
@@ -53,20 +63,29 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
         return p ? [{ name: t(`plans.names.${id}`), price: p.base }] : []
     })
 
-    // structured data for search engines and AI assistants: the product with its prices, and the FAQ
+    // structured data for search engines and AI assistants: who publishes it, the product with its prices, and the FAQ
     const jsonLd = [
+        { "@context": "https://schema.org", ...organizationLd },
+        niche
+            ? breadcrumbLd([{ name: t(`niches.${niche}.kicker`), path: `/${niche}` }])
+            : { "@context": "https://schema.org", "@type": "WebSite", name: BRAND, url: SITE_URL, inLanguage: "pt-BR", publisher: { "@id": organizationLd["@id"] } },
         {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
             name: BRAND,
             url: SITE_URL,
+            image: `${SITE_URL}/opengraph-image`,
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web, Android, iOS",
             description: heroSubtitle,
-            offers: planIds.flatMap(id => {
-                const p = plans.find(plan => plan.id === id)?.price
-                return p ? [{ "@type": "Offer", name: t(`plans.names.${id}`), price: p.base, priceCurrency: p.currency }] : []
-            }),
+            publisher: { "@id": organizationLd["@id"] },
+            offers: [
+                { "@type": "Offer", name: t("plans.names.FREE"), price: 0, priceCurrency: "BRL" },
+                ...planIds.flatMap(id => {
+                    const p = plans.find(plan => plan.id === id)?.price
+                    return p ? [{ "@type": "Offer", name: t(`plans.names.${id}`), price: p.base, priceCurrency: p.currency }] : []
+                }),
+            ],
         },
         {
             "@context": "https://schema.org",
@@ -81,8 +100,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
 
     return (
         <div className="flex min-h-screen flex-col bg-background text-foreground">
-            {/* "<" escaped so text from the translations can never close the script tag */}
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+            <JsonLd data={jsonLd} />
             <SiteHeader />
 
             <main className="flex-1">
@@ -92,6 +110,8 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                     <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16 lg:pt-20">
                         <div className="lg:self-start lg:pb-48">
                             <h1 className="text-balance font-display text-[2.75rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-[4.4rem]">
+                                {/* what it is, in the words people search for; the headline alone doesn't say */}
+                                <span className="mb-4 block font-sans text-lg font-semibold leading-snug tracking-normal text-link sm:text-xl">{niche ? t(`niches.${niche}.kicker`) : t("hero.kicker")}</span>
                                 {heroTitle}
                             </h1>
                             <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground-muted">
@@ -117,9 +137,9 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                             </div>
                             <AgendaPage
                                 day={t("agenda.day")}
-                                entries={t.raw("agenda.entries") as { time: string; text: string }[]}
+                                entries={t.raw(niche ? `niches.${niche}.agenda.entries` : "agenda.entries") as { time: string; text: string }[]}
                                 missed={t("agenda.missed")}
-                                moved={t("agenda.moved")}
+                                moved={niche ? t(`niches.${niche}.agenda.moved`) : t("agenda.moved")}
                             />
                         </div>
                     </div>
@@ -136,36 +156,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                     </div>
                 </section>
 
-                {/* before and after: the old way on a dull sheet, the new one in pen blue, a step ahead */}
-                <section className="border-t border-border bg-surface">
-                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className={sectionTitle}>{t("compare.title")}</h2>
-                        <div className="mt-12 grid gap-5 lg:grid-cols-2 lg:gap-0">
-                            <div className="rounded-sm border border-dashed border-border-strong bg-background p-6 sm:p-10 lg:my-6">
-                                <h3 className="font-display text-2xl font-bold text-foreground-muted">{t("compare.before")}</h3>
-                                <ul className="mt-6 grid gap-6">
-                                    {compareRows.map(row => (
-                                        <li key={row} className="flex gap-3 text-foreground-muted">
-                                            <X className="mt-1 h-5 w-5 shrink-0 text-highlight" aria-hidden="true" />
-                                            <span className="line-through decoration-highlight/60">{t(`compare.items.${row}.before`)}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="rounded-sm bg-[#1c3faa] p-6 text-white shadow-[0_32px_56px_-24px_rgba(15,37,102,0.75)] sm:p-10 lg:py-14">
-                                <h3 className="font-display text-3xl font-extrabold">{t("compare.after")}</h3>
-                                <ul className="mt-6 grid gap-6 text-lg font-medium leading-snug">
-                                    {compareRows.map(row => (
-                                        <li key={row} className="flex gap-3">
-                                            <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-                                            {t(`compare.items.${row}.after`)}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+                {niche ? <NicheSection niche={niche} /> : <CompareSection />}
 
                 {/* the client's side: real screens of the booking page, plus the reminder message */}
                 <section className="on-navy plans-band">
@@ -303,6 +294,82 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
 
             <Footer />
         </div>
+    )
+}
+
+// before and after: the old way on a dull sheet, the new one in pen blue, a step ahead
+async function CompareSection() {
+    const t = await getTranslations("landing")
+    return (
+        <section className="border-t border-border bg-surface">
+            <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+                <h2 className={sectionTitle}>{t("compare.title")}</h2>
+                <div className="mt-12 grid gap-5 lg:grid-cols-2 lg:gap-0">
+                    <div className="rounded-sm border border-dashed border-border-strong bg-background p-6 sm:p-10 lg:my-6">
+                        <h3 className="font-display text-2xl font-bold text-foreground-muted">{t("compare.before")}</h3>
+                        <ul className="mt-6 grid gap-6">
+                            {compareRows.map(row => (
+                                <li key={row} className="flex gap-3 text-foreground-muted">
+                                    <X className="mt-1 h-5 w-5 shrink-0 text-highlight" aria-hidden="true" />
+                                    <span className="line-through decoration-highlight/60">{t(`compare.items.${row}.before`)}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div className="rounded-sm bg-[#1c3faa] p-6 text-white shadow-[0_32px_56px_-24px_rgba(15,37,102,0.75)] sm:p-10 lg:py-14">
+                        <h3 className="font-display text-3xl font-extrabold">{t("compare.after")}</h3>
+                        <ul className="mt-6 grid gap-6 text-lg font-medium leading-snug">
+                            {compareRows.map(row => (
+                                <li key={row} className="flex gap-3">
+                                    <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                                    {t(`compare.items.${row}.after`)}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+// trade pages only: how the product fits that trade, next to a sample menu with typical durations
+async function NicheSection({ niche }: { niche: Niche }) {
+    const t = await getTranslations(`landing.niches.${niche}`)
+    const items = t.raw("inside.items") as { title: string; text: string }[]
+    const menu = t.raw("inside.menu") as { name: string; time: string }[]
+    const guide = nicheGuide[niche]
+    return (
+        <section className="border-t border-border bg-surface">
+            <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+                <h2 className={sectionTitle}>{t("inside.title")}</h2>
+                <div className="mt-12 grid gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-start lg:gap-16">
+                    <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
+                        {items.map(item => (
+                            <li key={item.title}>
+                                <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
+                                <p className="mt-2 leading-relaxed text-foreground-muted">{item.text}</p>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="rounded-sm bg-[#1c3faa] p-6 text-white shadow-[0_32px_56px_-24px_rgba(15,37,102,0.75)] sm:p-8">
+                        <h3 className="font-display text-2xl font-bold">{t("inside.menuTitle")}</h3>
+                        <dl className="mt-5 divide-y divide-white/25 border-y border-white/25">
+                            {menu.map(m => (
+                                <div key={m.name} className="flex justify-between gap-4 py-3">
+                                    <dt>{m.name}</dt>
+                                    <dd className="shrink-0 font-semibold tabular-nums">{m.time}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <p className="mt-4 text-sm leading-relaxed text-white/85">{t("inside.menuNote")}</p>
+                    </div>
+                </div>
+                <p className="mt-12" lang="pt-BR">
+                    <Link href={`/guia/${guide}`} className="font-semibold text-link underline decoration-primary-muted underline-offset-4 hover:decoration-2">{guides[guide].title}</Link>
+                </p>
+            </div>
+        </section>
     )
 }
 

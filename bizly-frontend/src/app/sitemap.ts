@@ -1,16 +1,25 @@
 import type { MetadataRoute } from "next"
+import { guides, guideSlugs } from "@/lib/guides"
 import { SITE_URL } from "@/lib/site"
 
+// lastModified: change the date only when the page's text really changes, or search engines stop trusting it.
+// (Google ignores priority and changeFrequency, so they are left out.)
+const pages: [path: string, lastModified: string][] = [
+    ["/", "2026-12-14"],
+    ["/barbearia", "2026-12-14"],
+    ["/salao", "2026-12-14"],
+    ["/manicure", "2026-12-14"],
+    ["/estetica", "2026-12-14"],
+    ["/precos", "2026-12-14"],
+    ["/guia", "2026-12-14"],
+    ...guideSlugs.map((slug): [string, string] => [`/guia/${slug}`, guides[slug].updated]),
+    ["/docs", "2026-12-14"],
+    ["/register", "2026-12-14"],
+    ["/terms", "2026-12-14"],
+    ["/privacy", "2026-12-14"],
+    ["/cookies", "2026-12-14"],
+]
+
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
-        ...["/barbearia", "/salao", "/manicure", "/estetica"].map(p => ({ url: `${SITE_URL}${p}`, changeFrequency: "monthly" as const, priority: 0.9 })),
-        { url: `${SITE_URL}/precos`, changeFrequency: "monthly", priority: 0.8 },
-        ...["/guia/como-diminuir-faltas", "/guia/mensagem-de-lembrete-whatsapp"].map(p => ({ url: `${SITE_URL}${p}`, changeFrequency: "yearly" as const, priority: 0.6 })),
-        { url: `${SITE_URL}/docs`, changeFrequency: "monthly", priority: 0.5 },
-        { url: `${SITE_URL}/register`, changeFrequency: "monthly", priority: 0.6 },
-        { url: `${SITE_URL}/terms`, changeFrequency: "yearly", priority: 0.2 },
-        { url: `${SITE_URL}/privacy`, changeFrequency: "yearly", priority: 0.2 },
-        { url: `${SITE_URL}/cookies`, changeFrequency: "yearly", priority: 0.2 },
-    ]
+    return pages.map(([path, lastModified]) => ({ url: `${SITE_URL}${path}`, lastModified }))
 }

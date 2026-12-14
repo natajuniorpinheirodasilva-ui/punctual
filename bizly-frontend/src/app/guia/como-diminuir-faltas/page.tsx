@@ -1,20 +1,12 @@
-import type { Metadata } from "next"
-import Article from "@/components/landing/Article"
+import Link from "next/link"
+import Article, { guideMetadata } from "@/components/landing/Article"
 
-const path = "/guia/como-diminuir-faltas"
-const title = "Como diminuir as faltas de clientes na barbearia e no salão"
-const description = "Sete jeitos práticos de reduzir clientes que marcam e não aparecem, e como calcular quanto isso custa por mês."
-
-export const metadata: Metadata = {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: path },
-    openGraph: { title, description, type: "article" },
-}
+const slug = "como-diminuir-faltas"
+export const generateMetadata = () => guideMetadata(slug)
 
 export default function Page() {
     return (
-        <Article path={path} title={title} description={description} published="2026-12-07">
+        <Article slug={slug} next={["mensagem-de-lembrete-whatsapp", "link-de-agendamento-instagram-whatsapp", "comissao-de-barbeiro"]}>
             <h2>Primeiro: quanto as faltas custam</h2>
             <p>
                 A conta é simples: faltas por semana × 4,3 semanas × preço médio do atendimento. Uma barbearia com 3 faltas
@@ -24,8 +16,9 @@ export default function Page() {
 
             <h2>1. Lembre o cliente na véspera</h2>
             <p>
-                A maioria das faltas é esquecimento, não descaso. Uma mensagem no WhatsApp um dia antes, com o dia, o horário
-                e o serviço, resolve boa parte. Mandar na véspera dá tempo de o cliente avisar se não puder ir e de você
+                Muita falta é esquecimento, não descaso. Uma mensagem no WhatsApp um dia antes, com o dia, o horário e o
+                serviço, já ajuda. Temos <Link href="/guia/mensagem-de-lembrete-whatsapp">modelos de mensagem prontos</Link> para
+                copiar. Mandar na véspera dá tempo de o cliente avisar se não puder ir e de você
                 encaixar outra pessoa.
             </p>
 
@@ -38,7 +31,8 @@ export default function Page() {
             <h2>3. Deixe o cliente marcar sozinho</h2>
             <p>
                 Quando o próprio cliente escolhe o dia e o horário, ele marca algo que cabe na rotina dele, e falta menos do
-                que quando aceita o &quot;único horário que sobrou&quot; numa conversa corrida pelo WhatsApp.
+                que quando aceita o &quot;único horário que sobrou&quot; numa conversa corrida pelo WhatsApp. Veja{" "}
+                <Link href="/guia/link-de-agendamento-instagram-whatsapp">onde colocar o link de agendamento</Link>.
             </p>
 
             <h2>4. Confirme os dados na hora de marcar</h2>

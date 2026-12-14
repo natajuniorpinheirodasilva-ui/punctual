@@ -29,7 +29,7 @@ const csp = [
 const nextConfig: NextConfig = {
   async headers() {
     // private or one-off pages: links may point here, but they never belong in search results
-    const noindex = ["/dashboard/:path*", "/a/:path*", "/invite/:path*", "/reset/:path*", "/login", "/passwordreset"].map(source => ({
+    const noindex = ["/dashboard/:path*", "/a/:path*", "/invite/:path*", "/reset/:path*", "/login", "/passwordreset", "/paused"].map(source => ({
       source,
       headers: [{ key: "X-Robots-Tag", value: "noindex" }],
     }));

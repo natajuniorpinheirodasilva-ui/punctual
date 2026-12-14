@@ -50,8 +50,10 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 - [x] **Contato de suporte** (03/12): WhatsApp no rodapé, na janela de sugestões e na página de senha.
 - [ ] Pôr `NEXT_PUBLIC_SUPPORT_EMAIL` (e-mail de suporte) no deploy; `NEXT_PUBLIC_SUPPORT_WHATSAPP` vira só reserva. Sem nenhum, o botão some.
 - [x] Landing inteira no estilo da seção de preços (14/12, branch `frontend`); falta o dono ver e ajustar.
-- [ ] **SEO completo**: revisar títulos, descrições, dados estruturados, links internos, páginas por ramo, guias e velocidade.
-  Branch `frontend`.
+- [x] SEO do site: prévias, títulos, dados estruturados, conteúdo por ramo e guias (14/12, branch `frontend`).
+- [ ] **Google Search Console** (dono, depois do deploy): adicionar `punctual.com.br` como domínio (registro TXT no DNS), enviar
+  `https://punctual.com.br/sitemap.xml` e pedir indexação da home, dos ramos e dos guias. Depois, o mesmo no Bing Webmaster.
+- [ ] SEO contínuo: ver no Search Console o que as pessoas buscam e escrever um guia por mês; pedir link de parceiros e clientes.
 - [ ] **Visual do painel** no mesmo estilo da landing (fonte dos títulos, cor de tinta).
 
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.

@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — SEO (branch `frontend`)
+
+Prévia com imagem em todas as páginas (faltava em preços, ramos, guias e agendamento), título e endereço oficial próprios no
+cadastro e nos termos, termo de busca no título das landings, conteúdo próprio por ramo, três guias novos e a página `/guia`,
+dados estruturados e sitemap com datas. Páginas públicas cerca de 35% a 50% mais leves: não levam mais os textos do painel.
+Verificado no build de produção: 17 páginas do sitemap (título, descrição, canonical, imagem, links), textos, tsc, eslint.
+
 ## 14/12/2026 — Landing com o contraste da seção de preços (branch `frontend`)
 
 Topo, cabeçalho, rodapé, "o que o seu cliente vê" e título dos guias em azul-marinho de caderno; prejuízo das faltas em cartão

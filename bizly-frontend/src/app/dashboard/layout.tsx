@@ -1,38 +1,14 @@
-'use client'
+import type { ReactNode } from "react"
+import { NextIntlClientProvider } from "next-intl"
+import { getMessages } from "next-intl/server"
+import { panelMessages } from "@/i18n/messages"
+import DashboardShell from "./_components/DashboardShell"
 
-import { useState } from "react"
-import Sidebar from "@/components/SideBar"
-import Header from "@/components/Header"
-import SubscriptionBanner from "@/components/SubscriptionBanner"
-import BookingQuotaBanner from "@/components/BookingQuotaBanner"
-import { SessionProvider } from "@/components/Session"
-import { InstalledPushSheet } from "@/components/ThisDevice"
-
-export default function DashboardLayout({
-    children,
-}: {
-    children: React.ReactNode
-}) {
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-
+// the root layout leaves the panel's texts out of the public pages (src/i18n/messages.ts); they come in here
+export default async function DashboardLayout({ children }: { children: ReactNode }) {
     return (
-        <SessionProvider>
-            {/* the panel has the window's height: sidebar and header stay put, only the content scrolls */}
-            <div className="flex h-dvh overflow-hidden bg-background">
-                <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
-
-                <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-                    <Header setIsOpen={setIsSidebarOpen} />
-                    <SubscriptionBanner />
-                    <BookingQuotaBanner />
-
-                    {/* main workspace area */}
-                    <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-                        {children}
-                    </main>
-                </div>
-            </div>
-            <InstalledPushSheet />
-        </SessionProvider>
+        <NextIntlClientProvider messages={panelMessages(await getMessages())}>
+            <DashboardShell>{children}</DashboardShell>
+        </NextIntlClientProvider>
     )
 }

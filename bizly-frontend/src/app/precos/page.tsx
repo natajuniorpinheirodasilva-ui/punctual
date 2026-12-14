@@ -3,8 +3,10 @@ import { getFormatter, getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
 import PlanComparison from "@/components/landing/PlanComparison"
 import PlansSection from "@/components/landing/PlansSection"
+import JsonLd from "@/components/JsonLd"
 import Footer from "@/components/Footer"
 import { BRAND } from "@/lib/brand"
+import { breadcrumbLd, pageMetadata } from "@/lib/seo"
 import { getPlans } from "@/lib/serverApi"
 
 // the cheapest plan, formatted, for the title ("from R$ 49,90")
@@ -20,12 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations("pricing")
     const from = await fromPrice()
     const title = from ? t("metaTitleFrom", { brand: BRAND, price: from }) : t("metaTitle", { brand: BRAND })
-    return {
-        title: { absolute: title },
-        description: t("metaDescription"),
-        alternates: { canonical: "/precos" },
-        openGraph: { title, description: t("metaDescription") },
-    }
+    return pageMetadata({ title, description: t("metaDescription"), path: "/precos", absolute: true })
 }
 
 // the first ones live in "pricing", the rest are shared with the landing
@@ -47,8 +44,8 @@ export default async function PricingPage() {
     }
     return (
         <div className="flex min-h-screen flex-col bg-background text-foreground">
-            {/* "<" escaped so text from the translations can never close the script tag */}
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+            <JsonLd data={jsonLd} />
+            <JsonLd data={breadcrumbLd([{ name: t("crumb"), path: "/precos" }])} />
             <SiteHeader />
             <main className="flex-1">
                 <PlansSection plans={plans} fullPage />

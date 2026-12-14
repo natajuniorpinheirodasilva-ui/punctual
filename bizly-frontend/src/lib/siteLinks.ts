@@ -9,4 +9,8 @@ export const nicheLinks = [
 export const guideLinks = [
     { id: "noShows", href: "/guia/como-diminuir-faltas" },
     { id: "reminder", href: "/guia/mensagem-de-lembrete-whatsapp" },
+    { id: "bookingLink", href: "/guia/link-de-agendamento-instagram-whatsapp" },
+    { id: "commission", href: "/guia/comissao-de-barbeiro" },
+    { id: "monthlyPlan", href: "/guia/plano-mensal-para-barbearia" },
+    { id: "guides", href: "/guia" },
 ] as const

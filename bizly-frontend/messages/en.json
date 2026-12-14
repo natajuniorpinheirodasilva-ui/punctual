@@ -1,7 +1,11 @@
 {
   "meta": {
     "description": "Clients book through a link, get a WhatsApp reminder and reschedule on their own. Team schedule, cash and commissions in one place. 30-day free trial, no card.",
-    "title": "{brand}: online booking for barbershops and salons with WhatsApp reminders"
+    "title": "Online booking for barbershops and salons with WhatsApp reminders | {brand}",
+    "register": {
+      "title": "Create a free account",
+      "description": "Set up your online booking in a few minutes. 30 days free on the Team plan, no card, and a Free plan with no time limit after that."
+    }
   },
   "common": {
     "cancel": "Cancel",
@@ -73,7 +77,11 @@
       "esthetics": "Esthetics booking",
       "pricing": "Pricing",
       "noShows": "How to reduce no-shows",
-      "reminder": "WhatsApp reminder templates"
+      "reminder": "WhatsApp reminder templates",
+      "bookingLink": "Link on Instagram and WhatsApp",
+      "commission": "Barber commission",
+      "monthlyPlan": "Monthly plan for barbershops",
+      "guides": "All guides"
     },
     "cookies": "Cookies",
     "help": "Help"
@@ -1627,7 +1635,8 @@
     "ctaNote": "30 days free on the Team plan. No card needed.",
     "hero": {
       "title": "A client who forgets the appointment is money you don't get back.",
-      "subtitle": "Punctual gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
+      "subtitle": "Punctual gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work.",
+      "kicker": "Online booking for barbershops, salons and anyone who works by appointment"
     },
     "plans": {
       "title": "One monthly price for the whole team",
@@ -1800,12 +1809,6 @@
         "Massage",
         "Private lessons"
       ]
-    },
-    "heroPhotoAlt": "A barber trims a client's hair with clippers",
-    "heroCard": {
-      "time": "1:00 PM",
-      "title": "New booking",
-      "text": "Lucas booked through your link"
     },
     "trust": [
       "30 days free on the Team plan",
@@ -1986,6 +1989,85 @@
             "q": "How do barber commissions work?",
             "a": "You set each barber's percentage. Every completed appointment works out the commission, and each barber sees what they're owed. Only you see the shop's revenue."
           }
+        },
+        "kicker": "Online booking system for barbershops",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "John, haircut"
+            },
+            {
+              "time": "9:30",
+              "text": "Peter, beard"
+            },
+            {
+              "time": "10:00",
+              "text": "Ralph, cut and beard"
+            },
+            {
+              "time": "11:00",
+              "text": "Luke, line-up"
+            },
+            {
+              "time": "14:00",
+              "text": "Mark, haircut"
+            }
+          ],
+          "moved": "Reminder sent: Peter moved to 15:00"
+        },
+        "inside": {
+          "title": "The barbershop's day, in order",
+          "items": [
+            {
+              "title": "A column for each barber",
+              "text": "See the whole team side by side. Clients pick their favorite barber or whoever is free."
+            },
+            {
+              "title": "Weekly regulars",
+              "text": "A client who comes every Friday at 6 pm is booked months ahead at once: weekly, every 2 or every 4 weeks."
+            },
+            {
+              "title": "Monthly haircut plan",
+              "text": "Create \"4 haircuts a month\", track the uses and see who hasn't paid."
+            },
+            {
+              "title": "Commission without spreadsheets",
+              "text": "Set each barber's percentage. It is worked out on every finished haircut, and each one sees their own."
+            },
+            {
+              "title": "Products on the tab",
+              "text": "Add a product to the appointment: the money goes to the cash book and the stock goes down."
+            },
+            {
+              "title": "Loyalty card",
+              "text": "Every so many visits, a free haircut. The system does the counting."
+            }
+          ],
+          "menuTitle": "Sample menu",
+          "menu": [
+            {
+              "name": "Haircut",
+              "time": "30 min"
+            },
+            {
+              "name": "Beard",
+              "time": "30 min"
+            },
+            {
+              "name": "Cut and beard",
+              "time": "1 h"
+            },
+            {
+              "name": "Line-up",
+              "time": "15 min"
+            },
+            {
+              "name": "Bleaching",
+              "time": "2 h"
+            }
+          ],
+          "menuNote": "You set your own services and times. The link only shows slots where the whole service fits."
         }
       },
       "salao": {
@@ -2002,6 +2084,85 @@
             "q": "Can hairdressers, manicurists and estheticians work together?",
             "a": "Yes. Each professional has their own schedule and services for clients to choose. Team covers up to 5 professionals; Business, up to 15."
           }
+        },
+        "kicker": "Online booking system for hair salons",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "Anna, blow-dry"
+            },
+            {
+              "time": "10:00",
+              "text": "Carla, color"
+            },
+            {
+              "time": "13:00",
+              "text": "Bea, haircut"
+            },
+            {
+              "time": "14:00",
+              "text": "Julia, treatment"
+            },
+            {
+              "time": "16:00",
+              "text": "Renee, updo"
+            }
+          ],
+          "moved": "Reminder sent: Carla moved to Thursday"
+        },
+        "inside": {
+          "title": "Made for the salon's routine",
+          "items": [
+            {
+              "title": "Long services keep their time",
+              "text": "A 2-hour color takes 2 hours. The link only offers slots where it fits that professional's day."
+            },
+            {
+              "title": "Hair, nails and beauty together",
+              "text": "Each professional has their own schedule, with different days, hours and time off."
+            },
+            {
+              "title": "Chemical services after a talk",
+              "text": "Keep a service off the link if you need to assess first, and book it in the panel."
+            },
+            {
+              "title": "Bring back who stopped coming",
+              "text": "See clients who are past their usual time and message them on WhatsApp with the text ready."
+            },
+            {
+              "title": "Notes on each client",
+              "text": "Color formula, allergies, preferences: the note shows up at the next appointment."
+            },
+            {
+              "title": "Commission per professional",
+              "text": "Each one sees their own earnings. Only you see the salon's revenue."
+            }
+          ],
+          "menuTitle": "Sample menu",
+          "menu": [
+            {
+              "name": "Blow-dry",
+              "time": "40 min"
+            },
+            {
+              "name": "Women's haircut",
+              "time": "1 h"
+            },
+            {
+              "name": "Treatment",
+              "time": "1 h"
+            },
+            {
+              "name": "Color",
+              "time": "2 h"
+            },
+            {
+              "name": "Updo",
+              "time": "1 h 30"
+            }
+          ],
+          "menuNote": "You set your own services and times. The link only shows slots where the whole service fits."
         }
       },
       "manicure": {
@@ -2018,6 +2179,85 @@
             "q": "I work at clients' homes and in a studio. Does it work?",
             "a": "It works for organizing your times: add services with their lengths and clients book open times. Use the booking note to agree on the address."
           }
+        },
+        "kicker": "Online booking for nail artists",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "Paula, hands"
+            },
+            {
+              "time": "10:00",
+              "text": "Camille, mani-pedi"
+            },
+            {
+              "time": "11:30",
+              "text": "Leticia, gel"
+            },
+            {
+              "time": "14:00",
+              "text": "Aline, refill"
+            },
+            {
+              "time": "16:00",
+              "text": "Sophie, extensions"
+            }
+          ],
+          "moved": "Reminder sent: Camille moved to Friday"
+        },
+        "inside": {
+          "title": "For people whose hands are busy",
+          "items": [
+            {
+              "title": "Nobody waits for a reply",
+              "text": "Clients book on the link while you work. You just get a notice on your phone."
+            },
+            {
+              "title": "Refills already booked",
+              "text": "Set a regular client every 2 or 4 weeks and the next slots are kept for them."
+            },
+            {
+              "title": "Extensions get the right time",
+              "text": "Each service has its own duration, so a quick manicure never lands on top of a set of extensions."
+            },
+            {
+              "title": "Link in your Instagram bio",
+              "text": "Whoever saw the photo taps the link and picks a time."
+            },
+            {
+              "title": "What came in this month",
+              "text": "Finished appointments go to the cash book by themselves. Add polish, gel and rent to see your profit."
+            },
+            {
+              "title": "Growing? Add people",
+              "text": "Change plans and each professional gets their own schedule on the same link."
+            }
+          ],
+          "menuTitle": "Sample menu",
+          "menu": [
+            {
+              "name": "Hands",
+              "time": "40 min"
+            },
+            {
+              "name": "Mani-pedi",
+              "time": "1 h 20"
+            },
+            {
+              "name": "Gel polish",
+              "time": "1 h"
+            },
+            {
+              "name": "Refill",
+              "time": "1 h 30"
+            },
+            {
+              "name": "Extensions",
+              "time": "2 h 30"
+            }
+          ],
+          "menuNote": "You set your own services and times. The link only shows slots where the whole service fits."
         }
       },
       "estetica": {
@@ -2034,6 +2274,85 @@
             "q": "Can I keep notes about each client?",
             "a": "Yes. Each client record has phone, email and notes, and search finds anyone."
           }
+        },
+        "kicker": "Booking system for beauty clinics",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "Fern, facial"
+            },
+            {
+              "time": "10:30",
+              "text": "Patricia, drainage"
+            },
+            {
+              "time": "13:00",
+              "text": "Sonia, massage"
+            },
+            {
+              "time": "14:30",
+              "text": "Martha, peel"
+            },
+            {
+              "time": "16:00",
+              "text": "Livia, waxing"
+            }
+          ],
+          "moved": "Reminder sent: Patricia moved to Tuesday"
+        },
+        "inside": {
+          "title": "Long sessions need a precise schedule",
+          "items": [
+            {
+              "title": "Sessions booked to the end",
+              "text": "Book a client weekly, every 2 or every 4 weeks, for up to 6 months, all at once."
+            },
+            {
+              "title": "Assessment before treatment",
+              "text": "Leave only the assessment on the link and book treatments in the panel after you talk."
+            },
+            {
+              "title": "Client notes at hand",
+              "text": "What you wrote on the client's record shows up at the next appointment."
+            },
+            {
+              "title": "They move it instead of missing it",
+              "text": "The reminder the day before carries a link to reschedule, so the slot opens in time for someone else."
+            },
+            {
+              "title": "Monthly package",
+              "text": "Create a plan with the month's sessions, track the uses and mark each payment."
+            },
+            {
+              "title": "Each professional's own hours",
+              "text": "Days, breaks, time off and holidays. The link respects all of it."
+            }
+          ],
+          "menuTitle": "Sample menu",
+          "menu": [
+            {
+              "name": "Assessment",
+              "time": "30 min"
+            },
+            {
+              "name": "Facial",
+              "time": "1 h 30"
+            },
+            {
+              "name": "Lymphatic drainage",
+              "time": "1 h"
+            },
+            {
+              "name": "Relaxing massage",
+              "time": "1 h"
+            },
+            {
+              "name": "Peel",
+              "time": "45 min"
+            }
+          ],
+          "menuNote": "You set your own services and times. The link only shows slots where the whole service fits."
         }
       }
     },
@@ -2148,7 +2467,8 @@
             "These terms are governed by the laws of Brazil."
           ]
         }
-      ]
+      ],
+      "metaDescription": "The rules for using Punctual: account, plans, payment, cancellation and responsibilities."
     },
     "privacy": {
       "title": "Privacy policy",
@@ -2231,7 +2551,8 @@
             "We may update this policy. The date at the top shows the current version, and important changes will be announced before they take effect."
           ]
         }
-      ]
+      ],
+      "metaDescription": "What data Punctual keeps, why, who it is shared with and how to ask for deletion."
     },
     "cookies": {
       "title": "Cookie policy",
@@ -2274,7 +2595,8 @@
             "If we start using something that needs your consent (for example, visit measurement), we'll say so here and ask for your permission first."
           ]
         }
-      ]
+      ],
+      "metaDescription": "Which cookies Punctual uses and what each one is for."
     }
   },
   "pagination": {
@@ -2485,7 +2807,8 @@
         "q": "What if I want to cancel?",
         "a": "You cancel in the dashboard, with no penalty. The plan lasts until the end of the paid period, then the account stays on Free with your data kept."
       }
-    }
+    },
+    "crumb": "Pricing"
   },
   "clientPlans": {
     "title": "Client plans",

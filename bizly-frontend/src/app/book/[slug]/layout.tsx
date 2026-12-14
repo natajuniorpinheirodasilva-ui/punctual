@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getTranslations } from "next-intl/server"
+import { pageMetadata } from "@/lib/seo"
 import { serverGet } from "@/lib/serverApi"
 
 type PublicPage = {
@@ -20,13 +21,12 @@ export async function generateMetadata({ params }: LayoutProps<"/book/[slug]">):
     if (page.moved) return { alternates: { canonical: `/book/${page.moved.slug}` }, robots: { index: false } }
     const name = page.company.name
     const services = page.services.slice(0, 4).map(s => s.name).join(", ") || t("servicesFallback")
-    return {
-        // absolute: the business name leads, not "| Punctual"
-        title: { absolute: t("title", { name }) },
+    return pageMetadata({
+        title: t("title", { name }),
         description: t("description", { name, services }),
-        alternates: { canonical: `/book/${slug}` },
-        openGraph: { title: t("title", { name }), description: t("description", { name, services }) },
-    }
+        path: `/book/${slug}`,
+        absolute: true, // the business name leads, not "| Punctual"
+    })
 }
 
 export default async function BookLayout({ children, params }: LayoutProps<"/book/[slug]">) {

@@ -1,7 +1,11 @@
 {
   "meta": {
     "description": "Seus clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhos. Agenda da equipe, caixa e comissões num lugar só. Teste grátis por 30 dias, sem cartão.",
-    "title": "{brand}: agenda online para barbearia e salão com lembrete no WhatsApp"
+    "title": "Agenda online para barbearia e salão com lembrete no WhatsApp | {brand}",
+    "register": {
+      "title": "Criar conta grátis",
+      "description": "Crie a sua agenda online em poucos minutos. 30 dias grátis no plano Equipe, sem cartão, e plano Grátis sem prazo depois."
+    }
   },
   "common": {
     "cancel": "Cancelar",
@@ -73,7 +77,11 @@
       "esthetics": "Agenda para estética",
       "pricing": "Preços",
       "noShows": "Como diminuir faltas",
-      "reminder": "Modelos de lembrete no WhatsApp"
+      "reminder": "Modelos de lembrete no WhatsApp",
+      "bookingLink": "Link no Instagram e WhatsApp",
+      "commission": "Comissão de barbeiro",
+      "monthlyPlan": "Plano mensal para barbearia",
+      "guides": "Todos os guias"
     },
     "cookies": "Cookies",
     "help": "Ajuda"
@@ -1627,7 +1635,8 @@
     "ctaNote": "30 dias grátis no plano Equipe. Sem cartão.",
     "hero": {
       "title": "Cliente que esquece o horário é dinheiro que não volta.",
-      "subtitle": "O Punctual manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
+      "subtitle": "O Punctual manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende.",
+      "kicker": "Agenda online para barbearias, salões e quem atende com hora marcada"
     },
     "plans": {
       "title": "Um preço por mês para a equipe toda",
@@ -1800,12 +1809,6 @@
         "Massagem",
         "Aulas particulares"
       ]
-    },
-    "heroPhotoAlt": "Um barbeiro acerta o cabelo de um cliente com a máquina",
-    "heroCard": {
-      "time": "13:00",
-      "title": "Novo horário",
-      "text": "Lucas marcou pelo seu link"
     },
     "trust": [
       "30 dias grátis no plano Equipe",
@@ -1986,6 +1989,85 @@
             "q": "Como funciona a comissão dos barbeiros?",
             "a": "Você define o percentual de cada barbeiro. A cada atendimento concluído, o valor da comissão é calculado e cada um vê quanto tem a receber. O faturamento da barbearia só você vê."
           }
+        },
+        "kicker": "Sistema de agendamento online para barbearia",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "João, corte"
+            },
+            {
+              "time": "9:30",
+              "text": "Pedro, barba"
+            },
+            {
+              "time": "10:00",
+              "text": "Rafael, corte e barba"
+            },
+            {
+              "time": "11:00",
+              "text": "Lucas, pezinho"
+            },
+            {
+              "time": "14:00",
+              "text": "Marcos, corte"
+            }
+          ],
+          "moved": "Lembrete enviado: Pedro remarcou para 15:00"
+        },
+        "inside": {
+          "title": "O dia a dia da barbearia, organizado",
+          "items": [
+            {
+              "title": "Cada barbeiro com a sua coluna",
+              "text": "Você vê a equipe inteira lado a lado. O cliente escolhe o barbeiro preferido ou marca com quem estiver livre."
+            },
+            {
+              "title": "Cliente fixo de toda semana",
+              "text": "Quem corta toda sexta às 18h fica marcado por meses de uma vez: toda semana, a cada 2 ou a cada 4 semanas."
+            },
+            {
+              "title": "Plano mensal de corte",
+              "text": "Crie \"4 cortes por mês\", controle os usos e veja quem está com a mensalidade em aberto."
+            },
+            {
+              "title": "Comissão sem planilha",
+              "text": "Defina o percentual de cada barbeiro. O valor é calculado a cada corte concluído, e cada um vê o seu."
+            },
+            {
+              "title": "Pomada e bebida na comanda",
+              "text": "Lance o produto no atendimento: o valor entra no caixa e o estoque baixa."
+            },
+            {
+              "title": "Cartão fidelidade",
+              "text": "A cada tantas visitas, um corte grátis. O sistema conta sozinho."
+            }
+          ],
+          "menuTitle": "Exemplo de tabela",
+          "menu": [
+            {
+              "name": "Corte",
+              "time": "30 min"
+            },
+            {
+              "name": "Barba",
+              "time": "30 min"
+            },
+            {
+              "name": "Corte e barba",
+              "time": "1 h"
+            },
+            {
+              "name": "Pezinho",
+              "time": "15 min"
+            },
+            {
+              "name": "Platinado",
+              "time": "2 h"
+            }
+          ],
+          "menuNote": "Você cadastra os seus serviços e tempos. O link só mostra horários em que o serviço cabe inteiro."
         }
       },
       "salao": {
@@ -2002,10 +2084,89 @@
             "q": "Dá para usar com cabeleireiras, manicures e esteticistas juntas?",
             "a": "Sim. Cada profissional tem a sua agenda e os seus serviços aparecem para a cliente escolher. No plano Equipe são até 5 profissionais; no Negócio, até 15."
           }
+        },
+        "kicker": "Sistema de agendamento online para salão de beleza",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "Ana, escova"
+            },
+            {
+              "time": "10:00",
+              "text": "Carla, coloração"
+            },
+            {
+              "time": "13:00",
+              "text": "Bia, corte"
+            },
+            {
+              "time": "14:00",
+              "text": "Júlia, hidratação"
+            },
+            {
+              "time": "16:00",
+              "text": "Renata, penteado"
+            }
+          ],
+          "moved": "Lembrete enviado: Carla remarcou para quinta"
+        },
+        "inside": {
+          "title": "Feito para a rotina do salão",
+          "items": [
+            {
+              "title": "Serviço longo não atropela",
+              "text": "Coloração de 2 horas ocupa 2 horas. O link só oferece horários em que ela cabe na agenda da profissional."
+            },
+            {
+              "title": "Cabelo, unha e estética juntos",
+              "text": "Cada profissional tem a própria agenda, com dias, horários e folgas diferentes."
+            },
+            {
+              "title": "Química só depois de conversar",
+              "text": "Deixe um serviço fora do link, se precisar avaliar antes, e marque pelo painel."
+            },
+            {
+              "title": "Quem sumiu volta",
+              "text": "Veja as clientes que passaram do tempo de costume sem voltar e chame pelo WhatsApp com a mensagem pronta."
+            },
+            {
+              "title": "Observações de cada cliente",
+              "text": "Tom da coloração, alergia, preferência: a anotação aparece no próximo atendimento."
+            },
+            {
+              "title": "Comissão por profissional",
+              "text": "Cada profissional vê os próprios ganhos. O faturamento do salão só você vê."
+            }
+          ],
+          "menuTitle": "Exemplo de tabela",
+          "menu": [
+            {
+              "name": "Escova",
+              "time": "40 min"
+            },
+            {
+              "name": "Corte feminino",
+              "time": "1 h"
+            },
+            {
+              "name": "Hidratação",
+              "time": "1 h"
+            },
+            {
+              "name": "Coloração",
+              "time": "2 h"
+            },
+            {
+              "name": "Penteado",
+              "time": "1 h 30"
+            }
+          ],
+          "menuNote": "Você cadastra os seus serviços e tempos. O link só mostra horários em que o serviço cabe inteiro."
         }
       },
       "manicure": {
-        "metaTitle": "Agenda online para manicure e nail designer com lembrete no WhatsApp",
+        "metaTitle": "Agenda online para manicure com lembrete no WhatsApp",
         "metaDescription": "Agendamento online para manicure: suas clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Controle de caixa incluso. 30 dias grátis.",
         "title": "Pare de responder \"tem horário hoje?\" entre uma unha e outra.",
         "subtitle": "Mande o seu link uma vez. A cliente escolhe o serviço e o horário livre, recebe o lembrete no WhatsApp e, se precisar, remarca sozinha. Você segue atendendo.",
@@ -2018,6 +2179,85 @@
             "q": "Atendo a domicílio e no estúdio, funciona?",
             "a": "Funciona para organizar os horários: você cadastra os serviços com a duração de cada um e a cliente marca nos horários livres. Use a observação do agendamento para combinar o endereço."
           }
+        },
+        "kicker": "Agenda online para manicure e nail designer",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "Paula, mão"
+            },
+            {
+              "time": "10:00",
+              "text": "Camila, pé e mão"
+            },
+            {
+              "time": "11:30",
+              "text": "Letícia, gel"
+            },
+            {
+              "time": "14:00",
+              "text": "Aline, manutenção"
+            },
+            {
+              "time": "16:00",
+              "text": "Sofia, alongamento"
+            }
+          ],
+          "moved": "Lembrete enviado: Camila remarcou para sexta"
+        },
+        "inside": {
+          "title": "Para quem atende com as mãos ocupadas",
+          "items": [
+            {
+              "title": "Ninguém espera resposta",
+              "text": "A cliente marca pelo link enquanto você faz outra unha. Você só recebe o aviso no celular."
+            },
+            {
+              "title": "Manutenção já marcada",
+              "text": "Deixe a cliente fixa a cada 2 ou 4 semanas e os próximos horários ficam guardados para ela."
+            },
+            {
+              "title": "Alongamento ocupa o tempo certo",
+              "text": "Cada serviço tem a sua duração, então não entra uma mão simples em cima de um alongamento."
+            },
+            {
+              "title": "Link na bio do Instagram",
+              "text": "Quem viu a foto da unha já toca no link e escolhe o horário."
+            },
+            {
+              "title": "Quanto entrou no mês",
+              "text": "Os atendimentos concluídos entram sozinhos no caixa. Lance esmalte, gel e aluguel e veja o lucro."
+            },
+            {
+              "title": "Cresceu? Chame mais gente",
+              "text": "Troque de plano e cada profissional ganha a própria agenda, no mesmo link."
+            }
+          ],
+          "menuTitle": "Exemplo de tabela",
+          "menu": [
+            {
+              "name": "Mão",
+              "time": "40 min"
+            },
+            {
+              "name": "Pé e mão",
+              "time": "1 h 20"
+            },
+            {
+              "name": "Esmaltação em gel",
+              "time": "1 h"
+            },
+            {
+              "name": "Manutenção",
+              "time": "1 h 30"
+            },
+            {
+              "name": "Alongamento",
+              "time": "2 h 30"
+            }
+          ],
+          "menuNote": "Você cadastra os seus serviços e tempos. O link só mostra horários em que o serviço cabe inteiro."
         }
       },
       "estetica": {
@@ -2034,6 +2274,85 @@
             "q": "Posso guardar observações sobre cada cliente?",
             "a": "Sim. O cadastro da cliente tem telefone, e-mail e observações, e você encontra qualquer uma pela busca."
           }
+        },
+        "kicker": "Sistema de agendamento para clínica de estética",
+        "agenda": {
+          "entries": [
+            {
+              "time": "9:00",
+              "text": "Fernanda, limpeza"
+            },
+            {
+              "time": "10:30",
+              "text": "Patrícia, drenagem"
+            },
+            {
+              "time": "13:00",
+              "text": "Sônia, massagem"
+            },
+            {
+              "time": "14:30",
+              "text": "Marta, peeling"
+            },
+            {
+              "time": "16:00",
+              "text": "Lívia, depilação"
+            }
+          ],
+          "moved": "Lembrete enviado: Patrícia remarcou para terça"
+        },
+        "inside": {
+          "title": "Sessões longas pedem agenda certa",
+          "items": [
+            {
+              "title": "Sessões já marcadas até o fim",
+              "text": "Marque a cliente toda semana, a cada 2 ou a cada 4 semanas, por até 6 meses, de uma vez."
+            },
+            {
+              "title": "Avaliação antes do procedimento",
+              "text": "Deixe no link só a avaliação e marque os procedimentos pelo painel depois de conversar."
+            },
+            {
+              "title": "Anotações da cliente à mão",
+              "text": "O que você anotou no cadastro aparece no próximo atendimento."
+            },
+            {
+              "title": "Remarca antes de faltar",
+              "text": "O lembrete da véspera leva um link para remarcar. O horário volta para a agenda a tempo de outra pessoa pegar."
+            },
+            {
+              "title": "Pacote mensal",
+              "text": "Crie um plano com as sessões do mês, controle os usos e marque cada mensalidade como paga."
+            },
+            {
+              "title": "Cada profissional no seu horário",
+              "text": "Dias, intervalos, folgas e férias de cada profissional. O link respeita tudo."
+            }
+          ],
+          "menuTitle": "Exemplo de tabela",
+          "menu": [
+            {
+              "name": "Avaliação",
+              "time": "30 min"
+            },
+            {
+              "name": "Limpeza de pele",
+              "time": "1 h 30"
+            },
+            {
+              "name": "Drenagem linfática",
+              "time": "1 h"
+            },
+            {
+              "name": "Massagem relaxante",
+              "time": "1 h"
+            },
+            {
+              "name": "Peeling",
+              "time": "45 min"
+            }
+          ],
+          "menuNote": "Você cadastra os seus serviços e tempos. O link só mostra horários em que o serviço cabe inteiro."
         }
       }
     },
@@ -2148,7 +2467,8 @@
             "Estes termos seguem as leis do Brasil."
           ]
         }
-      ]
+      ],
+      "metaDescription": "As regras de uso do Punctual: conta, planos, pagamento, cancelamento e responsabilidades."
     },
     "privacy": {
       "title": "Política de privacidade",
@@ -2231,7 +2551,8 @@
             "Podemos atualizar esta política. A data no topo mostra a versão atual, e mudanças importantes serão avisadas antes de valerem."
           ]
         }
-      ]
+      ],
+      "metaDescription": "Quais dados o Punctual guarda, para quê, com quem compartilha e como pedir a exclusão, conforme a LGPD."
     },
     "cookies": {
       "title": "Política de cookies",
@@ -2274,7 +2595,8 @@
             "Se passarmos a usar algo que dependa do seu consentimento (por exemplo, medição de visitas), avisaremos aqui e pediremos sua permissão antes."
           ]
         }
-      ]
+      ],
+      "metaDescription": "Quais cookies o Punctual usa e para que serve cada um."
     }
   },
   "pagination": {
@@ -2485,7 +2807,8 @@
         "q": "E se eu quiser cancelar?",
         "a": "Você cancela pelo próprio painel, sem multa. O plano vale até o fim do período pago e depois a conta fica no Grátis, com os seus dados guardados."
       }
-    }
+    },
+    "crumb": "Preços"
   },
   "clientPlans": {
     "title": "Planos de clientes",

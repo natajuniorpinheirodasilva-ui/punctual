@@ -9,7 +9,7 @@ export const contentType = "image/png"
 export default function Image() {
     return new ImageResponse(
         (
-            <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#1c3faa", color: "#f7f8fb", padding: 80 }}>
+            <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0f2566", color: "#f7f8fb", padding: 80 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 56, fontWeight: 800 }}>
                     <div style={{ width: 56, height: 56, borderRadius: 28, background: "#d8342c" }} />
                     {BRAND.toLowerCase()}

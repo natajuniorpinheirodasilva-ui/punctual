@@ -1,7 +1,13 @@
 import { getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
 import Footer from "@/components/Footer"
+import { pageMetadata } from "@/lib/seo"
 import { provider, supportEmail } from "@/lib/support"
+
+export async function legalMetadata(doc: "terms" | "privacy" | "cookies") {
+    const t = await getTranslations(`legal.${doc}`)
+    return pageMetadata({ title: t("title"), description: t("metaDescription"), path: `/${doc}` })
+}
 
 type Section = { h: string; p: string[] }
 
