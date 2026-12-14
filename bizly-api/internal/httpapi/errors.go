@@ -47,6 +47,7 @@ var (
 	errStaffTimeOffInvalid   = apiError{"staff.time_off_invalid", "Check the dates: the end can't be before the start (up to one year)"}
 	errBookingSlugInvalid    = apiError{"booking.slug_invalid", "Use 3 to 40 lower-case letters, numbers and hyphens"}
 	errBookingSlugTaken      = apiError{"booking.slug_taken", "This address is already in use"}
+	errAppointmentClosed     = apiError{"appointment.closed", "The appointment is completed: only the owner or an admin can change it"}
 	errAppointmentNotYours   = apiError{"appointment.not_yours", "You can only change your own appointments"}
 	errNotFound              = apiError{"not_found", "Not found"}
 	errAdminHeader           = apiError{"admin.bad_request", "Missing admin request header"}

@@ -21,8 +21,9 @@ const SECONDARY: Record<AppointmentStatus, AppointmentStatus[]> = {
     CANCELLED: ["SCHEDULED"],
 }
 
-export default function AppointmentDetails({ apt, money, onClose, onEdit, onStatus, onDelete, onSeriesCancelled, onTabChange }: {
+export default function AppointmentDetails({ apt, locked, money, onClose, onEdit, onStatus, onDelete, onSeriesCancelled, onTabChange }: {
     apt: Appointment
+    locked: boolean // completed, and the viewer is a professional: read only
     money: (v: number) => string
     onClose: () => void
     onEdit: () => void
@@ -125,7 +126,9 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                     </p>
                 )}
 
+                {locked && <p className="mt-6 border-t border-border px-6 py-4 text-sm text-foreground-muted">{t("closedForStaff")}</p>}
                 {/* next step big, the rest small */}
+                {!locked && <>
                 <div className="mt-6 px-6">
                     {primary && (
                         <button onClick={() => onStatus(primary)}
@@ -155,6 +158,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                         <Edit className="h-4 w-4" /> {tCommon("edit")}
                     </button>
                 </div>
+                </>}
             </div>
         </div>
     )

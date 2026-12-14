@@ -238,7 +238,13 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
     // the owner can lock professionals to their own appointments (the API refuses the rest too)
     const perms = usePermissions()
     const lockedToOwn = !isManager && perms?.staffEditOthers === false
+    // completed = already in the cash book: professionals can't change it (the API refuses too)
+    const closedForMe = (apt: Appointment) => !isManager && apt.status === "COMPLETED"
     const blocked = (apt: Appointment) => {
+        if (closedForMe(apt)) {
+            toast.error(t("closedForStaff"))
+            return true
+        }
         if (lockedToOwn && (isSomeoneElses(apt) || !apt.staffId)) {
             toast.error(t("notYours"))
             return true
@@ -474,6 +480,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
             {selected && (
                 <AppointmentDetails
                     apt={selected}
+                    locked={closedForMe(selected)}
                     money={money}
                     onClose={() => setSelected(null)}
                     onEdit={() => requestEdit(selected)}

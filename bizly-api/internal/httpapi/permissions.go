@@ -80,6 +80,15 @@ func (s *Server) requireClientExport(next http.HandlerFunc) http.HandlerFunc {
 	}
 }
 
+// checkNotClosed: a completed appointment is in the cash book, so a professional can't change its price,
+// reopen it or delete it. Same rule as its tab (tabAccess).
+func checkNotClosed(role, status string) error {
+	if role == "STAFF" && status == "COMPLETED" {
+		return newHTTPError(http.StatusForbidden, errAppointmentClosed)
+	}
+	return nil
+}
+
 // checkOwnSchedule: when the owner turned "edit colleagues' appointments" off, a professional may only
 // touch appointments that are theirs (every staff id given, before and after the change).
 func checkOwnSchedule(ctx context.Context, tx pgx.Tx, role, userID, companyID string, staffIDs ...*string) error {

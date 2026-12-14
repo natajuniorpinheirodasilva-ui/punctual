@@ -797,6 +797,7 @@
       "outside_hours": "Fora do horário de funcionamento ({start}–{end}).",
       "invalid_range": "Período inválido.",
       "range_too_long": "O período pode ter no máximo 93 dias.",
+      "closed": "O atendimento já foi concluído: só o dono ou um admin pode mudar.",
       "not_yours": "Você só pode mexer nos seus próprios atendimentos.",
       "outside_staff_hours": "{name} não trabalha nesse horário (folga, intervalo ou fora do horário dele).",
       "invalid_repeat": "Repita a cada 1, 2 ou 4 semanas, de 2 a 26 vezes.",
@@ -1128,6 +1129,7 @@
       "empty": "Nenhum atendimento neste dia.",
       "free": "Livre {start}–{end}"
     },
+    "closedForStaff": "Concluído: só o dono ou um admin pode mudar.",
     "notYours": "O dono liberou para você mexer só nos seus próprios atendimentos.",
     "coveredByPlan": "Pelo plano",
     "loyalty": {

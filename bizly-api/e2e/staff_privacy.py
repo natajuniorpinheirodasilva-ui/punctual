@@ -47,6 +47,19 @@ def main():
     ids = [r["id"] for r in s.call("GET", "/reminders")[1]["items"]]
     check("STAFF sees only their own reminders (and links)", mine in ids and other not in ids, ids)
 
+    # --- a completed appointment is in the cash book: only the owner and admins change it
+    done = {"customerId": cli["id"], "serviceId": svc["id"], "date": day(0), "time": "06:00", "allowOutsideHours": True}
+    paid = appt(s, done)
+    check("STAFF completes their own appointment", s.call("PATCH", f"/appointments/{paid}/status", {"status": "COMPLETED"})[0] == 200)
+    for name, m, p, b in [("lowers the price of", "PUT", f"/appointments/{paid}", {**done, "status": "COMPLETED", "price": 5}),
+                          ("reopens", "PATCH", f"/appointments/{paid}/status", {"status": "SCHEDULED"}), ("cancels", "PATCH", f"/appointments/{paid}/status", {"status": "CANCELLED"}),
+                          ("deletes", "DELETE", f"/appointments/{paid}", None)]:
+        st, b = s.call(m, p, b)
+        check(f"STAFF {name} a completed appointment -> refused", st == 403 and b["code"] == "appointment.closed", (st, b))
+    check("...and the money is still there", o.call("GET", "/dashboard/stats")[1]["finance"]["today"]["revenue"] == 50)
+    check("ADMIN reopens it", adm.call("PATCH", f"/appointments/{paid}/status", {"status": "SCHEDULED"})[0] == 200)
+    check("STAFF can change it again once reopened", s.call("DELETE", f"/appointments/{paid}")[0] == 204)
+
     # --- money and management
     for m, p, b in [("PUT", f"/team/members/{sid}/commission", {"percent": 100}), ("PATCH", f"/team/members/{aid}", {"role": "STAFF"}),
                     ("DELETE", f"/team/members/{aid}", None), ("PUT", f"/products/{prod['id']}", {"name": "x", "price": 0, "stock": 0, "commission": 100}),

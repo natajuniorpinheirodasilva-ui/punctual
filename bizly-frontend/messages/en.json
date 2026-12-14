@@ -797,6 +797,7 @@
       "outside_hours": "Outside business hours ({start}–{end}).",
       "invalid_range": "Invalid period.",
       "range_too_long": "The period can't be longer than 93 days.",
+      "closed": "This appointment is completed: only the owner or an admin can change it.",
       "not_yours": "You can only change your own appointments.",
       "outside_staff_hours": "{name} doesn't work at this time (day off, break or outside their hours).",
       "invalid_repeat": "Repeat every 1, 2 or 4 weeks, 2 to 26 times.",
@@ -1128,6 +1129,7 @@
       "empty": "No appointments on this day.",
       "free": "Free {start}–{end}"
     },
+    "closedForStaff": "Completed: only the owner or an admin can change it.",
     "notYours": "The owner set it so you can only change your own appointments.",
     "coveredByPlan": "On plan",
     "loyalty": {

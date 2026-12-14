@@ -364,6 +364,9 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 				return err // not found → 404 below
 			}
 			current = &row
+			if err := checkNotClosed(claims.Role, row.Status); err != nil {
+				return err
+			}
 		}
 
 		// client: a record (name read from it) or a walk-in name
@@ -710,6 +713,9 @@ func (s *Server) handleUpdateAppointmentStatus(w http.ResponseWriter, r *http.Re
 		if err := checkOwnSchedule(ctx, tx, claims.Role, claims.Subject, claims.CompanyID, current.StaffID); err != nil {
 			return err
 		}
+		if err := checkNotClosed(claims.Role, current.Status); err != nil {
+			return err
+		}
 		// re-activating a cancelled/no-show appointment must not double-book the slot
 		if isInactiveStatus(current.Status) && !isInactiveStatus(in.Status) && current.StaffID != nil {
 			if err := checkConflict(ctx, tx, *current.StaffID, current.StartsAt, current.EndsAt, id, prefs.loc); err != nil {
@@ -747,6 +753,9 @@ func (s *Server) handleDeleteAppointment(w http.ResponseWriter, r *http.Request)
 			return err
 		}
 		if err := checkOwnSchedule(ctx, tx, claims.Role, claims.Subject, claims.CompanyID, current.StaffID); err != nil {
+			return err
+		}
+		if err := checkNotClosed(claims.Role, current.Status); err != nil {
 			return err
 		}
 		tag, err := tx.Exec(ctx, "DELETE FROM appointments WHERE id = $1", id)
