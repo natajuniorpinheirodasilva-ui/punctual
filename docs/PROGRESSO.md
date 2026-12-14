@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Deploy automático, desligado por enquanto
+
+Todo push na `main` pode publicar sozinho depois dos testes. Só liga com a variável `AUTO_DEPLOY=true` no GitHub; o botão
+continua valendo. Verificado: só a leitura do arquivo; ainda não rodou no GitHub.
+
 ## 14/12/2026 — Painel no estilo da landing (branch `frontend`)
 
 Menu lateral azul-marinho com o item atual em branco, seleção em azul cheio (abas, períodos, dia/semana), hover azul em botões e

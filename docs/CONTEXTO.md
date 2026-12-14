@@ -17,7 +17,8 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 **Estilo do painel (14/12):** a classe `.panel` (globals.css) deixa os cantos retos em todo o painel, inclusive menus em portal.
 Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.
 
-**CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão). A chave do GitHub na VPS só roda
+**CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão, ou sozinho a cada push na `main` se a variável
+`AUTO_DEPLOY` for `true`; hoje desligado, até o Asaas estar ligado em produção). A chave do GitHub na VPS só roda
 `/usr/local/sbin/punctual-deploy`, instalado à mão: mudou o arquivo no repositório, reinstale.
 
 **Produção (14/12):** VPS Hostinger, `punctual.com.br`, kit `deploy/oracle`. Segredos em `/etc/bizly/api.env`; dados do

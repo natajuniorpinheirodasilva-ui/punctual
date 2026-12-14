@@ -55,6 +55,7 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
   `https://punctual.com.br/sitemap.xml` e pedir indexação da home, dos ramos e dos guias. Depois, o mesmo no Bing Webmaster.
 - [ ] SEO contínuo: ver no Search Console o que as pessoas buscam e escrever um guia por mês; pedir link de parceiros e clientes.
 - [x] **Visual do painel** no mesmo estilo da landing (14/12).
+- [ ] Com o Asaas ligado em produção: criar a variável `AUTO_DEPLOY=true` no GitHub (publica sozinho a cada merge na `main`).
 - [ ] Refazer os prints do painel na landing (`public/landing/app-*.png`): ainda mostram o visual antigo.
 
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.

@@ -1,9 +1,12 @@
-# Manual deploy to the VPS: Actions > Deploy > Run workflow. Runs all the tests first and ships exactly the
+# Deploy to the VPS: by hand (Actions > Deploy > Run workflow) or on every push to main while the repository
+# variable AUTO_DEPLOY is "true" (Settings > Secrets and variables > Actions > Variables). Runs all the tests first and ships exactly the
 # tested commit. The SSH key only runs /usr/local/sbin/punctual-deploy there (deploy/oracle/README.md).
 name: Deploy
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -14,7 +17,7 @@ concurrency:
 
 jobs:
   test:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.AUTO_DEPLOY == 'true')
     uses: ./.github/workflows/ci.yml
 
   deploy:
