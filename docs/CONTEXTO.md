@@ -25,7 +25,7 @@ mostrando a antiga. Não apague `public/google2242d4a6245bd063.html`: é a verif
 Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.
 
 **CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão, ou sozinho a cada push na `main` se a variável
-`AUTO_DEPLOY` for `true`; hoje desligado). A chave do GitHub na VPS só roda
+`AUTO_DEPLOY` for `true`; ligado desde 14/12: push na `main` = produção, até os só de documentação). A chave do GitHub na VPS só roda
 `/usr/local/sbin/punctual-deploy`, instalado à mão: mudou o arquivo no repositório, reinstale.
 
 **Produção (14/12):** VPS Hostinger, `punctual.com.br`, kit `deploy/oracle`. Segredos em `/etc/bizly/api.env`; dados do

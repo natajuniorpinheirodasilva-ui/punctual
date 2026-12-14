@@ -27,7 +27,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [x] Juntos: webhook de produção, chave e token no servidor (14/12). Os Termos no ar já tinham a data de 14/12.
 - [ ] Acompanhar o **primeiro barbeiro que pagar**: pago no Asaas e plano ativo no `/admin`. O dono preferiu não pagar um teste
   (14/12), então pagamento e reembolso só foram vistos no sandbox.
-- [ ] Só depois: `AUTO_DEPLOY=true` no GitHub.
+- [x] `AUTO_DEPLOY=true` no GitHub (ligado em 14/12).
 
 ## Prioridade
 
@@ -81,7 +81,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
   `https://punctual.com.br/sitemap.xml` e pedir indexação da home, dos ramos e dos guias. Depois, o mesmo no Bing Webmaster.
 - [ ] SEO contínuo: ver no Search Console o que as pessoas buscam e escrever um guia por mês; pedir link de parceiros e clientes.
 - [x] **Visual do painel** no mesmo estilo da landing (14/12).
-- [ ] Com o Asaas ligado em produção: criar a variável `AUTO_DEPLOY=true` no GitHub (publica sozinho a cada merge na `main`).
+- [x] Com o Asaas ligado em produção: criar a variável `AUTO_DEPLOY=true` no GitHub (publica sozinho a cada merge na `main`).
 - [ ] Refazer os prints do painel na landing (`public/landing/app-*.png`): ainda mostram o visual antigo.
 
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.
