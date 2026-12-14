@@ -7,7 +7,7 @@
 **Agenda, clientes, caixa e comissões para negócios que trabalham com hora marcada.**
 O cliente marca sozinho por um link, e o horário cai direto na agenda do dono.
 
-![Landing page do Punctual](docs/screenshots/landing-2026-12.png)
+**Veja no ar:** [punctual.com.br](https://punctual.com.br)
 
 ---
 
@@ -20,10 +20,6 @@ abrir três lugares diferentes.
 
 O Punctual junta a **agenda** com o **dinheiro**: a mesma tela que mostra os horários mostra quanto entrou, quanto
 saiu e quanto cada profissional tem a receber.
-
-**Validação até agora:** conversa com um dono de barbearia, que disse que pagaria **R$ 80/mês** pela agenda e
-**até R$ 150** com o link de agendamento e lembrete no WhatsApp. A próxima etapa é conversar com mais donos e
-colocar os primeiros negócios para usar.
 
 ---
 
@@ -45,19 +41,6 @@ O MVP está pronto para demonstração e uso real em teste grátis. Guia complet
 | **Avisos** | Faltas, atendimentos sem desfecho e novos agendamentos pelo link. |
 | **Configurações** | Dados do negócio, horário de funcionamento, link e QR code, moeda e fuso, conta, senha, plano e uso. |
 | **Idiomas e tema** | Português e inglês; tema claro, escuro ou igual ao aparelho. |
-
-<table>
-  <tr>
-    <td width="68%"><img src="docs/screenshots/agenda-2026-12.png" alt="Agenda da semana com três profissionais"></td>
-    <td width="32%"><img src="docs/screenshots/agendamento-online-2026-12.png" alt="Página de agendamento no celular"></td>
-  </tr>
-  <tr>
-    <td>Agenda da semana (dados de demonstração)</td>
-    <td>Página de agendamento do cliente</td>
-  </tr>
-</table>
-
-![Financeiro com lucro, faturamento e gráficos](docs/screenshots/financeiro-2026-12.png)
 
 ---
 

@@ -7,7 +7,7 @@
 **Schedule, clients, cash flow and commissions for appointment-based businesses.**
 Clients book themselves through a link, and the appointment lands straight in the owner's schedule.
 
-![Punctual landing page](docs/screenshots/landing-2026-12.png)
+**See it live:** [punctual.com.br](https://punctual.com.br)
 
 ---
 
@@ -20,9 +20,6 @@ checking three places.
 
 Punctual puts the **schedule** and the **money** together: the screen that shows appointments also shows what came
 in, what went out and what each professional is owed.
-
-**Validation so far:** a barbershop owner said they would pay **R$ 80/month** for the schedule and **up to R$ 150**
-with the booking link and WhatsApp reminders. Next step: talk to more owners and onboard the first businesses.
 
 ---
 
@@ -46,19 +43,6 @@ The MVP is ready for demos and real use on the free trial. The full user guide, 
 | **PDF reports** | Schedule and client list for a chosen period, with per-plan limits. |
 | **Settings** | Business info, opening hours, booking link, loyalty card, currency and time zone, account, password, plan and usage. |
 | **Languages and theme** | Portuguese and English; light, dark or system theme. |
-
-<table>
-  <tr>
-    <td width="68%"><img src="docs/screenshots/agenda-2026-12.png" alt="Week schedule with three professionals"></td>
-    <td width="32%"><img src="docs/screenshots/agendamento-online-2026-12.png" alt="Booking page on a phone"></td>
-  </tr>
-  <tr>
-    <td>Week schedule (demo data)</td>
-    <td>Client booking page</td>
-  </tr>
-</table>
-
-![Finances with profit, revenue and charts](docs/screenshots/financeiro-2026-12.png)
 
 ---
 
@@ -208,7 +192,7 @@ Bizly/
 │   ├── src/components/     components
 │   └── messages/           Portuguese and English texts
 ├── deploy/                 deploy and demo scripts
-└── docs/                   decisions, history and screenshots
+└── docs/                   decisions and history
 ```
 
 ## Documentation (in Portuguese)
