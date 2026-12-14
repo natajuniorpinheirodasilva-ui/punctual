@@ -1946,7 +1946,8 @@
     "dark": "dark"
   },
   "legal": {
-    "updated": "Last updated: December 11, 2026.",
+    "updated": "Last updated: December 14, 2026.",
+    "provider": "Provider of Punctual: {provider}. Contact: {contact}.",
     "contactFallback": "the support contact shown on the website",
     "terms": {
       "title": "Terms of use",
@@ -2064,7 +2065,7 @@
         {
           "h": "Who we share it with",
           "p": [
-            "Providers that host the system and the database, which process data only to keep Punctual running. Some are outside Brazil; in those cases we require security standards compatible with the LGPD.",
+            "Hostinger, which hosts the system and the database on a server in Brazil and processes data only to keep Punctual running. If a provider handles data outside Brazil, we require security standards compatible with the LGPD.",
             "Browser notifications go through the browser's own push service (Google, Mozilla or Apple). The content is encrypted and those services cannot read it.",
             "Authorities, only when required by law."
           ]

@@ -98,6 +98,11 @@ fi
 # the overlap constraint needs btree_gist; created here because the owner is not a superuser
 sudo -u postgres psql -d bizly -q -c "CREATE EXTENSION IF NOT EXISTS btree_gist"
 
+echo "==> site settings (read by the Next build; kept if they already exist)"
+# add NEXT_PUBLIC_PROVIDER (name, CPF/CNPJ, city) and NEXT_PUBLIC_SUPPORT_EMAIL here, then run update.sh
+WEB_ENV="$APP_DIR/bizly-frontend/.env.production.local"
+[ -f "$WEB_ENV" ] || echo "SITE_URL=https://$DOMAIN" | sudo -u bizly tee "$WEB_ENV" >/dev/null
+
 echo "==> build"
 bash "$HERE/build.sh"
 

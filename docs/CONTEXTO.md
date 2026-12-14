@@ -11,6 +11,11 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+**Produção (14/12):** VPS Hostinger, `punctual.com.br`, kit `deploy/oracle`. Segredos em `/etc/bizly/api.env`; dados do
+site (`SITE_URL`, `NEXT_PUBLIC_PROVIDER`, `NEXT_PUBLIC_SUPPORT_EMAIL`) em `bizly-frontend/.env.production.local` no
+servidor, lidos no build: mudou, rode `update.sh`. CPF do dono nunca vai para o repositório. O `Caddyfile` só é
+reinstalado pelo `setup.sh`, não pelo `update.sh`. Falta: backup fora da VPS (H3), login por senha desligado no SSH.
+
 **Asaas:** o trabalho do PC de casa (07/12) está no `git stash` "asaas wip (home PC, 07/12)", feito sobre a
 `ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00041).
 

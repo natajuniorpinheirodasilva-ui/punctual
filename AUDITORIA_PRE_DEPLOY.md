@@ -337,7 +337,7 @@ sem modificação). **Nenhuma GPL, AGPL ou SSPL.**
 ## 4. Checklist de ação (do maior risco para o menor)
 
 1. [x] **C1** Atualizar o `next` para 16.5.1 ou mais novo; `tsc`, `eslint`, `build`. **Feito (11/12):** next 16.5.1; `npm audit` com 0 vulnerabilidades.
-2. [ ] **C2** Publicar a identificação do fornecedor (nome, CPF/CNPJ, endereço eletrônico) no rodapé, nos Termos e na
+2. [x] **C2** (feito 14/12; dados só no servidor, `NEXT_PUBLIC_PROVIDER`) Publicar a identificação do fornecedor (nome, CPF/CNPJ, endereço eletrônico) no rodapé, nos Termos e na
    Privacidade.
 3. [x] **H4** Mover o `shadcn` para `devDependencies` e rodar `npm audit fix`; conferir com `npm audit --omit=dev`. **Feito (11/12):** `shadcn` em devDependencies, `npm audit fix`.
 4. [x] **H1** Go 1.27.5 local e no `setup.sh`; rodar o `govulncheck` de novo. **Feito (11/12):** `go 1.27.5` no `go.mod`, Dockerfile e `setup.sh`; `govulncheck` sem achados.
@@ -345,7 +345,7 @@ sem modificação). **Nenhuma GPL, AGPL ou SSPL.**
 6. [ ] **H3** Cópia criptografada do backup fora da VPS e uma restauração testada. **Código pronto (11/12):** cópia gpg + rclone; falta criar o bucket, o `/etc/bizly/backup.env` e testar a restauração.
 7. [x] **M1** CSP em todas as páginas (começar em modo report-only). **Feito (11/12):** aplicada direto (não report-only), testada em /, /login, /register e /docs sem bloqueios.
 8. [x] **M2** Gravar data e versão do aceite dos termos no cadastro. **Feito (11/12):** `users.terms_accepted_at` e `terms_version`.
-9. [ ] **M6** Nomear o provedor da VPS e o país na política de privacidade.
+9. [x] **M6** Nomear o provedor da VPS e o país na política de privacidade. **Feito (14/12):** Hostinger, Brasil.
 10. [x] **M5** Procedimento (ou botão) de exclusão da conta. **Feito (11/12):** `deploy/oracle/delete-account.sql`, testado.
 11. [x] **M3** `pictureMaxSide` 2048 e semáforo no processamento de imagem.
 12. [x] **M4** Componente `Modal` único com Esc e foco. **Feito (11/12):** hook `useDialogA11y` nas folhas e formulários (as confirmações simples ainda não).

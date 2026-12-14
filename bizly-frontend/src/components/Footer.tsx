@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { useTranslations } from "next-intl"
 import LocaleSwitcher from "@/components/LocaleSwitcher"
-import { supportLink } from "@/lib/support"
+import { provider, supportEmail, supportLink } from "@/lib/support"
 import { guideLinks, nicheLinks } from "@/lib/siteLinks"
 
 const footerLinks = [...nicheLinks, { id: "pricing", href: "/precos" }, ...guideLinks] as const
@@ -19,7 +19,10 @@ export default function Footer() {
                 ))}
             </nav>
             <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 text-sm text-foreground-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-                <p>{t("rights", { year: new Date().getFullYear() })}</p>
+                <div className="space-y-1">
+                    <p>{t("rights", { year: new Date().getFullYear() })}</p>
+                    {provider && <p className="text-xs break-words">{provider}{supportEmail && <><br />{supportEmail}</>}</p>}
+                </div>
                 <div className="flex flex-wrap items-center gap-5">
                     <Link href="/docs" className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{t("help")}</Link>
                     <Link href="/terms" className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{t("terms")}</Link>

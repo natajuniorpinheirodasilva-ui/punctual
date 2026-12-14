@@ -5,9 +5,14 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Suas tarefas (não são decisões)
 
-- Registrar `punctual.com.br` e pedir a marca no INPI (classes 9 e 42) antes de divulgar.
+- Pedir a marca Punctual no INPI (classes 9 e 42) antes de divulgar.
 - Criar um e-mail de suporte e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL` no deploy (a landing promete suporte por e-mail).
 - No deploy: `SITE_URL` com o domínio real.
+
+## Novas (14/12)
+
+- **Endereço no site:** publicado só cidade/UF e e-mail, sem rua. O decreto fala em endereço físico e eletrônico;
+  confirmar com contador ou advogado se basta.
 
 ## Novas (11/12)
 

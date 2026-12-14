@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Primeira instalação na VPS e identificação do fornecedor
+
+Sistema instalado com o `setup.sh` na VPS da Hostinger (Ubuntu 24.04, 2 vCPU, 8 GB), domínio `punctual.com.br`, com
+admin e notificações ligados. Rodapé, Termos e Privacidade mostram quem vende o Punctual, lido do ambiente do servidor;
+a política cita a Hostinger. `setup.sh` grava o `SITE_URL` e o Caddy leva o `www` ao endereço principal.
+Verificado: serviços ativos e site e API respondendo na VPS, tsc, eslint, build, go vet, go test.
+
 ## 11/12/2026 — Limpeza de contas grátis abandonadas
 
 Conta no plano grátis sem login nem agendamento novo por 60 dias é marcada (aparece em vermelho no /admin, com

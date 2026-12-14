@@ -1946,7 +1946,8 @@
     "dark": "escuro"
   },
   "legal": {
-    "updated": "Última atualização: 11 de dezembro de 2026.",
+    "updated": "Última atualização: 14 de dezembro de 2026.",
+    "provider": "Responsável pelo Punctual: {provider}. Contato: {contact}.",
     "contactFallback": "o contato de suporte informado no site",
     "terms": {
       "title": "Termos de uso",
@@ -2064,7 +2065,7 @@
         {
           "h": "Com quem compartilhamos",
           "p": [
-            "Com provedores que hospedam o sistema e o banco de dados, que só processam os dados para manter o Punctual funcionando. Alguns ficam fora do Brasil; nesses casos exigimos padrões de segurança compatíveis com a LGPD.",
+            "Com a Hostinger, que hospeda o sistema e o banco de dados num servidor no Brasil e só processa os dados para manter o Punctual funcionando. Se algum provedor tratar dados fora do Brasil, exigimos padrões de segurança compatíveis com a LGPD.",
             "Notificações no navegador passam pelo serviço de notificações do próprio navegador (Google, Mozilla ou Apple). O conteúdo vai criptografado e esses serviços não conseguem lê-lo.",
             "Com autoridades, só quando a lei obrigar."
           ]
