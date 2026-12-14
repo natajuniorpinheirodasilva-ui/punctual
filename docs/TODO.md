@@ -43,8 +43,8 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [ ] Rodar `bizly-api/e2e/run_all.py` antes de cada deploy (README em `bizly-api/e2e/`).
 - [ ] **Atualizar o `next`** antes do deploy: o `npm audit` aponta uma falha crítica nele (e outras em dependências
   de desenvolvimento). Nenhuma veio do `qrcode`.
-- [ ] Sem teste automático ainda: cartão fidelidade (visitas e resgate), clientes sumidos, cancelar série,
-  exclusão de cliente (anonimização), limite diário de PDF, e o frontend inteiro (só tsc/eslint).
+- [ ] Sem teste automático ainda: clientes sumidos, cancelar série (só a permissão é testada), limite diário de PDF, e o frontend
+  inteiro (só tsc/eslint).
 - [ ] Sugestões da auditoria (código): dividir `app/book/[slug]/page.tsx` (889 linhas) e `dashboard/plans/page.tsx`
   (828); helper único para "meia-noite de hoje no fuso da empresa" (repetido em ~6 lugares).
 

@@ -244,7 +244,7 @@ func (in clientPlanInput) validate() error {
 		return errClientPlanNameRequired
 	case utf8.RuneCountInString(in.Name) > 80:
 		return errClientPlanNameTooLong
-	case in.Price <= 0 || in.Price > maxServicePrice:
+	case amountToCents(in.Price) < 1 || in.Price > maxServicePrice: // 0.001 rounds to nothing
 		return errClientPlanInvalidPrice
 	case in.Period != periodWeek && in.Period != periodFortnight && in.Period != periodMonth:
 		return errClientPlanInvalidPeriod

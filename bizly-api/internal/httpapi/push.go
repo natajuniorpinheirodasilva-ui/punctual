@@ -170,28 +170,9 @@ func (s *Server) notifyBookingEvent(b bookingEvent) {
 	go func() {
 		ctx, cancel := context.WithTimeout(context.Background(), pushTimeout)
 		defer cancel()
-		rows, err := s.db.Query(ctx, `
-			SELECT p.endpoint, p.p256dh, p.auth, u.locale
-			FROM push_subscriptions p
-			JOIN memberships m ON m.user_id = p.user_id AND m.company_id = p.company_id
-			JOIN users u ON u.id = p.user_id
-			WHERE p.company_id = $1 AND (p.user_id = $2 OR m.role IN ('OWNER', 'ADMIN'))`,
-			b.companyID, b.staffID)
+		targets, err := s.bookingPushTargets(ctx, b)
 		if err != nil {
 			s.logger.Error("push: recipients", "err", err)
-			return
-		}
-		type target struct {
-			sub    webpush.Subscription
-			locale string
-		}
-		targets, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (target, error) {
-			var t target
-			err := row.Scan(&t.sub.Endpoint, &t.sub.Keys.P256dh, &t.sub.Keys.Auth, &t.locale)
-			return t, err
-		})
-		if err != nil {
-			s.logger.Error("push: recipients scan", "err", err)
 			return
 		}
 		for _, t := range targets {
@@ -262,4 +243,29 @@ func bookingPushMessage(b bookingEvent, locale string) pushMessage {
 	}
 	m.Body = fmt.Sprintf("%s · %s\n%s %s %s", b.client, b.service, when, with, b.staff)
 	return m
+}
+
+type pushTarget struct {
+	sub    webpush.Subscription
+	locale string
+}
+
+// bookingPushTargets: the devices of the appointment's professional and of the owner and admins. Never of
+// someone who left the team: the message has the client's name.
+func (s *Server) bookingPushTargets(ctx context.Context, b bookingEvent) ([]pushTarget, error) {
+	rows, err := s.db.Query(ctx, `
+		SELECT p.endpoint, p.p256dh, p.auth, u.locale
+		FROM push_subscriptions p
+		JOIN memberships m ON m.user_id = p.user_id AND m.company_id = p.company_id AND m.removed_at IS NULL
+		JOIN users u ON u.id = p.user_id
+		WHERE p.company_id = $1 AND (p.user_id = $2 OR m.role IN ('OWNER', 'ADMIN'))`,
+		b.companyID, b.staffID)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, func(row pgx.CollectableRow) (pushTarget, error) {
+		var t pushTarget
+		err := row.Scan(&t.sub.Endpoint, &t.sub.Keys.P256dh, &t.sub.Keys.Auth, &t.locale)
+		return t, err
+	})
 }

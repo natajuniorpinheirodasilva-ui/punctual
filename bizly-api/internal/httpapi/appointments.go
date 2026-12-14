@@ -349,6 +349,9 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 	var saved appointmentRow
 	var series *seriesResult
 	err = database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		var err error
 		if prefs, err = loadCompanyPrefs(ctx, tx, claims.CompanyID); err != nil {
 			return err
@@ -693,6 +696,9 @@ func (s *Server) handleUpdateAppointmentStatus(w http.ResponseWriter, r *http.Re
 	var prefs companyPrefs
 	var saved appointmentRow
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		var err error
 		if prefs, err = loadCompanyPrefs(ctx, tx, claims.CompanyID); err != nil {
 			return err
@@ -733,6 +739,9 @@ func (s *Server) handleDeleteAppointment(w http.ResponseWriter, r *http.Request)
 
 	ctx := r.Context()
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		current, err := loadAppointment(ctx, tx, id)
 		if err != nil {
 			return err
@@ -774,7 +783,11 @@ func (s *Server) writeAppointmentError(w http.ResponseWriter, err error, action 
 		case "23P01": // appointments_no_overlap: a concurrent request took the slot
 			writeError(w, http.StatusConflict, errAppointmentSlotTaken)
 			return true
-		case "23503": // staff not a member (composite FK)
+		case "23503": // staff not a member (composite FK), or the client was deleted meanwhile
+			if strings.Contains(pgErr.ConstraintName, "customer") {
+				writeError(w, http.StatusNotFound, errClientNotFound)
+				return true
+			}
 			writeError(w, http.StatusBadRequest, errStaffNotFound)
 			return true
 		}

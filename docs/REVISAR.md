@@ -11,6 +11,11 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (14/12)
 
+- **Decida: profissional comum pode apagar ou mudar o preço de um atendimento já concluído.** O valor some do caixa e o dono não é
+  avisado. Não mudei. Sugestão: depois de concluído, só dono e gerente mexem (a comanda já funciona assim).
+- **Cliente apagado:** o nome também sai das mensalidades no financeiro e dos avisos do sino (o valor fica). Avisos de outra pessoa
+  com nome idêntico perdem o nome junto. Quem foi apagado antes desta mudança ainda pode aparecer no financeiro.
+
 - **Asaas, regras que escolhi:** primeira fatura vence no fim do teste (ou em 2 dias, sem teste); mais de 7 dias de atraso encerra
   a assinatura e a conta vai para o Grátis; plano maior cobra só a diferença dos dias que faltam (mínimo de R$ 5, do
   Asaas) e vale na hora; plano menor fica para o fim do período pago; plano menor que a equipe é recusado.

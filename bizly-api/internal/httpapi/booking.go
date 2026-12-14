@@ -221,9 +221,9 @@ func (s *Server) handlePutBookingSettings(w http.ResponseWriter, r *http.Request
 			return err
 		}
 		for _, st := range in.Staff {
-			// memberships has no RLS: filter by company; unknown ids are ignored
-			if _, err := tx.Exec(ctx, "UPDATE memberships SET bookable = $1 WHERE company_id = $2 AND user_id = $3",
-				st.Bookable, claims.CompanyID, st.ID); err != nil && !isNotFound(err) {
+			// memberships has no RLS: filter by company; unknown ids are ignored (as text: a bad uuid would abort the tx)
+			if _, err := tx.Exec(ctx, "UPDATE memberships SET bookable = $1 WHERE company_id = $2 AND user_id::text = $3",
+				st.Bookable, claims.CompanyID, st.ID); err != nil {
 				return err
 			}
 		}
@@ -710,6 +710,9 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 	var conf bookingConfirmation
 	var push bookingEvent
 	err := database.WithTenant(ctx, s.db, c.id, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, c.id); err != nil {
+			return err
+		}
 		var moved *managed
 		if in.Reschedule != "" {
 			m, err := s.rescheduleFrom(ctx, tx, in.Reschedule, c.id)
@@ -717,8 +720,6 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 				return err
 			}
 			moved = &m
-		} else if err := lockCompany(ctx, tx, c.id); err != nil {
-			return err
 		} else if err := s.checkBookingQuota(ctx, tx, c.id); err != nil {
 			// the quota is checked in the same transaction as the insert; moving one isn't a new booking
 			return err

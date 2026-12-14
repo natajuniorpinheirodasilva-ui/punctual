@@ -96,7 +96,27 @@ func (s *Server) handleDeleteClient(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
-		// LGPD erasure: the appointments stay for the money reports, but without the client's name and notes
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
+		// LGPD erasure. First the copies of the name: the monthly payments in the cash book and the bell.
+		// notifications has no RLS: filter by company.
+		if _, err := tx.Exec(ctx, `
+			UPDATE transactions t SET description = p.name || ': ' || $2
+			FROM client_plan_payments pay
+			JOIN client_subscriptions sub ON sub.id = pay.subscription_id
+			JOIN client_plans p ON p.id = sub.plan_id
+			WHERE pay.transaction_id = t.id AND sub.customer_id = $1`, id, deletedClientName); err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, `
+			UPDATE notifications SET data = jsonb_set(data, '{client}', to_jsonb($3::text))
+			WHERE company_id = $2 AND data->>'client' IN (
+				SELECT name FROM customers WHERE id = $1 UNION SELECT client_name FROM appointments WHERE customer_id = $1)`,
+			id, claims.CompanyID, deletedClientName); err != nil {
+			return err
+		}
+		// the appointments stay for the money reports, but without the client's name and notes
 		if _, err := tx.Exec(ctx,
 			"UPDATE appointments SET client_name = $2, notes = NULL WHERE customer_id = $1", id, deletedClientName); err != nil {
 			return err

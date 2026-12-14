@@ -166,6 +166,9 @@ func (s *Server) handleCreateInvitation(w http.ResponseWriter, r *http.Request) 
 	ctx := r.Context()
 	var created teamInvitation
 	err = pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		var exists, inThisCompany bool
 		err := tx.QueryRow(ctx, `
 			SELECT EXISTS (SELECT 1 FROM users WHERE email = $1),
@@ -310,6 +313,10 @@ func (s *Server) handleRemoveMember(w http.ResponseWriter, r *http.Request) {
 				claims.CompanyID, target); err != nil {
 				return err
 			}
+			// their phone stops getting the clients' bookings
+			if _, err := tx.Exec(ctx, "DELETE FROM push_subscriptions WHERE company_id = $1 AND user_id = $2", claims.CompanyID, target); err != nil {
+				return err
+			}
 			// removing the last professional who takes clients while online booking is on
 			return ensureBookingReady(ctx, tx, claims.CompanyID, false)
 		})
@@ -402,6 +409,11 @@ func (s *Server) handleAcceptInvitation(w http.ResponseWriter, r *http.Request) 
 			return newHTTPError(http.StatusNotFound, errTeamInviteInvalid)
 		}
 		if err != nil {
+			return err
+		}
+
+		// several people accepting at once can't all take the last seat
+		if err := lockCompany(ctx, tx, user.CompanyID); err != nil {
 			return err
 		}
 

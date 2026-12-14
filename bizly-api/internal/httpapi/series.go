@@ -124,6 +124,9 @@ func (s *Server) handleCancelSeries(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var n int64
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		cur, err := loadAppointment(ctx, tx, r.PathValue("id"))
 		if err != nil {
 			return err

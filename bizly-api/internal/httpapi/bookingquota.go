@@ -125,10 +125,11 @@ func (s *Server) loadBookingUsage(ctx context.Context, tx pgx.Tx, companyID stri
 	return newBookingUsage(month, used, bookingQuotaFor(planID, status), status == "TRIALING" || status == statusFree, overage, currency), nil
 }
 
-// lockCompany makes online bookings of one business wait for each other until commit: in parallel they would
-// all see the quota's last free spot. Only for the booking itself, never for the page's reads.
+// lockCompany makes the writes that compete inside one business wait for each other until commit: the quota's
+// last spot, a time slot, the plan's last seat. Always the first lock of the transaction, so two of them can't
+// deadlock. NO KEY: rows that only point at the company (any insert) don't wait. Never for plain reads.
 func lockCompany(ctx context.Context, tx pgx.Tx, companyID string) error {
-	_, err := tx.Exec(ctx, "SELECT 1 FROM companies WHERE id = $1 FOR UPDATE", companyID)
+	_, err := tx.Exec(ctx, "SELECT 1 FROM companies WHERE id = $1 FOR NO KEY UPDATE", companyID)
 	return err
 }
 

@@ -187,6 +187,9 @@ func (s *Server) handleCancelManaged(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var event bookingEvent
 	err := database.WithTenant(ctx, s.db, companyID, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, companyID); err != nil {
+			return err
+		}
 		m, err := cancelManaged(ctx, tx, companyID, appointmentID)
 		if err != nil {
 			return err

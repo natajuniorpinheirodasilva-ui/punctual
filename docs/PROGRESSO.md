@@ -4,6 +4,14 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Caça a brechas com testes de ponta a ponta
+
+Corrigido: aceitando convites ao mesmo tempo, a empresa passava do limite de pessoas do plano; quem saía da equipe continuava
+recebendo no celular os agendamentos com o nome dos clientes; cliente apagado ainda aparecia no financeiro (mensalidades) e no
+sino; dois agendamentos no mesmo instante davam "erro interno" em vez de "horário ocupado"; texto inválido derrubava pedidos com
+erro 500. Verificado: três scripts novos (`fuzz`, `races`, `staff_privacy`), `run_all.py` 14/14, testes com banco real (o dos avisos
+falha sem a correção), go vet. Não testado: pagamento real e os limites por IP (`--limits`).
+
 ## 14/12/2026 — Cancelar assinatura à vista e rolagem da aba Conta
 
 "Cancelar assinatura" fica no quadro do plano, ao lado de pagar (antes era um texto cinza no fim da página; o dono não achou). A

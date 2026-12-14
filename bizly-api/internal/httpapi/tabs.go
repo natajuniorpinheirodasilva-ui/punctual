@@ -309,6 +309,9 @@ func (s *Server) handleAddTabItem(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var tab tabResponse
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		a, err := tabAccess(ctx, tx, claims, id)
 		if err != nil {
 			return err
@@ -368,6 +371,9 @@ func (s *Server) handleRemoveTabItem(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var tab tabResponse
 	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		if _, err := tabAccess(ctx, tx, claims, id); err != nil {
 			return err
 		}

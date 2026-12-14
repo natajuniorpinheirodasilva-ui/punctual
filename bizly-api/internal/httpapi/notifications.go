@@ -42,7 +42,7 @@ func addBookingNotifications(ctx context.Context, tx pgx.Tx, b bookingEvent) err
 	if _, err := tx.Exec(ctx, `
 		INSERT INTO notifications (company_id, user_id, kind, data)
 		SELECT $1, m.user_id, $4, $3 FROM memberships m
-		WHERE m.company_id = $1 AND (m.user_id = $2 OR m.role IN ('OWNER', 'ADMIN'))`,
+		WHERE m.company_id = $1 AND m.removed_at IS NULL AND (m.user_id = $2 OR m.role IN ('OWNER', 'ADMIN'))`,
 		b.companyID, b.staffID, data, b.kind); err != nil {
 		return err
 	}

@@ -41,6 +41,9 @@ python e2e/money.py             # um só
 | `notifications.py` | Sino e push: quem é avisado, endereços de push aceitos |
 | `search_services.py` | Busca sem acento (clientes, lançamentos) e serviços fora do link de agendamento |
 | `pictures.py` | Logo e fotos: imagem recodificada, quem pode trocar o quê, página pública, remover |
+| `fuzz.py` | Lixo em cada campo, id e busca (uns 9 mil pedidos): recusa com 4xx, nunca quebra (500, conexão caída, demora) |
+| `races.py` | Vários cliques ao mesmo tempo: horário, prêmio da fidelidade, mensalidade, vagas do plano, convite, endereço do link |
+| `staff_privacy.py` | O que um profissional comum alcança, e o que sobra de um cliente apagado (LGPD) |
 | `perf.py` | Empresa com 15 pessoas, 5 mil clientes e 2 anos de agenda (`perfseed/`); falha acima de 1 s |
 
 Os `--limits` precisam de uma API **sem** `NO_RATE_LIMITS`. `auth_session.py` termina travando o 2FA do admin por

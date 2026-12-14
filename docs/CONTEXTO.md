@@ -14,6 +14,10 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 **Pegadinha (14/12):** dentro de `WithTenant`/transação use sempre o `tx`, nunca `s.db` nem função que use `s.db` (ex.:
 `loadSubscriptionFrom(ctx, tx, ...)`, não `loadSubscription`). Pedir outra conexão ali trava a API sob carga.
 
+**Travas (14/12):** escrita que disputa algo da empresa (horário, estoque, cota, vaga do plano) começa a transação com
+`lockCompany`. Tem que ser a primeira trava: em outra ordem, duas transações se travam e o usuário vê erro 500. Toda consulta em
+`memberships` que decide quem vê ou recebe algo precisa de `removed_at IS NULL`.
+
 **Estilo do painel (14/12):** a classe `.panel` (globals.css) deixa os cantos retos em todo o painel, inclusive menus em portal.
 Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.
 
@@ -298,7 +302,7 @@ O backend Python foi removido. Para consultar uma regra antiga:
   duas vezes (o script espera a próxima janela de 30 s); a cota online conta pela data de **criação** do agendamento.
 - Agenda pública: "dias com horário" e "horários de um dia" usam o mesmo `availabilityRange` (`availability.go`), que
   lê o período inteiro de uma vez; não volte a consultar dia a dia (eram 640 ms com 15 pessoas, agora 22 ms).
-  A trava da cota (`lockCompany`) é só no agendamento: nas leituras ela enfileiraria todo visitante.
+  `lockCompany` é só para escrita: nas leituras ela enfileiraria todo visitante.
 - No fim, derrubar 3001/8091/5444 e apagar `tmp/`. 3000/8080/5433 são do dono: se estiverem no caminho, avisar e derrubar. Matar a API com
   `taskkill /F` deixa o Postgres dela vivo na 5444: derrubar também.
 - Push: o Edge aberto pelo Playwright recusa inscrição ("permission denied"). Abrir o Edge à mão com

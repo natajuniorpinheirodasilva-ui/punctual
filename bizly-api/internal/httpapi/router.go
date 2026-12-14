@@ -226,9 +226,9 @@ func (s *Server) Routes() http.Handler {
 	// CORS only for local development (site on :3000, API on :8080); in production the browser reaches the API
 	// through the site's own origin, so no cross-origin header is ever sent
 	if !s.secureCookies {
-		return s.logRequests(cors(mux))
+		return s.logRequests(cors(cleanURL(mux)))
 	}
-	return s.logRequests(mux)
+	return s.logRequests(cleanURL(mux))
 }
 
 // handleLivez answers without touching the database: for host health checks and keep-alive pings,
