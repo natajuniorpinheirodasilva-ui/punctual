@@ -18,6 +18,7 @@ jobs:
     defaults:
       run:
         working-directory: bizly-api
+        shell: bash # adds pipefail
     env:
       TZ: America/Sao_Paulo # the e2e scripts compute "today" like the test businesses do
     steps:
@@ -36,7 +37,9 @@ jobs:
       - name: go vet
         run: go vet ./...
       - name: Unit tests
-        run: go test -race ./...
+        run: |
+          go test -race ./... 2>&1 | tee "$RUNNER_TEMP/test.log" || {
+            grep -E -A3 '^ *--- FAIL|DATA RACE|^panic' "$RUNNER_TEMP/test.log" | head -10 | sed 's/^/::error::/'; exit 1; }
 
       # throwaway API with its own Postgres (e2e/README.md). The passwords below exist only in this job.
       - name: Start the test API

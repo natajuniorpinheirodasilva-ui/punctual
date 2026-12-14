@@ -197,7 +197,7 @@ func TestExportQuotaCompanyMidnight(t *testing.T) {
 	if err != nil {
 		t.Skip("no tzdata:", err)
 	}
-	g := newExportGate(2, 1)
+	g := newExportGate(2, time.Second)
 	now := time.Date(2026, 12, 3, 0, 30, 0, 0, time.UTC) // 21:30 on Dec 2 in São Paulo
 	g.now = func() time.Time { return now }
 	ctx := context.Background()
