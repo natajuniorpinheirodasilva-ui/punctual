@@ -141,6 +141,7 @@ attack("B reminders", "GET", f"/reminders", ok=(200,)); attack("B winback", "GET
 attack("B clients pdf", "GET", "/clients/export/pdf", ok=(200,)); attack("B transactions", "GET", "/transactions", ok=(200,))
 attack("B client plans", "GET", "/client-plans", ok=(200,)); attack("B commissions", "GET", f"/reports/commissions?from={D}&to={D2}", ok=(200,))
 # public routes with A's secrets used against B's page
+B.call("PUT", "/settings/hours", [{"dayOfWeek": d, "startTime": "08:00", "endTime": "20:00"} for d in range(7)])  # open every day: D2 may be a weekend
 B.call("PUT", "/settings/booking/slug", {"slug": f"beta-{RUN}"})
 bsB = B.call("GET", "/settings/booking")[1]
 B.call("PUT", "/settings/booking", {"enabled": True, "leadMinutes": 0, "maxDaysAhead": 30, "stepMinutes": bsB["stepMinutes"], "staff": [{"id": m["id"], "bookable": True} for m in bsB["staff"]]})

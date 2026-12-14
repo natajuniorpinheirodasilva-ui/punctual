@@ -11,6 +11,9 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (14/12)
 
+- **Deploy por botão, não automático:** cada push testa, mas só vai para os clientes quando você clica. Dá para ligar o
+  automático depois, trocando o gatilho do `deploy.yml`.
+
 - **Endereço no site:** publicado só cidade/UF e e-mail, sem rua. O decreto fala em endereço físico e eletrônico;
   confirmar com contador ou advogado se basta.
 

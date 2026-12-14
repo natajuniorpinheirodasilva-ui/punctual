@@ -106,7 +106,26 @@ As senhas do banco e o segredo dos tokens são gerados sozinhos em `/etc/bizly/a
 sudo bash /opt/bizly/app/deploy/oracle/update.sh
 ```
 
-Faz um backup, puxa a `main`, recompila e reinicia. Migrations novas rodam quando a API sobe.
+Faz um backup, puxa a `main`, recompila e reinicia. Migrations novas rodam quando a API sobe. Termina com erro se o site
+não voltar. Não desfaz a atualização sozinho.
+
+### Pelo botão do GitHub
+
+**Actions → Deploy → Run workflow** roda todos os testes e, se passarem, atualiza a VPS para aquele commit. Configurar uma vez:
+
+1. Na VPS, como root: uma chave só para isso, que só consegue rodar o `punctual-deploy`.
+
+   ```bash
+   install -m 755 /opt/bizly/app/deploy/oracle/punctual-deploy /usr/local/sbin/punctual-deploy
+   ssh-keygen -t ed25519 -N "" -C github-deploy -f /root/github-deploy
+   echo "restrict,command=\"/usr/local/sbin/punctual-deploy\" $(cat /root/github-deploy.pub)" >> /root/.ssh/authorized_keys
+   ```
+
+2. No GitHub: **Settings → Environments → production → Environment secrets**: `DEPLOY_HOST` (o IP), `DEPLOY_KEY` (o conteúdo de
+   `/root/github-deploy`) e `DEPLOY_KNOWN_HOSTS` (a saída de `ssh-keyscan -t ed25519 IP`, conferida com a chave do servidor).
+3. Apague `/root/github-deploy` e `/root/github-deploy.pub` da VPS.
+
+Para cortar o acesso do GitHub, apague a linha `github-deploy` de `/root/.ssh/authorized_keys`.
 
 ## Ver se está tudo bem
 

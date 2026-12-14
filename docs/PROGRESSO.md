@@ -4,10 +4,17 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — CI e deploy por botão
+
+GitHub Actions: a cada push na `main` e em pull request rodam gofmt, vet, testes Go (com `-race` e Postgres de verdade), todos os
+testes de ponta a ponta, eslint, tsc e build. O deploy é manual (Actions → Deploy): testa e leva exatamente o commit
+testado para a VPS. `update.sh` agora falha se o site não voltar. Corrigido o teste de isolamento que falhava às sextas.
+
 ## 14/12/2026 — Limpeza da documentação
 
 Saíram o relatório da auditoria pré-deploy, o roteiro de auditoria e o guia do deploy grátis; o que estava pendente neles foi
-para o TODO. Verificado: nenhum link quebrado para os arquivos apagados.
+para o TODO. Saíram também `render.yaml` e `netlify.toml` (a versão antiga só tinha testes). Verificado: nenhum link
+quebrado para os arquivos apagados.
 
 ## 14/12/2026 — Primeira instalação na VPS e identificação do fornecedor
 

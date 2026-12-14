@@ -35,9 +35,9 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 - [ ] Conferir na VPS se o IP gravado em `sessions` é o do visitante.
 - [ ] Testar o aviso (push, já ligado na VPS) num celular
   Android e num iPhone com o app instalado.
-- [ ] Desligar a hospedagem antiga (Render, Netlify/Vercel e, depois de conferir os dados, o Neon) e apagar `render.yaml`
-  e `netlify.toml`.
-- [ ] Backup fora da máquina (hoje só local, 14 dias): criar o bucket, o `/etc/bizly/backup.env` e testar uma restauração.
+- [ ] Apagar a hospedagem antiga nos painéis (Render, Netlify/Vercel e Neon): só tinha testes do dono, nada a migrar.
+- [ ] **Antes do primeiro cliente de verdade:** backup fora da máquina (adiado em 14/12; hoje só local, 14 dias). Guardar a
+  senha `/etc/bizly/backup.pass` fora do servidor, criar o bucket, o `/etc/bizly/backup.env` e testar uma restauração.
 - [ ] Janelas de confirmação simples (excluir, remover) ainda não fecham com Esc nem prendem o foco (`useDialogA11y`).
 - [ ] Marcar horário clicando na grade só funciona com mouse; pelo teclado, usar "Novo agendamento".
 - [ ] **Outros deploys: o proxy na frente do Next (Caddy/nginx/CDN) tem que sobrescrever `X-Forwarded-For`** com o IP real.

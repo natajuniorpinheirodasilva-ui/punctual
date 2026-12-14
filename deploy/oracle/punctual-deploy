@@ -1,0 +1,8 @@
+#!/bin/sh
+# The only thing GitHub's deploy key can run on the server (forced command in authorized_keys). Installed by hand
+# in /usr/local/sbin. The only input is the commit, checked here and again in update.sh.
+set -eu
+SHA="${SSH_ORIGINAL_COMMAND:-}"
+[ "${#SHA}" -eq 40 ] || { echo "expected a full commit hash"; exit 1; }
+case "$SHA" in *[!0-9a-f]*) echo "expected a full commit hash"; exit 1 ;; esac
+exec bash /opt/bizly/app/deploy/oracle/update.sh "$SHA"

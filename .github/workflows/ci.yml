@@ -1,0 +1,88 @@
+# Tests on every push to main and every pull request. deploy.yml also calls it before deploying.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API (Go)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bizly-api
+    env:
+      TZ: America/Sao_Paulo # the e2e scripts compute "today" like the test businesses do
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: bizly-api/go.mod
+          cache-dependency-path: bizly-api/go.sum
+
+      - name: gofmt
+        run: |
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then echo "::error::run gofmt on: $(echo $files)"; exit 1; fi
+      - name: go vet
+        run: go vet ./...
+      - name: Unit tests
+        run: go test -race ./...
+
+      # throwaway API with its own Postgres (e2e/README.md). The passwords below exist only in this job.
+      - name: Start the test API
+        run: |
+          go build -o tmp/api ./cmd/api
+          go run ./cmd/vapid-keys | grep '^VAPID_' > tmp/vapid.env
+          set -a; . tmp/vapid.env; set +a
+          APP_ENV=development HTTP_ADDR=127.0.0.1:8091 EMBEDDED_PG=true EMBEDDED_PG_DIR=tmp/data EMBEDDED_PG_PORT=5446 \
+          DB_NAME=bizly DB_OWNER_USER=bizly_owner DB_OWNER_PASSWORD=ownerpw123 DB_APP_USER=bizly_app DB_APP_PASSWORD=apppw12345 \
+          JWT_SECRET=e2e-secret-0123456789-abcdefghijklmnop NO_RATE_LIMITS=true \
+          ADMIN_EMAILS=admin@e2e.test ADMIN_TOTP_SECRET=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ \
+          nohup ./tmp/api > tmp/api.log 2>&1 &
+          for _ in $(seq 1 90); do curl -fs http://127.0.0.1:8091/health && exit 0; sleep 1; done
+          echo "::error::the test API did not start"; cat tmp/api.log; exit 1
+      - name: Database tests
+        env:
+          BIZLY_TEST_DB_URL: postgres://bizly_app:apppw12345@127.0.0.1:5446/bizly
+        run: go test -count=1 -run DB ./internal/httpapi
+      - name: End-to-end tests
+        run: python3 e2e/run_all.py
+      - name: API log
+        if: failure()
+        run: tail -n 80 tmp/api.log
+
+  web:
+    name: Site (Next.js)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bizly-frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: bizly-frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: ESLint
+        run: npm run lint
+      - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+        run: npm run build
+      - name: TypeScript
+        run: npx tsc --noEmit

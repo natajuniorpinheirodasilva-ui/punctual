@@ -11,6 +11,9 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+**CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão). A chave do GitHub na VPS só roda
+`/usr/local/sbin/punctual-deploy`, instalado à mão: mudou o arquivo no repositório, reinstale.
+
 **Produção (14/12):** VPS Hostinger, `punctual.com.br`, kit `deploy/oracle`. Segredos em `/etc/bizly/api.env`; dados do
 site (`SITE_URL`, `NEXT_PUBLIC_PROVIDER`, `NEXT_PUBLIC_SUPPORT_EMAIL`) em `bizly-frontend/.env.production.local` no
 servidor, lidos no build: mudou, rode `update.sh`. CPF do dono nunca vai para o repositório. O `Caddyfile` só é
