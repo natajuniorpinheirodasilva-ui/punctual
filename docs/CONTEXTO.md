@@ -55,7 +55,7 @@ guarda `products_cents`/`products_commission_cents`, mantidos por trigger; as so
 
 **Próximo (combinado em 09/12, o dono faz em casa):** parar de criar features e pôr gente usando.
 1. Deploy na Cloudflare (o site está fora do ar desde que saiu da Netlify; ~2–3 h).
-2. Em paralelo, com o dono: registrar `punctual.com.br`, criar o e-mail de suporte (`NEXT_PUBLIC_SUPPORT_EMAIL`), pedir a marca no INPI.
+2. Em paralelo, com o dono: pedir a marca no INPI.
 3. Beta com 5–10 barbeiros nos 30 dias grátis: medir quem volta e o que pedem (alguém pede lembrete ou caixa?).
 4. Cobrança automática (Asaas) só quando alguém quiser pagar; antes, Pix manual.
 Se for fazer mais uma feature antes: lembrete automático no WhatsApp (precisa da API paga da Meta, por isso esperou).

@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — E-mail de contato: support.punctual@gmail.com
+
+O contato enviado ao Google/Apple com cada aviso (padrão do `VAPID_SUBJECT`) deixou de ser o e-mail pessoal do dono. O e-mail que
+aparece no site vem do `.env.production.local` da VPS e é trocado lá. Verificado: go vet e testes da configuração.
+
 ## 14/12/2026 — Atendimento concluído travado para profissional, prints novos, Google
 
 Profissional comum não muda preço, reabre nem apaga atendimento concluído (só dono e gerente); a tela mostra o motivo no lugar dos

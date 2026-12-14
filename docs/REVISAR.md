@@ -6,7 +6,6 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 ## Suas tarefas (não são decisões)
 
 - Pedir a marca Punctual no INPI (classes 9 e 42) antes de divulgar.
-- Criar um e-mail de suporte e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL` no deploy (a landing promete suporte por e-mail).
 - No deploy: `SITE_URL` com o domínio real.
 
 ## Novas (14/12)
@@ -75,8 +74,6 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Auditoria: limites de tempo da API: 30 s para receber o pedido, 60 s para responder (o PDF mais pesado leva ~0,1 s).
 - Exemplos dos campos de nome do negócio falam de barbearia ("Barbearia do Centro", "Barbearia do Zé"). Trocar por
   algo neutro ("Studio Bela Vista") se quiser servir manicure e estética também.
-- `VAPID_SUBJECT` tem como padrão o seu e-mail pessoal (vai para o Google/Apple a cada aviso). Trocar pelo e-mail de
-  suporte quando ele existir.
 
 - Trocar o e-mail da conta agora pede a senha atual (o campo aparece só quando o e-mail muda).
 - Limite de login por e-mail (10 em 15 min): quem errar a senha de outra pessoa 10 vezes trava o login dela por 15 min

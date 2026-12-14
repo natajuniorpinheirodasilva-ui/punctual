@@ -86,7 +86,7 @@ func Load() (Config, error) {
 		VAPIDPrivateKey:   strings.TrimSpace(os.Getenv("VAPID_PRIVATE_KEY")),
 		AsaasAPIKey:       strings.TrimSpace(os.Getenv("ASAAS_API_KEY")),
 		AsaasWebhookToken: strings.TrimSpace(os.Getenv("ASAAS_WEBHOOK_TOKEN")),
-		VAPIDSubject:      getEnv("VAPID_SUBJECT", "mailto:natajuniorpinheirodasilva@gmail.com"),
+		VAPIDSubject:      getEnv("VAPID_SUBJECT", "mailto:support.punctual@gmail.com"),
 	}
 
 	port, err := strconv.ParseUint(getEnv("EMBEDDED_PG_PORT", "5433"), 10, 32)

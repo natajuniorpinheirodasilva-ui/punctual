@@ -74,7 +74,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
   WhatsApp; `/passwordreset` leva ao suporte. Automático por e-mail só quando houver SMTP (ex.: Resend).
 - [x] **Termos de uso e Política de privacidade** (02/12). Texto não revisado por advogado; configurar `SUPPORT_CONTACT`.
 - [x] **Contato de suporte** (03/12): WhatsApp no rodapé, na janela de sugestões e na página de senha.
-- [ ] Pôr `NEXT_PUBLIC_SUPPORT_EMAIL` (e-mail de suporte) no deploy; `NEXT_PUBLIC_SUPPORT_WHATSAPP` vira só reserva. Sem nenhum, o botão some.
+- [ ] Trocar `NEXT_PUBLIC_SUPPORT_EMAIL` na VPS para `support.punctual@gmail.com` (hoje é o e-mail pessoal); `NEXT_PUBLIC_SUPPORT_WHATSAPP` vira só reserva. Sem nenhum, o botão some.
 - [x] Landing inteira no estilo da seção de preços (14/12, branch `frontend`); falta o dono ver e ajustar.
 - [x] SEO do site: prévias, títulos, dados estruturados, conteúdo por ramo e guias (14/12, branch `frontend`).
 - [x] **Google Search Console** (feito em 14/12; dono, depois do deploy): adicionar `punctual.com.br` como domínio (registro TXT no DNS), enviar
