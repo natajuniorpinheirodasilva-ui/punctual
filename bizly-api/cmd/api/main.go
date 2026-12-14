@@ -11,6 +11,7 @@ import (
 	"time"
 	_ "time/tzdata" // company time zones work even where the OS has no tz database (Windows, scratch images)
 
+	"bizly-api/internal/asaas"
 	"bizly-api/internal/config"
 	"bizly-api/internal/database"
 	"bizly-api/internal/httpapi"
@@ -88,7 +89,14 @@ func run(logger *slog.Logger) error {
 		logger.Info("web push on")
 	}
 
+	if cfg.AsaasAPIKey != "" {
+		api.EnableBilling(asaas.New(cfg.AsaasURL, cfg.AsaasAPIKey), cfg.AsaasWebhookToken)
+		logger.Info("plan payments on", "asaas", cfg.AsaasURL)
+	}
+
 	api.StartCleanup(ctx)
+	api.StartBillingSync(ctx)
+	api.StartTrialNotices(ctx)
 
 	srv := httpapi.NewHTTPServer(cfg.HTTPAddr, api.Routes())
 

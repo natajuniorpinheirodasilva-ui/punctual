@@ -70,3 +70,25 @@ func TestLoadDerivesAppURL(t *testing.T) {
 		t.Error("NO_RATE_LIMITS must be refused in production")
 	}
 }
+
+func TestCheckAsaas(t *testing.T) {
+	const token = "0123456789abcdef0123456789abcdef"
+	tests := []struct {
+		name, env, key, token string
+		ok                    bool
+	}{
+		{"off", "production", "", "", true},
+		{"sandbox in development", "development", "$aact_hmlg_x", token, true},
+		{"real in production", "production", "$aact_prod_x", token, true},
+		{"sandbox in production", "production", "$aact_hmlg_x", token, false},
+		{"real in development", "development", "$aact_prod_x", token, false},
+		{"unknown key", "production", "_x", token, false},
+		{"no webhook token", "production", "$aact_prod_x", "", false},
+	}
+	for _, tt := range tests {
+		cfg := Config{Env: tt.env, AsaasAPIKey: tt.key, AsaasWebhookToken: tt.token}
+		if err := cfg.checkAsaas(); (err == nil) != tt.ok {
+			t.Errorf("%s: err = %v", tt.name, err)
+		}
+	}
+}

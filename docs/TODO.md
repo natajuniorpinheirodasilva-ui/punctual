@@ -69,20 +69,21 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 - [ ] Página de escolher plano e trocar de plano; link no aviso do painel.
 - [x] Landing nova com os planos reais (lê `GET /api/v1/plans?currency=BRL`).
 - [x] Teste de 14 dias e cota de 50 no link (04/12). Teste passou para 30 dias em 09/12.
-- [ ] **Integração com o Asaas (próximo, feita em casa).** O que já existe: `subscriptions` tem `status`
-  (TRIALING/ACTIVE/PAST_DUE/CANCELED), `current_period_end`, `provider`, `provider_customer_id`,
-  `provider_subscription_id` e não tem RLS (o webhook lê antes de saber a empresa); `accessFor` já dá 7 dias de
-  carência no PAST_DUE e deixa só leitura depois. Plano:
-  - conta no Asaas (CPF) e chave do **sandbox** primeiro; chave e token do webhook só no ambiente (`ASAAS_API_KEY`,
-    `ASAAS_WEBHOOK_TOKEN`), nunca no git;
-  - assinar: o dono escolhe o plano, informa CPF/CNPJ (o Asaas exige) → cria cliente + assinatura mensal no Asaas
-    (Pix, boleto ou cartão pela página de pagamento deles; o cartão nunca passa pelo Punctual);
-  - webhook `POST /api/v1/webhooks/asaas`: confere o token no cabeçalho, ignora eventos repetidos (guardar o id do
-    evento), e atualiza status e `current_period_end` (pago → ACTIVE, vencido → PAST_DUE, cancelado → CANCELED);
-  - trocar de plano e cancelar pelo painel (aba Plano); cobrança dos agendamentos extras do link (R$ 0,15) entra no
-    mês seguinte;
-  - testes: webhook com token errado, evento repetido, empresa de outro dono (isolamento), fluxo inteiro no sandbox;
-  - depois de no ar: nova versão beta (tag).
+- [x] Integração com o Asaas: assinar, trocar, cancelar, webhook (14/12).
+- [ ] **Asaas, antes de ligar em produção:**
+  - [x] sandbox pela API: assinar, pagar (simulado), trocar e cancelar (14/12);
+  - sandbox pela tela: pagar uma fatura com cartão de teste e reembolsar (o pagamento simulado não aceita reembolso);
+  - cadastrar uma chave Pix na conta do Asaas e conferir se o Pix aparece na fatura;
+  - conferir no painel do Asaas as taxas por cobrança e por aviso (e-mail, SMS, WhatsApp) e desligar os pagos;
+  - webhook de produção (`deploy/oracle/README.md`), chave e token em `/etc/bizly/api.env`;
+  - trocar `termsVersion` (`auth.go`) e a data em `legal.updated` para o dia em que for ao ar.
+- [ ] Cobrar os agendamentos extras do link (R$ 0,15): hoje são contados, mas não entram na fatura.
+- [x] Cobrança automática no cartão: quem paga a primeira fatura com cartão fica com ele salvo no Asaas, que cobra os meses
+  seguintes (sandbox, pela API, 14/12; a cobrança do 2º mês ainda não foi vista acontecendo).
+- [ ] **Antes de ligar o Asaas em produção:** trocar de plano cria outra assinatura e perde o cartão salvo. Reaproveitar o
+  `creditCardToken` na nova, ou testar se o `PUT` da assinatura aceita `value`.
+- [ ] Com cartão salvo, mostrar "renova sozinho no cartão final 1234" em Plano e uso e esconder "Pagar agora".
+- [ ] Pix Automático: só com conta CNPJ no Asaas (a de hoje é CPF). Com CNPJ e chave Pix, as assinaturas já oferecem sozinhas.
 
 ## Idiomas
 

@@ -1,3 +1,4 @@
+-- Paying account? Cancel its subscription in Asaas first, or Asaas keeps charging.
 -- Deletes a business and every record of it (LGPD erasure request), plus its people who are not in
 -- another business. Run as the database owner, after confirming the request came from the owner's email:
 --   sudo -u postgres psql bizly -v company=<company uuid> -f delete-account.sql

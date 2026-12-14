@@ -1,10 +1,12 @@
 'use client'
 
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { useLocale, useTranslations } from "next-intl"
 import { apiFetch } from "@/lib/api"
+import { useSession } from "@/components/Session"
 import OverageToggle, { type BookingUsage } from "./OverageToggle"
+import BillingCard from "./BillingCard"
 import { Card } from "./ui"
 
 type Subscription = {
@@ -53,6 +55,9 @@ export default function PlanTab() {
     const [sub, setSub] = useState<Subscription | null>(null)
     const [usage, setUsage] = useState<BookingUsage | null>(null)
     const [trialDays, setTrialDays] = useState(0)
+    const [version, setVersion] = useState(0)
+    const reload = useCallback(() => setVersion(v => v + 1), []) // after a payment, change or cancel
+    const isOwner = useSession().me?.role === "OWNER"
 
     useEffect(() => {
         let ignore = false
@@ -71,7 +76,7 @@ export default function PlanTab() {
             })
             .catch(() => { if (!ignore) toast.error(tCommon("unexpectedError")) })
         return () => { ignore = true }
-    }, [t, tCommon])
+    }, [t, tCommon, version])
 
     if (!sub) return <div className="h-64 animate-pulse rounded-xl border border-border bg-surface" />
 
@@ -94,9 +99,13 @@ export default function PlanTab() {
                     )}
                     {sub.status === "FREE" && <p className="text-sm text-foreground-muted">{t("freeInfo")}</p>}
                     {(sub.team_paused || sub.access === "read_only") && <p className="text-sm text-red-500">{t("teamPaused", { max: sub.max_staff ?? 1 })}</p>}
-                    <p className="rounded-lg bg-background px-3 py-2 text-xs text-foreground-muted">{t("changeSoon")}</p>
+                    {!isOwner && <p className="rounded-lg bg-background px-3 py-2 text-xs text-foreground-muted">{t("billing.ownerOnly")}</p>}
                 </div>
             </Card>
+
+            {isOwner && (
+                <BillingCard currentPlan={sub.plan_id} onTrial={sub.status === "TRIALING"} trialEndsAt={sub.trial_ends_at} staffCount={sub.staff_count} onChange={reload} />
+            )}
 
             <Card title={t("teamTitle")}>
                 <Meter

@@ -22,11 +22,14 @@ site (`SITE_URL`, `NEXT_PUBLIC_PROVIDER`, `NEXT_PUBLIC_SUPPORT_EMAIL`) em `bizly
 servidor, lidos no build: mudou, rode `update.sh`. CPF do dono nunca vai para o repositório. O `Caddyfile` só é
 reinstalado pelo `setup.sh`, não pelo `update.sh`. Falta: backup fora da VPS (H3), login por senha desligado no SSH.
 
-**Asaas:** o trabalho do PC de casa (07/12) está no `git stash` "asaas wip (home PC, 07/12)", feito sobre a
-`ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00041).
+**Asaas (14/12):** `billing.go` (rotas), `billingstate.go` (regras, sem I/O), `billingwebhook.go`,
+`internal/asaas` (cliente). O webhook nunca muda nada sozinho: só manda reler as cobranças no Asaas (`syncBilling`), e uma
+rotina faz o mesmo a cada 6 h. Trocar de plano cria outra assinatura, porque a API deles não documenta mudar o valor. A chave começa
+com `$`: no `.env` vai entre aspas simples. Chave do sandbox só em desenvolvimento e a real só em produção (a API recusa o
+contrário). O stash "asaas wip (home PC, 07/12)" não foi usado e pode ser descartado quando isto estiver no ar.
 
 **Auditoria pré-deploy (11/12):** tudo resolvido, menos o backup fora da VPS e os itens que foram para o TODO. O relatório
-saiu do repositório (está no histórico do git). A próxima migration é 00041.
+saiu do repositório (está no histórico do git). A próxima migration é 00044.
 
 **Auditoria (09/12):** as 11 etapas feitas. Resumo e pendências em
 PROGRESSO e REVISAR. Os testes de ponta a ponta ficam em `bizly-api/e2e/` (README lá dentro; `run_all.py` roda

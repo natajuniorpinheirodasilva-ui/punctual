@@ -1,7 +1,9 @@
 'use client'
 
 import { useEffect, useState } from "react"
-import { useTranslations } from "next-intl"
+import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import { X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 
 type Subscription = {
@@ -13,9 +15,25 @@ type Subscription = {
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
+// The trial notice can be closed; it comes back 7 days and 1 day before the end (same days as trialnotice.go in the API).
+function trialStage(daysLeft: number) {
+    return daysLeft <= 1 ? "1" : daysLeft <= 7 ? "7" : "start"
+}
+const trialKey = (endsAt: string, stage: string) => `punctual-trial-dismissed-${endsAt.slice(0, 10)}-${stage}`
+
+// calendar days until a date: 0 = today, 1 = tomorrow
+function calendarDays(iso: string) {
+    const end = new Date(iso), now = new Date()
+    return Math.round((new Date(end.getFullYear(), end.getMonth(), end.getDate()).getTime()
+        - new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) / DAY_MS)
+}
+
 // Shows trial days left, a payment warning or the read-only notice. Hidden for active plans.
 export default function SubscriptionBanner() {
     const t = useTranslations("banner")
+    const tCommon = useTranslations("common")
+    const locale = useLocale()
+    const [dismissed, setDismissed] = useState(false)
     const [sub, setSub] = useState<Subscription | null>(null)
     const [daysLeft, setDaysLeft] = useState<number>(0)
     const [justFree, setJustFree] = useState(false) // trial ended less than a week ago
@@ -28,7 +46,11 @@ export default function SubscriptionBanner() {
                 if (ignore || !data) return
                 if (data.trial_ends_at) {
                     const left = new Date(data.trial_ends_at).getTime() - Date.now()
-                    setDaysLeft(Math.max(1, Math.ceil(left / DAY_MS)))
+                    const days = Math.max(0, calendarDays(data.trial_ends_at))
+                    setDaysLeft(days)
+                    try {
+                        setDismissed(localStorage.getItem(trialKey(data.trial_ends_at, trialStage(days))) === "1")
+                    } catch { /* storage blocked: show it */ }
                     setJustFree(data.status === "FREE" && left > -7 * DAY_MS)
                 }
                 setSub(data)
@@ -64,10 +86,22 @@ export default function SubscriptionBanner() {
         )
     }
 
-    if (sub.status === "TRIALING" && sub.trial_ends_at) {
+    if (sub.status === "TRIALING" && sub.trial_ends_at && !dismissed) {
+        const endsAt = sub.trial_ends_at
+        const dismiss = () => {
+            setDismissed(true)
+            try { localStorage.setItem(trialKey(endsAt, trialStage(daysLeft)), "1") } catch { /* storage blocked */ }
+        }
         return (
-            <div className="border-b border-primary-border bg-primary-light px-4 py-2.5 text-sm text-primary-dark sm:px-6 lg:px-8">
-                {t("trial", { days: daysLeft })}
+            <div className="flex items-center gap-3 border-b border-primary-border bg-primary-light px-4 py-2 text-sm text-primary-dark sm:px-6 lg:px-8">
+                <p className="min-w-0 flex-1">
+                    {t("trial", { days: daysLeft, date: new Date(endsAt).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}{" "}
+                    <Link href="/dashboard/settings?tab=plan" className="font-semibold underline underline-offset-2">{t("trialPlans")}</Link>
+                </p>
+                <button type="button" onClick={dismiss} aria-label={tCommon("close")}
+                    className="shrink-0 rounded-lg p-1.5 transition-colors hover:bg-primary/10 cursor-pointer">
+                    <X className="h-4 w-4" aria-hidden />
+                </button>
             </div>
         )
     }

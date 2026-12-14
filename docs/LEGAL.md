@@ -25,7 +25,7 @@ atualize a Política de privacidade e a data `legal.updated` no mesmo commit, e 
 | 4 | Moderado | Aviso de privacidade na página de agendamento | Feito |
 | 5 | Moderado | Excluir cliente deixava nome e observações no histórico | Feito |
 | 6 | Moderado | Transferência internacional descrita de forma vaga | **Pendente: depende do deploy** |
-| 7 | Moderado | Direito de arrependimento (7 dias) nos Termos | Texto feito; botão de cancelar vem com o Asaas |
+| 7 | Moderado | Direito de arrependimento (7 dias) nos Termos | Texto feito; botão de cancelar pronto |
 | 8 | Baixo | Exclusão da conta só por e-mail | Pendente (sugestão) |
 | 9 | Baixo | Portabilidade só em PDF | Pendente (sugestão) |
 | 10 | Baixo | Privacidade não citava push, feedback, telefone/endereço | Feito |

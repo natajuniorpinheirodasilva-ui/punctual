@@ -11,6 +11,7 @@ import (
 
 	"github.com/joho/godotenv"
 
+	"bizly-api/internal/asaas"
 	"bizly-api/internal/auth"
 )
 
@@ -54,6 +55,11 @@ type Config struct {
 	VAPIDPrivateKey string
 	VAPIDSubject    string
 
+	// Plan payments (ASAAS_API_KEY, ASAAS_WEBHOOK_TOKEN); empty = off. The URL follows from the key.
+	AsaasAPIKey       string
+	AsaasURL          string
+	AsaasWebhookToken string
+
 	// NoRateLimits (NO_RATE_LIMITS=true) turns the per-IP/per-account limits off for local end-to-end
 	// tests. Refused outside development with the embedded Postgres.
 	NoRateLimits bool
@@ -63,22 +69,24 @@ func Load() (Config, error) {
 	_ = godotenv.Load() // .env is optional
 
 	cfg := Config{
-		Env:              getEnv("APP_ENV", "development"),
-		HTTPAddr:         httpAddr(),
-		EmbeddedPG:       getEnv("EMBEDDED_PG", "true") == "true",
-		EmbeddedPGDir:    getEnv("EMBEDDED_PG_DIR", ".data"),
-		DBName:           getEnv("DB_NAME", "bizly"),
-		OwnerUser:        getEnv("DB_OWNER_USER", "bizly_owner"),
-		OwnerPassword:    os.Getenv("DB_OWNER_PASSWORD"),
-		AppUser:          getEnv("DB_APP_USER", "bizly_app"),
-		AppPassword:      os.Getenv("DB_APP_PASSWORD"),
-		OwnerDatabaseURL: cleanURL(os.Getenv("OWNER_DATABASE_URL")),
-		AppDatabaseURL:   cleanURL(os.Getenv("APP_DATABASE_URL")),
-		JWTSecret:        os.Getenv("JWT_SECRET"),
-		ProxySecret:      os.Getenv("PROXY_SECRET"),
-		VAPIDPublicKey:   strings.TrimSpace(os.Getenv("VAPID_PUBLIC_KEY")),
-		VAPIDPrivateKey:  strings.TrimSpace(os.Getenv("VAPID_PRIVATE_KEY")),
-		VAPIDSubject:     getEnv("VAPID_SUBJECT", "mailto:natajuniorpinheirodasilva@gmail.com"),
+		Env:               getEnv("APP_ENV", "development"),
+		HTTPAddr:          httpAddr(),
+		EmbeddedPG:        getEnv("EMBEDDED_PG", "true") == "true",
+		EmbeddedPGDir:     getEnv("EMBEDDED_PG_DIR", ".data"),
+		DBName:            getEnv("DB_NAME", "bizly"),
+		OwnerUser:         getEnv("DB_OWNER_USER", "bizly_owner"),
+		OwnerPassword:     os.Getenv("DB_OWNER_PASSWORD"),
+		AppUser:           getEnv("DB_APP_USER", "bizly_app"),
+		AppPassword:       os.Getenv("DB_APP_PASSWORD"),
+		OwnerDatabaseURL:  cleanURL(os.Getenv("OWNER_DATABASE_URL")),
+		AppDatabaseURL:    cleanURL(os.Getenv("APP_DATABASE_URL")),
+		JWTSecret:         os.Getenv("JWT_SECRET"),
+		ProxySecret:       os.Getenv("PROXY_SECRET"),
+		VAPIDPublicKey:    strings.TrimSpace(os.Getenv("VAPID_PUBLIC_KEY")),
+		VAPIDPrivateKey:   strings.TrimSpace(os.Getenv("VAPID_PRIVATE_KEY")),
+		AsaasAPIKey:       strings.TrimSpace(os.Getenv("ASAAS_API_KEY")),
+		AsaasWebhookToken: strings.TrimSpace(os.Getenv("ASAAS_WEBHOOK_TOKEN")),
+		VAPIDSubject:      getEnv("VAPID_SUBJECT", "mailto:natajuniorpinheirodasilva@gmail.com"),
 	}
 
 	port, err := strconv.ParseUint(getEnv("EMBEDDED_PG_PORT", "5433"), 10, 32)
@@ -140,11 +148,34 @@ func Load() (Config, error) {
 		return Config{}, errors.New("VAPID_SUBJECT must start with mailto: or https://")
 	}
 
+	if err := cfg.checkAsaas(); err != nil {
+		return Config{}, err
+	}
+
 	if cfg.ProxySecret != "" && len(cfg.ProxySecret) < 32 {
 		return Config{}, errors.New("PROXY_SECRET must be at least 32 characters")
 	}
 
 	return cfg, nil
+}
+
+// checkAsaas: real money only in production, pretend money never there (a sandbox payment would give a real plan).
+func (cfg *Config) checkAsaas() error {
+	if cfg.AsaasAPIKey == "" {
+		return nil
+	}
+	url, err := asaas.BaseURL(cfg.AsaasAPIKey)
+	if err != nil {
+		return fmt.Errorf("ASAAS_API_KEY: %w", err)
+	}
+	if (cfg.Env == "production") != (url == asaas.ProductionURL) {
+		return errors.New("ASAAS_API_KEY: use the sandbox key in development and the production key in production")
+	}
+	if n := len(cfg.AsaasWebhookToken); n < 32 || n > 255 || strings.ContainsAny(cfg.AsaasWebhookToken, " \t") {
+		return errors.New("ASAAS_WEBHOOK_TOKEN must have 32 to 255 characters and no spaces (openssl rand -hex 32)")
+	}
+	cfg.AsaasURL = url
+	return nil
 }
 
 // httpAddr: HTTP_ADDR, or all interfaces on $PORT (Render and similar hosts set it).

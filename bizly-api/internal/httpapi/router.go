@@ -33,6 +33,8 @@ type Server struct {
 	admin *adminGate
 	// web push; nil = notifications off (see push.go)
 	push *pushConfig
+	// plan payments (Asaas); nil = off (see billing.go)
+	billing *billing
 }
 
 func NewServer(db *pgxpool.Pool, logger *slog.Logger, jwtSecret string, secureCookies bool, proxySecret string) *Server {
@@ -85,6 +87,13 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("PATCH /api/v1/auth/me", s.requireAuth(s.handleUpdateMe))
 	mux.HandleFunc("GET /api/v1/plans", s.handleListPlans)
 	mux.HandleFunc("GET /api/v1/subscription", s.requireAuth(s.handleGetSubscription))
+	// paying for the plan: owner only, also on a lapsed account (billing.go)
+	mux.HandleFunc("GET /api/v1/billing", s.requireAuth(s.handleGetBilling))
+	mux.HandleFunc("POST /api/v1/billing/refresh", s.requireBilling(s.handleRefreshBilling))
+	mux.HandleFunc("POST /api/v1/billing/subscribe", s.requireBilling(s.handleSubscribe))
+	mux.HandleFunc("DELETE /api/v1/billing/upgrade", s.requireBilling(s.handleDropUpgrade))
+	mux.HandleFunc("POST /api/v1/billing/cancel", s.requireBilling(s.handleCancelBilling))
+	mux.HandleFunc("POST /api/v1/webhooks/asaas", s.handleAsaasWebhook) // own token, no session
 	mux.HandleFunc("GET /api/v1/clients", s.requireAuth(s.handleListClients))
 	// beta feedback: anyone signed in, also on a read-only account
 	mux.HandleFunc("POST /api/v1/feedback", s.requireAuth(s.handlePostFeedback))

@@ -100,6 +100,21 @@ As senhas do banco e o segredo dos tokens são gerados sozinhos em `/etc/bizly/a
 
 ---
 
+## Pagamento dos planos (Asaas)
+
+1. Conta de **produção** do Asaas aprovada. Gere a chave de API e ponha em `/etc/bizly/api.env`, entre aspas simples (ela
+   começa com `$`), junto com um token inventado por você (`openssl rand -hex 32`):
+
+   ```
+   ASAAS_API_KEY='$aact_prod_...'
+   ASAAS_WEBHOOK_TOKEN=...
+   ```
+2. No Asaas, **Integrações → Webhooks**: URL `https://SEU_DOMINIO/api/v1/webhooks/asaas`, o mesmo token, envio sequencial e os
+   eventos de cobranças. Ponha seu e-mail: depois de 15 falhas seguidas o Asaas para a fila e avisa por lá.
+3. `systemctl restart bizly-api` e procure `plan payments on` em `journalctl -u bizly-api`.
+
+Ao apagar uma conta à mão (`delete-account.sql`), cancele antes a assinatura dela no Asaas, ou ele continua cobrando.
+
 ## Atualizar depois de um push
 
 ```bash

@@ -53,10 +53,11 @@
     "signedInAs": "Conectado como"
   },
   "banner": {
-    "pastDue": "Não conseguimos processar seu último pagamento. Atualize a forma de pagamento para manter o acesso completo.",
-    "trial": "{days, plural, one {Último dia do seu teste grátis.} other {Faltam # dias no seu teste grátis.}}",
+    "pastDue": "Sua mensalidade venceu. Pague em Configurações, Plano e uso, e tudo continua funcionando normalmente.",
+    "trial": "{days, plural, =0 {Seu teste grátis termina hoje.} one {Seu teste grátis termina amanhã.} other {Você está no teste grátis até {date}.}}",
     "freeNow": "Seu teste acabou e a conta passou para o plano Grátis. Agenda e link continuam funcionando; lembretes, caixa e planos de clientes ficam nos planos pagos.",
-    "teamPaused": "O plano Grátis é para 1 pessoa: só você está usando a conta. A equipe volta quando você assinar um plano (ou remova as pessoas em Equipe)."
+    "teamPaused": "O plano Grátis é para 1 pessoa: só você está usando a conta. A equipe volta quando você assinar um plano (ou remova as pessoas em Equipe).",
+    "trialPlans": "Ver planos"
   },
   "footer": {
     "rights": "© {year} Punctual. Todos os direitos reservados.",
@@ -453,7 +454,86 @@
       "exportsTrial": "O teste grátis tem limites menores de PDF. Os planos pagos cobrem períodos maiores.",
       "loadFailed": "Não foi possível carregar o seu plano.",
       "freeInfo": "Seu teste acabou e a conta está no plano Grátis: agenda, clientes e link de agendamento para 1 profissional. Lembrete no WhatsApp, caixa e planos de clientes são dos planos pagos. Seus dados continuam guardados.",
-      "teamPaused": "O plano Grátis é para {max, plural, one {# pessoa} other {# pessoas}}: só o dono está usando a conta e o link só agenda com ele. A equipe volta quando você assinar (ou remova as pessoas em Equipe)."
+      "teamPaused": "O plano Grátis é para {max, plural, one {# pessoa} other {# pessoas}}: só o dono está usando a conta e o link só agenda com ele. A equipe volta quando você assinar (ou remova as pessoas em Equipe).",
+      "billing": {
+        "title": "Planos",
+        "description": "Mensal, sem fidelidade. Pague por Pix, boleto ou cartão. No cartão, renova sozinho.",
+        "perMonth": "por mês",
+        "current": "Seu plano",
+        "chosen": "Escolhido",
+        "subscribe": "Assinar {plan}",
+        "change": "Mudar para {plan}",
+        "upgradeToday": "Hoje você paga só {amount}",
+        "tooSmall": "Sua equipe tem {count} pessoas",
+        "perks": {
+          "SOLO": {
+            "lead": "Inclui:",
+            "staff": "1 profissional",
+            "bookings": "200 agendamentos pelo link por mês",
+            "reminders": "Lembrete no WhatsApp com um toque",
+            "tools": "Caixa, planos de clientes e fidelidade"
+          },
+          "TEAM": {
+            "lead": "Tudo do Solo, e mais:",
+            "staff": "Até 5 profissionais",
+            "bookings": "1.000 agendamentos pelo link por mês",
+            "commissions": "Comissão de cada um calculada sozinha",
+            "pdf": "PDFs de até 3 meses"
+          },
+          "BUSINESS": {
+            "lead": "Tudo do Equipe, e mais:",
+            "staff": "Até 15 profissionais",
+            "bookings": "Agendamentos pelo link sem limite",
+            "pdf": "PDFs de até 1 ano"
+          }
+        },
+        "waitingTitle": "Seu {plan} está reservado",
+        "waitingBody": "Ele é ativado assim que o pagamento cair.",
+        "waitingTrial": "Pague quando quiser para continuar com o {plan} depois dessa data. Seus dias grátis não se perdem.",
+        "upgradeTitle": "Pronto para liberar o {plan}",
+        "upgradeBody": "O {next} começa assim que o pagamento cair. Até lá, tudo segue igual no {plan}.",
+        "scheduledTitle": "Você fica no {plan} até {date}",
+        "scheduledBody": "Depois passa para o {plan}, por {price} ao mês. Não precisa fazer nada agora.",
+        "runningTitle": "Seu {plan} está ativo",
+        "runningNext": "Próxima mensalidade: {amount} em {date}.",
+        "runningUntil": "Pago até {date}.",
+        "lateTitle": "Vamos manter seu {plan} ativo?",
+        "lateBody": "A mensalidade venceu. Pague em até 7 dias do vencimento e nada muda para você e sua equipe.",
+        "canceledTitle": "Seu {plan} vale até {date}",
+        "canceledBody": "A renovação está desligada. Se quiser ficar, é só religar: não há nada a pagar agora.",
+        "pay": "Pagar {amount}",
+        "watching": "Quando o pagamento cair, esta tela atualiza sozinha. Com Pix, costuma levar segundos.",
+        "reload": "Atualizar",
+        "giveUpUpgrade": "Ficar no {plan}",
+        "keep": "Continuar no {plan}",
+        "seeInvoice": "Pagar agora",
+        "activated": "Tudo certo! Seu plano {plan} está ativo.",
+        "scheduledToast": "Combinado! O {plan} começa em {date}.",
+        "keptToast": "Que bom! Você continua no {plan}.",
+        "subscribeTitle": "Assinar o {plan}",
+        "changeTitle": "Mudar para o {plan}",
+        "confirmStart": "{price} por mês. Você escolhe Pix, boleto ou cartão na próxima página, e o plano é ativado assim que o pagamento cair.",
+        "confirmTrial": "Seus dias grátis continuam valendo: o mês pago só começa a contar depois deles.",
+        "confirmUpgrade": "Hoje você paga só {amount}, a diferença até {date}, e o plano novo é ativado assim que o pagamento cair. Depois, {price} por mês.",
+        "confirmDowngrade": "Você aproveita o {plan} até {date}, que já está pago. Depois passa para o {next}, por {price} ao mês.",
+        "document": "CPF ou CNPJ",
+        "documentHint": "Só para emitir a cobrança. O Punctual não guarda esse número.",
+        "goToPayment": "Ir para o pagamento",
+        "schedule": "Confirmar mudança",
+        "wait": "Só um instante...",
+        "back": "Voltar",
+        "stay": "Continuar assinando",
+        "cancel": "Cancelar assinatura",
+        "cancelTitle": "Cancelar a assinatura?",
+        "cancelPaid": "Você usa o {plan} normalmente até {date} e não paga mais nada. Depois a conta fica no Grátis, com todos os seus dados guardados.",
+        "cancelUnpaid": "Nada será cobrado, e seus dados continuam guardados.",
+        "canceledToast": "Assinatura cancelada. Nada mais será cobrado.",
+        "ownerOnly": "Só o dono da conta assina ou troca de plano.",
+        "trialTitle": "Você está no teste grátis até {date}",
+        "fits": "Ideal para a sua equipe",
+        "perPerson": "Com {count} profissionais, sai por {price} cada",
+        "perDay": "{price} por dia"
+      }
     },
     "permissions": {
       "title": "O que os profissionais podem fazer",
@@ -877,6 +957,16 @@
     "picture": {
       "invalid": "Envie uma imagem JPG ou PNG de até 2 MB.",
       "busy": "Muitas imagens sendo processadas agora. Tente de novo em alguns segundos."
+    },
+    "billing": {
+      "owner_only": "Só o dono da conta cuida do pagamento do plano.",
+      "off": "O pagamento online ainda não está disponível.",
+      "unavailable": "Não conseguimos falar com o serviço de pagamento. Tente de novo em alguns minutos.",
+      "refused": "O serviço de pagamento recusou os dados. Confira o CPF ou CNPJ.",
+      "invalid_document": "Digite um CPF ou CNPJ válido.",
+      "invalid_plan": "Escolha um dos planos disponíveis.",
+      "currency": "O pagamento online só funciona para negócios em reais.",
+      "team_too_big": "Sua equipe é maior do que esse plano permite. Escolha um plano maior ou remova pessoas antes."
     }
   },
   "schedule": {
@@ -1540,8 +1630,8 @@
       "subtitle": "O Punctual manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende."
     },
     "plans": {
-      "title": "Planos",
-      "subtitle": "Comece grátis, sem cartão e sem prazo. Os planos pagos trazem o lembrete no WhatsApp, o caixa, os planos de clientes e equipe maior.",
+      "title": "Um preço por mês para a equipe toda",
+      "subtitle": "Sem cobrança por profissional, sem taxa de adesão e sem fidelidade. Teste 30 dias grátis, sem cartão.",
       "perMonth": "por mês",
       "priceUnavailable": "Preço em breve",
       "names": {
@@ -1608,7 +1698,53 @@
         }
       },
       "overage": "Passou dos agendamentos do mês? Você escolhe: ativar {price} por agendamento extra ou pausar o link até o mês virar. Agendamentos feitos por você no painel não contam.",
-      "trialNote": "30 dias do plano Equipe completo. Depois, se não assinar, a conta continua no Grátis."
+      "trialNote": "O teste grátis é no plano Equipe completo, seja qual for o plano que você escolher depois. Se não assinar, a conta continua no Grátis.",
+      "sizeQuestion": "Quantas pessoas atendem no seu negócio?",
+      "perDay": "Dá {price} por dia",
+      "perPerson": "Com {count} profissionais, sai por {price} cada",
+      "cardPayback": "{count, plural, one {Evitou # falta no mês, o plano se pagou} other {Evitou # faltas no mês, o plano se pagou}} (atendimento de {price}).",
+      "cards": {
+        "FREE": {
+          "note": "sem prazo",
+          "for": "Para começar hoje, sem pagar nada",
+          "detail": "Não é teste: é grátis para sempre",
+          "lead": "O essencial para marcar:",
+          "staff": "1 profissional",
+          "bookings": "100 agendamentos pelo link por mês",
+          "basics": "Agenda, clientes e serviços",
+          "page": "Página própria para o cliente marcar sozinho"
+        },
+        "SOLO": {
+          "for": "Para quem atende sozinho",
+          "lead": "Tudo para encher a agenda:",
+          "staff": "1 profissional",
+          "bookings": "200 agendamentos pelo link por mês",
+          "reminders": "Lembrete no WhatsApp com um toque",
+          "money": "Caixa e planos de clientes",
+          "loyalty": "Cartão fidelidade",
+          "winback": "Lista de clientes sumidos para chamar de volta"
+        },
+        "TEAM": {
+          "for": "Para barbearias e salões com equipe",
+          "lead": "Tudo do Solo, e mais:",
+          "staff": "Até 5 profissionais",
+          "bookings": "1.000 agendamentos pelo link por mês",
+          "commissions": "Comissão de cada um calculada sozinha",
+          "pdf": "Relatórios em PDF de até 3 meses"
+        },
+        "BUSINESS": {
+          "for": "Para equipes grandes",
+          "lead": "Tudo do Equipe, e mais:",
+          "staff": "Até 15 profissionais",
+          "bookings": "Agendamentos pelo link sem limite",
+          "pdf": "Relatórios em PDF de até 1 ano"
+        }
+      },
+      "freeCta": "Criar conta grátis",
+      "seeAll": "Comparar todos os recursos",
+      "compareTitle": "Compare os planos",
+      "yours": "o seu é este",
+      "tooSmall": "Pequeno para {count} profissionais"
     },
     "faq": {
       "title": "Perguntas",
@@ -1719,7 +1855,6 @@
       "noShowOf": "{missed} de {total}",
       "paybackTitle": "Faltas evitadas por mês que pagam o plano",
       "paybackCount": "{count, plural, one {# falta} other {# faltas}}",
-      "staff": "Profissionais no seu negócio",
       "payback": "{count, plural, one {Evitando # falta por mês, o plano Solo já se paga.} other {Evitando # faltas por mês, o plano Solo já se paga.}}"
     },
     "compare": {
@@ -1833,12 +1968,8 @@
         }
       }
     },
-    "plansPayback": "{count, plural, one {Paga-se com # falta a menos por mês} other {Paga-se com # faltas a menos por mês}}",
-    "plansPaybackRow": "Se paga evitando",
-    "plansPaybackPrice": "com atendimento de {price}",
     "recommended": {
-      "badge": "Recomendado para você",
-      "note": "É uma sugestão nossa, feita com os números da calculadora ({staff, plural, one {# profissional} other {# profissionais}} e {monthly} atendimentos por mês). A escolha é sua."
+      "note": "Sugestão com base em {staff, plural, one {# profissional} other {# profissionais}} e {monthly} atendimentos por mês. A escolha é sua."
     },
     "niches": {
       "barbearia": {
@@ -1936,8 +2067,7 @@
     "heroReminder": {
       "from": "Você, pelo WhatsApp",
       "text": "Oi, Lucas! Passando para lembrar do seu horário amanhã às 15:00 na Barbearia Navalha: corte + barba com Rafael. Se precisar remarcar ou cancelar: punctual.com.br/a/…"
-    },
-    "plansPaybackNote": "Considerando atendimento de {price}."
+    }
   },
   "theme": {
     "label": "Tema: {theme}. Clique para trocar.",
@@ -1972,7 +2102,7 @@
           "h": "Teste grátis, planos e pagamento",
           "p": [
             "Toda conta nova tem 30 dias de teste grátis, sem cartão. Ao fim do teste, sem assinatura, a conta passa para o plano Grátis, com recursos limitados; nada é apagado por causa disso.",
-            "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal, no meio de pagamento informado ao assinar. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
+            "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal e processada pelo Asaas: cada fatura pode ser paga por Pix, boleto ou cartão. Fatura com mais de 7 dias de atraso encerra a assinatura, e a conta passa para o plano Grátis. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
             "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte.",
             "Se você assinar um plano pago e desistir em até 7 dias depois do primeiro pagamento, devolvemos o valor integral (Código de Defesa do Consumidor, art. 49). Depois disso, você pode cancelar quando quiser, sem multa; o plano vale até o fim do período já pago."
           ]
@@ -2066,6 +2196,7 @@
           "h": "Com quem compartilhamos",
           "p": [
             "Com a Hostinger, que hospeda o sistema e o banco de dados num servidor no Brasil e só processa os dados para manter o Punctual funcionando. Se algum provedor tratar dados fora do Brasil, exigimos padrões de segurança compatíveis com a LGPD.",
+            "Com o Asaas, que processa o pagamento dos planos pagos: recebe o nome, o e-mail e o CPF ou CNPJ de quem assina. Os dados do cartão são digitados na página do Asaas. O Punctual não guarda o cartão nem o CPF ou CNPJ, só o identificador da assinatura, as datas e os valores.",
             "Notificações no navegador passam pelo serviço de notificações do próprio navegador (Google, Mozilla ou Apple). O conteúdo vai criptografado e esses serviços não conseguem lê-lo.",
             "Com autoridades, só quando a lei obrigar."
           ]
@@ -2266,7 +2397,9 @@
     "now": "agora",
     "cancel": "<b>{client}</b> cancelou {service}",
     "reschedule": "<b>{client}</b> remarcou {service}",
-    "moved": "{oldDay} {oldTime} → {day} {time} com {staff}"
+    "moved": "{oldDay} {oldTime} → {day} {time} com {staff}",
+    "trial": "Seu teste grátis termina {day}",
+    "trialBody": "Escolha um plano para continuar com lembretes, caixa e equipe."
   },
   "device": {
     "pushTitle": "Avisos de novos agendamentos",
@@ -2335,8 +2468,24 @@
     "metaTitle": "Preços do {brand}: planos de agenda online",
     "metaTitleFrom": "Preços do {brand}: agenda online a partir de {price} por mês",
     "metaDescription": "Planos Solo, Equipe e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. 30 dias grátis, sem cartão.",
-    "title": "Preços do {brand}",
-    "subtitle": "Preço fixo por mês, sem taxa de adesão e sem fidelidade. Teste 30 dias grátis, sem cartão."
+    "faq": {
+      "fees": {
+        "q": "Tem taxa escondida?",
+        "a": "Não. Você paga só a mensalidade do plano. Agendamento extra pelo link só é cobrado se você ativar essa opção."
+      },
+      "pay": {
+        "q": "Como eu pago?",
+        "a": "Por Pix, boleto ou cartão de crédito. No cartão, as próximas mensalidades são cobradas sozinhas. No Pix e no boleto, você paga a fatura de cada mês."
+      },
+      "change": {
+        "q": "Posso trocar de plano depois?",
+        "a": "Pode, quando quiser. Para um plano maior, você paga só a diferença dos dias que faltam e ele é liberado assim que o pagamento cair. Para um menor, a troca acontece no fim do período já pago."
+      },
+      "cancel": {
+        "q": "E se eu quiser cancelar?",
+        "a": "Você cancela pelo próprio painel, sem multa. O plano vale até o fim do período pago e depois a conta fica no Grátis, com os seus dados guardados."
+      }
+    }
   },
   "clientPlans": {
     "title": "Planos de clientes",

@@ -206,6 +206,15 @@ var (
 
 	errSubscriptionInactive = apiError{"subscription.inactive", "Your subscription is inactive. Choose a plan to keep making changes."}
 	errSubscriptionNotFound = apiError{"subscription.not_found", "Subscription not found"}
+
+	errBillingOwnerOnly   = apiError{"billing.owner_only", "Only the owner can manage the plan's payment"}
+	errBillingOff         = apiError{"billing.off", "Online payment isn't available yet"}
+	errBillingUnavailable = apiError{"billing.unavailable", "We couldn't reach the payment service. Try again in a few minutes"}
+	errBillingRefused     = apiError{"billing.refused", "The payment service refused the data. Check the CPF or CNPJ"}
+	errBillingDocument    = apiError{"billing.invalid_document", "Enter a valid CPF or CNPJ"}
+	errBillingPlan        = apiError{"billing.invalid_plan", "Choose one of the available plans"}
+	errBillingCurrency    = apiError{"billing.currency", "Online payment is only available for businesses in Brazilian reais"}
+	errBillingTeamTooBig  = apiError{"billing.team_too_big", "Your team is larger than this plan allows. Pick a bigger plan or remove people first"}
 )
 
 // asAPIError keeps an apiError as is and hides anything else behind errInternal.

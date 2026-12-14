@@ -11,6 +11,13 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 
 ## Novas (14/12)
 
+- **Asaas, regras que escolhi:** primeira fatura vence no fim do teste (ou em 2 dias, sem teste); mais de 7 dias de atraso encerra
+  a assinatura e a conta vai para o Grátis; plano maior cobra só a diferença dos dias que faltam (mínimo de R$ 5, do
+  Asaas) e vale na hora; plano menor fica para o fim do período pago; plano menor que a equipe é recusado.
+- **Preços novos:** o controle de equipe saiu da calculadora e foi para os planos, começando em 2 profissionais (antes 1), então o Equipe aparece indicado de
+  cara. `/precos` já diz que aceita Pix, boleto e cartão: só publique junto com o Asaas ligado.
+- **Reembolso em 7 dias é manual:** você devolve pelo painel do Asaas e o plano cai sozinho no Punctual. Boleto o
+  Asaas não estorna: devolva por Pix e mude o plano em `/admin`.
 - **Deploy por botão, não automático:** cada push testa, mas só vai para os clientes quando você clica. Dá para ligar o
   automático depois, trocando o gatilho do `deploy.yml`.
 

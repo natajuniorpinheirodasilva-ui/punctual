@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { getFormatter, getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
+import PlanComparison from "@/components/landing/PlanComparison"
 import PlansSection from "@/components/landing/PlansSection"
 import Footer from "@/components/Footer"
 import { BRAND } from "@/lib/brand"
@@ -27,31 +28,36 @@ export async function generateMetadata(): Promise<Metadata> {
     }
 }
 
-const faqs = ["card", "trialEnd", "quota"] as const
+// the first ones live in "pricing", the rest are shared with the landing
+const ownFaqs = ["fees", "pay", "change", "cancel"] as const
+const sharedFaqs = ["card", "trialEnd", "quota"] as const
 
 export default async function PricingPage() {
     const t = await getTranslations("pricing")
     const tl = await getTranslations("landing")
     const plans = await getPlans()
+    const faqs = [
+        ...ownFaqs.map(k => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) })),
+        ...sharedFaqs.map(k => ({ q: tl(`faq.items.${k}.q`), a: tl(`faq.items.${k}.a`) })),
+    ]
     return (
         <div className="flex min-h-screen flex-col bg-background text-foreground">
             <SiteHeader />
             <main className="flex-1">
-                <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
-                    <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{t("title", { brand: BRAND })}</h1>
-                    <p className="mt-4 max-w-2xl text-lg text-foreground-muted">{t("subtitle")}</p>
-                </div>
-                <PlansSection plans={plans} />
-                <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6">
-                    <h2 className="font-display text-2xl font-bold text-ink">{tl("faq.title")}</h2>
-                    <dl className="mt-6 divide-y divide-border border-y border-border">
-                        {faqs.map(q => (
-                            <div key={q} className="py-5">
-                                <dt className="font-semibold">{tl(`faq.items.${q}.q`)}</dt>
-                                <dd className="mt-2 leading-relaxed text-foreground-muted">{tl(`faq.items.${q}.a`)}</dd>
-                            </div>
-                        ))}
-                    </dl>
+                <PlansSection plans={plans} fullPage />
+                <PlanComparison plans={plans} />
+                <section className="border-t border-border bg-surface">
+                    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_2fr] lg:py-20">
+                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{tl("faq.title")}</h2>
+                        <dl className="divide-y divide-border border-y border-border">
+                            {faqs.map(item => (
+                                <div key={item.q} className="py-5">
+                                    <dt className="font-semibold">{item.q}</dt>
+                                    <dd className="mt-2 max-w-[40rem] leading-relaxed text-foreground-muted">{item.a}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </div>
                 </section>
             </main>
             <Footer />

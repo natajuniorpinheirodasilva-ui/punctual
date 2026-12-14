@@ -1,34 +1,7 @@
 "use client"
 
-import { useFormatter, useTranslations } from "next-intl"
-import { useCalcPerWeek, useCalcPrice, useCalcStaff } from "./priceStore"
-
-// Same number as the calculator: no-shows a month that pay for this plan at the price picked there.
-export function PaybackCount({ planPrice }: { planPrice: number | null }) {
-    const t = useTranslations("landing")
-    const price = useCalcPrice()
-    if (!planPrice) return <>—</>
-    return (
-        <span className="font-semibold text-link">
-            {t("plansPayback", { count: Math.max(1, Math.ceil(planPrice / price)) })}
-        </span>
-    )
-}
-
-// Row label with the calculator's price, so the counts read as "at your price".
-export function PaybackLabel() {
-    const t = useTranslations("landing")
-    const format = useFormatter()
-    const price = useCalcPrice()
-    return (
-        <>
-            {t("plansPaybackRow")}
-            <span className="block text-sm font-normal">
-                {t("plansPaybackPrice", { price: format.number(price, { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) })}
-            </span>
-        </>
-    )
-}
+import { useTranslations } from "next-intl"
+import { useCalcPerWeek, useCalcStaff } from "./priceStore"
 
 // Each plan's caps (see the plans table): people on the team and link bookings a month.
 const PLAN_CAPS = [
@@ -37,22 +10,11 @@ const PLAN_CAPS = [
 ] as const
 
 // The smallest plan that fits the calculator's team size and monthly volume.
-function useRecommendedPlan() {
+export function useRecommendedPlan() {
     const staff = useCalcStaff()
     const monthly = Math.round(useCalcPerWeek() * 4.3)
     const fit = PLAN_CAPS.find(p => staff <= p.staff && monthly <= p.bookings)
     return { monthly, staff, id: fit?.id ?? "BUSINESS" }
-}
-
-// Badge under the plan name when it fits the calculator's volume.
-export function RecommendedBadge({ id }: { id: string }) {
-    const t = useTranslations("landing")
-    if (useRecommendedPlan().id !== id) return null
-    return (
-        <span className="mt-1.5 inline-block rounded-sm bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">
-            {t("recommended.badge")}
-        </span>
-    )
 }
 
 // What the suggestion is based on, and that the choice is the visitor's.

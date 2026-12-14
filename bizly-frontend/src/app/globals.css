@@ -257,3 +257,14 @@ body {
 .font-display {
   font-stretch: 75%;
 }
+
+/* pricing: navy page of the appointment book, with its ruled lines */
+.plans-band {
+  background: repeating-linear-gradient(to bottom, transparent 0 2.5rem, rgb(255 255 255 / 0.07) 2.5rem calc(2.5rem + 1px)) #0f2566;
+}
+
+/* the pen underlining a price */
+@keyframes pen-line {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

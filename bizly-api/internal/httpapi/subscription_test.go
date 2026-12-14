@@ -24,7 +24,9 @@ func TestAccessFor(t *testing.T) {
 		{"past due inside grace", "PAST_DUE", nil, at(-6 * day), accessFull},
 		{"past due after grace", "PAST_DUE", nil, at(-8 * day), accessReadOnly},
 		{"past due without period", "PAST_DUE", nil, nil, accessReadOnly},
-		{"canceled", "CANCELED", nil, at(10 * day), accessReadOnly},
+		{"canceled, paid period left", "CANCELED", nil, at(10 * day), accessFull},
+		{"canceled, period over", "CANCELED", nil, at(-time.Minute), accessReadOnly},
+		{"canceled without period", "CANCELED", nil, nil, accessReadOnly},
 		{"unknown status", "BANANA", nil, nil, accessReadOnly},
 	}
 

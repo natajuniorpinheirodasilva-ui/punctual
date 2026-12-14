@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from "react"
 
-// Numbers picked in the calculator, shared with the plans section further down the page.
+// Numbers picked in the calculator (price, visits) and in the plans section (staff), shared between them.
 let price = 50
 let perWeek = 30
-let staff = 1
+let staff = 2 // most businesses here are small teams
 const listeners = new Set<() => void>()
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l) } }
 const notify = () => listeners.forEach(l => l())

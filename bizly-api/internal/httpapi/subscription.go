@@ -89,6 +89,11 @@ func accessFor(status string, trialEndsAt, periodEnd *time.Time, now time.Time) 
 		if periodEnd != nil && now.Before(periodEnd.AddDate(0, 0, pastDueGraceDays)) {
 			return accessFull
 		}
+	case "CANCELED":
+		// the period already paid is kept (Terms)
+		if periodEnd != nil && now.Before(*periodEnd) {
+			return accessFull
+		}
 	}
 	return accessReadOnly
 }

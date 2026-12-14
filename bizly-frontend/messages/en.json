@@ -53,10 +53,11 @@
     "signedInAs": "Signed in as"
   },
   "banner": {
-    "pastDue": "We couldn't process your last payment. Update your payment method to keep full access.",
-    "trial": "{days, plural, one {Last day of your free trial.} other {# days left in your free trial.}}",
+    "pastDue": "Your monthly payment is past due. Pay it in Settings, Plan & usage, and everything keeps working as usual.",
+    "trial": "{days, plural, =0 {Your free trial ends today.} one {Your free trial ends tomorrow.} other {You are on the free trial until {date}.}}",
     "freeNow": "Your trial ended and the account moved to the Free plan. The schedule and link keep working; reminders, the cash book and client plans are in the paid plans.",
-    "teamPaused": "The Free plan is for 1 person: only you are using the account. Your team comes back when you subscribe (or remove people in Team)."
+    "teamPaused": "The Free plan is for 1 person: only you are using the account. Your team comes back when you subscribe (or remove people in Team).",
+    "trialPlans": "See plans"
   },
   "footer": {
     "rights": "© {year} Punctual. All rights reserved.",
@@ -453,7 +454,86 @@
       "exportsTrial": "The free trial has smaller PDF limits. Paid plans cover longer periods.",
       "loadFailed": "Couldn't load your plan.",
       "freeInfo": "Your trial ended and the account is on the Free plan: schedule, clients and booking link for 1 professional. WhatsApp reminders, the cash book and client plans are in the paid plans. Your data stays saved.",
-      "teamPaused": "The Free plan is for {max, plural, one {# person} other {# people}}: only the owner is using the account and the link only books with them. Your team comes back when you subscribe (or remove people in Team)."
+      "teamPaused": "The Free plan is for {max, plural, one {# person} other {# people}}: only the owner is using the account and the link only books with them. Your team comes back when you subscribe (or remove people in Team).",
+      "billing": {
+        "title": "Plans",
+        "description": "Monthly, no lock-in. Pay by Pix, boleto or card. With a card, it renews by itself.",
+        "perMonth": "per month",
+        "current": "Your plan",
+        "chosen": "Chosen",
+        "subscribe": "Get {plan}",
+        "change": "Switch to {plan}",
+        "upgradeToday": "Pay only {amount} today",
+        "tooSmall": "Your team has {count} people",
+        "perks": {
+          "SOLO": {
+            "lead": "Includes:",
+            "staff": "1 professional",
+            "bookings": "200 link bookings per month",
+            "reminders": "One-tap WhatsApp reminder",
+            "tools": "Cash book, client plans and loyalty"
+          },
+          "TEAM": {
+            "lead": "Everything in Solo, plus:",
+            "staff": "Up to 5 professionals",
+            "bookings": "1,000 link bookings per month",
+            "commissions": "Each person's commission worked out for you",
+            "pdf": "PDFs of up to 3 months"
+          },
+          "BUSINESS": {
+            "lead": "Everything in Team, plus:",
+            "staff": "Up to 15 professionals",
+            "bookings": "Unlimited link bookings",
+            "pdf": "PDFs of up to 1 year"
+          }
+        },
+        "waitingTitle": "Your {plan} plan is reserved",
+        "waitingBody": "It turns on as soon as the payment arrives.",
+        "waitingTrial": "Pay whenever you like to keep {plan} after that date. You don't lose your free days.",
+        "upgradeTitle": "Ready to unlock {plan}",
+        "upgradeBody": "{next} starts as soon as the payment arrives. Until then everything stays the same on {plan}.",
+        "scheduledTitle": "You stay on {plan} until {date}",
+        "scheduledBody": "Then you move to {plan}, at {price} per month. Nothing to do now.",
+        "runningTitle": "Your {plan} plan is active",
+        "runningNext": "Next payment: {amount} on {date}.",
+        "runningUntil": "Paid until {date}.",
+        "lateTitle": "Shall we keep your {plan} plan on?",
+        "lateBody": "The monthly payment is past due. Pay within 7 days of the due date and nothing changes for you and your team.",
+        "canceledTitle": "Your {plan} plan is on until {date}",
+        "canceledBody": "Renewal is off. To stay, just turn it back on: there is nothing to pay now.",
+        "pay": "Pay {amount}",
+        "watching": "This screen updates by itself when the payment arrives. With Pix it usually takes seconds.",
+        "reload": "Refresh",
+        "giveUpUpgrade": "Stay on {plan}",
+        "keep": "Stay on {plan}",
+        "seeInvoice": "Pay now",
+        "activated": "All set! Your {plan} plan is active.",
+        "scheduledToast": "Done! {plan} starts on {date}.",
+        "keptToast": "Great! You stay on {plan}.",
+        "subscribeTitle": "Get {plan}",
+        "changeTitle": "Switch to {plan}",
+        "confirmStart": "{price} per month. Choose Pix, boleto or card on the next page, and the plan turns on as soon as the payment arrives.",
+        "confirmTrial": "Your free days still count: the paid month only starts after them.",
+        "confirmUpgrade": "Pay only {amount} today, the difference until {date}, and the new plan turns on as soon as the payment arrives. After that, {price} per month.",
+        "confirmDowngrade": "You enjoy {plan} until {date}, which is already paid. Then you move to {next}, at {price} per month.",
+        "document": "CPF or CNPJ",
+        "documentHint": "Only to issue the charge. Punctual doesn't keep this number.",
+        "goToPayment": "Go to payment",
+        "schedule": "Confirm change",
+        "wait": "One moment...",
+        "back": "Back",
+        "stay": "Keep my subscription",
+        "cancel": "Cancel subscription",
+        "cancelTitle": "Cancel the subscription?",
+        "cancelPaid": "You keep using {plan} as usual until {date} and pay nothing more. Then the account moves to Free, with all your data kept.",
+        "cancelUnpaid": "Nothing will be charged, and your data is kept.",
+        "canceledToast": "Subscription canceled. Nothing more will be charged.",
+        "ownerOnly": "Only the account owner subscribes or changes plans.",
+        "trialTitle": "You are on the free trial until {date}",
+        "fits": "Fits your team",
+        "perPerson": "With {count} professionals, {price} each",
+        "perDay": "{price} a day"
+      }
     },
     "permissions": {
       "title": "What professionals can do",
@@ -877,6 +957,16 @@
     "picture": {
       "invalid": "Send a JPG or PNG image up to 2 MB.",
       "busy": "Too many images being processed. Try again in a few seconds."
+    },
+    "billing": {
+      "owner_only": "Only the account owner manages the plan's payment.",
+      "off": "Online payment isn't available yet.",
+      "unavailable": "We couldn't reach the payment service. Try again in a few minutes.",
+      "refused": "The payment service refused the data. Check the CPF or CNPJ.",
+      "invalid_document": "Enter a valid CPF or CNPJ.",
+      "invalid_plan": "Choose one of the available plans.",
+      "currency": "Online payment only works for businesses in Brazilian reais.",
+      "team_too_big": "Your team is larger than this plan allows. Pick a bigger plan or remove people first."
     }
   },
   "schedule": {
@@ -1540,8 +1630,8 @@
       "subtitle": "Punctual gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work."
     },
     "plans": {
-      "title": "Pricing",
-      "subtitle": "Start free, no card and no time limit. Paid plans add WhatsApp reminders, the cash book, client plans and bigger teams.",
+      "title": "One monthly price for the whole team",
+      "subtitle": "No per-professional fee, no setup fee, no contract. Try it free for 30 days, no card.",
       "perMonth": "per month",
       "priceUnavailable": "Price coming soon",
       "names": {
@@ -1608,7 +1698,53 @@
         }
       },
       "overage": "Went past the month's bookings? You choose: turn on {price} per extra booking or pause the link until the next month. Bookings you add yourself in the dashboard don't count.",
-      "trialNote": "30 days of the full Team plan. Then, if you don't subscribe, the account stays on Free."
+      "trialNote": "The free trial is on the full Team plan, whichever plan you pick later. If you don't subscribe, the account stays on Free.",
+      "sizeQuestion": "How many people see clients at your business?",
+      "perDay": "That is {price} a day",
+      "perPerson": "With {count} professionals, {price} each",
+      "cardPayback": "{count, plural, one {Avoid # no-show a month and the plan pays for itself} other {Avoid # no-shows a month and the plan pays for itself}} (at {price} per visit).",
+      "cards": {
+        "FREE": {
+          "note": "no time limit",
+          "for": "Start today without paying",
+          "detail": "Not a trial: it's free forever",
+          "lead": "The essentials for booking:",
+          "staff": "1 professional",
+          "bookings": "100 link bookings per month",
+          "basics": "Schedule, clients and services",
+          "page": "Your own page where clients book by themselves"
+        },
+        "SOLO": {
+          "for": "For people who work alone",
+          "lead": "Everything to fill your schedule:",
+          "staff": "1 professional",
+          "bookings": "200 link bookings per month",
+          "reminders": "One-tap WhatsApp reminder",
+          "money": "Cash book and client plans",
+          "loyalty": "Loyalty card",
+          "winback": "List of clients who stopped coming, to invite back"
+        },
+        "TEAM": {
+          "for": "For barbershops and salons with a team",
+          "lead": "Everything in Solo, plus:",
+          "staff": "Up to 5 professionals",
+          "bookings": "1,000 link bookings per month",
+          "commissions": "Each person's commission worked out for you",
+          "pdf": "PDF reports of up to 3 months"
+        },
+        "BUSINESS": {
+          "for": "For large teams",
+          "lead": "Everything in Team, plus:",
+          "staff": "Up to 15 professionals",
+          "bookings": "Unlimited link bookings",
+          "pdf": "PDF reports of up to 1 year"
+        }
+      },
+      "freeCta": "Create a free account",
+      "seeAll": "Compare all features",
+      "compareTitle": "Compare the plans",
+      "yours": "this is yours",
+      "tooSmall": "Too small for {count} professionals"
     },
     "faq": {
       "title": "Questions",
@@ -1719,7 +1855,6 @@
       "noShowOf": "{missed} of {total}",
       "paybackTitle": "No-shows avoided a month that pay for the plan",
       "paybackCount": "{count, plural, one {# no-show} other {# no-shows}}",
-      "staff": "Professionals in your business",
       "payback": "{count, plural, one {Avoid # no-show a month and the Solo plan pays for itself.} other {Avoid # no-shows a month and the Solo plan pays for itself.}}"
     },
     "compare": {
@@ -1833,12 +1968,8 @@
         }
       }
     },
-    "plansPayback": "{count, plural, one {Pays for itself with # fewer no-show a month} other {Pays for itself with # fewer no-shows a month}}",
-    "plansPaybackRow": "Pays for itself by avoiding",
-    "plansPaybackPrice": "with a {price} appointment",
     "recommended": {
-      "badge": "Recommended for you",
-      "note": "This is our suggestion, based on the calculator ({staff, plural, one {# professional} other {# professionals}} and {monthly} appointments a month). The choice is yours."
+      "note": "Suggested for {staff, plural, one {# professional} other {# professionals}} and {monthly} appointments a month. The choice is yours."
     },
     "niches": {
       "barbearia": {
@@ -1936,8 +2067,7 @@
     "heroReminder": {
       "from": "You, via WhatsApp",
       "text": "Hi Lucas! Just a reminder of your appointment tomorrow at 3:00 PM at Barbearia Navalha: haircut + beard with Rafael. Need to reschedule or cancel? punctual.com.br/a/…"
-    },
-    "plansPaybackNote": "Assuming an appointment of {price}."
+    }
   },
   "theme": {
     "label": "Theme: {theme}. Click to change.",
@@ -1972,7 +2102,7 @@
           "h": "Free trial, plans and payment",
           "p": [
             "Every new account has a 30-day free trial, no card needed. When the trial ends without a subscription, the account moves to the Free plan, with limited features; nothing is deleted because of that.",
-            "Plans, prices and limits are on the Punctual home page. Billing is monthly, through the payment method given when subscribing. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
+            "Plans, prices and limits are on the Punctual home page. Billing is monthly and processed by Asaas: each invoice can be paid by Pix, boleto or card. An invoice more than 7 days overdue ends the subscription, and the account moves to the Free plan. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
             "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle.",
             "If you subscribe to a paid plan and change your mind within 7 days of the first payment, we refund it in full (Brazil's Consumer Defense Code, art. 49). After that you can cancel at any time, with no fee; the plan stays active until the end of the period already paid."
           ]
@@ -2066,6 +2196,7 @@
           "h": "Who we share it with",
           "p": [
             "Hostinger, which hosts the system and the database on a server in Brazil and processes data only to keep Punctual running. If a provider handles data outside Brazil, we require security standards compatible with the LGPD.",
+            "Asaas, which processes payments for the paid plans: it receives the name, e-mail and CPF or CNPJ of whoever subscribes. Card data is typed on the Asaas page. Punctual doesn't store the card, CPF or CNPJ, only the subscription's identifier, dates and amounts.",
             "Browser notifications go through the browser's own push service (Google, Mozilla or Apple). The content is encrypted and those services cannot read it.",
             "Authorities, only when required by law."
           ]
@@ -2266,7 +2397,9 @@
     "now": "just now",
     "cancel": "<b>{client}</b> cancelled {service}",
     "reschedule": "<b>{client}</b> rescheduled {service}",
-    "moved": "{oldDay} {oldTime} → {day} {time} with {staff}"
+    "moved": "{oldDay} {oldTime} → {day} {time} with {staff}",
+    "trial": "Your free trial ends {day}",
+    "trialBody": "Pick a plan to keep reminders, the cash book and your team."
   },
   "device": {
     "pushTitle": "New booking alerts",
@@ -2335,8 +2468,24 @@
     "metaTitle": "{brand} pricing: online booking plans",
     "metaTitleFrom": "{brand} pricing: online booking from {price} a month",
     "metaDescription": "Solo, Team and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. 30-day free trial, no card.",
-    "title": "{brand} pricing",
-    "subtitle": "Fixed monthly price, no setup fee, no contract. Try it free for 30 days, no card."
+    "faq": {
+      "fees": {
+        "q": "Are there hidden fees?",
+        "a": "No. You only pay the plan's monthly price. Extra link bookings are charged only if you turn that option on."
+      },
+      "pay": {
+        "q": "How do I pay?",
+        "a": "By Pix, boleto or credit card. With a card, the following months are charged automatically. With Pix and boleto, you pay each month's invoice."
+      },
+      "change": {
+        "q": "Can I change plans later?",
+        "a": "Yes, any time. For a bigger plan you pay only the difference for the days left, and it turns on as soon as the payment arrives. For a smaller one, the change happens at the end of the paid period."
+      },
+      "cancel": {
+        "q": "What if I want to cancel?",
+        "a": "You cancel in the dashboard, with no penalty. The plan lasts until the end of the paid period, then the account stays on Free with your data kept."
+      }
+    }
   },
   "clientPlans": {
     "title": "Client plans",

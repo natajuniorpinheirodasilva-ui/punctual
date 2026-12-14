@@ -4,6 +4,27 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Preços com cara nova
+
+Landing, páginas por ramo, `/precos` e Plano e uso: cartões com cadeiras que se preenchem conforme a equipe, plano indicado
+em azul, preço por pessoa e Grátis como cartão próprio. O controle de equipe saiu da calculadora e fica junto dos planos. `/precos` ganhou tabela comparativa e perguntas
+sobre pagamento, troca e cancelamento. Verificado: tsc, eslint, build. Tela não vista.
+
+## 14/12/2026 — Aviso de fim do teste grátis
+
+A faixa do teste fecha no X e volta 7 dias e 1 dia antes do fim. Nos mesmos dias o dono recebe um aviso no sino e, se ativou, no
+celular, entre 9h e 20h do fuso do negócio; quem já pagou não recebe. Verificado: testes com banco real (uma vez cada, só o
+dono), go vet, go test, tsc, eslint. Tela não vista.
+
+## 14/12/2026 — Pagamento dos planos pelo Asaas
+
+O dono assina, troca e cancela em Configurações → Plano e uso; paga na página do Asaas (Pix, boleto ou cartão). O plano
+só começa quando a fatura é paga (a tela percebe sozinha), sem perder o resto do teste ou do mês pago; cancelado vale até o fim do período; mais de
+7 dias de atraso encerra a assinatura. Plano maior: paga a diferença dos dias que faltam e muda na hora; menor: no fim do período. Termos e Privacidade citam o Asaas. Desligado enquanto não houver chave no ambiente.
+Verificado: fluxo inteiro contra um Asaas falso com banco real (aviso falso e repetido, clique duplo, reembolso, isolamento
+entre empresas), go vet, go test, tsc, eslint, build. No sandbox do Asaas, pela API: assinar, pagar
+(simulado), trocar e cancelar. **Falta** pagar e reembolsar com cartão de teste e ver a tela.
+
 ## 14/12/2026 — API travava com vários agendamentos ao mesmo tempo
 
 Achado pelo CI: a conferência da cota pedia uma segunda conexão ao banco dentro da transação; em máquina de 2 a 4 CPUs (a VPS),
