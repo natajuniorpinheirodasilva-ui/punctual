@@ -62,7 +62,7 @@ export default function Reminders({ companyName, currency, showStaff }: { compan
                     <BellRing className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-foreground">{t("title")}</span>
+                    <span className="block font-display text-xl font-bold text-ink">{t("title")}</span>
                     <span className="block text-sm text-foreground-muted">
                         {done === data.items.length ? t("allSent", { count: done }) : t("progress", { done, total: data.items.length })}
                     </span>

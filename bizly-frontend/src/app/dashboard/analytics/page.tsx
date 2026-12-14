@@ -46,7 +46,7 @@ function StatTile({ label, value, detail }: { label: string; value: string; deta
     return (
         <div className="min-w-0 rounded-2xl border border-border bg-surface p-5 shadow-sm">
             <p className="text-sm text-foreground-muted">{label}</p>
-            <p className="mt-1 break-words text-2xl font-semibold text-foreground">{value}</p>
+            <p className="mt-1 break-words font-display text-3xl font-bold tabular-nums text-ink">{value}</p>
             {detail && <p className="mt-1 text-xs text-foreground-muted">{detail}</p>}
         </div>
     )
@@ -112,7 +112,7 @@ export default function AnalyticsPage() {
         <main className="space-y-6">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("subtitle")}</p>
                 </div>
 
@@ -125,7 +125,7 @@ export default function AnalyticsPage() {
                             onClick={() => setPeriod(p)}
                             className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${period === p
                                 ? "bg-primary text-white"
-                                : "text-foreground-muted hover:text-foreground"}`}
+                                : "text-foreground-muted hover:bg-surface-hover hover:text-link"}`}
                         >
                             {t("months", { count: p })}
                         </button>
@@ -133,16 +133,16 @@ export default function AnalyticsPage() {
                 </div>}
             </header>
 
-            <div role="tablist" aria-label={t("title")} className="flex gap-1 border-b border-border">
+            <div role="tablist" aria-label={t("title")} className="flex gap-1 border-b-2 border-primary">
                 {(["overview", "commissions"] as const).map(k => (
                     <button
                         key={k}
                         role="tab"
                         aria-selected={tab === k}
                         onClick={() => setTab(k)}
-                        className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${tab === k
-                            ? "border-primary text-foreground"
-                            : "border-transparent text-foreground-muted hover:text-foreground"}`}
+                        className={`rounded-t-sm px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${tab === k
+                            ? "bg-primary text-white"
+                            : "text-foreground-muted hover:bg-surface-hover hover:text-link"}`}
                     >
                         {t(`tabs.${k}`)}
                     </button>
@@ -170,7 +170,7 @@ export default function AnalyticsPage() {
                                 />
                                 {t(profit > 0 ? "hero.profit" : profit < 0 ? "hero.loss" : "hero.breakEven", { months: period })}
                             </div>
-                            <p className="mt-2 text-5xl font-semibold tracking-tight text-foreground">
+                            <p className="mt-2 font-display text-6xl font-extrabold tabular-nums text-ink">
                                 {fmt.money(profit)}
                             </p>
                             <p className="mt-2 text-sm text-foreground-muted">

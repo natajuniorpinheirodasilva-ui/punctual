@@ -19,7 +19,7 @@ export default function DashboardShell({
     return (
         <SessionProvider>
             {/* the panel has the window's height: sidebar and header stay put, only the content scrolls */}
-            <div className="flex h-dvh overflow-hidden bg-background">
+            <div className="panel flex h-dvh overflow-hidden bg-background">
                 <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
 
                 <div className="flex min-w-0 flex-1 flex-col overflow-hidden">

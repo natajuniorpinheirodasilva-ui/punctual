@@ -42,7 +42,7 @@ export function parseAmount(raw: string): number {
 }
 
 const pillClass = (active: boolean) =>
-    `rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${active ? "bg-surface text-foreground shadow-sm" : "text-foreground-muted hover:text-foreground"}`
+    `rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${active ? "bg-primary text-white" : "text-foreground-muted hover:text-foreground"}`
 
 export default function TransactionsCard({ money, currency, onChange }: {
     money: (v: number) => string
@@ -187,7 +187,7 @@ export default function TransactionsCard({ money, currency, onChange }: {
         <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm lg:col-span-2">
             <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
                 <div className="max-w-2xl">
-                    <h2 className="text-sm font-semibold text-foreground">{t("title")}</h2>
+                    <h2 className="font-display text-xl font-bold text-ink">{t("title")}</h2>
                     <p className="mt-0.5 text-xs text-foreground-muted">{t("description")}</p>
                 </div>
                 {/* narrow phones: the button drops below the filter instead of sticking out of the card */}
@@ -212,7 +212,7 @@ export default function TransactionsCard({ money, currency, onChange }: {
             {form && (
                 <form onSubmit={handleSave} className="mb-4 space-y-3 rounded-xl border border-border bg-background/50 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                        <h3 className="text-sm font-semibold text-foreground">{editingId ? t("editTitle") : t("newTitle")}</h3>
+                        <h3 className="font-display text-xl font-bold text-ink">{editingId ? t("editTitle") : t("newTitle")}</h3>
                         <div role="radiogroup" aria-label={t("fields.type")} className="inline-flex rounded-lg border border-border bg-surface p-1">
                             {(["INCOME", "EXPENSE"] as const).map(k => (
                                 <button key={k} type="button" role="radio" aria-checked={form.type === k}
@@ -249,7 +249,7 @@ export default function TransactionsCard({ money, currency, onChange }: {
                     <div className="flex justify-end gap-2">
                         {editingId && (
                             <button type="button" onClick={closeForm}
-                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                                 {tCommon("cancel")}
                             </button>
                         )}
@@ -285,7 +285,7 @@ export default function TransactionsCard({ money, currency, onChange }: {
                                 const isIncome = x.type === "INCOME"
                                 const Icon = isIncome ? ArrowUpRight : ArrowDownRight
                                 return (
-                                    <tr key={x.id} className={`hover:bg-background/50 ${editingId === x.id ? "bg-primary/5" : ""}`}>
+                                    <tr key={x.id} className={`hover:bg-surface-hover/60 ${editingId === x.id ? "bg-primary/5" : ""}`}>
                                         <td className="py-2 pr-2 whitespace-nowrap tabular-nums text-foreground-muted">{formatDate(x.date)}</td>
                                         <td className="py-2 pr-2 text-foreground">{x.description}</td>
                                         <td className="py-2 pr-2 text-foreground-muted">
@@ -300,7 +300,7 @@ export default function TransactionsCard({ money, currency, onChange }: {
                                         </td>
                                         <td className="py-2 text-right whitespace-nowrap">
                                             <button onClick={() => openEdit(x)} aria-label={t("editLabel", { description: x.description })}
-                                                className="rounded-md p-1.5 text-foreground-muted transition-colors hover:bg-background hover:text-foreground cursor-pointer">
+                                                className="rounded-md p-1.5 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                                                 <Edit className="h-3.5 w-3.5" />
                                             </button>
                                             <button onClick={() => setToDelete(x)} aria-label={t("deleteLabel", { description: x.description })}
@@ -325,11 +325,11 @@ export default function TransactionsCard({ money, currency, onChange }: {
             {toDelete && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
                     <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                        <h3 className="text-lg font-semibold text-foreground">{t("confirmDelete.title", { description: toDelete.description })}</h3>
+                        <h3 className="font-display text-2xl font-bold text-ink">{t("confirmDelete.title", { description: toDelete.description })}</h3>
                         <p className="mt-2 text-sm text-foreground-muted">{t("confirmDelete.body")}</p>
                         <div className="mt-6 flex justify-end gap-3">
                             <button onClick={() => setToDelete(null)}
-                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                                 {tCommon("cancel")}
                             </button>
                             <button onClick={() => handleDelete(toDelete)}

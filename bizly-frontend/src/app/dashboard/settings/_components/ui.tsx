@@ -7,7 +7,7 @@ export const primaryButtonClass =
     "rounded-lg bg-primary px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-hover active:scale-95 disabled:opacity-50 cursor-pointer"
 
 export const secondaryButtonClass =
-    "flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background active:scale-95 cursor-pointer"
+    "flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover active:scale-95 cursor-pointer"
 
 export function Card({ title, description, children, footer }: {
     title: string
@@ -18,7 +18,7 @@ export function Card({ title, description, children, footer }: {
     return (
         <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
             <div className="border-b border-border px-6 py-4">
-                <h2 className="text-base font-semibold text-foreground">{title}</h2>
+                <h2 className="font-display text-xl font-bold text-ink">{title}</h2>
                 {description && <p className="mt-1 text-sm text-foreground-muted">{description}</p>}
             </div>
             <div className="p-6">{children}</div>

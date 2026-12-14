@@ -89,7 +89,7 @@ export default function PlanTab() {
             <Card title={t("planTitle")} description={t("planDescription")}>
                 <div className="space-y-3">
                     <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-2xl font-semibold text-foreground">{t(`plans.${sub.plan_id}`)}</span>
+                        <span className="font-display text-3xl font-bold text-ink">{t(`plans.${sub.plan_id}`)}</span>
                         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_STYLE[sub.status]}`}>{t(`status.${sub.status}`)}</span>
                     </div>
                     {sub.status === "TRIALING" && sub.trial_ends_at && (
@@ -104,7 +104,7 @@ export default function PlanTab() {
             </Card>
 
             {isOwner && (
-                <BillingCard currentPlan={sub.plan_id} onTrial={sub.status === "TRIALING"} trialEndsAt={sub.trial_ends_at} staffCount={sub.staff_count} onChange={reload} />
+                <BillingCard currentPlan={sub.plan_id} onTrial={sub.status === "TRIALING"} trialEndsAt={sub.trial_ends_at} staffCount={sub.staff_count} linkBookings={usage?.used ?? 0} onChange={reload} />
             )}
 
             <Card title={t("teamTitle")}>

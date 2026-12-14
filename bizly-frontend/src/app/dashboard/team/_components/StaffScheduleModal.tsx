@@ -107,7 +107,7 @@ export default function StaffScheduleModal({ member, onClose }: { member: { id: 
                 <SheetHandle {...dragProps} />
                 <div {...dragProps} className="flex items-start justify-between gap-3 border-b border-border px-6 pt-2 pb-4 sm:pt-5">
                     <div>
-                        <h3 className="text-lg font-semibold text-foreground">{t("title", { name: member.name })}</h3>
+                        <h3 className="font-display text-2xl font-bold text-ink">{t("title", { name: member.name })}</h3>
                         <p className="text-sm text-foreground-muted">{t("description")}</p>
                     </div>
                     <button onClick={onClose} aria-label={tCommon("close")} className="hidden text-foreground-muted hover:text-foreground cursor-pointer sm:block"><X className="h-5 w-5" /></button>
@@ -115,11 +115,11 @@ export default function StaffScheduleModal({ member, onClose }: { member: { id: 
 
                 <div role="tablist" className="mx-6 mt-4 flex rounded-lg bg-background p-1">
                         <button type="button" role="tab" aria-selected={tab === "hours"} onClick={() => setTab("hours")}
-                            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${tab === "hours" ? "bg-surface text-foreground shadow-sm" : "text-foreground-muted hover:text-foreground"}`}>
+                            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${tab === "hours" ? "bg-primary text-white" : "text-foreground-muted hover:bg-surface-hover hover:text-link"}`}>
                             {t("tabHours")}
                         </button>
                         <button type="button" role="tab" aria-selected={tab === "off"} onClick={() => setTab("off")}
-                            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${tab === "off" ? "bg-surface text-foreground shadow-sm" : "text-foreground-muted hover:text-foreground"}`}>
+                            className={`flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${tab === "off" ? "bg-primary text-white" : "text-foreground-muted hover:bg-surface-hover hover:text-link"}`}>
                             {t("timeOffTitle")}
                         </button>
                 </div>

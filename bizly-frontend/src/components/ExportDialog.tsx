@@ -192,7 +192,7 @@ export default function ExportDialog({ kind, initialRange, path, extraParams, fa
 
                 <div className="flex justify-end gap-3">
                     <button onClick={onClose}
-                        className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                        className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                         {tCommon("cancel")}
                     </button>
                     <button onClick={handleExport} disabled={invalid || isExporting || maxDays === null}

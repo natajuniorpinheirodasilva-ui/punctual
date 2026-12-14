@@ -111,7 +111,7 @@ export default function NotificationBell() {
         <div className="relative" ref={ref}>
             <button type="button" onClick={toggle} aria-expanded={open}
                 aria-label={unread > 0 ? t("buttonUnread", { count: unread }) : t("button")}
-                className="relative flex h-9 w-9 items-center justify-center rounded-lg text-foreground-muted transition-colors hover:bg-background hover:text-foreground cursor-pointer">
+                className="relative flex h-9 w-9 items-center justify-center rounded-lg text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                 <Bell className="h-5 w-5" />
                 {unread > 0 && (
                     <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-highlight px-1 text-[11px] font-bold leading-none text-highlight-foreground ring-2 ring-surface">
@@ -137,7 +137,7 @@ export default function NotificationBell() {
                             {items.map(n => (
                                 <li key={n.id}>
                                     <button type="button" onClick={() => go(n)}
-                                        className={`flex w-full gap-3 px-4 py-3 text-left transition-colors hover:bg-background cursor-pointer ${fresh.has(n.id) ? "bg-primary/5" : ""}`}>
+                                        className={`flex w-full gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-hover cursor-pointer ${fresh.has(n.id) ? "bg-primary/5" : ""}`}>
                                         <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${fresh.has(n.id) ? "bg-primary" : "bg-transparent"}`} aria-hidden />
                                         <span className="min-w-0 flex-1">
                                             <span className="block text-sm text-foreground">

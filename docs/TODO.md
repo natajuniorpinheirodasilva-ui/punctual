@@ -54,7 +54,8 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 - [ ] **Google Search Console** (dono, depois do deploy): adicionar `punctual.com.br` como domínio (registro TXT no DNS), enviar
   `https://punctual.com.br/sitemap.xml` e pedir indexação da home, dos ramos e dos guias. Depois, o mesmo no Bing Webmaster.
 - [ ] SEO contínuo: ver no Search Console o que as pessoas buscam e escrever um guia por mês; pedir link de parceiros e clientes.
-- [ ] **Visual do painel** no mesmo estilo da landing (fonte dos títulos, cor de tinta).
+- [x] **Visual do painel** no mesmo estilo da landing (14/12).
+- [ ] Refazer os prints do painel na landing (`public/landing/app-*.png`): ainda mostram o visual antigo.
 
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.
   Configurar `ADMIN_EMAILS` e `ADMIN_TOTP_SECRET` no Render (`go run ./cmd/admin-totp`).

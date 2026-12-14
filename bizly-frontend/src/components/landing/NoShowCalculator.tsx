@@ -5,6 +5,7 @@ import { useFormatter, useTranslations } from "next-intl"
 import { setCalcPerWeek, setCalcPrice, useCalcPerWeek, useCalcPrice } from "./priceStore"
 
 const WEEKS_PER_MONTH = 4.3
+const MAX_PER_WEEK = 150 // each one is drawn as a square
 
 type Props = {
     // plan names and BRL prices; empty when the API did not answer
@@ -15,7 +16,7 @@ type Props = {
 export default function NoShowCalculator({ plans }: Props) {
     const t = useTranslations("landing.calc")
     const format = useFormatter()
-    const perWeek = useCalcPerWeek()
+    const perWeek = Math.min(useCalcPerWeek(), MAX_PER_WEEK)
     const setPerWeek = setCalcPerWeek
     // no-shows per week as a plain count: easier to estimate than a percentage
     const [missedWeek, setMissedWeek] = useState(3)
@@ -41,7 +42,7 @@ export default function NoShowCalculator({ plans }: Props) {
         <div>
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
             <div className="grid gap-7">
-                <Slider label={t("perWeek")} value={perWeek} min={5} max={150} step={1} onChange={setPerWeek} display={String(perWeek)} />
+                <Slider label={t("perWeek")} value={perWeek} min={5} max={MAX_PER_WEEK} step={1} onChange={setPerWeek} display={String(perWeek)} />
                 <Slider label={t("noShow")} value={missed} min={0} max={maxMissed} step={1} onChange={setMissedWeek} display={t("noShowOf", { missed, total: perWeek })} />
                 <Slider label={t("price")} value={price} min={10} max={300} step={5} onChange={setPrice} display={money(price)} />
                 <p className="text-sm text-foreground-muted">{t("note")}</p>
@@ -143,7 +144,7 @@ function Slider(props: {
                 step={props.step}
                 value={props.value}
                 onChange={e => props.onChange(Number(e.target.value))}
-                className="mt-3 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                className="mt-2 h-8 w-full cursor-pointer accent-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             />
         </div>
     )

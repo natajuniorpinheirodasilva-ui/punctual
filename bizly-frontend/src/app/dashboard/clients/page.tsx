@@ -224,7 +224,7 @@ export default function ClientsPage() {
             {/* page header */}
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
                         {t("title")}
                     </h1>
                     <p className="mt-1 text-sm text-foreground-muted">
@@ -237,7 +237,7 @@ export default function ClientsPage() {
                     {(isManager || perms?.staffExportClients) && (
                         <button
                             onClick={handleGeneratePDF}
-                            className="flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background active:scale-95 cursor-pointer"
+                            className="flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover active:scale-95 cursor-pointer"
                         >
                             <Download className="h-4 w-4" />
                             {t("exportPdf")}
@@ -341,7 +341,7 @@ export default function ClientsPage() {
                             ) : (
                                 // actual data
                                 clients.map((client) => (
-                                        <tr key={client.id} className="transition-colors hover:bg-background/50">
+                                        <tr key={client.id} className="transition-colors hover:bg-surface-hover/60">
                                             <td className="px-3 py-4 sm:px-6">
                                                 <button type="button" onClick={() => setViewing(client)} className="block text-left font-medium capitalize text-foreground hover:text-link hover:underline cursor-pointer">{client.name}</button>
                                                 {/* phones: no contact column, the phone (or email) goes under the name */}
@@ -379,7 +379,7 @@ export default function ClientsPage() {
                                             </td>
                                             <td className="px-3 py-4 sm:px-6 text-right">
                                                 <DropdownMenu>
-                                                    <DropdownMenuTrigger aria-label={t("rowActions", { name: client.name })} className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-foreground-muted outline-none transition-colors hover:bg-border hover:text-foreground focus:ring-2 focus:ring-primary/50">
+                                                    <DropdownMenuTrigger aria-label={t("rowActions", { name: client.name })} className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-foreground-muted outline-none transition-colors hover:bg-surface-hover hover:text-link focus:ring-2 focus:ring-primary/50">
                                                         <MoreHorizontal className="h-4 w-4" />
                                                     </DropdownMenuTrigger>
 
@@ -433,7 +433,7 @@ export default function ClientsPage() {
                     <div ref={sheetRef} className="w-full max-w-md rounded-t-2xl border border-border bg-surface shadow-2xl sm:rounded-2xl">
                         <SheetHandle {...dragProps} />
                         <div {...dragProps} className="flex items-center justify-between border-b border-border px-6 pt-2 pb-5 sm:p-6">
-                            <h2 className="text-xl font-semibold text-foreground">{editing ? t("modal.editTitle") : t("modal.title")}</h2>
+                            <h2 className="font-display text-2xl font-bold text-ink">{editing ? t("modal.editTitle") : t("modal.title")}</h2>
                             <button
                                 aria-label={tCommon("close")}
                                 onClick={closeModal}
@@ -524,7 +524,7 @@ export default function ClientsPage() {
                                 <button
                                     type="button"
                                     onClick={closeModal}
-                                    className="rounded-lg px-4 py-2 text-sm font-medium text-foreground-muted transition-colors hover:bg-border hover:text-foreground cursor-pointer"
+                                    className="rounded-lg px-4 py-2 text-sm font-medium text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer"
                                 >
                                     {tCommon("cancel")}
                                 </button>
@@ -544,7 +544,7 @@ export default function ClientsPage() {
             {deleteDialogOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
                     <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                        <h3 className="text-lg font-semibold text-foreground">
+                        <h3 className="font-display text-2xl font-bold text-ink">
                             {t("confirmDelete.title")}
                         </h3>
 

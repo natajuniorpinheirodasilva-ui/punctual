@@ -177,14 +177,14 @@ export default function Dashboard() {
         <div className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">{greeting || t("title")}</h1>
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{greeting || t("title")}</h1>
                     <p className="mt-1 text-foreground-muted first-letter:uppercase">{dateLabel}</p>
                 </div>
                 {hasMine && hasOthers && (
                     <div role="group" aria-label={t("scope.label")} className="inline-flex rounded-xl border border-border bg-surface p-1 text-sm">
                         {(["mine", "team"] as Scope[]).map(s => (
                             <button key={s} type="button" onClick={() => setScope(s)} aria-pressed={view === s}
-                                className={`rounded-lg px-3 py-1.5 font-medium transition-colors cursor-pointer ${view === s ? "bg-primary text-white" : "text-foreground-muted hover:text-foreground"}`}>
+                                className={`rounded-lg px-3 py-1.5 font-medium transition-colors cursor-pointer ${view === s ? "bg-primary text-white" : "text-foreground-muted hover:bg-surface-hover hover:text-link"}`}>
                                 {t(`scope.${s}`)}
                             </button>
                         ))}
@@ -209,50 +209,50 @@ export default function Dashboard() {
                         height in row 2, so the numbers sit right under "next up" instead of after a gap */}
                     <div className="space-y-4 lg:col-start-1 lg:row-start-1">
                         {/* next up */}
-                        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+                        <section className="on-navy plans-band rounded-2xl p-5 sm:p-6">
                             <p className="text-sm font-medium text-foreground-muted">
                                 {next ? (ongoing ? t("next.now") : t("next.title")) : t("next.title")}
                             </p>
                             {next ? (
                                 <div className="mt-3">
                                     <div className="flex flex-wrap items-center gap-3">
-                                        <span className="rounded-lg bg-primary px-2.5 py-1 font-display text-3xl font-bold tabular-nums text-white">{next.time}</span>
+                                        <span className="font-display text-6xl font-extrabold leading-none tabular-nums text-white">{next.time}</span>
                                         <span className="text-sm text-foreground-muted">
                                             {ongoing ? t("next.until", { time: next.endTime }) : inText(toMin(next.time) - nowMin)}
                                         </span>
                                     </div>
-                                    <p className="mt-3 font-display text-xl font-bold text-ink">{next.clientName}</p>
+                                    <p className="mt-3 font-display text-2xl font-bold text-ink">{next.clientName}</p>
                                     <p className="text-sm text-foreground-muted">
                                         {next.serviceName} · {tSchedule("minutes", { minutes: next.duration })}
                                         {view === "team" && next.staffName ? ` · ${next.staffName}` : ""}
                                     </p>
                                     {(next.clientNotes || next.notes) && (
-                                        <p className="mt-3 flex gap-2 rounded-xl bg-amber-500/10 px-3 py-2 text-sm text-foreground">
-                                            <StickyNote className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                                        <p className="mt-3 flex gap-2 rounded-xl bg-white/10 px-3 py-2 text-sm text-foreground">
+                                            <StickyNote className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
                                             <span>{[next.clientNotes, next.notes].filter(Boolean).join(" · ")}</span>
                                         </p>
                                     )}
                                     <div className="mt-4 flex flex-wrap gap-2">
                                         {canAct(next) && next.status === "SCHEDULED" && !ongoing && (
                                             <button type="button" disabled={busy === next.id} onClick={() => setStatus(next, "CONFIRMED")}
-                                                className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
+                                                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#1c3faa] transition-colors hover:bg-[#e3eafb] disabled:opacity-50 cursor-pointer">
                                                 <Check className="h-4 w-4" />{tSchedule("statusAction.CONFIRMED")}
                                             </button>
                                         )}
                                         {canAct(next) && ongoing && (
                                             <button type="button" disabled={busy === next.id} onClick={() => setStatus(next, "COMPLETED")}
-                                                className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
+                                                className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#1c3faa] transition-colors hover:bg-[#e3eafb] disabled:opacity-50 cursor-pointer">
                                                 <Check className="h-4 w-4" />{tSchedule("statusAction.COMPLETED")}
                                             </button>
                                         )}
                                         {next.clientPhone && (
                                             <>
                                                 <a href={`https://wa.me/${whatsappNumber(next.clientPhone, stats?.currency ?? "")}`} target="_blank" rel="noreferrer"
-                                                    className="inline-flex items-center gap-1.5 rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-background">
-                                                    <MessageCircle className="h-4 w-4 text-emerald-600" />{next.clientPhone}
+                                                    className="inline-flex items-center gap-1.5 rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover">
+                                                    <MessageCircle className="h-4 w-4 text-emerald-300" />{next.clientPhone}
                                                 </a>
                                                 <a href={`tel:${next.clientPhone.replace(/[^\d+]/g, "")}`} aria-label={t("next.call")} title={t("next.call")}
-                                                    className="inline-flex items-center rounded-xl border border-border px-3 py-2 text-foreground hover:bg-background">
+                                                    className="inline-flex items-center rounded-xl border border-border px-3 py-2 text-foreground hover:bg-surface-hover">
                                                     <Phone className="h-4 w-4" />
                                                 </a>
                                             </>
@@ -267,7 +267,7 @@ export default function Dashboard() {
                                             ? t("next.tomorrow", { count: tomorrowList.length, time: tomorrowList[0].time })
                                             : t("next.tomorrowFree")}
                                     </p>
-                                    <Link href="/dashboard/schedule" className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover">
+                                    <Link href="/dashboard/schedule" className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#1c3faa] transition-colors hover:bg-[#e3eafb]">
                                         <CalendarPlus className="h-4 w-4" />{t("next.book")}
                                     </Link>
                                 </div>
@@ -277,24 +277,24 @@ export default function Dashboard() {
                         {/* past and still open */}
                         {pending.length > 0 && (
                             <section className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-5 sm:p-6">
-                                <h2 className="font-semibold text-foreground">{t("pending.title", { count: pending.length })}</h2>
+                                <h2 className="font-display text-xl font-bold text-ink">{t("pending.title", { count: pending.length })}</h2>
                                 <p className="mt-0.5 text-sm text-foreground-muted">{t("pending.hint")}</p>
                                 <ul className="mt-3 divide-y divide-border">
                                     {pending.map(a => (
                                         <li key={a.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
-                                            <span className="w-12 font-mono text-sm tabular-nums text-foreground-muted">{a.time}</span>
+                                            <span className="w-12 text-sm tabular-nums text-foreground-muted">{a.time}</span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate font-medium text-foreground">{a.clientName}</span>
                                                 <span className="block truncate text-xs text-foreground-muted">{a.serviceName}{view === "team" && a.staffName ? ` · ${a.staffName}` : ""}</span>
                                             </span>
                                             {canAct(a) ? (
-                                                <span className="flex gap-2">
+                                                <span className="flex gap-2 max-sm:w-full max-sm:pl-15">
                                                     <button type="button" disabled={busy === a.id} onClick={() => setStatus(a, "COMPLETED")}
-                                                        className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
+                                                        className="inline-flex items-center gap-1 rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold sm:px-3 sm:py-1.5 sm:text-xs text-white hover:bg-primary-hover disabled:opacity-50 cursor-pointer">
                                                         <Check className="h-3.5 w-3.5" />{tSchedule("status.COMPLETED")}
                                                     </button>
                                                     <button type="button" disabled={busy === a.id} onClick={() => setStatus(a, "NO_SHOW")}
-                                                        className="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-background disabled:opacity-50 cursor-pointer">
+                                                        className="inline-flex items-center gap-1 rounded-lg border border-border px-3.5 py-2 text-sm font-medium sm:px-3 sm:py-1.5 sm:text-xs text-foreground hover:bg-surface-hover disabled:opacity-50 cursor-pointer">
                                                         <X className="h-3.5 w-3.5" />{tSchedule("status.NO_SHOW")}
                                                     </button>
                                                 </span>
@@ -310,7 +310,7 @@ export default function Dashboard() {
                     {/* the day */}
                     <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
                         <div className="flex items-baseline justify-between gap-2">
-                            <h2 className="font-semibold text-foreground">{t("day.title")}</h2>
+                            <h2 className="font-display text-xl font-bold text-ink">{t("day.title")}</h2>
                             <Link href="/dashboard/schedule" className="inline-flex items-center gap-1 text-sm font-medium text-link hover:underline">
                                 {t("day.open")}<ArrowRight className="h-3.5 w-3.5" />
                             </Link>
@@ -326,7 +326,7 @@ export default function Dashboard() {
                                     if (row.kind === "now") {
                                         return (
                                             <li key={`now-${i}`} aria-label={t("day.nowLabel")} className="flex items-center gap-2 py-1">
-                                                <span className="font-mono text-xs font-semibold tabular-nums text-link">{fromMin(nowMin)}</span>
+                                                <span className="text-xs font-semibold tabular-nums text-link">{fromMin(nowMin)}</span>
                                                 <span className="h-px flex-1 bg-primary" />
                                             </li>
                                         )
@@ -342,8 +342,8 @@ export default function Dashboard() {
                                     const past = toMin(a.endTime) <= nowMin
                                     const off = isInactive(a.status)
                                     return (
-                                        <li key={a.id} className={`flex items-center gap-3 rounded-xl px-3 py-2 ${a.id === next?.id ? "bg-primary/10" : "bg-background/60"} ${past || off ? "opacity-60" : ""}`}>
-                                            <span className="w-11 shrink-0 font-mono text-sm font-semibold tabular-nums text-foreground">{a.time}</span>
+                                        <li key={a.id} className={`flex items-center gap-3 rounded-xl px-3 py-2 ${a.id === next?.id ? "bg-primary-light ring-1 ring-inset ring-primary" : "bg-background/60"} ${past || off ? "opacity-60" : ""}`}>
+                                            <span className="w-11 shrink-0 text-sm font-semibold tabular-nums text-foreground">{a.time}</span>
                                             <span className="min-w-0 flex-1">
                                                 <span className={`block truncate text-sm font-medium text-foreground ${off ? "line-through" : ""}`}>{a.clientName}</span>
                                                 <span className="block truncate text-xs text-foreground-muted">
@@ -369,7 +369,7 @@ export default function Dashboard() {
                                 <div className="flex items-center gap-2 text-sm font-medium text-foreground-muted">
                                     <card.icon className="h-4 w-4 text-link" />{card.label}
                                 </div>
-                                <p className="mt-2 text-2xl font-bold text-foreground" style={card.tone === "negative" ? { color: "var(--chart-negative)" } : undefined}>{card.value}</p>
+                                <p className="mt-2 font-display text-3xl font-bold tabular-nums text-ink" style={card.tone === "negative" ? { color: "var(--chart-negative)" } : undefined}>{card.value}</p>
                                 {card.detail && <p className="mt-0.5 text-xs text-foreground-muted">{card.detail}</p>}
                             </div>
                         ))}
@@ -441,7 +441,7 @@ function AppPromptCard({ kind, push }: { kind: PromptKind; push: ReturnType<type
                     {kind === "push" ? <BellRing className="h-5 w-5" /> : <Smartphone className="h-5 w-5" />}
                 </span>
                 <div className="min-w-0 flex-1">
-                    <h2 className="font-semibold text-foreground">{kind === "push" ? t("title") : t("installTitle")}</h2>
+                    <h2 className="font-display text-xl font-bold text-ink">{kind === "push" ? t("title") : t("installTitle")}</h2>
                     <p className="mt-0.5 text-sm text-foreground-muted">{t(kind === "push" ? "text" : kind === "ios" ? "iosText" : "installText")}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3">
@@ -489,7 +489,7 @@ function FirstSteps({ setup, companyId }: { setup: Setup; companyId: string }) {
         <section className="rounded-2xl border border-primary/30 bg-primary/5 p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                    <h2 className="font-semibold text-foreground">{t("title")}</h2>
+                    <h2 className="font-display text-xl font-bold text-ink">{t("title")}</h2>
                     <p className="mt-0.5 text-sm text-foreground-muted">{t("progress", { done: doneCount, total: steps.length })}</p>
                 </div>
                 <button type="button" onClick={() => save({ ...local, hidden: true })} className="text-sm text-foreground-muted hover:text-foreground cursor-pointer">

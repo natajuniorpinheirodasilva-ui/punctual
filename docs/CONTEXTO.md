@@ -14,6 +14,9 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 **Pegadinha (14/12):** dentro de `WithTenant`/transação use sempre o `tx`, nunca `s.db` nem função que use `s.db` (ex.:
 `loadSubscriptionFrom(ctx, tx, ...)`, não `loadSubscription`). Pedir outra conexão ali trava a API sob carga.
 
+**Estilo do painel (14/12):** a classe `.panel` (globals.css) deixa os cantos retos em todo o painel, inclusive menus em portal.
+Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.
+
 **CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão). A chave do GitHub na VPS só roda
 `/usr/local/sbin/punctual-deploy`, instalado à mão: mudou o arquivo no repositório, reinstale.
 

@@ -310,12 +310,12 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
         <main className="space-y-5">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("subtitle")}</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <button onClick={exportPdf}
-                        className="flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background active:scale-95 cursor-pointer">
+                        className="flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover active:scale-95 cursor-pointer">
                         <Download className="h-4 w-4" />
                         {t("exportPdf")}
                     </button>
@@ -333,7 +333,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
                     <div role="radiogroup" aria-label={t("viewLabel")} className="flex rounded-lg bg-background p-1">
                         {([["calendar", CalendarDays], ["list", List]] as const).map(([v, Icon]) => (
                             <button key={v} role="radio" aria-checked={view === v} onClick={() => changeView(v)}
-                                className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${view === v ? "bg-surface text-foreground shadow-sm" : "text-foreground-muted hover:text-foreground"}`}>
+                                className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${view === v ? "bg-primary text-white" : "text-foreground-muted hover:bg-surface-hover hover:text-link"}`}>
                                 <Icon className="h-4 w-4" /> {t(`views.${v}`)}
                             </button>
                         ))}
@@ -342,21 +342,21 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
                     <div role="radiogroup" aria-label={t("rangeLabel")} className="flex rounded-lg bg-background p-1">
                         {VIEW_RANGES[view].map(r => (
                             <button key={r} role="radio" aria-checked={range === r} onClick={() => setRange(r)}
-                                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${range === r ? "bg-surface text-foreground shadow-sm" : "text-foreground-muted hover:text-foreground"}`}>
+                                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer ${range === r ? "bg-primary text-white" : "text-foreground-muted hover:bg-surface-hover hover:text-link"}`}>
                                 {t(`ranges.${r}`)}
                             </button>
                         ))}
                     </div>
 
                     <div className="flex items-center gap-1">
-                        <button onClick={() => move(-1)} aria-label={t("previous")} className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-background hover:text-foreground cursor-pointer">
+                        <button onClick={() => move(-1)} aria-label={t("previous")} className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                             <ChevronLeft className="h-4 w-4" />
                         </button>
                         <button onClick={() => setAnchor(toKey(new Date()))}
-                            className="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                            className="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                             {t("today")}
                         </button>
-                        <button onClick={() => move(1)} aria-label={t("next")} className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-background hover:text-foreground cursor-pointer">
+                        <button onClick={() => move(1)} aria-label={t("next")} className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                             <ChevronRight className="h-4 w-4" />
                         </button>
                     </div>
@@ -511,7 +511,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
             {toDelete && (
                 <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
                     <div role="alertdialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                        <h3 className="text-lg font-semibold text-foreground">{t("deleteDialog.title")}</h3>
+                        <h3 className="font-display text-2xl font-bold text-ink">{t("deleteDialog.title")}</h3>
                         <p className="mt-2 text-sm text-foreground-muted">
                             {t("deleteDialog.body", {
                                 name: toDelete.clientName,
@@ -526,7 +526,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
                         )}
                         <div className="mt-6 flex justify-end gap-3">
                             <button onClick={() => setToDelete(null)}
-                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                                 {t("deleteDialog.keep")}
                             </button>
                             <button onClick={confirmDelete}
@@ -553,7 +553,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
             {pending && (
                 <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
                     <div role="alertdialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                        <h3 className="text-lg font-semibold text-foreground">
+                        <h3 className="font-display text-2xl font-bold text-ink">
                             {t("othersDialog.title", { staff: pending.apt.staffName ?? "" })}
                         </h3>
                         <p className="mt-2 text-sm text-foreground-muted">
@@ -567,7 +567,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
                         </p>
                         <div className="mt-6 flex justify-end gap-3">
                             <button onClick={() => setPending(null)}
-                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                                 {t("othersDialog.keep")}
                             </button>
                             <button onClick={confirmPending}

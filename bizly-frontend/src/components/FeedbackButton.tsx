@@ -46,7 +46,7 @@ export default function FeedbackButton() {
     return (
         <>
             <button type="button" onClick={() => setOpen(true)} title={t("button")}
-                className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-foreground-muted transition-colors hover:bg-background hover:text-foreground cursor-pointer">
+                className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                 <MessageSquarePlus className="h-4 w-4" />
                 <span className="hidden md:inline">{t("button")}</span>
             </button>
@@ -60,7 +60,7 @@ export default function FeedbackButton() {
                                 <p className="mt-1 text-sm text-foreground-muted">{t("hint")}</p>
                             </div>
                             <button type="button" onClick={() => setOpen(false)} aria-label={tCommon("close")}
-                                className="rounded-lg p-1 text-foreground-muted hover:bg-background hover:text-foreground cursor-pointer">
+                                className="rounded-lg p-1 text-foreground-muted hover:bg-surface-hover hover:text-link cursor-pointer">
                                 <X className="h-5 w-5" />
                             </button>
                         </div>

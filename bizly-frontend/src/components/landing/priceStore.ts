@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react"
+import { suggestPlan } from "@/lib/plans"
 
 // Numbers picked in the calculator (price, visits) and in the plans section (staff), shared between them.
 let price = 50
@@ -22,4 +23,13 @@ export function useCalcPerWeek() {
 
 export function useCalcStaff() {
     return useSyncExternalStore(subscribe, () => staff, () => staff)
+}
+
+const WEEKS_PER_MONTH = 4.3
+
+// The visitor's numbers and the plan that holds them. Every appointment counts as a link booking: the safe side.
+export function useRecommendedPlan() {
+    const people = useCalcStaff()
+    const monthly = Math.round(useCalcPerWeek() * WEEKS_PER_MONTH)
+    return { staff: people, monthly, id: suggestPlan(people, monthly) }
 }

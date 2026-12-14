@@ -113,7 +113,7 @@ export default function ProductsPage() {
         <main className="space-y-6">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("description")}</p>
                 </div>
                 <button onClick={() => open("new")} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
@@ -134,7 +134,7 @@ export default function ProductsPage() {
                 ) : (
                     <ul className="divide-y divide-border">
                         {products.map(p => (
-                            <li key={p.id} className={`flex items-center gap-3 px-4 py-4 sm:px-6 ${p.is_active ? "" : "bg-background/50"}`}>
+                            <li key={p.id} className={`flex items-center gap-3 px-4 py-4 transition-colors hover:bg-surface-hover/60 sm:px-6 ${p.is_active ? "" : "bg-background/50"}`}>
                                 <div className="min-w-0 flex-1">
                                     <p className={`flex flex-wrap items-center gap-2 font-medium ${p.is_active ? "text-foreground" : "text-foreground-muted"}`}>
                                         <span className="truncate">{p.name}</span>
@@ -152,9 +152,9 @@ export default function ProductsPage() {
                                 {p.is_active ? (
                                     <div className="flex shrink-0 gap-1">
                                         <button onClick={() => open(p)} aria-label={t("editLabel", { name: p.name })}
-                                            className="rounded-md p-2 text-foreground-muted hover:bg-border hover:text-foreground cursor-pointer"><Edit className="h-4 w-4" /></button>
+                                            className="rounded-md p-2 text-foreground-muted hover:bg-surface-hover hover:text-link cursor-pointer"><Edit className="h-4 w-4" /></button>
                                         <button onClick={() => setActive(p, false)} disabled={busy} aria-label={t("archiveLabel", { name: p.name })}
-                                            className="rounded-md p-2 text-foreground-muted hover:bg-border hover:text-foreground cursor-pointer"><Archive className="h-4 w-4" /></button>
+                                            className="rounded-md p-2 text-foreground-muted hover:bg-surface-hover hover:text-link cursor-pointer"><Archive className="h-4 w-4" /></button>
                                     </div>
                                 ) : (
                                     <button onClick={() => setActive(p, true)} disabled={busy}
@@ -173,7 +173,7 @@ export default function ProductsPage() {
                     <div ref={sheetRef} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-border bg-surface shadow-2xl sm:rounded-2xl">
                         <SheetHandle {...dragProps} />
                         <div {...dragProps} className="flex items-center justify-between border-b border-border px-6 pt-2 pb-5 sm:p-6">
-                            <h2 className="text-xl font-semibold text-foreground">{editing === "new" ? t("newTitle") : t("editTitle")}</h2>
+                            <h2 className="font-display text-2xl font-bold text-ink">{editing === "new" ? t("newTitle") : t("editTitle")}</h2>
                             <button onClick={() => setEditing(null)} aria-label={tCommon("close")}
                                 className="hidden text-foreground-muted hover:text-foreground cursor-pointer sm:block"><X className="h-5 w-5" /></button>
                         </div>

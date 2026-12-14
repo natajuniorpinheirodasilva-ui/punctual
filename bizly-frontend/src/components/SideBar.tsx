@@ -46,12 +46,12 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
 
             {/* sidebar component */}
             <aside
-                className={`fixed inset-y-0 left-0 z-50 w-64 transform flex-col border-r border-border bg-surface transition-transform duration-300 lg:static lg:flex lg:translate-x-0 ${isOpen ? "translate-x-0 flex" : "-translate-x-full"
+                className={`fixed inset-y-0 left-0 z-50 w-64 on-navy transform flex-col bg-background transition-transform duration-300 lg:static lg:flex lg:translate-x-0 ${isOpen ? "translate-x-0 flex" : "-translate-x-full"
                     }`}
             >
                 <div className="flex h-16 shrink-0 items-center justify-between px-6 border-b border-border">
                     <Link href="/dashboard" aria-label={BRAND} className="text-xl">
-                        <Logo />
+                        <Logo className="text-white!" />
                     </Link>
 
                     <button
@@ -63,20 +63,21 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                     </button>
                 </div>
 
-                <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 py-6">
+                <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-5">
                     {items.map((item) => {
-                        const isActive = pathname === item.href
+                        const isActive = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`))
                         const link = (
                             <Link
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setIsOpen(false)}
-                                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${isActive
-                                    ? "bg-primary/10 text-link"
-                                    : "text-foreground-muted hover:bg-surface-hover hover:text-foreground"
+                                aria-current={isActive ? "page" : undefined}
+                                className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${isActive
+                                    ? "bg-white font-semibold text-[#1c3faa]"
+                                    : "font-medium text-foreground-muted hover:bg-surface-hover hover:text-white"
                                     }`}
                             >
-                                <item.icon className={`h-5 w-5 ${isActive ? "text-link" : "text-foreground-muted"}`} />
+                                <item.icon className={`h-5 w-5 ${isActive ? "text-[#1c3faa]" : "text-link group-hover:text-white"}`} />
                                 {t(item.labelKey)}
                             </Link>
                         )
@@ -111,7 +112,7 @@ function Shortcuts({ onNavigate }: { onNavigate: () => void }) {
             <p className="px-3 pb-1 text-xs font-medium text-foreground-muted">{t("title")}</p>
             {shortcuts.map(s => (
                 <Link key={s.tab} href={`/dashboard/settings?tab=${s.tab}`} onClick={onNavigate}
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground-muted hover:bg-surface-hover hover:text-foreground">
+                    className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-foreground-muted transition-colors hover:bg-surface-hover hover:text-white">
                     <s.icon className="h-4 w-4" />{t(s.labelKey)}
                 </Link>
             ))}
@@ -143,9 +144,9 @@ function BookingLink({ onNavigate }: { onNavigate: () => void }) {
             toast.error(t("copyFailed"))
         }
     }
-    const button = "flex flex-1 items-center justify-center gap-1.5 rounded-md border border-border bg-surface px-2 py-1.5 text-xs font-medium text-foreground hover:bg-surface-hover cursor-pointer"
+    const button = "flex flex-1 items-center justify-center gap-1.5 rounded-md border border-border px-2 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-white hover:bg-white hover:text-[#1c3faa] cursor-pointer"
     return (
-        <div className="rounded-lg bg-primary/5 p-3">
+        <div className="rounded-lg bg-surface p-3">
             <p className="text-xs font-medium text-foreground">{t("title")}</p>
             <a href={link} target="_blank" rel="noreferrer" className="mt-0.5 block truncate text-xs text-link hover:underline" title={link}>
                 {link.replace(/^https?:\/\//, "")}

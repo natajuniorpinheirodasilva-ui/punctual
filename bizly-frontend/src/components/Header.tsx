@@ -51,7 +51,7 @@ export default function Header({ setIsOpen }: HeaderProps) {
     }
 
     return (
-        <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b border-border bg-surface px-4 shadow-sm sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b border-border bg-surface px-4 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-4">
                 <button
                     type="button"
@@ -61,7 +61,7 @@ export default function Header({ setIsOpen }: HeaderProps) {
                 >
                     <Menu className="h-6 w-6" />
                 </button>
-                <h2 className="hidden truncate text-lg font-semibold text-foreground sm:block">
+                <h2 className="hidden truncate font-display text-xl font-bold text-ink sm:block">
                     {me?.company_name || t("header.workspace")}
                 </h2>
             </div>
@@ -69,7 +69,7 @@ export default function Header({ setIsOpen }: HeaderProps) {
             <div className="relative flex items-center gap-2" ref={dropdownRef}>
                 {/* help center in a new tab: the dashboard stays open */}
                 <Link href="/docs" target="_blank" title={t("footer.help")} aria-label={t("footer.help")}
-                    className="flex items-center rounded-lg p-2 text-foreground-muted transition-colors hover:bg-background hover:text-foreground">
+                    className="flex items-center rounded-lg p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link">
                     <CircleHelp className="h-4 w-4" />
                 </Link>
                 <FeedbackButton />
@@ -79,7 +79,7 @@ export default function Header({ setIsOpen }: HeaderProps) {
                     aria-label={t("header.accountMenu")}
                     aria-expanded={isDropdownOpen}
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                    className="flex items-center gap-3 rounded-full py-1 pl-1 pr-1 transition-colors hover:bg-background sm:pr-3 cursor-pointer"
+                    className="flex items-center gap-3 rounded-full py-1 pl-1 pr-1 transition-colors hover:bg-surface-hover sm:pr-3 cursor-pointer"
                 >
                     {me?.photo_url
                         // eslint-disable-next-line @next/next/no-img-element -- small versioned API image

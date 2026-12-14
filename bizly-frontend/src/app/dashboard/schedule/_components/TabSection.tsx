@@ -150,7 +150,7 @@ export default function TabSection({ appointmentId, inactive, completed, money, 
                             <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-foreground">
                                 <span>{t("noStock")}</span>
                                 <button type="button" disabled={busy} onClick={() => add(null, true)}
-                                    className="rounded-md border border-border bg-surface px-2.5 py-1 font-semibold hover:bg-background disabled:opacity-50 cursor-pointer">
+                                    className="rounded-md border border-border bg-surface px-2.5 py-1 font-semibold hover:bg-surface-hover disabled:opacity-50 cursor-pointer">
                                     {t("sellAnyway")}
                                 </button>
                             </div>

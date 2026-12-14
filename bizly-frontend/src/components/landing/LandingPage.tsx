@@ -218,7 +218,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                                             width={800}
                                             height={1000}
                                             sizes="(min-width: 1152px) 360px, (min-width: 640px) 31vw, 100vw"
-                                            className="aspect-4/5 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                                            className="aspect-16/10 w-full object-cover transition-transform sm:aspect-4/5 duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
                                         />
                                         <span className="absolute bottom-0 left-0 bg-[#1c3faa] px-5 py-3 font-display text-2xl font-bold text-white transition-colors group-hover:bg-[#0f2566]">
                                             {t(`tiles.${tile.id}.label`)}

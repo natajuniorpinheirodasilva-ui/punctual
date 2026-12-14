@@ -250,7 +250,7 @@ export default function PlansPage() {
     if (me && !isManager) return null // the API refuses anyway; staff don't see this page in the menu
     if (paidOnly) return (
         <main className="space-y-8">
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
             <PaidFeature feature="clientPlans" />
         </main>
     )
@@ -262,7 +262,7 @@ export default function PlansPage() {
         <main className="space-y-8">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("description")}</p>
                 </div>
                 <button onClick={openCreate} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
@@ -289,7 +289,7 @@ export default function PlansPage() {
 
             {/* plans */}
             <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-                <h2 className="border-b border-border px-6 py-4 text-base font-semibold text-foreground">{t("plansTitle")}</h2>
+                <h2 className="border-b border-border px-6 py-4 font-display text-xl font-bold text-ink">{t("plansTitle")}</h2>
                 {isLoading ? (
                     <div className="h-24 animate-pulse bg-border/40" />
                 ) : plans.length === 0 ? (
@@ -320,7 +320,7 @@ export default function PlansPage() {
                                 {p.isActive && (
                                     <div className="flex shrink-0 gap-1">
                                         <button onClick={() => openEdit(p)} aria-label={t("editLabel", { name: p.name })}
-                                            className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-border hover:text-foreground cursor-pointer">
+                                            className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                                             <Edit className="h-4 w-4" />
                                         </button>
                                         <button onClick={() => setToDelete(p)} aria-label={t("deleteLabel", { name: p.name })}
@@ -339,7 +339,7 @@ export default function PlansPage() {
             <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
                 <div className="flex items-center justify-between gap-3 border-b border-border px-6 py-4">
                     <div>
-                        <h2 className="text-base font-semibold text-foreground">{t("subscribersTitle")}</h2>
+                        <h2 className="font-display text-xl font-bold text-ink">{t("subscribersTitle")}</h2>
                         <p className="mt-0.5 text-sm text-foreground-muted">{t("subscribersHint")}</p>
                     </div>
                     <button onClick={() => setSubModal(true)} disabled={activePlans.length === 0}
@@ -393,16 +393,16 @@ export default function PlansPage() {
                                     {slug && (
                                         <span className="flex items-center gap-0.5 border-l border-border pl-2">
                                             <button onClick={() => copyLink(s)} aria-label={t("copyLink", { name: s.clientName })} title={t("copyLink", { name: s.clientName })}
-                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-muted hover:text-foreground cursor-pointer">
+                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                                                 <Copy className="h-4 w-4" />
                                             </button>
                                             <button onClick={() => sendLink(s)} aria-label={t("sendLink", { name: s.clientName })} title={t("sendLink", { name: s.clientName })}
-                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-muted hover:text-foreground cursor-pointer">
+                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                                                 <MessageCircle className="h-4 w-4" />
                                             </button>
                                             <button disabled={busy === s.id} onClick={() => act(s, `/api/v1/client-subscriptions/${s.id}/link`, "POST", t("toasts.newLink"))}
                                                 aria-label={t("newLink", { name: s.clientName })} title={t("newLink", { name: s.clientName })}
-                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-muted hover:text-foreground cursor-pointer disabled:opacity-50">
+                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer disabled:opacity-50">
                                                 <RefreshCw className="h-4 w-4" />
                                             </button>
                                         </span>
@@ -423,7 +423,7 @@ export default function PlansPage() {
                     <div ref={planRef} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-border bg-surface shadow-2xl sm:rounded-2xl">
                         <SheetHandle {...planDrag} />
                         <div {...planDrag} className="flex items-center justify-between border-b border-border px-6 pt-2 pb-5 sm:p-6">
-                            <h2 className="text-xl font-semibold text-foreground">{editingId ? t("editTitle") : t("newTitle")}</h2>
+                            <h2 className="font-display text-2xl font-bold text-ink">{editingId ? t("editTitle") : t("newTitle")}</h2>
                             <button onClick={() => setPlanModal(false)} aria-label={tCommon("close")}
                                 className="hidden text-foreground-muted transition-colors hover:text-foreground cursor-pointer sm:block">
                                 <X className="h-5 w-5" />
@@ -466,7 +466,7 @@ export default function PlansPage() {
                                 ) : (
                                     <div className="max-h-48 space-y-1 overflow-y-auto rounded-lg border border-border p-2">
                                         {services.map(s => (
-                                            <label key={s.id} className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-foreground hover:bg-background">
+                                            <label key={s.id} className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-foreground hover:bg-surface-hover">
                                                 <input type="checkbox" className="h-4 w-4 accent-primary"
                                                     checked={form.serviceIds.includes(s.id)}
                                                     onChange={e => setForm({
@@ -650,7 +650,7 @@ function SubscribeModal({ plans, money, onClose, onDone }: {
             <div ref={sheetRef} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-border bg-surface shadow-2xl sm:rounded-2xl">
                 <SheetHandle {...dragProps} />
                 <div {...dragProps} className="flex items-center justify-between border-b border-border px-6 pt-2 pb-5 sm:p-6">
-                    <h2 className="text-xl font-semibold text-foreground">{t("addSubscriber")}</h2>
+                    <h2 className="font-display text-2xl font-bold text-ink">{t("addSubscriber")}</h2>
                     <button onClick={onClose} aria-label={tCommon("close")}
                         className="hidden text-foreground-muted transition-colors hover:text-foreground cursor-pointer sm:block">
                         <X className="h-5 w-5" />
@@ -673,7 +673,7 @@ function SubscribeModal({ plans, money, onClose, onDone }: {
                                         {results.map(c => (
                                             <li key={c.id}>
                                                 <button type="button" onClick={() => { setClient(c); setResults([]) }}
-                                                    className="flex w-full justify-between gap-3 px-4 py-2 text-left text-sm text-foreground hover:bg-background cursor-pointer">
+                                                    className="flex w-full justify-between gap-3 px-4 py-2 text-left text-sm text-foreground hover:bg-surface-hover cursor-pointer">
                                                     <span>{c.name}</span>
                                                     <span className="text-foreground-muted">{c.phone}</span>
                                                 </button>
@@ -712,7 +712,7 @@ function Confirm({ title, body, confirm, cancel, onConfirm, onCancel }: {
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
             <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+                <h3 className="font-display text-2xl font-bold text-ink">{title}</h3>
                 <p className="mt-2 text-sm text-foreground-muted">{body}</p>
                 <div className="mt-6 flex justify-end gap-3">
                     <button onClick={onCancel} className={secondaryButtonClass}>{cancel}</button>
@@ -752,7 +752,7 @@ function SubscriberModal({ sub, link, busy, money, shortDate, onClose, onPaid, o
                 <SheetHandle {...dragProps} />
                 <div {...dragProps} className="flex items-start justify-between gap-4 border-b border-border px-6 pt-2 pb-5 sm:p-6">
                     <div>
-                        <h2 className="text-xl font-semibold text-foreground">{sub.clientName}</h2>
+                        <h2 className="font-display text-2xl font-bold text-ink">{sub.clientName}</h2>
                         <p className="mt-0.5 text-sm text-foreground-muted">{t("planOf", { plan: sub.planName, price: money(sub.price), period: sub.period })}</p>
                     </div>
                     <button onClick={onClose} aria-label={tCommon("close")}
@@ -764,7 +764,7 @@ function SubscriberModal({ sub, link, busy, money, shortDate, onClose, onPaid, o
                 <div className="divide-y divide-border">
                     {/* this plan month */}
                     <div className="space-y-3 p-6">
-                        <h3 className="font-semibold text-foreground">{t("monthTitle", { period: sub.period, from: shortDate(sub.periodStart), to: shortDate(sub.periodEnd) })}</h3>
+                        <h3 className="font-display text-xl font-bold text-ink">{t("monthTitle", { period: sub.period, from: shortDate(sub.periodStart), to: shortDate(sub.periodEnd) })}</h3>
                         <p className={`text-sm ${full ? "font-semibold text-danger" : "text-foreground"}`}>
                             {sub.uses === null
                                 ? t("usesUnlimited", { used: sub.used, period: sub.period })
@@ -793,7 +793,7 @@ function SubscriberModal({ sub, link, busy, money, shortDate, onClose, onPaid, o
                     {/* the personal booking link */}
                     {link && (
                         <div className="space-y-3 p-6">
-                            <h3 className="font-semibold text-foreground">{t("linkTitle")}</h3>
+                            <h3 className="font-display text-xl font-bold text-ink">{t("linkTitle")}</h3>
                             <p className="text-sm text-foreground-muted">{t("linkText")}</p>
                             <p className="break-all rounded-lg border border-border bg-background px-3 py-2 text-xs text-foreground-muted">{link}</p>
                             <div className="grid gap-2 sm:grid-cols-2">

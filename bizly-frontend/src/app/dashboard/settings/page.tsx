@@ -59,7 +59,7 @@ export default function Settings({ searchParams }: { searchParams: Promise<{ tab
         <main className="space-y-6">
             <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">
                         {t("title")}
                     </h1>
 
@@ -83,7 +83,7 @@ export default function Settings({ searchParams }: { searchParams: Promise<{ tab
                         onClick={() => setActiveTab(id)}
                         className={`flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${activeTab === id
                             ? "bg-primary text-white"
-                            : "text-foreground-muted hover:bg-background hover:text-foreground"
+                            : "text-foreground-muted hover:bg-surface-hover hover:text-link"
                             }`}
                     >
                         <Icon className="h-4 w-4" />

@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { getFormatter, getTranslations } from "next-intl/server"
 import PlanCards from "@/components/landing/PlanCards"
-import { RecommendedNote } from "@/components/landing/PlanPayback"
 import type { Plan } from "@/lib/serverApi"
 
 export const planIds = ["SOLO", "TEAM", "BUSINESS"] as const
@@ -19,15 +18,14 @@ export default async function PlansSection({ plans, fullPage = false }: { plans:
     return (
         <section id="planos" className="relative isolate scroll-mt-20 bg-background">
             {/* navy ruled band behind the title and the top of the cards; always dark, so its colors are fixed */}
-            <div className={`plans-band absolute inset-x-0 top-0 -z-10 ${fullPage ? "h-[42rem]" : "h-[46rem]"}`} aria-hidden="true" />
+            <div className={`plans-band absolute inset-x-0 top-0 -z-10 ${fullPage ? "h-[50rem]" : "h-[48rem]"}`} aria-hidden="true" />
             <div className={`mx-auto max-w-6xl px-4 sm:px-6 ${fullPage ? "py-14 lg:py-16" : "py-20 lg:py-24"}`}>
                 <Heading className={`max-w-3xl text-balance font-display font-extrabold tracking-tight text-white ${fullPage ? "text-4xl sm:text-6xl" : "text-4xl sm:text-5xl"}`}>
                     {t("plans.title")}
                 </Heading>
                 <p className="mt-4 max-w-2xl text-lg text-[#d6deef]">{t("plans.subtitle")}</p>
 
-                <PlanCards plans={plans} />
-                <RecommendedNote />
+                <PlanCards plans={plans} askVolume={fullPage} />
 
                 <div className="mt-6 grid max-w-3xl gap-2 text-sm leading-relaxed text-foreground-muted">
                     <p>{t("plans.trialNote")}</p>

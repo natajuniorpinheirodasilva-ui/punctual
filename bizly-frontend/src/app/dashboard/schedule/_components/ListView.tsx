@@ -73,7 +73,7 @@ export default function ListView({ appointments, money, onOpen, onEdit, onStatus
                                     <tr
                                         key={apt.id}
                                         onClick={() => onOpen(apt)}
-                                        className="cursor-pointer transition-colors hover:bg-background/50"
+                                        className="cursor-pointer transition-colors hover:bg-surface-hover/60"
                                     >
                                         <td className="whitespace-nowrap px-5 py-3 tabular-nums text-foreground">
                                             {apt.time}
@@ -109,7 +109,7 @@ export default function ListView({ appointments, money, onOpen, onEdit, onStatus
                                                 <DropdownMenu>
                                                     <DropdownMenuTrigger
                                                         aria-label={t("list.moreActions")}
-                                                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-foreground-muted outline-none transition-colors hover:bg-border hover:text-foreground focus:ring-2 focus:ring-primary/50"
+                                                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-foreground-muted outline-none transition-colors hover:bg-surface-hover hover:text-link focus:ring-2 focus:ring-primary/50"
                                                     >
                                                         <MoreHorizontal className="h-4 w-4" />
                                                     </DropdownMenuTrigger>

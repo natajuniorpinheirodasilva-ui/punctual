@@ -485,7 +485,7 @@
             "lead": "Tudo do Solo, e mais:",
             "staff": "Até 5 profissionais",
             "bookings": "1.000 agendamentos pelo link por mês",
-            "commissions": "Comissão de cada um calculada sozinha",
+            "commissions": "Relatório de comissão por profissional",
             "pdf": "PDFs de até 3 meses"
           },
           "BUSINESS": {
@@ -538,9 +538,10 @@
         "canceledToast": "Assinatura cancelada. Nada mais será cobrado.",
         "ownerOnly": "Só o dono da conta assina ou troca de plano.",
         "trialTitle": "Você está no teste grátis até {date}",
-        "fits": "Ideal para a sua equipe",
+        "fits": "Ideal para você",
         "perPerson": "Com {count} profissionais, sai por {price} cada",
-        "perDay": "{price} por dia"
+        "perDay": "{price} por dia",
+        "fitsNote": "\"Ideal para você\" é uma recomendação nossa, pelo tamanho da sua equipe e pelos agendamentos do link neste mês. Confira os limites de cada plano antes de escolher."
       }
     },
     "permissions": {
@@ -1652,58 +1653,40 @@
       "rows": {
         "staff": "Profissionais",
         "bookings": "Agendamentos pelo link, por mês",
-        "commissions": "Comissões por profissional",
-        "pdf": "Período de cada PDF",
         "basics": "Agenda, clientes e serviços",
-        "reminders": "Lembrete no WhatsApp",
-        "money": "Caixa e planos de clientes",
-        "winback": "Chamar de volta clientes sumidos",
-        "loyalty": "Cartão fidelidade"
+        "page": "Página própria e QR code para o cliente marcar",
+        "reschedule": "Cliente remarca e cancela sozinho",
+        "series": "Cliente fixo, com vários horários de uma vez",
+        "noBranding": "Página sem \"Agendamento por Punctual\"",
+        "reminders": "Lembrete no WhatsApp com um toque",
+        "winback": "Lista de clientes sumidos para chamar",
+        "loyalty": "Cartão fidelidade",
+        "clientPlans": "Planos mensais para os seus clientes",
+        "finance": "Caixa, despesas e lucro",
+        "tabs": "Comanda, produtos e estoque",
+        "commissions": "Relatório de comissão por profissional",
+        "pdf": "Período de cada PDF"
       },
       "values": {
+        "FREE": {
+          "staff": "1",
+          "bookings": "100",
+          "pdf": "1 mês"
+        },
         "SOLO": {
           "staff": "1",
           "bookings": "200",
-          "commissions": "Não incluso",
-          "pdf": "Até 1 mês",
-          "basics": "Incluso",
-          "reminders": "Incluso",
-          "money": "Incluso",
-          "winback": "Incluso",
-          "loyalty": "Incluso"
+          "pdf": "1 mês"
         },
         "TEAM": {
           "staff": "Até 5",
           "bookings": "1.000",
-          "commissions": "Incluso",
-          "pdf": "Até 3 meses",
-          "basics": "Incluso",
-          "reminders": "Incluso",
-          "money": "Incluso",
-          "winback": "Incluso",
-          "loyalty": "Incluso"
+          "pdf": "3 meses"
         },
         "BUSINESS": {
           "staff": "Até 15",
           "bookings": "Sem limite",
-          "commissions": "Incluso",
-          "pdf": "Até 1 ano",
-          "basics": "Incluso",
-          "reminders": "Incluso",
-          "money": "Incluso",
-          "winback": "Incluso",
-          "loyalty": "Incluso"
-        },
-        "FREE": {
-          "staff": "1",
-          "bookings": "100",
-          "basics": "Incluso",
-          "reminders": "Não incluso",
-          "money": "Não incluso",
-          "commissions": "Não incluso",
-          "pdf": "Até 1 mês",
-          "winback": "Só a contagem",
-          "loyalty": "Não incluso"
+          "pdf": "1 ano"
         }
       },
       "overage": "Passou dos agendamentos do mês? Você escolhe: ativar {price} por agendamento extra ou pausar o link até o mês virar. Agendamentos feitos por você no painel não contam.",
@@ -1729,16 +1712,18 @@
           "staff": "1 profissional",
           "bookings": "200 agendamentos pelo link por mês",
           "reminders": "Lembrete no WhatsApp com um toque",
-          "money": "Caixa e planos de clientes",
+          "money": "Caixa, despesas e planos para clientes",
           "loyalty": "Cartão fidelidade",
-          "winback": "Lista de clientes sumidos para chamar de volta"
+          "winback": "Lista de clientes sumidos para chamar de volta",
+          "tabs": "Comanda, produtos e estoque",
+          "noBranding": "Página de agendamento sem a nossa marca"
         },
         "TEAM": {
           "for": "Para barbearias e salões com equipe",
           "lead": "Tudo do Solo, e mais:",
           "staff": "Até 5 profissionais",
           "bookings": "1.000 agendamentos pelo link por mês",
-          "commissions": "Comissão de cada um calculada sozinha",
+          "commissions": "Relatório de comissão por profissional",
           "pdf": "Relatórios em PDF de até 3 meses"
         },
         "BUSINESS": {
@@ -1753,7 +1738,20 @@
       "seeAll": "Comparar todos os recursos",
       "compareTitle": "Compare os planos",
       "yours": "o seu é este",
-      "tooSmall": "Pequeno para {count} profissionais"
+      "tooSmall": "Pequeno para {count} profissionais",
+      "groups": {
+        "size": "Tamanho",
+        "booking": "Para marcar",
+        "money": "Para cuidar do dinheiro",
+        "return": "Para o cliente voltar"
+      },
+      "included": "Incluso",
+      "notIncluded": "Não incluso",
+      "freeShort": "Começar grátis",
+      "onlyOne": "Só para 1 profissional",
+      "roomFor": "Cabe até {count} profissionais",
+      "volumeQuestion": "Quantos atendimentos por semana?",
+      "tooFewBookings": "Vai até {limit} pelo link, e você faz uns {monthly, number} por mês"
     },
     "faq": {
       "title": "Perguntas",
@@ -1972,7 +1970,11 @@
       }
     },
     "recommended": {
-      "note": "Sugestão com base em {staff, plural, one {# profissional} other {# profissionais}} e {monthly} atendimentos por mês. A escolha é sua."
+      "alone": "Para quem atende sozinho e faz uns {monthly, number} atendimentos por mês, o Solo dá conta.",
+      "freeToo": "Se só quer a agenda e o link, o Grátis já serve.",
+      "busyAlone": "Você faz uns {monthly, number} atendimentos por mês, e o Solo vai até {limit} pelo link. O {plan} dá conta com folga.",
+      "team": "Para {count} profissionais e uns {monthly, number} atendimentos por mês, o {plan} é o mais barato que dá conta.",
+      "disclaimer": "Isto é uma recomendação nossa, feita só com os números que você informou. Confira os limites e o que cada plano inclui antes de escolher."
     },
     "niches": {
       "barbearia": {

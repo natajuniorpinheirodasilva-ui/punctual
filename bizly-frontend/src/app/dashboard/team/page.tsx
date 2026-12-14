@@ -97,7 +97,7 @@ export default function TeamPage() {
         <main className="space-y-6">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("subtitle")}</p>
                 </div>
                 <button onClick={() => setInviteOpen(true)} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
@@ -113,7 +113,7 @@ export default function TeamPage() {
             )}
 
             <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-                <h2 className="border-b border-border px-6 py-3 text-sm font-semibold text-foreground">{t("members")}</h2>
+                <h2 className="border-b border-border px-6 py-3 font-display text-xl font-bold text-ink">{t("members")}</h2>
                 {!team ? (
                     <div className="space-y-3 p-4">
                         {Array.from({ length: 2 }).map((_, i) => <div key={i} className="h-12 animate-pulse rounded-lg bg-border" />)}
@@ -134,7 +134,7 @@ export default function TeamPage() {
                                     </div>
                                     <div className="flex flex-wrap items-center gap-2">
                                         <button onClick={() => setScheduleOf(m)} aria-label={t("schedule.open", { name: m.name })} title={t("schedule.open", { name: m.name })}
-                                            className="flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                                            className="flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                                             <Clock className="h-3.5 w-3.5 text-foreground-muted" aria-hidden="true" />
                                             <span className="hidden sm:inline">{t("schedule.button")}</span>
                                         </button>
@@ -143,7 +143,7 @@ export default function TeamPage() {
                                                 onClick={() => setCommissionOf(m)}
                                                 aria-label={t("commission.editLabel", { name: m.name })}
                                                 title={t("commission.editLabel", { name: m.name })}
-                                                className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-background cursor-pointer"
+                                                className="flex items-center gap-1 whitespace-nowrap rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer"
                                             >
                                                 <Percent className="h-3.5 w-3.5 text-foreground-muted" aria-hidden="true" />
                                                 {t("commission.value", { percent: percentFormat.format(m.commission_percent) })}
@@ -181,7 +181,7 @@ export default function TeamPage() {
 
             {team && team.invitations.length > 0 && (
                 <section className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
-                    <h2 className="border-b border-border px-6 py-3 text-sm font-semibold text-foreground">{t("pending")}</h2>
+                    <h2 className="border-b border-border px-6 py-3 font-display text-xl font-bold text-ink">{t("pending")}</h2>
                     <ul className="divide-y divide-border">
                         {team.invitations.map(inv => (
                             <li key={inv.id} className="flex items-center gap-4 px-6 py-3">
@@ -229,7 +229,7 @@ export default function TeamPage() {
             {toRemove && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
                     <div role="alertdialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                        <h3 className="text-lg font-semibold text-foreground">{t("confirmRemove.title", { name: toRemove.name })}</h3>
+                        <h3 className="font-display text-2xl font-bold text-ink">{t("confirmRemove.title", { name: toRemove.name })}</h3>
                         <p className="mt-2 text-sm text-foreground-muted">{t("confirmRemove.body")}</p>
                         <div className="mt-6 flex justify-end gap-3">
                             <button onClick={() => setToRemove(null)} className={secondaryButtonClass}>{tCommon("cancel")}</button>
@@ -304,7 +304,7 @@ function CommissionModal({ member, onClose, onSaved }: {
                 className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-2xl">
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <h3 className="text-lg font-semibold text-foreground">{t("commission.title", { name: member.name })}</h3>
+                        <h3 className="font-display text-2xl font-bold text-ink">{t("commission.title", { name: member.name })}</h3>
                         <p className="mt-1 text-sm text-foreground-muted">{t("commission.body")}</p>
                     </div>
                     <button type="button" onClick={onClose} aria-label={tCommon("close")}
@@ -383,7 +383,7 @@ function InviteModal({ companyName, onClose, onCreated }: {
         <section className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
             <div ref={dialogRef} role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-border bg-surface shadow-2xl">
                 <div className="flex items-center justify-between border-b border-border p-6">
-                    <h2 className="text-xl font-semibold text-foreground">{created ? t("created.title") : t("modal.title")}</h2>
+                    <h2 className="font-display text-2xl font-bold text-ink">{created ? t("created.title") : t("modal.title")}</h2>
                     <button onClick={onClose} aria-label={tCommon("close")} className="text-foreground-muted transition-colors hover:text-foreground cursor-pointer">
                         <X className="h-5 w-5" />
                     </button>

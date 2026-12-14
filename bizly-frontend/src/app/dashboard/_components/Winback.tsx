@@ -49,7 +49,7 @@ export default function Winback({ companyName, currency }: { companyName: string
                     <UserRoundX className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-foreground">{t("title", { count: data.count })}</span>
+                    <span className="block font-display text-xl font-bold text-ink">{t("title", { count: data.count })}</span>
                     <span className="block text-sm text-foreground-muted">{t("subtitle")}</span>
                 </span>
                 <ChevronDown className={`h-5 w-5 shrink-0 text-foreground-muted transition-transform ${open ? "rotate-180" : ""}`} />

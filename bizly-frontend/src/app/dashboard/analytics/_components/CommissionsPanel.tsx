@@ -47,7 +47,7 @@ function Tile({ label, value, detail, tone }: { label: string; value: string; de
     return (
         <div className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
             <p className="text-sm text-foreground-muted">{label}</p>
-            <p className={`mt-1 text-2xl font-semibold ${tone === "primary" ? "text-link" : "text-foreground"}`}>{value}</p>
+            <p className={`mt-1 font-display text-3xl font-bold tabular-nums ${tone === "primary" ? "text-link" : "text-foreground"}`}>{value}</p>
             {detail && <p className="mt-1 text-xs text-foreground-muted">{detail}</p>}
         </div>
     )
@@ -91,12 +91,12 @@ export default function CommissionsPanel({ mode, reloadKey = 0 }: { mode: "all" 
     const monthNav = (
         <div className="flex items-center gap-2 text-sm">
             <button onClick={() => setOffset(o => o - 1)} aria-label={t("previous")}
-                className="rounded-lg border border-border bg-surface p-1.5 cursor-pointer hover:bg-background">
+                className="rounded-lg border border-border bg-surface p-1.5 cursor-pointer hover:bg-surface-hover">
                 <ChevronLeft className="h-4 w-4" />
             </button>
             <span className="min-w-40 text-center font-medium capitalize text-foreground">{monthName}</span>
             <button onClick={() => setOffset(o => o + 1)} disabled={offset >= 1} aria-label={t("next")}
-                className="rounded-lg border border-border bg-surface p-1.5 cursor-pointer hover:bg-background disabled:cursor-not-allowed disabled:opacity-40">
+                className="rounded-lg border border-border bg-surface p-1.5 cursor-pointer hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-40">
                 <ChevronRight className="h-4 w-4" />
             </button>
         </div>
@@ -157,7 +157,7 @@ export default function CommissionsPanel({ mode, reloadKey = 0 }: { mode: "all" 
 
                     {mode === "all" && (
                         <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-                            <h2 className="mb-1 text-sm font-semibold text-foreground">{t("byProfessional")}</h2>
+                            <h2 className="mb-1 font-display text-xl font-bold text-ink">{t("byProfessional")}</h2>
                             <p className="mb-4 text-xs text-foreground-muted">{t("zeroRate")}</p>
                             {report.items.length === 0 ? (
                                 <p className="py-8 text-center text-sm text-foreground-muted">{t("empty")}</p>
@@ -176,7 +176,7 @@ export default function CommissionsPanel({ mode, reloadKey = 0 }: { mode: "all" 
                                         </thead>
                                         <tbody className="divide-y divide-border">
                                             {report.items.map(r => (
-                                                <tr key={r.staffId} className="hover:bg-background/50">
+                                                <tr key={r.staffId} className="hover:bg-surface-hover/60">
                                                     <td className="py-2.5 pr-2 text-foreground">
                                                         {r.name}
                                                         {!r.active && <span className="ml-2 text-xs text-foreground-muted">({t("removed")})</span>}

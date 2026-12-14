@@ -16,7 +16,7 @@ export default function PaidFeature({ feature, compact = false }: { feature: Pai
                     <Lock className="h-4 w-4" />
                 </span>
                 <div>
-                    <h2 className="font-semibold text-foreground">{t(`${feature}.title`)}</h2>
+                    <h2 className="font-display text-xl font-bold text-ink">{t(`${feature}.title`)}</h2>
                     <p className="mt-1 text-sm text-foreground-muted">{t(`${feature}.body`)}</p>
                     <Link href="/dashboard/settings?tab=plan" className="mt-3 inline-block text-sm font-semibold text-link hover:underline">
                         {t("cta")}

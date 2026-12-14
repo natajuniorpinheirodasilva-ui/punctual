@@ -76,7 +76,7 @@ export default function ReminderTemplateCard() {
                     <span className="text-foreground-muted">{t("insert")}</span>
                     {tokens.map(k => (
                         <button key={k} type="button" onClick={() => insert(k)}
-                            className="rounded-md border border-border px-2 py-0.5 font-mono text-foreground hover:bg-background cursor-pointer">{`{${k}}`}</button>
+                            className="rounded-md border border-border px-2 py-0.5 font-mono text-foreground hover:bg-surface-hover cursor-pointer">{`{${k}}`}</button>
                     ))}
                     <span className="ml-auto tabular-nums text-foreground-muted">{shown.length}/{MAX}</span>
                 </div>

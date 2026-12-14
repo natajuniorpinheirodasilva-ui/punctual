@@ -60,7 +60,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                     </div>
                     <div className="flex items-center gap-3">
                         <StatusBadge status={apt.status} />
-                        <button onClick={onClose} aria-label={tCommon("close")} className="hidden rounded-lg p-1 text-foreground-muted transition-colors hover:bg-background hover:text-foreground cursor-pointer sm:block">
+                        <button onClick={onClose} aria-label={tCommon("close")} className="hidden rounded-lg p-1 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer sm:block">
                             <X className="h-5 w-5" />
                         </button>
                     </div>
@@ -137,7 +137,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                     <div className={`flex flex-wrap gap-2 ${primary ? "mt-3" : ""}`}>
                         {SECONDARY[apt.status].map(s => (
                             <button key={s} onClick={() => onStatus(s)}
-                                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                                 <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: STATUS[s].color }} />
                                 {t(`statusAction.${s}`)}
                             </button>
@@ -151,7 +151,7 @@ export default function AppointmentDetails({ apt, money, onClose, onEdit, onStat
                         <Trash className="h-4 w-4" /> {tCommon("delete")}
                     </button>
                     <button onClick={onEdit}
-                        className="flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background cursor-pointer">
+                        className="flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover cursor-pointer">
                         <Edit className="h-4 w-4" /> {tCommon("edit")}
                     </button>
                 </div>

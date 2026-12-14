@@ -41,7 +41,7 @@ export default function Pagination({ page, totalPages, onChange, summary }: {
         const list = nav.current?.parentElement
         if (list && list.getBoundingClientRect().top < 0) list.scrollIntoView({ block: "start", behavior: "smooth" })
     }
-    const arrow = "flex items-center justify-center gap-1 rounded-lg border border-border font-medium text-foreground transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+    const arrow = "flex items-center justify-center gap-1 rounded-lg border border-border font-medium text-foreground transition-colors hover:bg-surface-hover disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
 
     return (
         <nav ref={nav} aria-label={t("label")} className="flex flex-col gap-3 border-t border-border px-4 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -74,7 +74,7 @@ export default function Pagination({ page, totalPages, onChange, summary }: {
                             <span key={`g${i}`} className="px-1 text-foreground-subtle">…</span>
                         ) : (
                             <button key={p} onClick={() => go(p)} aria-current={p === page ? "page" : undefined}
-                                className={`h-9 min-w-9 rounded-lg px-2 font-medium tabular-nums transition-colors cursor-pointer ${p === page ? "bg-primary text-white" : "text-foreground hover:bg-background"}`}>
+                                className={`h-9 min-w-9 rounded-lg px-2 font-medium tabular-nums transition-colors cursor-pointer ${p === page ? "bg-primary text-white" : "text-foreground hover:bg-surface-hover"}`}>
                                 {p}
                             </button>
                         ))}

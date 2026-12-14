@@ -35,6 +35,7 @@
   --surface: #ffffff;
   --surface-muted: #eceff6;
   --surface-elevated: #fbfcfe;
+  --surface-hover: #e3eafb; /* anything clickable under the pointer */
 
   /* Input */
   --input: #ffffff;
@@ -111,6 +112,7 @@
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
 
   /* Input */
   --color-input: var(--input);
@@ -153,6 +155,7 @@ body {
     --surface: #181c27;
     --surface-muted: #222836;
     --surface-elevated: #181c27;
+    --surface-hover: #212c4d;
 
     --input: #181c27;
 
@@ -197,6 +200,7 @@ body {
   --surface: #181c27;
   --surface-muted: #222836;
   --surface-elevated: #181c27;
+    --surface-hover: #212c4d;
 
   --input: #181c27;
 
@@ -263,6 +267,7 @@ body {
   --background: #0f2566;
   --surface: #17327f;
   --surface-muted: #1f3c93;
+  --surface-hover: #234199;
   --foreground: #ffffff;
   --foreground-muted: #cdd8f5;
   --foreground-subtle: #a9b9e6;
@@ -278,6 +283,7 @@ body {
 /* a sheet of white paper, the same in both themes */
 .paper {
   --surface: #ffffff;
+  --surface-hover: #e3eafb;
   --foreground: #1b1f2a;
   --foreground-muted: #596175;
   --border: #d6deef;
@@ -291,6 +297,16 @@ body {
 .plans-band {
   background: repeating-linear-gradient(to bottom, transparent 0 2.5rem, rgb(255 255 255 / 0.07) 2.5rem calc(2.5rem + 1px)) #0f2566;
 }
+
+/* the dashboard: same square corners as the public pages. On :root, so menus rendered in a portal follow too */
+:root:has(.panel) {
+  --radius-md: 0.25rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.25rem;
+  --radius-2xl: 0.375rem;
+}
+.panel { accent-color: var(--primary); }
+.panel :is(input, select, textarea):hover:not(:focus, :disabled) { border-color: var(--primary-muted); }
 
 /* the pen underlining a price */
 @keyframes pen-line {

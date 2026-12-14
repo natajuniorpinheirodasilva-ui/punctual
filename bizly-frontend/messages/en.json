@@ -485,7 +485,7 @@
             "lead": "Everything in Solo, plus:",
             "staff": "Up to 5 professionals",
             "bookings": "1,000 link bookings per month",
-            "commissions": "Each person's commission worked out for you",
+            "commissions": "Commission report per professional",
             "pdf": "PDFs of up to 3 months"
           },
           "BUSINESS": {
@@ -538,9 +538,10 @@
         "canceledToast": "Subscription canceled. Nothing more will be charged.",
         "ownerOnly": "Only the account owner subscribes or changes plans.",
         "trialTitle": "You are on the free trial until {date}",
-        "fits": "Fits your team",
+        "fits": "Best for you",
         "perPerson": "With {count} professionals, {price} each",
-        "perDay": "{price} a day"
+        "perDay": "{price} a day",
+        "fitsNote": "\"Best for you\" is our recommendation, based on your team size and this month's link bookings. Check each plan's limits before choosing."
       }
     },
     "permissions": {
@@ -1652,58 +1653,40 @@
       "rows": {
         "staff": "Professionals",
         "bookings": "Link bookings per month",
-        "commissions": "Per-professional commissions",
-        "pdf": "Period per PDF",
         "basics": "Schedule, clients and services",
-        "reminders": "WhatsApp reminder",
-        "money": "Cash book and client plans",
-        "winback": "Invite back clients who stopped coming",
-        "loyalty": "Loyalty card"
+        "page": "Your own page and QR code for clients to book",
+        "reschedule": "Clients reschedule and cancel by themselves",
+        "series": "Regulars, with many slots booked at once",
+        "noBranding": "Page without \"Booked with Punctual\"",
+        "reminders": "One-tap WhatsApp reminder",
+        "winback": "List of clients who stopped coming, to message",
+        "loyalty": "Loyalty card",
+        "clientPlans": "Monthly plans for your clients",
+        "finance": "Cash book, expenses and profit",
+        "tabs": "Tab, products and stock",
+        "commissions": "Commission report per professional",
+        "pdf": "Period per PDF"
       },
       "values": {
+        "FREE": {
+          "staff": "1",
+          "bookings": "100",
+          "pdf": "1 month"
+        },
         "SOLO": {
           "staff": "1",
           "bookings": "200",
-          "commissions": "Not included",
-          "pdf": "Up to 1 month",
-          "basics": "Included",
-          "reminders": "Included",
-          "money": "Included",
-          "winback": "Included",
-          "loyalty": "Included"
+          "pdf": "1 month"
         },
         "TEAM": {
           "staff": "Up to 5",
           "bookings": "1,000",
-          "commissions": "Included",
-          "pdf": "Up to 3 months",
-          "basics": "Included",
-          "reminders": "Included",
-          "money": "Included",
-          "winback": "Included",
-          "loyalty": "Included"
+          "pdf": "3 months"
         },
         "BUSINESS": {
           "staff": "Up to 15",
           "bookings": "Unlimited",
-          "commissions": "Included",
-          "pdf": "Up to 1 year",
-          "basics": "Included",
-          "reminders": "Included",
-          "money": "Included",
-          "winback": "Included",
-          "loyalty": "Included"
-        },
-        "FREE": {
-          "staff": "1",
-          "bookings": "100",
-          "basics": "Included",
-          "reminders": "Not included",
-          "money": "Not included",
-          "commissions": "Not included",
-          "pdf": "Up to 1 month",
-          "winback": "Count only",
-          "loyalty": "Not included"
+          "pdf": "1 year"
         }
       },
       "overage": "Went past the month's bookings? You choose: turn on {price} per extra booking or pause the link until the next month. Bookings you add yourself in the dashboard don't count.",
@@ -1729,16 +1712,18 @@
           "staff": "1 professional",
           "bookings": "200 link bookings per month",
           "reminders": "One-tap WhatsApp reminder",
-          "money": "Cash book and client plans",
+          "money": "Cash book, expenses and client plans",
           "loyalty": "Loyalty card",
-          "winback": "List of clients who stopped coming, to invite back"
+          "winback": "List of clients who stopped coming, to invite back",
+          "tabs": "Tab, products and stock",
+          "noBranding": "Booking page without our brand"
         },
         "TEAM": {
           "for": "For barbershops and salons with a team",
           "lead": "Everything in Solo, plus:",
           "staff": "Up to 5 professionals",
           "bookings": "1,000 link bookings per month",
-          "commissions": "Each person's commission worked out for you",
+          "commissions": "Commission report per professional",
           "pdf": "PDF reports of up to 3 months"
         },
         "BUSINESS": {
@@ -1753,7 +1738,20 @@
       "seeAll": "Compare all features",
       "compareTitle": "Compare the plans",
       "yours": "this is yours",
-      "tooSmall": "Too small for {count} professionals"
+      "tooSmall": "Too small for {count} professionals",
+      "groups": {
+        "size": "Size",
+        "booking": "For booking",
+        "money": "For the money side",
+        "return": "To bring clients back"
+      },
+      "included": "Included",
+      "notIncluded": "Not included",
+      "freeShort": "Start free",
+      "onlyOne": "For 1 professional only",
+      "roomFor": "Fits up to {count} professionals",
+      "volumeQuestion": "How many appointments a week?",
+      "tooFewBookings": "Up to {limit} through the link, and you do about {monthly, number} a month"
     },
     "faq": {
       "title": "Questions",
@@ -1972,7 +1970,11 @@
       }
     },
     "recommended": {
-      "note": "Suggested for {staff, plural, one {# professional} other {# professionals}} and {monthly} appointments a month. The choice is yours."
+      "alone": "Working alone with about {monthly, number} appointments a month, Solo is enough.",
+      "freeToo": "If you only want the schedule and the link, Free will do.",
+      "busyAlone": "You do about {monthly, number} appointments a month, and Solo goes up to {limit} through the link. {plan} handles it with room to spare.",
+      "team": "For {count} professionals and about {monthly, number} appointments a month, {plan} is the cheapest one that handles it.",
+      "disclaimer": "This is our recommendation, based only on the numbers you entered. Check the limits and what each plan includes before choosing."
     },
     "niches": {
       "barbearia": {

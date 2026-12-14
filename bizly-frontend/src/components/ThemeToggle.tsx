@@ -46,7 +46,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
             onClick={cycle}
             aria-label={label}
             title={label}
-            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-foreground-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className}`}
+            className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${className}`}
         >
             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>

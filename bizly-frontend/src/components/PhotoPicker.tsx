@@ -70,7 +70,7 @@ export default function PhotoPicker({ endpoint, field, url, name, hint, disabled
         }
     }
 
-    const button = "inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-background disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
+    const button = "inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-hover disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
 
     return (
         <div className="flex items-center gap-5">

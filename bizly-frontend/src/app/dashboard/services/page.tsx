@@ -165,7 +165,7 @@ export default function ServicesPage() {
         <main className="space-y-6">
             <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold tracking-tight text-foreground">{t("title")}</h1>
+                    <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("description")}</p>
                 </div>
                 <button onClick={openCreate} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
@@ -223,7 +223,7 @@ export default function ServicesPage() {
                                     {s.is_active ? (
                                         <>
                                             <button onClick={() => openEdit(s)} aria-label={t("editLabel", { name: s.name })}
-                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-border hover:text-foreground cursor-pointer">
+                                                className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                                                 <Edit className="h-4 w-4" />
                                             </button>
                                             <button onClick={() => setToDelete(s)} aria-label={t("deleteLabel", { name: s.name })}
@@ -250,7 +250,7 @@ export default function ServicesPage() {
                     <div ref={sheetRef} className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-border bg-surface shadow-2xl sm:rounded-2xl">
                         <SheetHandle {...dragProps} />
                         <div {...dragProps} className="flex items-center justify-between border-b border-border px-6 pt-2 pb-5 sm:p-6">
-                            <h2 className="text-xl font-semibold text-foreground">
+                            <h2 className="font-display text-2xl font-bold text-ink">
                                 {editingId ? t("editTitle") : t("newTitle")}
                             </h2>
                             <button onClick={() => setModalOpen(false)} aria-label={tCommon("close")}
@@ -301,7 +301,7 @@ export default function ServicesPage() {
             {toDelete && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
                     <div className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                        <h3 className="text-lg font-semibold text-foreground">{t("confirmDelete.title", { name: toDelete.name })}</h3>
+                        <h3 className="font-display text-2xl font-bold text-ink">{t("confirmDelete.title", { name: toDelete.name })}</h3>
                         <p className="mt-2 text-sm text-foreground-muted">{t("confirmDelete.body")}</p>
                         <div className="mt-6 flex justify-end gap-3">
                             <button onClick={() => setToDelete(null)} className={secondaryButtonClass}>

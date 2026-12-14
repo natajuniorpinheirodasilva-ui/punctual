@@ -4,6 +4,19 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Painel no estilo da landing (branch `frontend`)
+
+Menu lateral azul-marinho com o item atual em branco, seleção em azul cheio (abas, períodos, dia/semana), hover azul em botões e
+linhas, títulos e números na fonte da marca, cantos retos e o próximo atendimento em destaque. Textos e funções iguais. No celular:
+botões de desfecho maiores no painel; no site, plano indicado vem primeiro, controles maiores e fotos mais baixas. Verificado com
+uma barbearia fictícia em API descartável, no computador e em 390 px, claro e escuro; tsc, eslint, build.
+
+## 14/12/2026 — Comparação e indicação de planos (branch `frontend`)
+
+A indicação é o plano pago mais barato que dá conta da equipe e dos atendimentos do mês (`lib/plans.ts`, mesma regra no site e
+no painel) e explica o motivo; a `/precos` passa a perguntar o volume e cada cartão diz por que não serve. Tabela refeita a partir do que a API libera: 15 linhas em 4 grupos, plano indicado destacado junto
+com os cartões, cabeçalho fixo e leitura melhor no celular. Verificado: regras conferidas no código da API, tsc, eslint, build.
+
 ## 14/12/2026 — SEO (branch `frontend`)
 
 Prévia com imagem em todas as páginas (faltava em preços, ramos, guias e agendamento), título e endereço oficial próprios no

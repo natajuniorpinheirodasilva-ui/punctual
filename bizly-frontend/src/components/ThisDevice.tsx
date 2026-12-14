@@ -64,7 +64,7 @@ export function usePush() {
 
 const buttonClass = "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors active:scale-95 disabled:opacity-50 cursor-pointer"
 const primary = `${buttonClass} bg-primary text-white hover:bg-primary-hover`
-const secondary = `${buttonClass} border border-border bg-surface text-foreground hover:bg-background`
+const secondary = `${buttonClass} border border-border bg-surface text-foreground hover:bg-surface-hover`
 
 function Row({ icon, title, text, action }: { icon: React.ReactNode; title: string; text: React.ReactNode; action?: React.ReactNode }) {
     return (

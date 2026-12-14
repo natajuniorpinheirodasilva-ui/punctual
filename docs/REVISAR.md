@@ -14,6 +14,8 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - **Asaas, regras que escolhi:** primeira fatura vence no fim do teste (ou em 2 dias, sem teste); mais de 7 dias de atraso encerra
   a assinatura e a conta vai para o Grátis; plano maior cobra só a diferença dos dias que faltam (mínimo de R$ 5, do
   Asaas) e vale na hora; plano menor fica para o fim do período pago; plano menor que a equipe é recusado.
+- **Indicação de plano** conta todo atendimento como se viesse pelo link. Quem trabalha sozinho e passa pouco de 200 por mês
+  recebe o Equipe, mas o Solo com extras (R$ 0,15 cada) sai mais barato até uns 530 por mês. Decida se quer mostrar isso.
 - **Guias novos** (comissão, plano mensal, link de agendamento): leia antes de publicar. O de comissão cita a Lei do Salão
   Parceiro e manda falar com o contador; as contas usam valores de exemplo.
 - **Preços novos:** o controle de equipe saiu da calculadora e foi para os planos, começando em 2 profissionais (antes 1), então o Equipe aparece indicado de

@@ -240,7 +240,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
             <div ref={dialogRef} role="dialog" aria-modal="true" className="flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-border bg-surface shadow-2xl">
                 <div className="flex items-center justify-between border-b border-border px-6 py-4">
-                    <h2 className="text-lg font-semibold text-foreground">{editing ? t("form.editTitle") : t("form.newTitle")}</h2>
+                    <h2 className="font-display text-2xl font-bold text-ink">{editing ? t("form.editTitle") : t("form.newTitle")}</h2>
                     <button onClick={onClose} aria-label={tCommon("close")} className="text-foreground-muted transition-colors hover:text-foreground cursor-pointer">
                         <X className="h-5 w-5" />
                     </button>
@@ -269,7 +269,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
                                         {matches.map(c => (
                                             <li key={c.id}>
                                                 <button type="button" onClick={() => pickClient(c)}
-                                                    className="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-background cursor-pointer">
+                                                    className="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-surface-hover cursor-pointer">
                                                     <UserRound className="h-4 w-4 shrink-0 text-foreground-muted" />
                                                     <span className="min-w-0">
                                                         <span className="block truncate text-sm text-foreground">{c.name}</span>
@@ -285,14 +285,14 @@ export default function AppointmentForm({ initial, clients, services, members, c
                                             <>
                                                 <li>
                                                     <button type="button" onClick={() => setMode("new")}
-                                                        className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-link transition-colors hover:bg-background cursor-pointer">
+                                                        className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-link transition-colors hover:bg-surface-hover cursor-pointer">
                                                         <UserPlus className="h-4 w-4 shrink-0" />
                                                         {t("form.createClient", { name: query.trim() })}
                                                     </button>
                                                 </li>
                                                 <li>
                                                     <button type="button" onClick={() => setMode("walkin")}
-                                                        className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-foreground-muted transition-colors hover:bg-background cursor-pointer">
+                                                        className="flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-foreground-muted transition-colors hover:bg-surface-hover cursor-pointer">
                                                         <UserRound className="h-4 w-4 shrink-0" />
                                                         {t("form.bookWalkIn", { name: query.trim() })}
                                                     </button>
@@ -474,7 +474,7 @@ export default function AppointmentForm({ initial, clients, services, members, c
 
                     <div className="flex justify-end gap-3 border-t border-border px-6 py-4">
                         <button type="button" onClick={onClose}
-                            className="rounded-lg px-4 py-2 text-sm font-medium text-foreground-muted transition-colors hover:bg-border hover:text-foreground cursor-pointer">
+                            className="rounded-lg px-4 py-2 text-sm font-medium text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                             {tCommon("cancel")}
                         </button>
                         <button type="submit" disabled={isSaving}

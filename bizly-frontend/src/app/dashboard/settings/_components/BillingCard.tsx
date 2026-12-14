@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { Check, Loader2, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
+import { suggestPlan } from "@/lib/plans"
 import TeamSeats from "@/components/ui/TeamSeats"
 import { useDialogA11y } from "@/components/ui/useDialogA11y"
 import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
@@ -40,11 +41,12 @@ const POLL_FOR_MS = 10 * 60_000
 
 // Subscribe, change and cancel (owner only). Paying happens on the Asaas page, in another tab; meanwhile this one
 // asks the API now and then and shows the new plan by itself. onChange reloads /subscription.
-export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCount, onChange }: {
+export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCount, linkBookings, onChange }: {
     currentPlan: string
     onTrial: boolean
     trialEndsAt: string | null
     staffCount: number
+    linkBookings: number // received through the link this month
     onChange: () => void
 }) {
     const t = useTranslations("settings.plan.billing")
@@ -177,10 +179,8 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
     const inPaidPeriod = until !== null
     const currentPrice = plans.find(p => p.id === currentPlan)?.price?.base ?? 0
 
-    // the cheapest plan the whole team fits in; pointed out only while choosing the first one
-    const bestFit = inPaidPeriod ? undefined : plans
-        .filter(p => p.price && (p.max_staff === null || p.max_staff >= staffCount))
-        .sort((a, b) => a.price!.base - b.price!.base)[0]?.id
+    // pointed out only while choosing the first plan
+    const bestFit = inPaidPeriod ? undefined : suggestPlan(staffCount, linkBookings)
 
     const kindOf = (p: Plan): Choice["kind"] => {
         if (!inPaidPeriod) return "start"
@@ -319,6 +319,8 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                     })}
                 </ul>
 
+                {bestFit && <p className="text-sm text-foreground-muted">{t("fitsNote")}</p>}
+
                 {state !== "none" && state !== "canceled" && (
                     <button type="button" onClick={() => setCanceling(true)} className="text-sm text-foreground-muted hover:text-foreground hover:underline cursor-pointer">
                         {t("cancel")}
@@ -336,7 +338,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                             else void send("POST", "/api/v1/billing/cancel").then(ok => { if (ok) { setPaying(false); toast.success(t("canceledToast")) } })
                         }}
                         className="w-full max-w-md space-y-4 rounded-xl border border-border bg-surface p-6 shadow-xl">
-                        <h3 id="billing-dialog-title" className="text-lg font-semibold text-foreground">
+                        <h3 id="billing-dialog-title" className="font-display text-2xl font-bold text-ink">
                             {!choice ? t("cancelTitle") : t(inPaidPeriod ? "changeTitle" : "subscribeTitle", { plan: planName(choice.plan.id) })}
                         </h3>
                         {!choice?.plan.price ? (
