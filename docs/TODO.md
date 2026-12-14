@@ -49,6 +49,10 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 - [x] **Termos de uso e Política de privacidade** (02/12). Texto não revisado por advogado; configurar `SUPPORT_CONTACT`.
 - [x] **Contato de suporte** (03/12): WhatsApp no rodapé, na janela de sugestões e na página de senha.
 - [ ] Pôr `NEXT_PUBLIC_SUPPORT_EMAIL` (e-mail de suporte) no deploy; `NEXT_PUBLIC_SUPPORT_WHATSAPP` vira só reserva. Sem nenhum, o botão some.
+- [ ] **Landing inteira no estilo da seção de preços** (faixa azul-marinho com linhas de caderno, cartões, caneta, controles que
+  animam na hora). O dono gostou desse estilo e quer a página bem mais bonita. Branch `frontend`.
+- [ ] **SEO completo**: revisar títulos, descrições, dados estruturados, links internos, páginas por ramo, guias e velocidade.
+  Branch `frontend`.
 - [ ] **Visual do painel** no mesmo estilo da landing (fonte dos títulos, cor de tinta).
 
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.
