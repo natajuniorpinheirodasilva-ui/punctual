@@ -149,7 +149,6 @@ npm run dev
 Abrir <http://localhost:3000>.
 
 - **Mostrar pela internet a partir do próprio PC** (grátis, sem conta): [deploy/local-tunnel](deploy/local-tunnel/README.md)
-- **Colocar no ar grátis, sem servidor** (Neon + Render + Netlify): [deploy/free](deploy/free/README.md)
 - **Colocar num servidor Linux** com HTTPS e backup: [deploy/oracle](deploy/oracle/README.md)
 
 ---
@@ -220,4 +219,3 @@ Bizly/
 - [docs/TODO.md](docs/TODO.md): tarefas abertas
 - [docs/LEGAL.md](docs/LEGAL.md): auditoria de LGPD, CDC e Marco Civil
 - [docs/MARKETING.md](docs/MARKETING.md): marketing e SEO (o que falta fazer e o que já está no código)
-- [docs/PROMPT_AUDITORIA.md](docs/PROMPT_AUDITORIA.md): roteiro de auditoria por etapas

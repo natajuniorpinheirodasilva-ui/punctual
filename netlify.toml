@@ -1,4 +1,4 @@
-# Netlify (free-tier kit, step by step in deploy/free/README.md). Kept at the repo root: Netlify only reads
+# Netlify (old free-tier hosting, being replaced by the VPS). Kept at the repo root: Netlify only reads
 # this file from here, and the site lives in bizly-frontend.
 [build]
   base = "bizly-frontend"

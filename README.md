@@ -150,7 +150,6 @@ npm run dev
 Open <http://localhost:3000>.
 
 - **Show it over the internet from your own PC** (free, no account): [deploy/local-tunnel](deploy/local-tunnel/README.md)
-- **Host it for free, no server** (Neon + Render + Netlify): [deploy/free](deploy/free/README.md)
 - **Host it on a Linux server** with HTTPS and backups: [deploy/oracle](deploy/oracle/README.md)
 
 ---
@@ -221,4 +220,3 @@ Bizly/
 - [docs/TODO.md](docs/TODO.md): open tasks
 - [docs/LEGAL.md](docs/LEGAL.md): LGPD, consumer law and Marco Civil audit
 - [docs/MARKETING.md](docs/MARKETING.md): marketing and SEO
-- [docs/PROMPT_AUDITORIA.md](docs/PROMPT_AUDITORIA.md): step-by-step audit script

@@ -32,17 +32,18 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 - [x] **Limite de tentativas:** login 10 por e-mail e 30 por IP a cada 15 min; cadastro 10 por IP por hora (429).
   Em memória: com mais de uma instância da API, passar para o banco ou Redis.
 - [x] Deploy grátis na Oracle (`deploy/oracle/`), com o Caddy sobrescrevendo o `X-Forwarded-For`.
-- [x] Deploy grátis sem servidor (`deploy/free/`: Neon + Render + Vercel). A Vercel manda `X-Origin-Secret`
-  (`PROXY_SECRET`) e só então a API confia no `X-Forwarded-For`.
-- [ ] Conferir no primeiro deploy do `deploy/free` se o IP gravado em `sessions` é o do visitante (passo 5 do README).
-- [ ] Pôr `VAPID_PUBLIC_KEY` e `VAPID_PRIVATE_KEY` no Render (`go run ./cmd/vapid-keys`) e testar o aviso num celular
+- [ ] Conferir na VPS se o IP gravado em `sessions` é o do visitante.
+- [ ] Testar o aviso (push, já ligado na VPS) num celular
   Android e num iPhone com o app instalado.
-- [ ] Antes do primeiro cliente pagante: tirar o site da Vercel Hobby (proíbe uso comercial) → Netlify ou VPS.
-- [ ] Backup fora da máquina (hoje só local, 14 dias).
+- [ ] Desligar a hospedagem antiga (Render, Netlify/Vercel e, depois de conferir os dados, o Neon) e apagar `render.yaml`
+  e `netlify.toml`.
+- [ ] Backup fora da máquina (hoje só local, 14 dias): criar o bucket, o `/etc/bizly/backup.env` e testar uma restauração.
+- [ ] Janelas de confirmação simples (excluir, remover) ainda não fecham com Esc nem prendem o foco (`useDialogA11y`).
+- [ ] Marcar horário clicando na grade só funciona com mouse; pelo teclado, usar "Novo agendamento".
 - [ ] **Outros deploys: o proxy na frente do Next (Caddy/nginx/CDN) tem que sobrescrever `X-Forwarded-For`** com o IP real.
   O Next só preenche esse cabeçalho quando ele não vem, e a API confia na última entrada vinda do Next local; sem isso
   o cliente forja o IP e escapa dos limites por IP (o limite por e-mail continua valendo). Se o Next e a API ficarem
-  em máquinas diferentes, use o segredo compartilhado (`PROXY_SECRET`, como no `deploy/free`).
+  em máquinas diferentes, use o segredo compartilhado (`PROXY_SECRET`).
 - [x] **Recuperação de senha sem e-mail** (03/12): o admin gera em `/admin` um link de uso único (24 h) e manda por
   WhatsApp; `/passwordreset` leva ao suporte. Automático por e-mail só quando houver SMTP (ex.: Resend).
 - [x] **Termos de uso e Política de privacidade** (02/12). Texto não revisado por advogado; configurar `SUPPORT_CONTACT`.

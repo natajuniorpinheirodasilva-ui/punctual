@@ -1,4 +1,4 @@
-# Render Blueprint for the API (free tier). Step by step: deploy/free/README.md
+# Render Blueprint for the API (free tier); being replaced by the VPS (deploy/oracle).
 services:
   - type: web
     name: bizly-api

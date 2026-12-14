@@ -19,11 +19,10 @@ reinstalado pelo `setup.sh`, não pelo `update.sh`. Falta: backup fora da VPS (H
 **Asaas:** o trabalho do PC de casa (07/12) está no `git stash` "asaas wip (home PC, 07/12)", feito sobre a
 `ff1c837`. Ao retomar, a migration `00023_billing.sql` precisa virar o próximo número livre (hoje 00041).
 
-**Auditoria pré-deploy (11/12):** `AUDITORIA_PRE_DEPLOY.md` na raiz, com checklist. Feitos C1, H1, H2, H4, todos os médios
-menos M6, e L1–L4, L6, L7, L9; H3 com código pronto (falta bucket e teste de restauração). Falta o que depende do dono:
-C2 (identificação do fornecedor), M6 (provedor da VPS), A próxima migration é 00041.
+**Auditoria pré-deploy (11/12):** tudo resolvido, menos o backup fora da VPS e os itens que foram para o TODO. O relatório
+saiu do repositório (está no histórico do git). A próxima migration é 00041.
 
-**Auditoria (09/12, `docs/PROMPT_AUDITORIA.md`):** as 11 etapas feitas, sem commit. Resumo e pendências em
+**Auditoria (09/12):** as 11 etapas feitas. Resumo e pendências em
 PROGRESSO e REVISAR. Os testes de ponta a ponta ficam em `bizly-api/e2e/` (README lá dentro; `run_all.py` roda
 todos em ~2 min contra a API de teste na 8091).
 
@@ -52,15 +51,13 @@ Se for fazer mais uma feature antes: lembrete automático no WhatsApp (precisa d
 no painel. Agendamento pelo link avisa no sino do painel e por push no celular; o painel instala como app (PWA).
 Cada agendamento tem o link do cliente (`/a/{token}`) para remarcar/cancelar, mandado nos "Lembretes de amanhã"
 (toque abre o WhatsApp, sem API da Meta). Senha esquecida: o admin gera um link em `/admin` e manda por WhatsApp.
-Para valer no ar, o dono precisa pôr `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` no Render e `NEXT_PUBLIC_SUPPORT_WHATSAPP`
-na Netlify (`deploy/free/README.md`).
 Resumo para quem chega agora: [README.md](../README.md).
 
 **Próximo:** ouvir o beta. Depois: pagamento (gateway ainda não escolhido; montar trocável, começando pelo Asaas em
 modo de teste, sem conta por enquanto; o teste é de 30 dias), colocar numa VPS (`deploy/oracle/` serve para qualquer Ubuntu) e visual do painel no
 estilo da landing. Senha por e-mail só com SMTP; lembrete automático (API da Meta) adiado a pedido do usuário.
 
-Feito em 02–03/12: no ar grátis para demonstração com `deploy/free/` (Neon + Render; o site saiu da Vercel para a Netlify em 07/12 porque a Vercel grátis não permite uso comercial), área de admin com
+Feito em 02–03/12: no ar grátis para demonstração (Neon + Render + Netlify, substituído pela VPS em 14/12), área de admin com
 2FA, página 404 própria (o /admin parece uma URL qualquer), link de agendamento só liga com horário, serviço e
 profissional, e página pública de agendamento refeita em passos.
 

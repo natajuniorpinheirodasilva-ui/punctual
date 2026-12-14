@@ -4,9 +4,9 @@ O que já está no código fica no fim. A parte do dono vem primeiro: nada disso
 
 ## Sua parte (em ordem)
 
-- [ ] **Registrar o domínio** `punctual.com.br` (registro.br) e, se der, `punctual.app.br` e `usepunctual.com`. Pedir a marca no INPI (classes 9 e 42).
-- [ ] **Colocar o site no domínio** e definir `SITE_URL=https://punctual.com.br` na Netlify
-      (passo a passo em `deploy/free/README.md`, passos 3 e 4).
+- [x] **Registrar o domínio** `punctual.com.br` (12/12).
+- [ ] Pedir a marca no INPI (classes 9 e 42).
+- [x] **Colocar o site no domínio** (14/12, VPS).
 - [ ] **Google Search Console:** adicionar o domínio, confirmar a propriedade e enviar `https://punctual.com.br/sitemap.xml`.
 - [ ] **Bing Webmaster Tools:** importar do Search Console. O ChatGPT busca pelo Bing.
 - [ ] **Google Meu Negócio** (Perfil da Empresa) para o Punctual, com o link do site.

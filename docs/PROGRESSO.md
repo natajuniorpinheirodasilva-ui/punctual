@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Limpeza da documentação
+
+Saíram o relatório da auditoria pré-deploy, o roteiro de auditoria e o guia do deploy grátis; o que estava pendente neles foi
+para o TODO. Verificado: nenhum link quebrado para os arquivos apagados.
+
 ## 14/12/2026 — Primeira instalação na VPS e identificação do fornecedor
 
 Sistema instalado com o `setup.sh` na VPS da Hostinger (Ubuntu 24.04, 2 vCPU, 8 GB), domínio `punctual.com.br`, com
