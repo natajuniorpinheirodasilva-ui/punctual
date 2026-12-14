@@ -11,6 +11,9 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+**Pegadinha (14/12):** dentro de `WithTenant`/transação use sempre o `tx`, nunca `s.db` nem função que use `s.db` (ex.:
+`loadSubscriptionFrom(ctx, tx, ...)`, não `loadSubscription`). Pedir outra conexão ali trava a API sob carga.
+
 **CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão). A chave do GitHub na VPS só roda
 `/usr/local/sbin/punctual-deploy`, instalado à mão: mudou o arquivo no repositório, reinstale.
 

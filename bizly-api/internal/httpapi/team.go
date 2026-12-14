@@ -189,7 +189,7 @@ func (s *Server) handleCreateInvitation(w http.ResponseWriter, r *http.Request) 
 			return err
 		}
 
-		sub, err := s.loadSubscription(ctx, claims.CompanyID)
+		sub, err := loadSubscriptionFrom(ctx, tx, claims.CompanyID)
 		if err != nil && !errors.Is(err, errNoSubscription) {
 			return err
 		}
@@ -414,7 +414,7 @@ func (s *Server) handleAcceptInvitation(w http.ResponseWriter, r *http.Request) 
 		}
 
 		// the plan may have changed since the invite: check the seat again (this invite counts as used)
-		sub, err := s.loadSubscription(ctx, user.CompanyID)
+		sub, err := loadSubscriptionFrom(ctx, tx, user.CompanyID)
 		if err != nil && !errors.Is(err, errNoSubscription) {
 			return err
 		}

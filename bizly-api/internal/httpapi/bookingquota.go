@@ -102,7 +102,7 @@ func (s *Server) loadBookingUsage(ctx context.Context, tx pgx.Tx, companyID stri
 	}
 	planID, status := "", ""
 	var trialEnds *time.Time
-	if sub, err := s.loadSubscription(ctx, companyID); err == nil {
+	if sub, err := loadSubscriptionFrom(ctx, tx, companyID); err == nil {
 		planID, status, trialEnds = sub.PlanID, sub.Status, sub.TrialEndsAt
 	} else if err != errNoSubscription {
 		return bookingUsage{}, err

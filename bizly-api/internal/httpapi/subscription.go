@@ -100,8 +100,14 @@ func teamOverLimit(maxStaff *int, staffCount int) bool {
 }
 
 func (s *Server) loadSubscription(ctx context.Context, companyID string) (subscriptionResponse, error) {
+	return loadSubscriptionFrom(ctx, s.db, companyID)
+}
+
+// loadSubscriptionFrom is loadSubscription on a given connection. Inside a transaction always pass the tx: taking
+// a second connection from the pool while holding one deadlocks the whole API once enough requests do it together.
+func loadSubscriptionFrom(ctx context.Context, q queryRower, companyID string) (subscriptionResponse, error) {
 	var sub subscriptionResponse
-	err := s.db.QueryRow(ctx, `
+	err := q.QueryRow(ctx, `
 		SELECT s.plan_id, p.name, p.max_staff, p.features, s.status, s.trial_ends_at, s.current_period_end,
 		       (SELECT count(*) FROM memberships m WHERE m.company_id = s.company_id AND m.removed_at IS NULL)
 		FROM subscriptions s
@@ -119,7 +125,7 @@ func (s *Server) loadSubscription(ctx context.Context, companyID string) (subscr
 	sub.Access = accessFor(sub.Status, sub.TrialEndsAt, sub.CurrentPeriodEnd, time.Now())
 	if sub.Access != accessFull {
 		// trial over or plan lapsed: the free plan, not a locked account
-		err := s.db.QueryRow(ctx, "SELECT name, max_staff, features FROM plans WHERE id = $1", freePlanID).
+		err := q.QueryRow(ctx, "SELECT name, max_staff, features FROM plans WHERE id = $1", freePlanID).
 			Scan(&sub.PlanName, &sub.MaxStaff, &sub.Features)
 		if err != nil {
 			return sub, err

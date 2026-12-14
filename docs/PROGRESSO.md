@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — API travava com vários agendamentos ao mesmo tempo
+
+Achado pelo CI: a conferência da cota pedia uma segunda conexão ao banco dentro da transação; em máquina de 2 a 4 CPUs (a VPS),
+4 acessos simultâneos à página de agendamento travavam a API inteira. Agora usa a mesma conexão, e a API abre até 20.
+Verificado: teste com uma conexão só (trava no código antigo, passa no novo) e go test.
+
 ## 14/12/2026 — CI e deploy por botão
 
 GitHub Actions: a cada push na `main` e em pull request rodam gofmt, vet, testes Go (com `-race` e Postgres de verdade), todos os

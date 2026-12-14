@@ -78,9 +78,19 @@ func CheckAppRole(ctx context.Context, pool *pgxpool.Pool) error {
 	return nil
 }
 
-// Connect opens the API pool using the app role.
+// minPoolConns: pgx defaults to one connection per CPU (at least 4), too few for a small VPS. Postgres allows 100.
+const minPoolConns = 20
+
+// Connect opens the API pool using the app role. pool_max_conns in the URL wins over minPoolConns.
 func Connect(ctx context.Context, appURL string) (*pgxpool.Pool, error) {
-	pool, err := pgxpool.New(ctx, appURL)
+	cfg, err := pgxpool.ParseConfig(appURL)
+	if err != nil {
+		return nil, fmt.Errorf("parse database url: %w", err)
+	}
+	if !strings.Contains(appURL, "pool_max_conns") {
+		cfg.MaxConns = max(cfg.MaxConns, minPoolConns)
+	}
+	pool, err := pgxpool.NewWithConfig(ctx, cfg)
 	if err != nil {
 		return nil, fmt.Errorf("create pool: %w", err)
 	}
