@@ -22,8 +22,6 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
   cara. `/precos` já diz que aceita Pix, boleto e cartão: só publique junto com o Asaas ligado.
 - **Reembolso em 7 dias é manual:** você devolve pelo painel do Asaas e o plano cai sozinho no Punctual. Boleto o
   Asaas não estorna: devolva por Pix e mude o plano em `/admin`.
-- **Deploy por botão, não automático:** cada push testa, mas só vai para os clientes quando você clica. Dá para ligar o
-  automático depois, trocando o gatilho do `deploy.yml`.
 
 - **Endereço no site:** publicado só cidade/UF e e-mail, sem rua. O decreto fala em endereço físico e eletrônico;
   confirmar com contador ou advogado se basta.

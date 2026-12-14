@@ -3,6 +3,31 @@
 Foco do produto: barbearias e salões com poucos funcionários (às vezes só o dono).
 Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 
+## Em casa (dono, anotado em 14/12)
+
+1. [ ] No PC de casa: `git fetch` e `git pull` na `frontend` (ela e a `main` estão iguais).
+2. [ ] Guardar `/etc/bizly/backup.pass` da VPS no gerenciador de senhas. Sem ela, um backup copiado para fora não abre.
+3. [ ] Cadastrar a chave SSH do PC de casa na VPS, para conseguir entrar de lá.
+4. [ ] Ver o visual novo e anotar o que não gostar, no computador e no celular. Não conferidos: Serviços, Planos, Produtos e as
+   janelas de cadastro.
+5. [ ] Ler os três guias novos (comissão, plano mensal, link de agendamento) e corrigir o que não for verdade.
+6. [ ] Asaas, sandbox pela tela: pagar uma fatura com cartão de teste e reembolsar.
+7. [ ] Asaas, conta real: cadastrar uma chave Pix, ver as taxas e desligar os avisos pagos. Chave e token vão direto no
+   `/etc/bizly/api.env`, nunca no chat nem no repositório.
+8. [ ] Criar o e-mail de suporte (a landing promete) e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL`.
+
+## PRIORIDADE: Asaas em produção até 13/01/2027
+
+A `main` foi para deploy em 14/12 e a `/precos` já diz que aceita Pix, boleto e cartão, mas o pagamento está desligado. Quem se
+cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar. Mire em terminar antes do Natal.
+
+- [ ] Confirmar que o deploy de 14/12 terminou bem (`punctual.com.br/guia` abre).
+- [ ] Claude: trocar de plano sem perder o cartão salvo.
+- [ ] Dono: itens 6 e 7 da lista acima.
+- [ ] Juntos: webhook de produção, chave e token no servidor, `termsVersion` e `legal.updated` (detalhes em "Planos").
+- [ ] Pagar uma assinatura de verdade, de valor baixo, e reembolsar.
+- [ ] Só depois: `AUTO_DEPLOY=true` no GitHub. O Google Search Console já pode, com o deploy no ar.
+
 ## Prioridade
 
 - [x] **Paginação nas listas.** Feita nos clients. As próximas listas (appointments, expenses, incomes)
