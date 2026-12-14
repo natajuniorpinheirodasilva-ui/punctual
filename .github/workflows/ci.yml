@@ -30,6 +30,25 @@ jobs:
           go-version-file: bizly-api/go.mod
           cache-dependency-path: bizly-api/go.sum
 
+      # the tests' Postgres: embedded-postgres gives up on the first failed download, so fetch it here with retries
+      - uses: actions/cache@v6
+        id: pg
+        with:
+          path: bizly-api/.data/cache
+          key: embedded-postgres-linux-amd64-17.5.0
+      - name: Download the test Postgres
+        if: steps.pg.outputs.cache-hit != 'true'
+        env:
+          PG: embedded-postgres-binaries-linux-amd64
+          V: 17.5.0
+          SHA256: 646f3269075d1a23904127374e3cdbcef96beb32979fedee25d835877400fcbe
+        run: |
+          curl -fsSL --retry 8 --retry-delay 5 --retry-all-errors -o "$RUNNER_TEMP/pg.jar" \
+            "https://repo1.maven.org/maven2/io/zonky/test/postgres/$PG/$V/$PG-$V.jar"
+          echo "$SHA256  $RUNNER_TEMP/pg.jar" | sha256sum -c -
+          mkdir -p .data/cache
+          unzip -p "$RUNNER_TEMP/pg.jar" '*.txz' > ".data/cache/$PG-$V.txz"
+
       - name: gofmt
         run: |
           files="$(gofmt -l .)"
@@ -44,6 +63,7 @@ jobs:
       # throwaway API with its own Postgres (e2e/README.md). The passwords below exist only in this job.
       - name: Start the test API
         run: |
+          mkdir -p tmp/data && cp -r .data/cache tmp/data/
           go build -o tmp/api ./cmd/api
           go run ./cmd/vapid-keys | grep '^VAPID_' > tmp/vapid.env
           set -a; . tmp/vapid.env; set +a
@@ -61,7 +81,7 @@ jobs:
       - name: End-to-end tests
         run: python3 e2e/run_all.py
       - name: API log
-        if: failure()
+        if: failure() && hashFiles('bizly-api/tmp/api.log') != '' # only if the API got to start
         run: tail -n 80 tmp/api.log
 
   web:
