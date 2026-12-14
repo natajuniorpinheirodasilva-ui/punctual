@@ -11,7 +11,7 @@ export default function Footer() {
     const support = supportLink(t("supportMessage"))
 
     return (
-        <footer className="border-t border-border">
+        <footer className="on-navy bg-background">
             {/* links to the trade pages, pricing and guides: help visitors and search engines find them */}
             <nav aria-label={t("linksLabel")} className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-4 pt-6 text-sm text-foreground-muted sm:px-6">
                 {footerLinks.map(l => (

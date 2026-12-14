@@ -4,7 +4,9 @@ import { Check, X } from "lucide-react"
 import { getTranslations } from "next-intl/server"
 import SiteHeader from "@/components/landing/SiteHeader"
 import NoShowCalculator from "@/components/landing/NoShowCalculator"
-import PlansSection, { planIds, primaryCta } from "@/components/landing/PlansSection"
+import ClientSteps from "@/components/landing/ClientSteps"
+import { Phone } from "@/components/landing/PhoneFrames"
+import PlansSection, { navyCta, planIds } from "@/components/landing/PlansSection"
 import Footer from "@/components/Footer"
 import { BRAND } from "@/lib/brand"
 import { SITE_URL } from "@/lib/site"
@@ -12,9 +14,9 @@ import { getPlans } from "@/lib/serverApi"
 
 // photos: public/landing (credits in public/landing/CREDITS.md)
 const tiles = [
-    { id: "barbershop", src: "/landing/tile-barbershop.jpg" },
-    { id: "salon", src: "/landing/tile-salon.jpg" },
-    { id: "nails", src: "/landing/tile-nails.jpg" },
+    { id: "barbershop", href: "/barbearia", src: "/landing/tile-barbershop.jpg" },
+    { id: "salon", href: "/salao", src: "/landing/tile-salon.jpg" },
+    { id: "nails", href: "/manicure", src: "/landing/tile-nails.jpg" },
 ] as const
 
 const compareRows = ["night", "forget", "move", "money"] as const
@@ -27,10 +29,9 @@ const clientSteps = [
     { id: "done", src: "/landing/cliente-passo-5.png" },
     { id: "remind", src: null },
 ] as const
-const dayItems = ["today", "team", "cash"] as const
 const trustItems = ["support", "card", "data", "beta"] as const
 const faqs = ["card", "trialEnd", "app", "fit", "staff", "quota", "data"] as const
-
+const sectionTitle = "max-w-3xl text-balance font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl"
 
 // Trade pages (/barbearia, /salao...) reuse the landing with their own headline and extra questions.
 export const niches = ["barbearia", "salao", "manicure", "estetica"] as const
@@ -85,40 +86,49 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
             <SiteHeader />
 
             <main className="flex-1">
-                {/* hero: a page of the paper appointment book, where one no-show gets struck and rebooked */}
-                <section className="mx-auto grid max-w-6xl gap-12 px-4 pt-12 pb-20 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:pt-16 lg:pb-24">
-                    <div>
-                        <h1 className="font-display text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[3.5rem] xl:text-[4rem]">
-                            {heroTitle}
-                        </h1>
-                        <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground-muted">
-                            {heroSubtitle}
-                        </p>
-                        <div className="mt-8">
-                            <Link href="/register" className={primaryCta}>{t("cta")}</Link>
+                {/* hero: navy page of the book; the sheet where one no-show gets struck and rebooked hangs over its edge */}
+                <section className="on-navy relative isolate">
+                    <div className="plans-band absolute inset-x-0 bottom-20 top-0 -z-10 lg:bottom-28" aria-hidden="true" />
+                    <div className="mx-auto grid max-w-6xl gap-12 px-4 pt-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16 lg:pt-20">
+                        <div className="lg:self-start lg:pb-48">
+                            <h1 className="text-balance font-display text-[2.75rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-[4.4rem]">
+                                {heroTitle}
+                            </h1>
+                            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-foreground-muted">
+                                {heroSubtitle}
+                            </p>
+                            <div className="mt-8">
+                                <Link href="/register" className={navyCta}>{t("cta")}</Link>
+                            </div>
+                            <ul className="mt-7 grid max-w-lg gap-x-6 gap-y-2.5 text-sm sm:grid-cols-2">
+                                {(t.raw("trust") as string[]).map(item => (
+                                    <li key={item} className="flex items-center gap-2">
+                                        <Check className="h-4 w-4 shrink-0 text-link" aria-hidden="true" />
+                                        {item}
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                        <ul className="mt-7 grid max-w-lg gap-x-6 gap-y-2.5 text-sm text-foreground sm:grid-cols-2">
-                            {(t.raw("trust") as string[]).map(item => (
-                                <li key={item} className="flex items-center gap-2">
-                                    <Check className="h-4 w-4 shrink-0 text-link" aria-hidden="true" />
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
 
-                    <AgendaPage
-                        day={t("agenda.day")}
-                        entries={t.raw("agenda.entries") as { time: string; text: string }[]}
-                        missed={t("agenda.missed")}
-                        moved={t("agenda.moved")}
-                    />
+                        <div>
+                            <div className="mb-5 ml-auto hidden max-w-sm rounded-xl rounded-tr-sm bg-[#d9fdd3] p-4 text-sm leading-snug text-[#111b21] shadow-[0_24px_48px_-24px_rgba(5,12,40,0.8)] lg:block">
+                                <p className="font-semibold text-[#075e54]">{t("heroReminder.from")}</p>
+                                <p className="mt-1">{t("heroReminder.text")}</p>
+                            </div>
+                            <AgendaPage
+                                day={t("agenda.day")}
+                                entries={t.raw("agenda.entries") as { time: string; text: string }[]}
+                                missed={t("agenda.missed")}
+                                moved={t("agenda.moved")}
+                            />
+                        </div>
+                    </div>
                 </section>
 
                 {/* what no-shows cost: a ledger sheet, totals in pen blue and losses in margin red */}
-                <section className="border-y border-border bg-surface">
+                <section>
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="max-w-2xl font-display text-4xl font-extrabold text-ink sm:text-6xl">{t("calc.title")}</h2>
+                        <h2 className="max-w-3xl text-balance font-display text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">{t("calc.title")}</h2>
                         <p className="mt-3 text-lg text-foreground-muted">{t("calc.subtitle")}</p>
                         <div className="mt-12">
                             <NoShowCalculator plans={calcPlans} />
@@ -126,106 +136,103 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                     </div>
                 </section>
 
-                {/* before and after, row by row */}
-                <section className="border-b border-border">
+                {/* before and after: the old way on a dull sheet, the new one in pen blue, a step ahead */}
+                <section className="border-t border-border bg-surface">
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("compare.title")}</h2>
-                        <div className="mt-10 hidden grid-cols-2 gap-8 border-b-2 border-ink pb-3 font-display text-lg font-bold md:grid">
-                            <p className="text-foreground-muted">{t("compare.before")}</p>
-                            <p className="text-link">{t("compare.after")}</p>
+                        <h2 className={sectionTitle}>{t("compare.title")}</h2>
+                        <div className="mt-12 grid gap-5 lg:grid-cols-2 lg:gap-0">
+                            <div className="rounded-sm border border-dashed border-border-strong bg-background p-6 sm:p-10 lg:my-6">
+                                <h3 className="font-display text-2xl font-bold text-foreground-muted">{t("compare.before")}</h3>
+                                <ul className="mt-6 grid gap-6">
+                                    {compareRows.map(row => (
+                                        <li key={row} className="flex gap-3 text-foreground-muted">
+                                            <X className="mt-1 h-5 w-5 shrink-0 text-highlight" aria-hidden="true" />
+                                            <span className="line-through decoration-highlight/60">{t(`compare.items.${row}.before`)}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <div className="rounded-sm bg-[#1c3faa] p-6 text-white shadow-[0_32px_56px_-24px_rgba(15,37,102,0.75)] sm:p-10 lg:py-14">
+                                <h3 className="font-display text-3xl font-extrabold">{t("compare.after")}</h3>
+                                <ul className="mt-6 grid gap-6 text-lg font-medium leading-snug">
+                                    {compareRows.map(row => (
+                                        <li key={row} className="flex gap-3">
+                                            <Check className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                                            {t(`compare.items.${row}.after`)}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         </div>
-                        <ul className="mt-6 divide-y divide-border md:mt-0">
-                            {compareRows.map(row => (
-                                <li key={row} className="grid gap-2 py-5 md:grid-cols-2 md:gap-8">
-                                    <p className="flex gap-3 text-foreground-muted">
-                                        <X className="mt-1 h-4 w-4 shrink-0" aria-label={t("compare.before")} />
-                                        <span className="line-through decoration-foreground-subtle/60">{t(`compare.items.${row}.before`)}</span>
-                                    </p>
-                                    <p className="flex gap-3 font-medium text-foreground">
-                                        <Check className="mt-1 h-4 w-4 shrink-0 text-link" aria-label={t("compare.after")} />
-                                        {t(`compare.items.${row}.after`)}
-                                    </p>
-                                </li>
-                            ))}
-                        </ul>
                     </div>
                 </section>
 
                 {/* the client's side: real screens of the booking page, plus the reminder message */}
-                <section className="bg-surface">
+                <section className="on-navy plans-band">
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("client.title")}</h2>
-                        <p className="mt-3 max-w-2xl text-lg text-foreground-muted">{t("client.subtitle")}</p>
-                        <ol className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-                            {clientSteps.map((step, i) => (
-                                <li key={step.id}>
-                                    {step.src
-                                        ? <Phone src={step.src} alt={t(`client.steps.${step.id}.alt`)} />
-                                        : <ChatPhone business={t("client.chat.business")} day={t("client.chat.day")} text={t("client.chat.text")} />}
-                                    <StepText n={i + 1} title={t(`client.steps.${step.id}.title`)} text={t(`client.steps.${step.id}.text`)} />
-                                </li>
-                            ))}
-                        </ol>
-                    </div>
-                </section>
-
-                {/* the owner's side */}
-                <section id="recursos" className="scroll-mt-20 border-t border-border">
-                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("day.title")}</h2>
-                        <p className="mt-3 max-w-2xl text-lg text-foreground-muted">{t("day.subtitle")}</p>
-                        {/* phones see the phone app; the desktop screenshots start at md */}
-                        <div className="mx-auto mt-10 w-64 md:hidden">
-                            <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
-                        </div>
-                        <div className="relative mt-12 hidden md:block lg:pr-28">
-                            <Image
-                                src="/landing/app-agenda.png"
-                                alt={t("day.agendaAlt")}
-                                width={2560}
-                                height={1600}
-                                sizes="(min-width: 1152px) 1000px, 100vw"
-                                className="w-full rounded-sm border border-border shadow-[0_30px_60px_-30px_rgba(27,31,42,0.45)]"
-                            />
-                            <div className="absolute -bottom-10 right-0 hidden w-56 lg:block">
-                                <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
-                            </div>
-                        </div>
-                        <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3">
-                            {dayItems.map(item => (
-                                <li key={item}>
-                                    <h3 className="font-display text-lg font-bold text-foreground">{t(`day.items.${item}.title`)}</h3>
-                                    <p className="mt-1.5 leading-relaxed text-foreground-muted">{t(`day.items.${item}.text`)}</p>
-                                </li>
-                            ))}
-                        </ul>
-                        <Image
-                            src="/landing/app-financeiro.png"
-                            alt={t("day.financeiroAlt")}
-                            width={2560}
-                            height={1600}
-                            sizes="(min-width: 1152px) 1100px, 100vw"
-                            className="mt-12 hidden w-full rounded-sm border border-border md:block"
+                        <h2 className={sectionTitle}>{t("client.title")}</h2>
+                        <p className="mt-4 max-w-2xl text-lg text-foreground-muted">{t("client.subtitle")}</p>
+                        <ClientSteps
+                            label={t("client.title")}
+                            chat={{ business: t("client.chat.business"), day: t("client.chat.day"), text: t("client.chat.text") }}
+                            steps={clientSteps.map(step => ({
+                                ...step,
+                                title: t(`client.steps.${step.id}.title`),
+                                text: t(`client.steps.${step.id}.text`),
+                                alt: step.src ? t(`client.steps.${step.id}.alt`) : "",
+                            }))}
                         />
                     </div>
                 </section>
 
-                {/* who it is for: three photos, then the rest of the trades */}
-                <section className="border-t border-border">
+                {/* the owner's side: each card is one thing they check, with its real screen running off the edge */}
+                <section id="recursos" className="scroll-mt-16">
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("band.title")}</h2>
-                        <ul className="mt-10 grid gap-6 sm:grid-cols-3">
+                        <h2 className={sectionTitle}>{t("day.title")}</h2>
+                        <p className="mt-4 max-w-2xl text-lg text-foreground-muted">{t("day.subtitle")}</p>
+                        <ul className="mt-12 grid gap-5 lg:grid-cols-3">
+                            <li className="flex flex-col overflow-hidden rounded-sm border border-border-strong bg-surface lg:col-span-2">
+                                <OwnerText title={t("day.items.team.title")} text={t("day.items.team.text")} muted="text-foreground-muted" />
+                                <Image src="/landing/app-agenda.png" alt={t("day.agendaAlt")} width={2560} height={1600}
+                                    sizes="(min-width: 1024px) 760px, 100vw"
+                                    className="ml-6 mt-auto aspect-4/3 w-full max-w-none rounded-tl-sm border-l border-t border-border object-cover object-left-top sm:ml-8 sm:aspect-16/10" />
+                            </li>
+                            <li className="plans-band flex flex-col overflow-hidden rounded-sm text-white">
+                                <OwnerText title={t("day.items.today.title")} text={t("day.items.today.text")} muted="text-[#cdd8f5]" />
+                                <div className="mt-auto h-[26rem] overflow-hidden px-8">
+                                    <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
+                                </div>
+                            </li>
+                            <li className="grid overflow-hidden rounded-sm bg-[#1c3faa] text-white lg:col-span-3 lg:grid-cols-[1fr_2fr]">
+                                <OwnerText title={t("day.items.cash.title")} text={t("day.items.cash.text")} muted="text-white/85" />
+                                <Image src="/landing/app-financeiro.png" alt={t("day.financeiroAlt")} width={2560} height={1600}
+                                    sizes="(min-width: 1024px) 760px, 100vw"
+                                    className="ml-6 aspect-4/3 w-full max-w-none rounded-tl-sm object-cover object-left-top sm:ml-8 sm:aspect-16/9 lg:ml-0 lg:mt-10" />
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                {/* who it is for: three photos that open the trade pages, then the rest of the trades */}
+                <section className="border-t border-border bg-surface">
+                    <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+                        <h2 className={sectionTitle}>{t("band.title")}</h2>
+                        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
                             {tiles.map(tile => (
                                 <li key={tile.id}>
-                                    <Image
-                                        src={tile.src}
-                                        alt={t(`tiles.${tile.id}.alt`)}
-                                        width={800}
-                                        height={1000}
-                                        sizes="(min-width: 1152px) 352px, (min-width: 640px) 31vw, 100vw"
-                                        className="aspect-4/5 w-full rounded-sm object-cover"
-                                    />
-                                    <p className="mt-3 font-display text-xl font-bold text-ink">{t(`tiles.${tile.id}.label`)}</p>
+                                    <Link href={tile.href} className="group relative block overflow-hidden rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+                                        <Image
+                                            src={tile.src}
+                                            alt={t(`tiles.${tile.id}.alt`)}
+                                            width={800}
+                                            height={1000}
+                                            sizes="(min-width: 1152px) 360px, (min-width: 640px) 31vw, 100vw"
+                                            className="aspect-4/5 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                                        />
+                                        <span className="absolute bottom-0 left-0 bg-[#1c3faa] px-5 py-3 font-display text-2xl font-bold text-white transition-colors group-hover:bg-[#0f2566]">
+                                            {t(`tiles.${tile.id}.label`)}
+                                        </span>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
@@ -240,9 +247,9 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                     </div>
                 </section>
 
-                <section className="border-t border-border bg-surface">
+                <section className="border-t border-border">
                     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("trustBlock.title")}</h2>
+                        <h2 className={sectionTitle}>{t("trustBlock.title")}</h2>
                         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
                             {trustItems.map(item => (
                                 <li key={item} className="border-t-2 border-ink pt-4">
@@ -256,9 +263,9 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
 
                 <PlansSection plans={plans} />
 
-                <section id="perguntas" className="scroll-mt-20 border-t border-border">
+                <section id="perguntas" className="scroll-mt-16 border-t border-border bg-surface">
                     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_2fr] lg:py-24">
-                        <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("faq.title")}</h2>
+                        <h2 className={sectionTitle}>{t("faq.title")}</h2>
                         <div className="divide-y divide-border border-y border-border">
                             {faqList.map(item => (
                                 <details key={item.q} className="group py-1">
@@ -274,7 +281,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                 </section>
 
                 {/* closing call over the shop floor; the photo is always dark, so colors are fixed here */}
-                <section className="relative isolate overflow-hidden border-t border-border text-[#f7f8fb]">
+                <section className="relative isolate overflow-hidden text-white">
                     <Image
                         src="/landing/final-interior.jpg"
                         alt={t("finalPhotoAlt")}
@@ -282,14 +289,12 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         sizes="100vw"
                         className="-z-10 object-cover"
                     />
-                    <div className="absolute inset-0 -z-10 bg-[#1b1f2a]/80" aria-hidden="true" />
+                    <div className="absolute inset-0 -z-10 bg-[#0f2566]/85" aria-hidden="true" />
                     <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 lg:py-32">
-                        <h2 className="max-w-3xl text-balance font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{t("final.title")}</h2>
-                        <p className="mt-4 max-w-xl text-lg text-[#d6deef]">{t("finalSubtitle")}</p>
+                        <h2 className="max-w-3xl text-balance font-display text-4xl font-extrabold tracking-tight sm:text-6xl">{t("final.title")}</h2>
+                        <p className="mt-4 max-w-xl text-lg text-[#cdd8f5]">{t("finalSubtitle")}</p>
                         <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
-                            <Link href="/register" className="inline-flex items-center justify-center rounded-sm bg-[#f7f8fb] px-6 py-3.5 text-base font-semibold text-[#1b1f2a] transition-colors hover:bg-[#d6deef] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f7f8fb]">
-                                {t("cta")}
-                            </Link>
+                            <Link href="/register" className={navyCta}>{t("cta")}</Link>
                             <p className="text-sm text-[#d6deef]">{t("ctaNote")}</p>
                         </div>
                     </div>
@@ -301,42 +306,11 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
     )
 }
 
-// a phone frame around a real screenshot (390x844 at 2x)
-function Phone({ src, alt }: { src: string; alt: string }) {
+function OwnerText({ title, text, muted }: { title: string; text: string; muted: string }) {
     return (
-        <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-surface shadow-[0_24px_48px_-28px_rgba(27,31,42,0.6)]">
-            <Image src={src} alt={alt} width={780} height={1688} sizes="260px" className="block w-full" />
-        </div>
-    )
-}
-
-function StepText({ n, title, text }: { n: number; title: string; text: string }) {
-    return (
-        <div className="mx-auto mt-5 flex max-w-[260px] gap-3">
-            <span className="font-display text-3xl font-extrabold leading-none text-primary-muted" aria-hidden="true">{n}</span>
-            <div>
-                <h3 className="font-display text-lg font-bold text-foreground">{title}</h3>
-                <p className="mt-1 leading-relaxed text-foreground-muted">{text}</p>
-            </div>
-        </div>
-    )
-}
-
-// a WhatsApp chat screen with the reminder, same frame and size as the screenshots
-function ChatPhone({ business, day, text }: { business: string; day: string; text: string }) {
-    return (
-        <div className="mx-auto flex aspect-390/844 w-full max-w-[260px] flex-col overflow-hidden rounded-[2rem] border-[6px] border-ink bg-[#efeae2] shadow-[0_24px_48px_-28px_rgba(27,31,42,0.6)]">
-            <div className="flex items-center gap-2.5 bg-[#075e54] px-3 pb-3 pt-6 text-[#f7f8fb]">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1b1f2a] text-xs font-bold">BN</span>
-                <span className="truncate text-sm font-semibold">{business}</span>
-            </div>
-            <div className="flex flex-col gap-3 p-3">
-                <span className="self-center rounded-md bg-white/80 px-2 py-0.5 text-[11px] text-[#54656f]">{day}</span>
-                <div className="rounded-xl rounded-tl-sm bg-white p-3 text-[13px] leading-snug text-[#111b21] shadow-sm">
-                    <p>{text}</p>
-                    <p className="mt-1 text-right text-[10px] text-[#667781]">18:02</p>
-                </div>
-            </div>
+        <div className="p-6 sm:p-8">
+            <h3 className="font-display text-2xl font-bold">{title}</h3>
+            <p className={`mt-2 max-w-md leading-relaxed ${muted}`}>{text}</p>
         </div>
     )
 }
@@ -347,7 +321,7 @@ function AgendaPage({ day, entries, missed, moved }: { day: string; entries: { t
     // the second entry is the one that did not show up
     const struck = 1
     return (
-        <div className="relative mx-auto w-full max-w-md border border-border bg-surface shadow-[0_30px_60px_-40px_rgba(27,31,42,0.5)] lg:max-w-none" aria-label={day}>
+        <div className="paper relative mx-auto w-full max-w-md overflow-hidden bg-surface shadow-[0_32px_64px_-28px_rgba(5,12,40,0.7)] lg:max-w-none" aria-label={day}>
             <div className="border-b-2 border-primary px-6 py-4 pl-16">
                 <p className="font-display text-2xl font-extrabold text-ink">{day}</p>
             </div>

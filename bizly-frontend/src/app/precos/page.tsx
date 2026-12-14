@@ -40,8 +40,15 @@ export default async function PricingPage() {
         ...ownFaqs.map(k => ({ q: t(`faq.${k}.q`), a: t(`faq.${k}.a`) })),
         ...sharedFaqs.map(k => ({ q: tl(`faq.items.${k}.q`), a: tl(`faq.items.${k}.a`) })),
     ]
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map(item => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+    }
     return (
         <div className="flex min-h-screen flex-col bg-background text-foreground">
+            {/* "<" escaped so text from the translations can never close the script tag */}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <SiteHeader />
             <main className="flex-1">
                 <PlansSection plans={plans} fullPage />

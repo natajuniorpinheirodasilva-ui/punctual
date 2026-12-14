@@ -258,7 +258,36 @@ body {
   font-stretch: 75%;
 }
 
-/* pricing: navy page of the appointment book, with its ruled lines */
+/* tokens for anything sitting on navy, the same in both themes: children keep using text-foreground, border-border... */
+.on-navy {
+  --background: #0f2566;
+  --surface: #17327f;
+  --surface-muted: #1f3c93;
+  --foreground: #ffffff;
+  --foreground-muted: #cdd8f5;
+  --foreground-subtle: #a9b9e6;
+  --border: rgb(255 255 255 / 0.18);
+  --border-strong: rgb(255 255 255 / 0.35);
+  --ink: #ffffff;
+  --primary: #b9caff;
+  --primary-text: #b9caff;
+  --primary-hover: #ffffff;
+  --primary-light: #234199;
+  color: var(--foreground);
+}
+/* a sheet of white paper, the same in both themes */
+.paper {
+  --surface: #ffffff;
+  --foreground: #1b1f2a;
+  --foreground-muted: #596175;
+  --border: #d6deef;
+  --ink: #1b1f2a;
+  --primary: #1c3faa;
+  --primary-text: #1c3faa;
+  color: var(--foreground);
+}
+
+/* navy page of the appointment book, with its ruled lines */
 .plans-band {
   background: repeating-linear-gradient(to bottom, transparent 0 2.5rem, rgb(255 255 255 / 0.07) 2.5rem calc(2.5rem + 1px)) #0f2566;
 }

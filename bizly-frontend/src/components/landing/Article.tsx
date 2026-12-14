@@ -29,9 +29,13 @@ export default function Article({ path, title, description, published, children 
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
             <SiteHeader />
             <main className="flex-1">
-                <article className="mx-auto max-w-2xl px-4 py-16 sm:px-6 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_p]:leading-relaxed [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
-                    <h1 className="font-display text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">{title}</h1>
-                    <p className="text-lg text-foreground-muted">{description}</p>
+                <header className="on-navy plans-band">
+                    <div className="mx-auto max-w-2xl px-4 py-14 sm:px-6 sm:py-20">
+                        <h1 className="text-balance font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
+                        <p className="mt-5 text-lg leading-relaxed text-foreground-muted">{description}</p>
+                    </div>
+                </header>
+                <article className="mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_p]:leading-relaxed [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
                     {children}
                     <div className="mt-14 border-l-2 border-primary bg-surface p-6 sm:p-8">
                         <p className="!mt-0 font-display text-xl font-bold text-ink">Quer que isso aconteça sozinho?</p>

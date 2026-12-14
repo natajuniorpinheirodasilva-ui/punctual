@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Landing com o contraste da seção de preços (branch `frontend`)
+
+Topo, cabeçalho, rodapé, "o que o seu cliente vê" e título dos guias em azul-marinho de caderno; prejuízo das faltas em cartão
+vermelho; antes/depois e telas do dono em cartões de cor; passos do cliente trocam a tela do celular ao clicar; fotos levam às
+páginas por ramo. `/precos` com dados estruturados das perguntas. Verificado: tsc, eslint, build. Tela não vista.
+
 ## 14/12/2026 — Preços com cara nova
 
 Landing, páginas por ramo, `/precos` e Plano e uso: cartões com cadeiras que se preenchem conforme a equipe, plano indicado

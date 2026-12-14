@@ -7,6 +7,8 @@ import type { Plan } from "@/lib/serverApi"
 export const planIds = ["SOLO", "TEAM", "BUSINESS"] as const
 
 export const primaryCta = "inline-flex items-center justify-center rounded-sm bg-primary px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+// the same call on navy or over a dark photo
+export const navyCta = "inline-flex items-center justify-center rounded-sm bg-white px-7 py-4 text-lg font-semibold text-[#1c3faa] transition-colors hover:bg-[#e8edf9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
 
 // The free and paid plans as cards. Shared by the landing, the trade pages and /precos, which is the
 // full page: there the heading is the page's h1 and the comparison table comes next, so no link to it.

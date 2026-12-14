@@ -47,18 +47,18 @@ export default function NoShowCalculator({ plans }: Props) {
                 <p className="text-sm text-foreground-muted">{t("note")}</p>
             </div>
 
-            <div className="border-l-2 border-highlight pl-6 sm:pl-10" aria-live="polite">
-                <p className="text-lg font-semibold text-foreground">{t("result")}</p>
-                <p className="mt-1 font-display text-7xl font-extrabold tabular-nums text-highlight sm:text-8xl">{money(lost)}</p>
-                <p className="mt-2 text-lg text-foreground-muted">{t("perYear", { value: money(lost * 12) })}</p>
+            <div className="rounded-sm bg-[#b3261e] p-6 text-white shadow-[0_32px_56px_-28px_rgba(120,20,15,0.7)] sm:p-10" aria-live="polite">
+                <p className="text-lg font-semibold">{t("result")}</p>
+                <p className="mt-1 font-display text-7xl font-extrabold tabular-nums sm:text-8xl">{money(lost)}</p>
+                <p className="mt-2 text-lg text-white/90">{t("perYear", { value: money(lost * 12) })}</p>
                 {payback.length > 0 && (
-                    <div className="mt-6 border-t border-border pt-5">
+                    <div className="mt-7 border-t border-white/30 pt-5">
                         <p className="font-semibold">{t("paybackTitle")}</p>
                         <ul className="mt-2 grid grid-cols-3 gap-3">
                             {payback.map(p => (
                                 <li key={p.name}>
-                                    <span className="block text-sm text-foreground-muted">{p.name}</span>
-                                    <span className="font-display text-3xl font-extrabold text-link">{t("paybackCount", { count: p.count })}</span>
+                                    <span className="block text-sm text-white/90">{p.name}</span>
+                                    <span className="font-display text-2xl font-extrabold sm:text-3xl">{t("paybackCount", { count: p.count })}</span>
                                 </li>
                             ))}
                         </ul>
@@ -71,7 +71,7 @@ export default function NoShowCalculator({ plans }: Props) {
             <Week perWeek={perWeek} missed={missed} title={t("week.title")} legendDone={t("week.came")} legendMissed={t("week.missed")} />
 
             {/* the month on paper vs. what actually came in: a receipt, so it reads as money */}
-            <div className="border border-border bg-background p-6 font-medium text-foreground sm:p-8">
+            <div className="rounded-sm border border-border-strong bg-surface p-6 font-medium text-foreground sm:p-8">
                 <p className="font-display text-xl font-bold">{t("receipt.title")}</p>
                 <dl className="mt-5 divide-y divide-border tabular-nums">
                     <div className="flex justify-between gap-4 py-3">
