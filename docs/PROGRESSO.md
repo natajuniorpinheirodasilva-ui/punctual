@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Reembolso depois de trocar de plano (branch `feat/asaas`)
+
+Reembolsar quem já tinha trocado de plano não tirava o plano nem parava as cobranças. Agora, devolvido tudo o que foi pago pelo
+período, o plano acaba e somem do Asaas a assinatura e a cobrança de subida em aberto; devolvida só uma parte, nada muda e fica
+um aviso no log. Verificado: teste com banco real que falha sem a correção, casos de borda, go vet, e pelo dono na tela do
+sandbox (assinar, subir de plano, estornar um e depois os dois pagamentos).
+
 ## 14/12/2026 — Trocar de plano mantém o cartão (branch `feat/asaas`)
 
 Quem paga com cartão não precisa digitar de novo ao mudar de plano: a assinatura nova já nasce com ele. Cartão recusado não

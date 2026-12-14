@@ -11,7 +11,7 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
 4. [ ] Ver o visual novo e anotar o que não gostar, no computador e no celular. Não conferidos: Serviços, Planos, Produtos e as
    janelas de cadastro.
 5. [ ] Ler os três guias novos (comissão, plano mensal, link de agendamento) e corrigir o que não for verdade.
-6. [ ] Asaas, sandbox pela tela: pagar uma fatura com cartão de teste e reembolsar.
+6. [x] Asaas, sandbox pela tela: pagar uma fatura com cartão de teste e reembolsar.
 7. [ ] Asaas, conta real: cadastrar uma chave Pix, ver as taxas e desligar os avisos pagos. Chave e token vão direto no
    `/etc/bizly/api.env`, nunca no chat nem no repositório.
 8. [ ] Criar o e-mail de suporte (a landing promete) e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL`.
@@ -104,7 +104,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [x] Integração com o Asaas: assinar, trocar, cancelar, webhook (14/12).
 - [ ] **Asaas, antes de ligar em produção:**
   - [x] sandbox pela API: assinar, pagar (simulado), trocar e cancelar (14/12);
-  - sandbox pela tela: pagar uma fatura com cartão de teste e reembolsar (o pagamento simulado não aceita reembolso);
+  - [x] (14/12) sandbox pela tela: pagar uma fatura com cartão de teste e reembolsar (o pagamento simulado não aceita reembolso);
   - cadastrar uma chave Pix na conta do Asaas e conferir se o Pix aparece na fatura;
   - conferir no painel do Asaas as taxas por cobrança e por aviso (e-mail, SMS, WhatsApp) e desligar os pagos;
   - webhook de produção (`deploy/oracle/README.md`), chave e token em `/etc/bizly/api.env`;

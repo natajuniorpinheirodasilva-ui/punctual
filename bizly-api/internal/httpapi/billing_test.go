@@ -198,3 +198,41 @@ func TestValidDocument(t *testing.T) {
 		}
 	}
 }
+
+func TestChangedPlanRefunds(t *testing.T) {
+	// paid on 10 Jan for 10 Jan - 10 Feb; moved up on 20 Jan; today is 25 Jan
+	mk := func(sub, status, due, paid string) asaas.Payment {
+		return asaas.Payment{Subscription: sub, Status: status, DueDate: due, OriginalDueDate: due, ClientPaymentDate: paid, DateCreated: "2026-12-05"}
+	}
+	month := func(status string) asaas.Payment { return mk("old", status, "2027-01-10", "2027-01-10") }
+	diff := func(status string) asaas.Payment { return mk("", status, "2027-01-21", "2027-01-20") }
+	next := mk("new", "PENDING", "2027-02-10", "")
+
+	tests := []struct {
+		name      string
+		payments  []asaas.Payment
+		all, some bool
+	}{
+		{"nothing refunded", []asaas.Payment{month("RECEIVED"), diff("CONFIRMED"), next}, false, false},
+		{"both refunded", []asaas.Payment{month("REFUNDED"), diff("REFUNDED"), next}, true, false},
+		{"chargeback of both", []asaas.Payment{month("CHARGEBACK_REQUESTED"), diff("CHARGEBACK_DISPUTE"), next}, true, false},
+		{"only the difference", []asaas.Payment{month("RECEIVED"), diff("REFUNDED"), next}, false, true},
+		{"only the month", []asaas.Payment{month("REFUNDED"), diff("RECEIVED"), next}, false, true},
+		{"smaller plan scheduled, month refunded", []asaas.Payment{month("REFUNDED"), next}, true, false},
+		{"older months paid don't count", []asaas.Payment{mk("old", "RECEIVED", "2026-12-10", "2026-12-10"), month("REFUNDED")}, true, false},
+		{"difference of an older period doesn't count", []asaas.Payment{mk("", "RECEIVED", "2026-12-20", "2026-12-20"), month("REFUNDED")}, true, false},
+		{"an old refund doesn't end today's plan", []asaas.Payment{mk("old", "REFUNDED", "2026-11-10", "2026-11-10"), month("RECEIVED")}, false, false},
+		{"paid by hand, old refund", []asaas.Payment{mk("old", "REFUNDED", "2026-11-10", "2026-11-10"), next}, false, false},
+		{"paid ahead in the trial", []asaas.Payment{mk("old", "REFUNDED", "2027-02-05", "2027-01-10"), diff("RECEIVED")}, false, true},
+		{"unpaid difference is ignored", []asaas.Payment{month("REFUNDED"), diff("PENDING")}, true, false},
+		{"no payments", nil, false, false},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			all, some := changedPlanRefunds(tt.payments, "new", brDay("2027-01-25").Add(12*time.Hour))
+			if all != tt.all || some != tt.some {
+				t.Errorf("all=%v some=%v, want %v %v", all, some, tt.all, tt.some)
+			}
+		})
+	}
+}

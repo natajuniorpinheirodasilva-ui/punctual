@@ -96,6 +96,16 @@ func isPaidStatus(status string) bool {
 	return false
 }
 
+// isReturnedStatus: the money went back (refund or chargeback)
+func isReturnedStatus(status string) bool {
+	switch status {
+	case "REFUNDED", "REFUND_REQUESTED", "REFUND_IN_PROGRESS",
+		"CHARGEBACK_REQUESTED", "CHARGEBACK_DISPUTE", "AWAITING_CHARGEBACK_REVERSAL":
+		return true
+	}
+	return false
+}
+
 // running: there is a subscription in Asaas that keeps charging
 func (b billingRow) running() bool { return b.SubscriptionID != nil && b.CanceledAt == nil }
 
@@ -158,11 +168,10 @@ func readPayments(payments []asaas.Payment, now time.Time) billingState {
 			paid = append(paid, invoice{cycle, due, p})
 			continue
 		}
-		switch p.Status {
-		case "PENDING", "OVERDUE":
+		switch {
+		case p.Status == "PENDING" || p.Status == "OVERDUE":
 			open = append(open, invoice{cycle, due, p})
-		case "REFUNDED", "REFUND_REQUESTED", "REFUND_IN_PROGRESS",
-			"CHARGEBACK_REQUESTED", "CHARGEBACK_DISPUTE", "AWAITING_CHARGEBACK_REVERSAL":
+		case isReturnedStatus(p.Status):
 			st.refunded = true
 		}
 	}
@@ -187,12 +196,9 @@ func readPayments(payments []asaas.Payment, now time.Time) billingState {
 		}
 		// first payment made late: the plan wasn't on before it, so the month counts from the payment
 		if len(paid) == 1 {
-			for _, day := range []string{last.p.ClientPaymentDate, last.p.ConfirmedDate, last.p.PaymentDate} {
-				if d, ok := parseBillingDate(day); ok {
-					if late := addMonth(d); d.After(last.cycle) && late.After(end) {
-						end = late
-					}
-					break
+			if d, ok := paidDay(last.p); ok {
+				if late := addMonth(d); d.After(last.cycle) && late.After(end) {
+					end = late
 				}
 			}
 		}
@@ -209,6 +215,69 @@ func readPayments(payments []asaas.Payment, now time.Time) billingState {
 		}
 	}
 	return st
+}
+
+// paidDay is the day the customer paid.
+func paidDay(p asaas.Payment) (time.Time, bool) {
+	for _, day := range []string{p.ClientPaymentDate, p.ConfirmedDate, p.PaymentDate} {
+		if d, ok := parseBillingDate(day); ok {
+			return d, true
+		}
+	}
+	return time.Time{}, false
+}
+
+// changedPlanRefunds looks for money returned after a plan change. The period in course was then paid outside the
+// subscription in use: by an invoice of the removed one and, for a bigger plan, by a one-off charge.
+// all: everything paid for the period went back. some: only part of it did, which takes a person to judge.
+func changedPlanRefunds(payments []asaas.Payment, subscriptionID string, now time.Time) (all, some bool) {
+	returned, kept := 0, 0
+	count := func(p asaas.Payment) {
+		if isReturnedStatus(p.Status) {
+			returned++
+		} else {
+			kept++
+		}
+	}
+	day := func(p asaas.Payment) time.Time {
+		if d, ok := paidDay(p); ok {
+			return d
+		}
+		d, _ := parseBillingDate(p.DateCreated)
+		return d
+	}
+
+	var start time.Time // when the period in course was paid
+	for _, p := range payments {
+		if p.Subscription == "" || p.Subscription == subscriptionID || p.Status == "PENDING" || p.Status == "OVERDUE" {
+			continue
+		}
+		from, ok := parseBillingDate(p.OriginalDueDate)
+		if !ok {
+			from, _ = parseBillingDate(p.DueDate)
+		}
+		paid := day(p)
+		if paid.After(from) {
+			from = paid // paid late: the month counts from the payment
+		}
+		if endOfDay(addMonth(from)).Before(now) {
+			continue // an older month
+		}
+		count(p)
+		if start.IsZero() || paid.Before(start) {
+			start = paid
+		}
+	}
+	if returned+kept == 0 {
+		return false, false // paid by hand: nothing here says otherwise
+	}
+	for _, p := range payments {
+		// a charge for moving up only counts in the period it was paid in
+		if p.Subscription == "" && p.Status != "PENDING" && p.Status != "OVERDUE" && !day(p).Before(start) {
+			count(p)
+		}
+	}
+	return returned > 0 && kept == 0, returned > 0 && kept > 0
 }
 
 // safeInvoiceURL: the owner is sent there to pay, so only Asaas pages pass.

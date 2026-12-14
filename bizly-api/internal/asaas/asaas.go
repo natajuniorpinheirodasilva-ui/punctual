@@ -101,7 +101,9 @@ type Subscription struct {
 
 type Payment struct {
 	ID                string  `json:"id"`
-	Subscription      string  `json:"subscription"`
+	Customer          string  `json:"customer"`
+	Subscription      string  `json:"subscription"` // empty in a one-off charge
+	DateCreated       string  `json:"dateCreated"`
 	Status            string  `json:"status"`
 	Value             float64 `json:"value"`
 	DueDate           string  `json:"dueDate"`
@@ -194,6 +196,24 @@ func (c *Client) Payments(ctx context.Context, subscriptionID string) ([]Payment
 	var payments []Payment
 	for _, p := range out.Data {
 		if p.Subscription == subscriptionID && !p.Deleted {
+			payments = append(payments, p)
+		}
+	}
+	return payments, nil
+}
+
+// CustomerPayments lists every payment of a customer, also those of subscriptions already removed.
+func (c *Client) CustomerPayments(ctx context.Context, customerID string) ([]Payment, error) {
+	var out struct {
+		Data []Payment `json:"data"`
+	}
+	q := url.Values{"customer": {customerID}, "limit": {"100"}}
+	if err := c.do(ctx, http.MethodGet, "/payments?"+q.Encode(), nil, &out); err != nil {
+		return nil, err
+	}
+	var payments []Payment
+	for _, p := range out.Data {
+		if p.Customer == customerID && !p.Deleted {
 			payments = append(payments, p)
 		}
 	}

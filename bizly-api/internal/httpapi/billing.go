@@ -94,7 +94,20 @@ func (s *Server) syncBilling(ctx context.Context, companyID string) (billingRow,
 		return row, err
 	}
 	now := time.Now()
-	next, endIt := nextBilling(row, readPayments(payments, now), now)
+	state := readPayments(payments, now)
+	if !state.paid && !state.refunded && row.CustomerID != nil && row.paidTime(now) && (row.running() || row.Status == "CANCELED") {
+		// changed plans inside a paid period: what paid for it isn't in this subscription
+		others, err := s.billing.client.CustomerPayments(ctx, *row.CustomerID)
+		if err != nil {
+			return row, err
+		}
+		all, some := changedPlanRefunds(others, *row.SubscriptionID, now)
+		state.refunded = all
+		if some {
+			s.logger.Warn("billing: part of the period was refunded, plan kept: check /admin", "company", companyID)
+		}
+	}
+	next, endIt := nextBilling(row, state, now)
 	if endIt {
 		if err := s.billing.client.DeleteSubscription(ctx, *row.SubscriptionID); err != nil {
 			return row, err
@@ -117,6 +130,14 @@ func (s *Server) syncBilling(ctx context.Context, companyID string) (billingRow,
 	if next.Status != row.Status || next.PlanID != row.PlanID {
 		s.logger.Info("billing: subscription changed", "company", companyID,
 			"plan", next.PlanID, "from", row.Status, "to", next.Status)
+	}
+	if endIt && next.Upgrade != nil {
+		// the plan it would move up from is over; if this fails, the periodic sync drops it
+		dropped, err := s.dropUpgrade(ctx, companyID, next)
+		if err != nil {
+			s.logger.Error("billing: drop upgrade of an ended plan", "company", companyID, "err", err)
+		}
+		return dropped, nil
 	}
 	return next, nil
 }

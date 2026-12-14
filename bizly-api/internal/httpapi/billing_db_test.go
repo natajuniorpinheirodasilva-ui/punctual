@@ -58,7 +58,7 @@ func (f *fakeAsaas) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			f.cards[id] = in.CreditCardToken
 		}
 		f.subs[id] = in
-		f.payments[id] = []asaas.Payment{{ID: "pay_" + id, Subscription: id, Status: "PENDING", Value: in.Value,
+		f.payments[id] = []asaas.Payment{{ID: "pay_" + id, Customer: in.Customer, DateCreated: billingDay(time.Now()).Format(dateLayout), Subscription: id, Status: "PENDING", Value: in.Value,
 			DueDate: in.NextDueDate, OriginalDueDate: in.NextDueDate, InvoiceURL: "https://sandbox.asaas.com/i/" + id}}
 		writeJSON(w, 200, asaas.Subscription{ID: id})
 	case r.Method == "GET" && r.URL.Path == "/subscriptions":
@@ -94,6 +94,7 @@ func (f *fakeAsaas) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		var in asaas.PaymentInput
 		_ = json.NewDecoder(r.Body).Decode(&in)
 		p := asaas.Payment{ID: fmt.Sprintf("pay_%d_%d", time.Now().UnixNano(), f.n), Status: "PENDING", Value: in.Value,
+			Customer: in.Customer, DateCreated: billingDay(time.Now()).Format(dateLayout),
 			DueDate: in.DueDate, InvoiceURL: "https://sandbox.asaas.com/i/up"}
 		f.payments[p.ID] = []asaas.Payment{p} // one-off charges are kept under their own id
 		writeJSON(w, 200, p)
@@ -113,6 +114,13 @@ func (f *fakeAsaas) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		writeJSON(w, 200, f.payments[id][0])
+	case r.Method == "GET" && r.URL.Path == "/payments" && r.URL.Query().Has("customer"):
+		// every customer's on purpose, like the list of subscriptions
+		data := []asaas.Payment{}
+		for _, list := range f.payments {
+			data = append(data, list...)
+		}
+		writeJSON(w, 200, map[string]any{"data": data})
 	case r.Method == "GET" && r.URL.Path == "/payments":
 		writeJSON(w, 200, map[string]any{"data": f.payments[r.URL.Query().Get("subscription")]})
 	default:
@@ -378,6 +386,39 @@ func TestBillingFlowDB(t *testing.T) {
 	fake.setStatus(business, "REFUNDED")
 	want("refund event", fmt.Sprint(hook("PAYMENT_REFUNDED", business, token)), "204")
 	want("refunded", plan(a), "FREE FREE")
+
+	// --- refunds after a plan change: the payments are no longer in the subscription in use
+	c, cID := owner("Arrependido")
+	call(c, "POST", "/billing/subscribe", map[string]string{"plan_id": "SOLO", "cpf_cnpj": cpf}, nil)
+	oldSub := fake.live(cID)[0]
+	fake.setStatus(oldSub, "CONFIRMED")
+	call(c, "POST", "/billing/refresh", nil, nil)
+	call(c, "POST", "/billing/subscribe", map[string]string{"plan_id": "TEAM"}, nil)
+	var diff, customer string
+	if err := pool.QueryRow(ctx, "SELECT upgrade_payment_id, provider_customer_id FROM subscriptions WHERE company_id = $1", cID).Scan(&diff, &customer); err != nil {
+		t.Fatal(err)
+	}
+	fake.setStatus(diff, "CONFIRMED")
+	call(c, "POST", "/billing/refresh", nil, nil)
+	want("changed plans", plan(c), "TEAM ACTIVE")
+	refund := func(payment string) int {
+		t.Helper()
+		fake.setStatus(payment, "REFUNDED")
+		st, _ := call(http.DefaultClient, "POST", "/webhooks/asaas", map[string]any{"event": "PAYMENT_REFUNDED",
+			"payment": map[string]any{"id": "pay_x", "customer": customer}}, map[string]string{"asaas-access-token": token})
+		return st
+	}
+	want("only the difference refunded", fmt.Sprint(refund(diff)), "204")
+	want("part of the money back: a person decides", plan(c), "TEAM ACTIVE")
+	call(c, "POST", "/billing/subscribe", map[string]string{"plan_id": "BUSINESS"}, nil) // left unpaid
+	want("all refunded", fmt.Sprint(refund(oldSub)), "204")
+	want("the plan ends", plan(c), "FREE FREE")
+	_, body = call(c, "GET", "/billing", nil, nil)
+	want("the open upgrade charge goes too", fmt.Sprint(body["state"]), "none")
+	if n := len(fake.live(cID)); n != 0 {
+		t.Fatalf("%d subscriptions go on charging after the refund", n)
+	}
+	want("the neighbour isn't refunded", fmt.Sprint(len(fake.live(bID))), "1")
 
 	// --- staff can't see or touch it
 	if _, err := pool.Exec(ctx, "UPDATE memberships SET role = 'ADMIN' WHERE company_id = $1", bID); err != nil {

@@ -22,7 +22,8 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
   cara. `/precos` já diz que aceita Pix, boleto e cartão: só publique junto com o Asaas ligado.
 - **Cartão salvo na troca de plano:** o plano novo cobra sozinho no mesmo cartão. Quem cancelou e voltou escolhe de novo como
   pagar: não cobro um cartão de antes do cancelamento.
-- **Reembolso em 7 dias é manual:** você devolve pelo painel do Asaas e o plano cai sozinho no Punctual. Boleto o
+- **Reembolso em 7 dias é manual:** você devolve pelo painel do Asaas e o plano cai sozinho no Punctual. Quem subiu de plano tem
+  dois pagamentos (o mês e a diferença): devolva os dois. Devolver só um não muda nada; aí decida em `/admin`. Boleto o
   Asaas não estorna: devolva por Pix e mude o plano em `/admin`.
 
 - **Endereço no site:** publicado só cidade/UF e e-mail, sem rua. O decreto fala em endereço físico e eletrônico;
