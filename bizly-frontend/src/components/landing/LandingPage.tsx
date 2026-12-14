@@ -184,19 +184,19 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
                         <ul className="mt-12 grid gap-5 lg:grid-cols-3">
                             <li className="flex flex-col overflow-hidden rounded-sm border border-border-strong bg-surface lg:col-span-2">
                                 <OwnerText title={t("day.items.team.title")} text={t("day.items.team.text")} muted="text-foreground-muted" />
-                                <Image src="/landing/app-agenda.png" alt={t("day.agendaAlt")} width={2560} height={1600}
+                                <Image src="/landing/app-agenda-2026-12.png" alt={t("day.agendaAlt")} width={2560} height={1600}
                                     sizes="(min-width: 1024px) 760px, 100vw"
                                     className="ml-6 mt-auto aspect-4/3 w-full max-w-none rounded-tl-sm border-l border-t border-border object-cover object-left-top sm:ml-8 sm:aspect-16/10" />
                             </li>
                             <li className="plans-band flex flex-col overflow-hidden rounded-sm text-white">
                                 <OwnerText title={t("day.items.today.title")} text={t("day.items.today.text")} muted="text-[#cdd8f5]" />
                                 <div className="mt-auto h-[26rem] overflow-hidden px-8">
-                                    <Phone src="/landing/app-dia-celular.png" alt={t("day.diaAlt")} />
+                                    <Phone src="/landing/app-dia-celular-2026-12.png" alt={t("day.diaAlt")} />
                                 </div>
                             </li>
                             <li className="grid overflow-hidden rounded-sm bg-[#1c3faa] text-white lg:col-span-3 lg:grid-cols-[1fr_2fr]">
                                 <OwnerText title={t("day.items.cash.title")} text={t("day.items.cash.text")} muted="text-white/85" />
-                                <Image src="/landing/app-financeiro.png" alt={t("day.financeiroAlt")} width={2560} height={1600}
+                                <Image src="/landing/app-financeiro-2026-12.png" alt={t("day.financeiroAlt")} width={2560} height={1600}
                                     sizes="(min-width: 1024px) 760px, 100vw"
                                     className="ml-6 aspect-4/3 w-full max-w-none rounded-tl-sm object-cover object-left-top sm:ml-8 sm:aspect-16/9 lg:ml-0 lg:mt-10" />
                             </li>
