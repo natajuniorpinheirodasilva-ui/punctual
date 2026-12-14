@@ -12,9 +12,9 @@ Quem usa: dono e equipe no painel; clientes pela página de agendamento.
    janelas de cadastro.
 5. [ ] Ler os três guias novos (comissão, plano mensal, link de agendamento) e corrigir o que não for verdade.
 6. [x] Asaas, sandbox pela tela: pagar uma fatura com cartão de teste e reembolsar.
-7. [ ] Asaas, conta real: cadastrar uma chave Pix, ver as taxas e desligar os avisos pagos. Chave e token vão direto no
+7. [x] Asaas, conta real: cadastrar uma chave Pix, ver as taxas e desligar os avisos pagos. Chave e token vão direto no
    `/etc/bizly/api.env`, nunca no chat nem no repositório.
-8. [ ] Criar o e-mail de suporte (a landing promete) e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL`.
+8. [x] Criar o e-mail de suporte (a landing promete) e pôr em `NEXT_PUBLIC_SUPPORT_EMAIL`.
 
 ## PRIORIDADE: Asaas em produção até 13/01/2027
 
@@ -23,9 +23,10 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 
 - [x] Confirmar que o deploy de 14/12 terminou bem (`punctual.com.br/guia` abre).
 - [x] Claude: trocar de plano sem perder o cartão salvo (14/12).
-- [ ] Dono: itens 6 e 7 da lista acima.
-- [ ] Juntos: webhook de produção, chave e token no servidor, `termsVersion` e `legal.updated` (detalhes em "Planos").
-- [ ] Pagar uma assinatura de verdade, de valor baixo, e reembolsar.
+- [x] Dono: itens 6 e 7 da lista acima.
+- [x] Juntos: webhook de produção, chave e token no servidor (14/12). Os Termos no ar já tinham a data de 14/12.
+- [ ] Acompanhar o **primeiro barbeiro que pagar**: pago no Asaas e plano ativo no `/admin`. O dono preferiu não pagar um teste
+  (14/12), então pagamento e reembolso só foram vistos no sandbox.
 - [ ] Só depois: `AUTO_DEPLOY=true` no GitHub. O Google Search Console já pode, com o deploy no ar.
 
 ## Prioridade

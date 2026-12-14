@@ -200,11 +200,13 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
     const payButton = payLink(`${primaryButtonClass} inline-flex items-center justify-center`)
     const linkButton = "text-sm font-medium text-link hover:underline disabled:opacity-50 cursor-pointer"
     const currentAsPlan = plans.find(p => p.id === currentPlan)
+    const showStatus = state !== "none" && !(canHide && hidden && !paying)
+    const canCancel = state !== "none" && state !== "canceled"
 
     return (
         <Card title={t("title")} description={t("description")}>
             <div className="space-y-6">
-                {state !== "none" && !(canHide && hidden && !paying) && (
+                {showStatus && (
                     <div className="relative space-y-3 rounded-lg bg-background p-4" aria-live="polite">
                         {canHide && (
                             <button type="button" onClick={hide} aria-label={tCommon("close")}
@@ -253,6 +255,9 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                             )}
                             {state === "running" && invoice?.url && (
                                 <a href={invoice.url} target="_blank" rel="noopener noreferrer" className={linkButton}>{t("seeInvoice")}</a>
+                            )}
+                            {canCancel && (
+                                <button type="button" onClick={() => setCanceling(true)} className={linkButton}>{t("cancel")}</button>
                             )}
                         </div>
                     </div>
@@ -321,8 +326,8 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
 
                 {bestFit && <p className="text-sm text-foreground-muted">{t("fitsNote")}</p>}
 
-                {state !== "none" && state !== "canceled" && (
-                    <button type="button" onClick={() => setCanceling(true)} className="text-sm text-foreground-muted hover:text-foreground hover:underline cursor-pointer">
+                {canCancel && !showStatus && (
+                    <button type="button" onClick={() => setCanceling(true)} className={secondaryButtonClass}>
                         {t("cancel")}
                     </button>
                 )}

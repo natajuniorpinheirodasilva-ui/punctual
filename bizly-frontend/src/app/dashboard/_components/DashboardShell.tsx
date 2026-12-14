@@ -27,8 +27,8 @@ export default function DashboardShell({
                     <SubscriptionBanner />
                     <BookingQuotaBanner />
 
-                    {/* main workspace area */}
-                    <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+                    {/* main workspace area; relative keeps absolute children (sr-only too) from stretching the page */}
+                    <main className="relative flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
                         {children}
                     </main>
                 </div>

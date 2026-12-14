@@ -4,6 +4,18 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Cancelar assinatura à vista e rolagem da aba Conta
+
+"Cancelar assinatura" fica no quadro do plano, ao lado de pagar (antes era um texto cinza no fim da página; o dono não achou). A
+aba Conta não rola mais para um vazio embaixo. Verificado no navegador: nenhuma tela do painel com rolagem sobrando
+(1746 px), abas Conta e Plano também em 390 px, assinar e cancelar contra o sandbox, tsc, eslint.
+
+## 14/12/2026 — Pagamento ligado em produção
+
+Conta do Asaas aprovada, chave e webhook na VPS, correções do dia publicadas. Verificado: log com `plan payments on` na API real,
+webhook recusa sem token e aceita o aviso do Asaas (204), e o dono assinou no site e recebeu a cobrança por e-mail. Nenhum
+pagamento de verdade feito ainda.
+
 ## 14/12/2026 — Reembolso depois de trocar de plano (branch `feat/asaas`)
 
 Reembolsar quem já tinha trocado de plano não tirava o plano nem parava as cobranças. Agora, devolvido tudo o que foi pago pelo

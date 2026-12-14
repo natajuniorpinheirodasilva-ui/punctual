@@ -18,7 +18,7 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.
 
 **CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão, ou sozinho a cada push na `main` se a variável
-`AUTO_DEPLOY` for `true`; hoje desligado, até o Asaas estar ligado em produção). A chave do GitHub na VPS só roda
+`AUTO_DEPLOY` for `true`; hoje desligado). A chave do GitHub na VPS só roda
 `/usr/local/sbin/punctual-deploy`, instalado à mão: mudou o arquivo no repositório, reinstale.
 
 **Produção (14/12):** VPS Hostinger, `punctual.com.br`, kit `deploy/oracle`. Segredos em `/etc/bizly/api.env`; dados do
@@ -26,7 +26,7 @@ site (`SITE_URL`, `NEXT_PUBLIC_PROVIDER`, `NEXT_PUBLIC_SUPPORT_EMAIL`) em `bizly
 servidor, lidos no build: mudou, rode `update.sh`. CPF do dono nunca vai para o repositório. O `Caddyfile` só é
 reinstalado pelo `setup.sh`, não pelo `update.sh`. Falta: backup fora da VPS (H3), login por senha desligado no SSH.
 
-**Asaas (14/12):** `billing.go` (rotas), `billingstate.go` (regras, sem I/O), `billingwebhook.go`,
+**Asaas (14/12, ligado em produção, nenhum pagamento real ainda):** `billing.go` (rotas), `billingstate.go` (regras, sem I/O), `billingwebhook.go`,
 `internal/asaas` (cliente). O webhook nunca muda nada sozinho: só manda reler as cobranças no Asaas (`syncBilling`), e uma
 rotina faz o mesmo a cada 6 h. Trocar de plano cria outra assinatura (uma assinatura = um
 plano) já com o cartão salvo da antiga, lido do Asaas na hora e nunca guardado nem posto no log. A chave começa
