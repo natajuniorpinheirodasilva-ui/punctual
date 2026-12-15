@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 15/12/2026 — Ícone do site no Google
+
+Faltava o `/favicon.ico` (dava 404; só havia SVG) e o resultado da busca saía sem ícone. Criado com 16, 32, 48 e 96 px a partir do
+`icon.svg`; se o ícone mudar, gere de novo. Verificado: build e arquivo aberto no site local.
+
 ## 14/12/2026 — Site preparado para IAs e para o Bing
 
 Novo `/llms.txt`: resumo do Punctual para assistentes de IA, com os preços vindos da API. Cada deploy agora avisa o Bing
