@@ -182,6 +182,8 @@ def main():
 
     # --- admin area
     Sess().call("POST", "/auth/register", {"company_name": "Admin Co", "name": "Admin", "email": ADMIN_EMAIL, "password": PW, "locale": "pt-BR"})
+    tag = f"e2e-{RUN}".lower()
+    Sess().call("POST", "/auth/register", {"company_name": "Origem", "name": "O", "email": f"origem-{RUN}@audit.test", "password": PW, "source": tag, "referrer": "www.google.com"})
     ADM, st, _ = login(ADMIN_EMAIL)
     check("admin user logs in", st == 200, st)
     check("non-admin on /admin/overview -> 404", A.call("GET", "/admin/overview")[0] == 404)
@@ -197,7 +199,11 @@ def main():
     c = totp(time.time())
     st, body = ADM.call("POST", "/admin/verify", {"code": c}, {"X-Bizly-Admin": "1"})
     check("admin verify with TOTP -> 200/204", st in (200, 204), (st, body))
-    check("admin overview after 2FA -> 200", ADM.call("GET", "/admin/overview")[0] == 200)
+    st, ov = ADM.call("GET", "/admin/overview")
+    check("admin overview after 2FA -> 200", st == 200, st)
+    src = {x["source"]: x for x in ov["signupSources"]}
+    check("sign-up source is recorded and counted", src.get("direct", {}).get("total", 0) > 0 and
+          (src.get(tag) == {"source": tag, "total": 1, "last30Days": 1, "paying": 0} or len(src) == 20), src)
     ADM2, _, _ = login(ADMIN_EMAIL)
     st, body = ADM2.call("POST", "/admin/verify", {"code": c}, {"X-Bizly-Admin": "1"})
     check("same TOTP code replayed in another session -> refused", st in (400, 401, 403), (st, body))

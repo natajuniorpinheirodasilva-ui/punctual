@@ -10,6 +10,7 @@ import FormInput from "@/components/ui/FormInput"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { paidPlanIds } from "@/lib/plans"
+import { signupOrigin } from "@/lib/signupOrigin"
 
 export default function Register() {
     const router = useRouter()
@@ -53,7 +54,7 @@ export default function Register() {
         try {
             const response = await apiFetch("/api/v1/auth/register", {
                 method: "POST",
-                body: JSON.stringify({ company_name: companyName, name, email, password, locale }),
+                body: JSON.stringify({ company_name: companyName, name, email, password, locale, ...signupOrigin() }),
             })
             if (!response.ok) {
                 toast.error(apiError(await response.json().catch(() => null), tCommon("unexpectedError")))

@@ -7,6 +7,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { publicMessages } from "@/i18n/messages";
 import { cookies } from "next/headers";
 import { THEME_COOKIE, isTheme } from "@/lib/theme";
+import SignupOrigin from "@/components/SignupOrigin";
 import "./globals.css";
 import { Toaster } from "sonner";
 const publicSans = Public_Sans({
@@ -80,6 +81,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
+        <SignupOrigin />
         <Toaster richColors position="bottom-right" />
       </body>
     </html>

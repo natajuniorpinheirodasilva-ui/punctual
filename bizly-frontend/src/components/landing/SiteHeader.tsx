@@ -1,7 +1,8 @@
 import { BRAND } from "@/lib/brand"
 import Link from "next/link"
 import { ChevronDown } from "lucide-react"
-import { useTranslations } from "next-intl"
+import { cookies } from "next/headers"
+import { getTranslations } from "next-intl/server"
 import ThemeToggle from "@/components/ThemeToggle"
 import Logo from "@/components/Logo"
 import SiteMenu from "@/components/landing/SiteMenu"
@@ -9,10 +10,12 @@ import { guideLinks, nicheLinks } from "@/lib/siteLinks"
 
 // Public pages header: section links with two drop-down groups on wider screens, one menu button on phones.
 // Navy on every public page, joining the hero and the pricing band below it.
-// Logged-in visitors never see it on "/": proxy.ts sends them to the dashboard.
-export default function SiteHeader() {
-    const t = useTranslations("landing.header")
-    const tl = useTranslations("footer.links")
+// Logged-in visitors never see it on "/" (proxy.ts sends them to the dashboard); on the guides and tools they get a
+// way back to the panel instead of log in and sign up.
+export default async function SiteHeader() {
+    const t = await getTranslations("landing.header")
+    const tl = await getTranslations("footer.links")
+    const loggedIn = (await cookies()).has("bizly_session")
     const niches = nicheLinks.map(l => ({ href: l.href, label: tl(l.id) }))
     const guides = guideLinks.map(l => ({ href: l.href, label: tl(l.id) }))
 
@@ -33,11 +36,11 @@ export default function SiteHeader() {
 
                 <div className="flex items-center gap-2 sm:gap-3">
                     <span className="hidden md:inline-flex"><ThemeToggle /></span>
-                    <Link href="/login" className="hidden rounded-lg px-2 py-2 text-sm font-semibold text-foreground hover:text-link focus-visible:outline-2 focus-visible:outline-primary md:inline-block">
+                    {!loggedIn && <Link href="/login" className="hidden rounded-lg px-2 py-2 text-sm font-semibold text-foreground hover:text-link focus-visible:outline-2 focus-visible:outline-primary md:inline-block">
                         {t("login")}
-                    </Link>
-                    <Link href="/register" className="rounded-sm bg-white px-3.5 py-2 text-sm font-semibold text-[#1c3faa] transition-colors hover:bg-[#e8edf9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                        {t("start")}
+                    </Link>}
+                    <Link href={loggedIn ? "/dashboard" : "/register"} className="rounded-sm bg-white px-3.5 py-2 text-sm font-semibold text-[#1c3faa] transition-colors hover:bg-[#e8edf9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        {t(loggedIn ? "panel" : "start")}
                     </Link>
                     <div className="md:hidden">
                     <SiteMenu
@@ -45,7 +48,7 @@ export default function SiteHeader() {
                         closeLabel={t("menuClose")}
                         groups={[{ label: t("who"), links: niches }, { label: t("guides"), links: guides }]}
                         links={[{ href: "/#recursos", label: t("features") }, { href: "/precos", label: t("pricing") }, { href: "/#perguntas", label: t("faq") }]}
-                        login={{ href: "/login", label: t("login") }}
+                        login={loggedIn ? { href: "/dashboard", label: t("panel") } : { href: "/login", label: t("login") }}
                         footer={<ThemeToggle />}
                     />
                     </div>

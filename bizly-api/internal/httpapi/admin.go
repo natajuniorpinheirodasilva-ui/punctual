@@ -197,6 +197,13 @@ func (s *Server) handleAdminLogout(w http.ResponseWriter, r *http.Request, _ str
 	w.WriteHeader(http.StatusNoContent)
 }
 
+type adminSignupSource struct {
+	Source     string `json:"source"`
+	Total      int    `json:"total"`
+	Last30Days int    `json:"last30Days"`
+	Paying     int    `json:"paying"`
+}
+
 // handleAdminOverview: GET /admin/overview, numbers for the subscriptions dashboard.
 func (s *Server) handleAdminOverview(w http.ResponseWriter, r *http.Request, _ string) {
 	ctx := r.Context()
@@ -223,6 +230,23 @@ func (s *Server) handleAdminOverview(w http.ResponseWriter, r *http.Request, _ s
 	}
 	if err != nil {
 		s.logger.Error("admin overview counts", "err", err)
+		writeError(w, http.StatusInternalServerError, errInternal)
+		return
+	}
+	// most sign-ups first; "" groups the accounts made before the source was recorded
+	rows, err := s.db.Query(ctx, `
+		SELECT COALESCE(c.signup_source, ''), count(*),
+		       count(*) FILTER (WHERE c.created_at > now() - interval '30 days'),
+		       count(*) FILTER (WHERE s.status = 'ACTIVE' AND pp.base_cents > 0)
+		FROM companies c
+		LEFT JOIN subscriptions s ON s.company_id = c.id
+		LEFT JOIN plan_prices pp ON pp.plan_id = s.plan_id AND pp.currency = 'BRL'
+		GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 20`)
+	if err == nil {
+		out["signupSources"], err = pgx.CollectRows(rows, pgx.RowToStructByPos[adminSignupSource])
+	}
+	if err != nil {
+		s.logger.Error("admin overview sources", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
 	}

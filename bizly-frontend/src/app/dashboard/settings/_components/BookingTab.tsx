@@ -1,5 +1,6 @@
 'use client'
 
+import GuideLink from "@/components/GuideLink"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -149,6 +150,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                                 className={secondaryButtonClass}><QrCode className="h-4 w-4" />{t("qr")}</button>
                             <span className="text-xs text-foreground-muted">{t("qrHint")}</span>
                         </div>
+                        <p><GuideLink page="bookingLink" /></p>
                         {s.canChangeSlug ? <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} /> : (
                             <p className="text-xs text-foreground-muted">
                                 {t("slug.locked")}{" "}

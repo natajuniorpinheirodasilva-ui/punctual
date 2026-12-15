@@ -1,5 +1,6 @@
 'use client'
 
+import GuideLink from "@/components/GuideLink"
 import { BRAND } from "@/lib/brand"
 import { useEffect, useRef, useState } from "react"
 import { useDialogA11y } from "@/components/ui/useDialogA11y"
@@ -319,6 +320,7 @@ function CommissionModal({ member, onClose, onSaved }: {
                     <input id="commission-percent" inputMode="decimal" autoFocus required className={inputClass}
                         value={percent} onChange={e => setPercent(e.target.value)} />
                 </Field>
+                <GuideLink page="commission" />
                 <label className="flex items-start gap-2 text-sm text-foreground">
                     <input type="checkbox" className="mt-0.5" checked={applyThisMonth} onChange={e => setApplyThisMonth(e.target.checked)} />
                     <span>

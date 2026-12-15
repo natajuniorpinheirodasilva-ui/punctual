@@ -11,9 +11,11 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
-- **15/12, branch `feat/plan-tiers`**: quatro planos e cadastro direto no Grátis, sem teste (ver "Planos"). Publicada em 15/12. Branch `feat/signup-source`
-  (origem dos cadastros) está pronta num `git stash`. As migrations são 00044 (origem) e 00045/00046 (planos): o goose recusa uma menor
-  depois da maior, então, se os planos forem ao ar primeiro, renomeie a da origem para 00047.
+- **15/12:** quatro planos e cadastro direto no Grátis, sem teste (ver "Planos"), e origem dos cadastros no `/admin`. Publicados em 15/12.
+
+**Divulgação (15/12):** todo link divulgado leva `?ref=nome` (ex.: `/?ref=instagram`); o resultado está no `/admin`. Ferramenta ou
+guia público novo ganha um `GuideLink` na tela do painel onde a dúvida aparece, nunca uma aba no menu (decisão do dono). Próximos: ferramenta "quanto cobrar
+pelo corte"; "indique e ganhe" por último (decisão do dono).
 
 **Pegadinha (14/12):** dentro de `WithTenant`/transação use sempre o `tx`, nunca `s.db` nem função que use `s.db` (ex.:
 `loadSubscriptionFrom(ctx, tx, ...)`, não `loadSubscription`). Pedir outra conexão ali trava a API sob carga.
@@ -48,7 +50,7 @@ com `$`: no `.env` vai entre aspas simples. Chave do sandbox só em desenvolvime
 contrário). O stash "asaas wip (home PC, 07/12)" não foi usado e pode ser descartado quando isto estiver no ar.
 
 **Auditoria pré-deploy (11/12):** tudo resolvido, menos o backup fora da VPS e os itens que foram para o TODO. O relatório
-saiu do repositório (está no histórico do git). A próxima migration é 00044.
+saiu do repositório (está no histórico do git). A próxima migration é 00048 (não existe 00044; o goose recusa um número menor que o último aplicado).
 
 **Auditoria (09/12):** as 11 etapas feitas. Resumo e pendências em
 PROGRESSO e REVISAR. Os testes de ponta a ponta ficam em `bizly-api/e2e/` (README lá dentro; `run_all.py` roda

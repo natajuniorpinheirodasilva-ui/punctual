@@ -12,6 +12,8 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - **Quem já está no teste** continua nele até acabar; só cadastro novo começa no Grátis.
 - **Quem desce para o Solo** segue cobrando e atendendo os assinantes que já tem, sem criar plano nem incluir gente.
 - **Devolução em 7 dias** aparece na página de preços no lugar do teste (já estava nos Termos, é a lei).
+- **Origem do cadastro:** fica só em memória até a pessoa criar a conta. Quem fecha a aba e volta outro dia conta como "direto".
+  A Política de privacidade ganhou um parágrafo sobre isso e a data dos textos mudou para 15/12.
 
 ## Novas (14/12)
 - O texto do `/llms.txt` (o que a IA lê sobre o Punctual) é meu: confira se descreve o produto do jeito que você quer.

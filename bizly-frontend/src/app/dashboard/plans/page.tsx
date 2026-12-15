@@ -1,5 +1,6 @@
 'use client'
 
+import GuideLink from "@/components/GuideLink"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { toast } from "sonner"
@@ -273,6 +274,7 @@ export default function PlansPage() {
                 <div>
                     <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("description")}</p>
+                    <p className="mt-1"><GuideLink page="monthlyPlan" /></p>
                 </div>
                 {canSell && (
                     <button onClick={openCreate} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>

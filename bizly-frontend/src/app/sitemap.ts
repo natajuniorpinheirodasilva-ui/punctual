@@ -18,7 +18,7 @@ const pages: [path: string, lastModified: string][] = [
     ["/docs", "2026-12-14"],
     ["/register", "2026-12-14"],
     ["/terms", "2026-12-14"],
-    ["/privacy", "2026-12-14"],
+    ["/privacy", "2026-12-15"],
     ["/cookies", "2026-12-14"],
 ]
 

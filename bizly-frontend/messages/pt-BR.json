@@ -15,7 +15,12 @@
     "delete": "Excluir",
     "close": "Fechar",
     "unexpectedError": "Erro inesperado. Tente novamente.",
-    "language": "Idioma"
+    "language": "Idioma",
+    "guideLinks": {
+      "commission": "Não sabe quanto pagar? Faça a conta",
+      "monthlyPlan": "Como montar um plano e quanto cobrar",
+      "bookingLink": "Onde colocar o link: Instagram, WhatsApp e Google"
+    }
   },
   "locales": {
     "en": "English",
@@ -1650,7 +1655,8 @@
       "who": "Para quem",
       "guides": "Guias",
       "menu": "Menu",
-      "menuClose": "Fechar menu"
+      "menuClose": "Fechar menu",
+      "panel": "Ir para o painel"
     },
     "cta": "Começar grátis",
     "ctaNote": "Plano Grátis sem prazo. Sem cartão.",
@@ -2523,6 +2529,7 @@
             "Clientes do negócio: nome, telefone, e-mail, observações e histórico de agendamentos.",
             "Agendamento online: nome, telefone e, se informado, e-mail de quem agenda.",
             "Dados técnicos: endereço IP e navegador de cada sessão de login; registros de acesso (IP, data e hora) de logins, troca de senha, agendamentos e cancelamentos online; o endereço de notificação do navegador, se você ativar as notificações; e os cookies descritos abaixo.",
+            "Origem do cadastro: quando você cria a conta, o nome do site de onde veio (por exemplo, google) ou a etiqueta do link que abriu. Serve para sabermos quais divulgações funcionam. De quem visita e não cria conta, não guardamos essa informação.",
             "Mensagens que você nos manda pelo botão de feedback do painel."
           ]
         },
@@ -2716,6 +2723,17 @@
       "copy": "Copiar mensagem",
       "copied": "Mensagem copiada",
       "whatsapp": "Abrir no WhatsApp"
+    },
+    "sources": {
+      "title": "De onde vêm os cadastros",
+      "hint": "Coloque ?ref=nome no fim do link que divulgar, por exemplo punctual.com.br/?ref=instagram.",
+      "source": "Origem",
+      "total": "Cadastros",
+      "last30": "Últimos 30 dias",
+      "paying": "Pagando",
+      "direct": "Direto ou sem informação",
+      "unknown": "Antes de começar a medir",
+      "bookingPage": "Página de agendamento de um cliente"
     }
   },
   "notFound": {

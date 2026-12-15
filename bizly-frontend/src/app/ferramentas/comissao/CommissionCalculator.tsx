@@ -41,7 +41,7 @@ export default function CommissionCalculator() {
                 <div aria-live="polite">
                     <div className="rounded-sm bg-[#1c3faa] p-6 text-white sm:p-10">
                         <p className="text-lg font-semibold">O profissional recebe no mês</p>
-                        <p className="mt-1 font-display text-6xl font-extrabold tabular-nums sm:text-7xl">{money(one.commission * count)}</p>
+                        <p className="mt-1 font-display text-5xl font-extrabold tabular-nums sm:text-7xl">{money(one.commission * count)}</p>
                         <p className="mt-2 text-white/90">{money(one.commission)} por atendimento</p>
                     </div>
                     <div className={`mt-4 rounded-sm p-6 sm:p-8 ${loss ? "bg-[#b3261e] text-white" : "border border-border-strong bg-surface"}`}>

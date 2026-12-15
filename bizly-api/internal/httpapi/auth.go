@@ -19,6 +19,9 @@ type registerRequest struct {
 	Email       string `json:"email"`
 	Password    string `json:"password"`
 	Locale      string `json:"locale"` // optional; unsupported values fall back to "en"
+	// optional, see signupSource: the link's tag and the host of the site the visitor came from
+	Source   string `json:"source"`
+	Referrer string `json:"referrer"`
 }
 
 type loginRequest struct {
@@ -184,7 +187,8 @@ func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 
 	var companyID string
 
-	err = tx.QueryRow(ctx, "INSERT INTO companies (name, slug) VALUES ($1, $2) RETURNING id", req.CompanyName, makeSlug(req.CompanyName)).Scan(&companyID)
+	err = tx.QueryRow(ctx, "INSERT INTO companies (name, slug, signup_source) VALUES ($1, $2, $3) RETURNING id",
+		req.CompanyName, makeSlug(req.CompanyName), signupSource(req.Source, req.Referrer)).Scan(&companyID)
 	if err != nil {
 		s.logger.Error("register: insert company", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)

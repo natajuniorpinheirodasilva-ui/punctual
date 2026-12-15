@@ -4,6 +4,14 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 15/12/2026 — Guias no painel e origem dos cadastros (branch `feat/signup-source`)
+
+Quem está logado vai de `/` para o painel e nunca via as ferramentas. Agora há um link onde a dúvida aparece: calculadora na
+comissão da Equipe, guia de plano mensal em Planos e guia do link em Agendamento online. Sem aba nova (o dono achou pouco uso). O `/admin` mostra de onde vem cada cadastro (`?ref=nome` no link ou o site anterior), sem cookie. "Agendamento por
+Punctual" leva a `/agenda-gratis`.
+Verificado: go vet, testes, 14 de 14 testes de ponta a ponta, tsc, eslint, build; no navegador, cadastro por `/precos?ref=instagram` escolhendo
+o Equipe guardou a origem, e a tabela do `/admin` e os três links foram vistos na tela.
+
 ## 15/12/2026 — Quatro planos e fim do teste grátis (branch `feat/plan-tiers`)
 
 Novo Equipe Plus (15 pessoas, R$ 159,90) e Negócio com até 50. Comanda, planos de clientes e endereço do link começam no Equipe. O

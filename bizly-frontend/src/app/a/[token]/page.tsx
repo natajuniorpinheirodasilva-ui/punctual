@@ -85,7 +85,7 @@ export default function ManageAppointment() {
             </header>
             <main className="mx-auto w-full max-w-md flex-1 px-4 pb-12 pt-6">{children}</main>
             <footer className="pb-8 text-center text-xs text-foreground-subtle">
-                {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-link">{chunks}</Link> })}
+                {t.rich("poweredBy", { brand: chunks => <Link href={locale === "pt-BR" ? "/agenda-gratis" : "/"} className="font-medium text-link">{chunks}</Link> })}
             </footer>
         </div>
     )

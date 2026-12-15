@@ -439,7 +439,7 @@ export default function BookingPage() {
             </main>
             {page?.branding !== false && (
                 <footer className="pb-8 text-center text-xs text-foreground-subtle">
-                    {t.rich("poweredBy", { brand: chunks => <Link href="/" className="font-medium text-link">{chunks}</Link> })}
+                    {t.rich("poweredBy", { brand: chunks => <Link href={locale === "pt-BR" ? "/agenda-gratis" : "/"} className="font-medium text-link">{chunks}</Link> })}
                 </footer>
             )}
         </div>

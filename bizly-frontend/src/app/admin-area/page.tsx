@@ -14,6 +14,7 @@ type Overview = {
     companies: number; newLast30Days: number; mrr: number
     trialsEndingIn7Days: number; trialsExpired: number
     byStatus: Record<string, number>; activeByPlan: Record<string, number>
+    signupSources: { source: string; total: number; last30Days: number; paying: number }[]
 }
 type Company = {
     id: string; name: string; createdAt: string; ownerName: string | null; ownerEmail: string | null
@@ -126,6 +127,7 @@ export default function AdminPage() {
     }
 
     const money = (v: number) => format.number(v, { style: "currency", currency: "BRL" })
+    const sourceName: Record<string, string> = { "": t("sources.unknown"), direct: t("sources.direct"), "booking-page": t("sources.bookingPage") }
     const kpis = overview ? [
         [t("kpi.mrr"), money(overview.mrr)],
         [t("kpi.active"), overview.byStatus.ACTIVE ?? 0],
@@ -162,6 +164,33 @@ export default function AdminPage() {
                     <p className="text-sm text-foreground-muted">
                         {t("activeByPlan")}: {PLANS.map(p => `${t(`plans.${p}`)} ${overview.activeByPlan[p] ?? 0}`).join(" · ")}
                     </p>
+                )}
+
+                {overview && (
+                    <section>
+                        <h2 className="font-display text-lg font-bold text-foreground">{t("sources.title")}</h2>
+                        <p className="mt-1 text-sm text-foreground-muted">{t("sources.hint")}</p>
+                        <div className="mt-3 overflow-x-auto rounded-xl border border-border bg-surface">
+                            <table className="w-full text-left text-sm tabular-nums">
+                                <thead className="bg-background/50 text-foreground-muted">
+                                    <tr>
+                                        <th className="px-4 py-3 font-medium">{t("sources.source")}</th>
+                                        {["total", "last30", "paying"].map(c => <th key={c} className="px-4 py-3 text-right font-medium">{t(`sources.${c}`)}</th>)}
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-border">
+                                    {overview.signupSources.map(s => (
+                                        <tr key={s.source}>
+                                            <td className="px-4 py-3 text-foreground">{sourceName[s.source] ?? s.source}</td>
+                                            <td className="px-4 py-3 text-right text-foreground">{s.total}</td>
+                                            <td className="px-4 py-3 text-right text-foreground">{s.last30Days}</td>
+                                            <td className="px-4 py-3 text-right text-foreground">{s.paying}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
                 )}
 
                 <section className="overflow-hidden rounded-xl border border-border bg-surface">

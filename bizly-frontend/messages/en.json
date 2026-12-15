@@ -15,7 +15,12 @@
     "delete": "Delete",
     "close": "Close",
     "unexpectedError": "Unexpected error. Please try again.",
-    "language": "Language"
+    "language": "Language",
+    "guideLinks": {
+      "commission": "Not sure how much to pay? Run the numbers (in Portuguese)",
+      "monthlyPlan": "How to set up a plan and what to charge (in Portuguese)",
+      "bookingLink": "Where to put the link: Instagram, WhatsApp and Google (in Portuguese)"
+    }
   },
   "locales": {
     "en": "English",
@@ -1650,7 +1655,8 @@
       "who": "Who it's for",
       "guides": "Guides",
       "menu": "Menu",
-      "menuClose": "Close menu"
+      "menuClose": "Close menu",
+      "panel": "Go to dashboard"
     },
     "cta": "Start free",
     "ctaNote": "Free plan with no time limit. No card.",
@@ -2523,6 +2529,7 @@
             "The business's clients: name, phone, email, notes and appointment history.",
             "Online booking: name, phone and, if given, email of the person booking.",
             "Technical data: IP address and browser of each login session; access records (IP, date and time) of logins, password resets, online bookings and cancellations; your browser's notification address, if you turn notifications on; and the cookies described below.",
+            "Sign-up source: when you create an account, the name of the site you came from (for example, google) or the tag on the link you opened. It tells us which promotion works. If you visit and don't create an account, we don't keep this.",
             "Messages you send us through the feedback button in the dashboard."
           ]
         },
@@ -2716,6 +2723,17 @@
       "copy": "Copy message",
       "copied": "Message copied",
       "whatsapp": "Open in WhatsApp"
+    },
+    "sources": {
+      "title": "Where sign-ups come from",
+      "hint": "Add ?ref=name to the end of links you share, e.g. punctual.com.br/?ref=instagram.",
+      "source": "Source",
+      "total": "Sign-ups",
+      "last30": "Last 30 days",
+      "paying": "Paying",
+      "direct": "Direct or unknown",
+      "unknown": "Before tracking started",
+      "bookingPage": "A customer's booking page"
     }
   },
   "notFound": {

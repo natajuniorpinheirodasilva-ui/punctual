@@ -134,7 +134,7 @@ export function Slider(props: {
         <div>
             <div className="flex items-baseline justify-between gap-4">
                 <label htmlFor={id} className="font-medium text-foreground">{props.label}</label>
-                <span className="font-display text-3xl font-bold tabular-nums text-link">{props.display}</span>
+                <span className="whitespace-nowrap font-display text-3xl font-bold tabular-nums text-link">{props.display}</span>
             </div>
             <input
                 id={id}
