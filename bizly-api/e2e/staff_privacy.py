@@ -3,6 +3,7 @@
 Run against the throwaway API (README.md in this folder). Standard library only. Exits 1 on any failure.
 """
 import json, sys
+import winreset  # noqa: F401
 
 from races import PW, RUN, Sess, appt, check, day, fails, login, new_owner
 

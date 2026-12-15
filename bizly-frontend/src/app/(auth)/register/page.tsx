@@ -2,13 +2,14 @@
 
 import Link from "next/link"
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { toast } from "sonner"
 import AuthShell, { AuthField, PasswordInput, authButtonClass } from "@/components/AuthShell"
 import FormInput from "@/components/ui/FormInput"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
+import { paidPlanIds } from "@/lib/plans"
 
 export default function Register() {
     const router = useRouter()
@@ -17,6 +18,10 @@ export default function Register() {
     const tCommon = useTranslations("common")
     const tErrors = useTranslations("errors")
     const apiError = useApiError()
+    const tPlan = useTranslations("landing.plans.names")
+    // picked on the pricing page: the payment comes right after the account
+    const picked = useSearchParams().get("plan")
+    const plan = paidPlanIds.find(id => id === picked)
 
     const [companyName, setCompanyName] = useState("")
     const [name, setName] = useState("")
@@ -65,7 +70,7 @@ export default function Register() {
                 router.push("/login")
                 return
             }
-            router.push("/dashboard")
+            router.push(plan ? `/dashboard/settings?tab=plan&plan=${plan}` : "/dashboard")
             router.refresh()
         } catch {
             toast.error(tCommon("unexpectedError"))
@@ -77,7 +82,7 @@ export default function Register() {
     return (
         <AuthShell
             title={t("register.title")}
-            subtitle={t("register.subtitle")}
+            subtitle={plan ? t("register.subtitlePlan", { plan: tPlan(plan) }) : t("register.subtitle")}
             below={<>{t("register.haveAccount")}{" "}<Link href="/login" className="font-semibold text-link hover:underline">{t("register.login")}</Link></>}
         >
             <form onSubmit={handleRegister} className="flex flex-col gap-5">

@@ -8,20 +8,20 @@ import type { Plan } from "@/lib/serverApi"
 import { useRecommendedPlan } from "./priceStore"
 
 // the free plan isn't sold, so it isn't in the catalog
-const columns = ["FREE", "SOLO", "TEAM", "BUSINESS"] as const
+const columns = ["FREE", "SOLO", "TEAM", "TEAM_PLUS", "BUSINESS"] as const
 type Column = (typeof columns)[number]
 
 // What the API enforces: plans.features (migrations), bookingquota.go and exportlimits.go. Keep in sync.
 // from: the first plan that has it; "text": the cell shows landing.plans.values.<plan>.<row> instead of an icon.
 const groups: { id: string; rows: { id: string; from: Column | "text" }[] }[] = [
     { id: "size", rows: [{ id: "staff", from: "text" }, { id: "bookings", from: "text" }] },
-    { id: "booking", rows: [{ id: "basics", from: "FREE" }, { id: "page", from: "FREE" }, { id: "reschedule", from: "FREE" }, { id: "series", from: "FREE" }, { id: "noBranding", from: "SOLO" }] },
-    { id: "return", rows: [{ id: "reminders", from: "SOLO" }, { id: "winback", from: "SOLO" }, { id: "loyalty", from: "SOLO" }, { id: "clientPlans", from: "SOLO" }] },
-    { id: "money", rows: [{ id: "finance", from: "SOLO" }, { id: "tabs", from: "SOLO" }, { id: "commissions", from: "TEAM" }, { id: "pdf", from: "text" }] },
+    { id: "booking", rows: [{ id: "basics", from: "FREE" }, { id: "page", from: "FREE" }, { id: "reschedule", from: "FREE" }, { id: "series", from: "FREE" }, { id: "noBranding", from: "SOLO" }, { id: "slug", from: "TEAM" }] },
+    { id: "return", rows: [{ id: "reminders", from: "SOLO" }, { id: "winback", from: "SOLO" }, { id: "loyalty", from: "SOLO" }, { id: "clientPlans", from: "TEAM" }] },
+    { id: "money", rows: [{ id: "finance", from: "SOLO" }, { id: "tabs", from: "TEAM" }, { id: "commissions", from: "TEAM" }, { id: "pdf", from: "text" }] },
 ]
 
 // Everything side by side, with the same plan highlighted as in the cards above. On phones each feature's name takes
-// its own line over the four answers; the roles keep it a table for screen readers despite the changed display.
+// its own line over the five answers; the roles keep it a table for screen readers despite the changed display.
 export default function PlanComparison({ plans }: { plans: Plan[] }) {
     const t = useTranslations("landing")
     const format = useFormatter()
@@ -31,8 +31,8 @@ export default function PlanComparison({ plans }: { plans: Plan[] }) {
         const p = plans.find(plan => plan.id === id)?.price
         return p && format.number(p.base, { style: "currency", currency: p.currency })
     }
-    const row = "max-sm:grid max-sm:grid-cols-4 border-b border-border"
-    const cell = (id: Column) => `px-1 text-center sm:px-4 ${id === recommended ? "bg-primary-light" : ""}`
+    const row = "max-sm:grid max-sm:grid-cols-5 border-b border-border"
+    const cell = (id: Column) => `px-1 text-center sm:px-2 lg:px-3 ${id === recommended ? "bg-primary-light" : ""}`
 
     return (
         <section className="border-t border-border">
@@ -41,12 +41,12 @@ export default function PlanComparison({ plans }: { plans: Plan[] }) {
                 <table role="table" aria-labelledby="plan-comparison" className="mt-10 w-full border-collapse max-sm:block sm:table-fixed">
                     {/* stays under the site header while the rows scroll */}
                     <thead role="rowgroup" className="sticky top-16 z-10 bg-background max-sm:block">
-                        <tr role="row" className="max-sm:grid max-sm:grid-cols-4">
-                            <td className="w-[34%] border-b-2 border-ink max-sm:hidden" />
+                        <tr role="row" className="max-sm:grid max-sm:grid-cols-5">
+                            <td className="w-[27%] border-b-2 border-ink max-sm:hidden" />
                             {columns.map(id => (
-                                <th key={id} role="columnheader" scope="col" className={`border-b-2 px-1 py-3 text-center transition-colors duration-300 sm:px-4 sm:py-4 ${id === recommended ? "border-[#1c3faa] bg-[#1c3faa] text-white" : "border-ink text-ink"}`}>
-                                    <span className="block font-display text-base font-bold sm:text-2xl">{t(`plans.names.${id}`)}</span>
-                                    <span className={`block text-xs font-normal tabular-nums sm:text-base ${id === recommended ? "text-white/90" : "text-foreground-muted"}`}>{priceOf(id)}</span>
+                                <th key={id} role="columnheader" scope="col" className={`border-b-2 px-0.5 py-3 text-center align-bottom transition-colors duration-300 max-sm:flex max-sm:flex-col max-sm:justify-end sm:px-2 sm:py-4 ${id === recommended ? "border-[#1c3faa] bg-[#1c3faa] text-white" : "border-ink text-ink"}`}>
+                                    <span className="block font-display text-sm font-bold leading-tight sm:text-lg lg:text-2xl">{t(`plans.names.${id}`)}</span>
+                                    <span className={`block text-[11px] font-normal tabular-nums sm:text-sm lg:text-base ${id === recommended ? "text-white/90" : "text-foreground-muted"}`}>{priceOf(id)}</span>
                                 </th>
                             ))}
                         </tr>
@@ -55,11 +55,11 @@ export default function PlanComparison({ plans }: { plans: Plan[] }) {
                         {groups.map(group => (
                             <Fragment key={group.id}>
                                 <tr role="row" className="max-sm:block">
-                                    <th role="rowheader" scope="colgroup" colSpan={5} className="pb-2 pt-9 text-left font-display text-xl font-bold text-ink max-sm:block">{t(`plans.groups.${group.id}`)}</th>
+                                    <th role="rowheader" scope="colgroup" colSpan={6} className="pb-2 pt-9 text-left font-display text-xl font-bold text-ink max-sm:block">{t(`plans.groups.${group.id}`)}</th>
                                 </tr>
                                 {group.rows.map(({ id: rowId, from }) => (
                                     <tr key={rowId} role="row" className={row}>
-                                        <th role="rowheader" scope="row" className="pr-4 text-left font-medium text-foreground max-sm:col-span-4 max-sm:pt-3 sm:py-4">{t(`plans.rows.${rowId}`)}</th>
+                                        <th role="rowheader" scope="row" className="pr-4 text-left font-medium text-foreground max-sm:col-span-5 max-sm:pt-3 sm:py-4">{t(`plans.rows.${rowId}`)}</th>
                                         {columns.map(id => {
                                             const has = from === "text" || columns.indexOf(id) >= columns.indexOf(from)
                                             return (
@@ -81,8 +81,8 @@ export default function PlanComparison({ plans }: { plans: Plan[] }) {
                             <td />
                             {columns.map(id => (
                                 <td key={id} role="cell" className={`${cell(id)} py-6`}>
-                                    <Link href="/register" className={`inline-flex w-full items-center justify-center rounded-sm px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${id === recommended ? "bg-primary text-white hover:bg-primary-hover" : "border border-border-strong text-foreground hover:border-primary hover:text-link"}`}>
-                                        {t(id === "FREE" ? "plans.freeShort" : "header.start")}
+                                    <Link href={id === "FREE" ? "/register" : `/register?plan=${id}`} className={`inline-flex w-full items-center justify-center rounded-sm px-3 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${id === recommended ? "bg-primary text-white hover:bg-primary-hover" : "border border-border-strong text-foreground hover:border-primary hover:text-link"}`}>
+                                        {t(id === "FREE" ? "plans.freeShort" : "plans.subscribeShort")}
                                     </Link>
                                 </td>
                             ))}

@@ -8,6 +8,7 @@ ADMIN_TOTP_SECRET=GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ):
 Standard library only. Exits 1 on any failure.
 """
 import base64, hashlib, hmac, http.cookiejar, json, struct, sys, time, urllib.request
+import winreset  # noqa: F401
 
 API = "http://127.0.0.1:8091/api/v1"
 PW, PW2 = "senha-forte-123", "outra-senha-456"

@@ -72,6 +72,12 @@ export async function proxy(request: NextRequest) {
         return NextResponse.redirect(new URL("/dashboard", request.url))
     }
 
+    // a plan picked on the pricing page by someone already signed in: straight to paying for it
+    const plan = request.nextUrl.searchParams.get("plan")
+    if (hasSession && pathname === "/register" && plan) {
+        return NextResponse.redirect(new URL(`/dashboard/settings?tab=plan&plan=${encodeURIComponent(plan)}`, request.url))
+    }
+
     if (!hasSession && pathname.startsWith("/dashboard")) {
         return NextResponse.redirect(new URL("/", request.url))
     }
@@ -80,5 +86,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ["/", "/dashboard/:path*", "/admin", "/admin-area", "/api/:path*"],
+    matcher: ["/", "/register", "/dashboard/:path*", "/admin", "/admin-area", "/api/:path*"],
 }

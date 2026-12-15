@@ -125,11 +125,12 @@ type bookingStaff struct {
 }
 
 type bookingSettings struct {
-	Enabled      bool   `json:"enabled"`
-	Slug         string `json:"slug"`
-	LeadMinutes  int    `json:"leadMinutes"`
-	MaxDaysAhead int    `json:"maxDaysAhead"`
-	StepMinutes  int    `json:"stepMinutes"`
+	Enabled       bool   `json:"enabled"`
+	Slug          string `json:"slug"`
+	CanChangeSlug bool   `json:"canChangeSlug"` // the plan lets the business choose its address
+	LeadMinutes   int    `json:"leadMinutes"`
+	MaxDaysAhead  int    `json:"maxDaysAhead"`
+	StepMinutes   int    `json:"stepMinutes"`
 	// the client cancels/reschedules through their link up to this long before the appointment (0 = until it starts)
 	CancelMinutes int            `json:"cancelMinutes"`
 	HasHours      bool           `json:"hasHours"`    // business hours are set (needed to offer times)
@@ -140,7 +141,12 @@ type bookingSettings struct {
 
 func (s *Server) loadBookingSettings(ctx context.Context, companyID string) (bookingSettings, error) {
 	var b bookingSettings
-	err := database.WithTenant(ctx, s.db, companyID, func(tx pgx.Tx) error {
+	canChange, err := s.hasFeature(ctx, companyID, featureCustomSlug)
+	if err != nil {
+		return b, err
+	}
+	b.CanChangeSlug = canChange
+	err = database.WithTenant(ctx, s.db, companyID, func(tx pgx.Tx) error {
 		err := tx.QueryRow(ctx, `
 			SELECT booking_enabled, slug, booking_lead_min, booking_max_days, booking_step_min, cancel_min_minutes,
 			       EXISTS (SELECT 1 FROM business_hours), EXISTS (SELECT 1 FROM services WHERE is_active AND online)
@@ -290,7 +296,7 @@ func (s *Server) loadPublicCompany(ctx context.Context, slug string) (publicComp
 	if sub.Access != accessFull {
 		return c, false, nil
 	}
-	c.clientPlans = slices.Contains(sub.Features, featureClientPlans)
+	c.clientPlans = slices.Contains(sub.Features, featurePlansKeep)
 	c.branding = !slices.Contains(sub.Features, featureNoBranding)
 	c.loyalty = slices.Contains(sub.Features, featureLoyalty)
 	c.ownerOnly = sub.TeamPaused

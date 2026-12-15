@@ -7,6 +7,7 @@ Run against a throwaway API (never the owner's 8080), from bizly-api/, with NO_R
 Standard library only. Exits 1 on any failure.
 """
 import json, urllib.request, http.cookiejar, datetime, sys, time
+import winreset  # noqa: F401
 RUN = str(int(time.time()))
 BASE = "http://127.0.0.1:8091/api/v1"
 ok = fail = 0

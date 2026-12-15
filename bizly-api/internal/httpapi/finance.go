@@ -3,6 +3,7 @@ package httpapi
 import (
 	"cmp"
 	"context"
+	"errors"
 	"net/http"
 	"slices"
 	"strconv"
@@ -113,6 +114,7 @@ type dashboardStats struct {
 type dashboardSetup struct {
 	Services    bool `json:"services"`    // a service of their own (not the automatic "general appointment")
 	Team        bool `json:"team"`        // someone else joined or was invited
+	OnePerson   bool `json:"onePerson"`   // the plan is for one person: no one to invite
 	Booking     bool `json:"booking"`     // the online booking link is on
 	Appointment bool `json:"appointment"` // at least one appointment
 }
@@ -179,6 +181,11 @@ func (s *Server) handleDashboardStats(w http.ResponseWriter, r *http.Request) {
 		if err != nil {
 			return err
 		}
+		sub, err := loadSubscriptionFrom(ctx, tx, claims.CompanyID)
+		if err != nil && !errors.Is(err, errNoSubscription) {
+			return err
+		}
+		setup.OnePerson = sub.MaxStaff != nil && *sub.MaxStaff == 1
 		stats.Setup = &setup
 
 		day, err := sumMoney(ctx, tx, today, tomorrow)

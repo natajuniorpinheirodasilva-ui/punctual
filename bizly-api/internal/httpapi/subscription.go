@@ -10,8 +10,7 @@ import (
 )
 
 const (
-	trialPlanID = "TEAM" // the trial shows the Team plan (Business is for large teams)
-	trialDays   = 30
+	trialDays = 30 // sign-ups start on Free since 15/12/2026; only trials from before it use this
 	// days a PAST_DUE company keeps full access after the period ends
 	pastDueGraceDays = 7
 )
@@ -21,8 +20,8 @@ const (
 	accessReadOnly = "read_only"
 )
 
-// freePlanID is where a company lands when its trial ends or its paid plan lapses. Never stored: the
-// subscription keeps its real status, and loadSubscription answers FREE (status "FREE") instead.
+// freePlanID is where every company starts (stored as plan and status FREE), and where it lands when a trial ends or
+// a paid plan lapses: then the row keeps its real status, and loadSubscription answers FREE instead.
 const (
 	freePlanID = "FREE"
 	statusFree = "FREE"
@@ -37,6 +36,9 @@ const (
 	featureWinback     = "winback"
 	featureLoyalty     = "loyalty"
 	featureTabs        = "tabs"
+	featureCustomSlug  = "custom_slug" // choose the address of the booking link
+	// every paid plan: whoever moved down to Solo goes on serving (and charging) the subscribers it already has
+	featurePlansKeep = "client_plans_keep"
 )
 
 var errNoSubscription = errors.New("company has no subscription")
@@ -129,7 +131,7 @@ func loadSubscriptionFrom(ctx context.Context, q queryRower, companyID string) (
 
 	sub.Access = accessFor(sub.Status, sub.TrialEndsAt, sub.CurrentPeriodEnd, time.Now())
 	if sub.Access != accessFull {
-		// trial over or plan lapsed: the free plan, not a locked account
+		// never subscribed, trial over or plan lapsed: the free plan, not a locked account
 		err := q.QueryRow(ctx, "SELECT name, max_staff, features FROM plans WHERE id = $1", freePlanID).
 			Scan(&sub.PlanName, &sub.MaxStaff, &sub.Features)
 		if err != nil {

@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // the first ones live in "pricing", the rest are shared with the landing
 const ownFaqs = ["fees", "pay", "change", "cancel"] as const
-const sharedFaqs = ["card", "trialEnd", "quota"] as const
+const sharedFaqs = ["card", "tryFirst", "quota"] as const
 
 export default async function PricingPage() {
     const t = await getTranslations("pricing")

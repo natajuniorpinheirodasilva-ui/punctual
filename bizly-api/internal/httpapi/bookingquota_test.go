@@ -7,9 +7,10 @@ func TestBookingQuotaFor(t *testing.T) {
 		plan, status string
 		want         bookingQuota
 	}{
-		{"BUSINESS", "TRIALING", trialBookingQuota}, // the trial runs on Business but gets the trial quota
+		{"BUSINESS", "TRIALING", trialBookingQuota}, // the trial quota, whatever plan it runs on
 		{"SOLO", "ACTIVE", bookingQuota{monthly: 200}},
 		{"TEAM", "ACTIVE", bookingQuota{monthly: 1000}},
+		{"TEAM_PLUS", "ACTIVE", bookingQuota{monthly: 3000}},
 		{"BUSINESS", "ACTIVE", bookingQuota{monthly: 5000, unlimited: true}},
 		{"TEAM", "PAST_DUE", bookingQuota{monthly: 1000}},
 		{"GOLD", "ACTIVE", bookingQuota{monthly: 200}}, // unknown plan: the smallest

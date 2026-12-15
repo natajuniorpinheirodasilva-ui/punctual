@@ -12,8 +12,7 @@ import (
 // Export limits. Measured cost of a PDF (BenchmarkRenderPDF): ~44 KB of memory per row, ~20 ms per
 // 1,000 rows. A year of a 3-chair shop is ~7,000 rows (~300 MB), so the period, the row count and how
 // many PDFs a day depend on the plan, and only a few PDFs are built at the same time.
-// Most sign-ups stay on the free trial, so the trial gets the cheapest limits even though it unlocks
-// every feature.
+// Most sign-ups stay on Free, so it gets the cheapest limits.
 
 type exportLimits struct {
 	MaxDays int `json:"max_days"` // longest period in one PDF
@@ -22,10 +21,11 @@ type exportLimits struct {
 }
 
 var exportLimitsByPlan = map[string]exportLimits{
-	"SOLO":     {MaxDays: 31, MaxRows: 1500, PerDay: 30},
-	"TEAM":     {MaxDays: 93, MaxRows: 4000, PerDay: 60},
-	"BUSINESS": {MaxDays: 366, MaxRows: 8000, PerDay: 120},
-	freePlanID: {MaxDays: 31, MaxRows: 1000, PerDay: 5},
+	"SOLO":      {MaxDays: 31, MaxRows: 1500, PerDay: 30},
+	"TEAM":      {MaxDays: 93, MaxRows: 4000, PerDay: 60},
+	"TEAM_PLUS": {MaxDays: 186, MaxRows: 6000, PerDay: 90},
+	"BUSINESS":  {MaxDays: 366, MaxRows: 8000, PerDay: 120},
+	freePlanID:  {MaxDays: 31, MaxRows: 1000, PerDay: 5},
 }
 
 // worst case per trial PDF: ~45 MB for ~35 ms; at most 10 a day

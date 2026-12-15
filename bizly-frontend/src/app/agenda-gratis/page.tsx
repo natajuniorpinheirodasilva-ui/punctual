@@ -31,7 +31,7 @@ const excluded = [
 ]
 
 const faqs = [
-    { q: "É grátis mesmo ou é só um teste?", a: "São as duas coisas. A conta começa com 30 dias do plano Equipe completo, sem pedir cartão. Quando o teste acaba, se você não assinar, ela continua no plano Grátis, sem prazo, com os seus dados." },
+    { q: "É grátis mesmo ou é só um teste?", a: "É grátis mesmo. A conta já começa no plano Grátis, sem pedir cartão, e não tem prazo para acabar. Você só paga se quiser mudar para um plano com mais recursos." },
     { q: `O que conta nos ${bookings} agendamentos por mês?`, a: "Só o que o cliente marca pelo link. O que você mesmo marca no painel não conta." },
     { q: "O cliente precisa criar conta?", a: "Não. Ele abre o link, escolhe o serviço e o horário e informa nome e telefone." },
     { q: "Quando vale a pena pagar?", a: "Quando as faltas começam a pesar, porque o lembrete é dos planos pagos, ou quando mais alguém passa a atender com você." },

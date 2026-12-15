@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { toast } from "sonner"
 import { useLocale, useTranslations } from "next-intl"
 import { ChevronRight, Copy, Edit, Info, MessageCircle, Plus, RefreshCw, Trash, X } from "lucide-react"
@@ -64,6 +65,7 @@ const EMPTY_PLAN: PlanForm = {
 export default function PlansPage() {
     const t = useTranslations("clientPlans")
     const tCommon = useTranslations("common")
+    const tPaid = useTranslations("paidFeature")
     const locale = useLocale()
     const apiError = useApiError()
     const { me, isManager } = useSession()
@@ -93,6 +95,7 @@ export default function PlansPage() {
     // bumped after each change: the effect below fetches everything again
     const [version, setVersion] = useState(0)
     const [paidOnly, setPaidOnly] = useState(false) // the free plan: show what it is and where to get it
+    const [canSell, setCanSell] = useState(false) // false on Solo: existing subscribers go on, nothing new
     const reload = () => setVersion(v => v + 1)
 
     useEffect(() => {
@@ -106,9 +109,10 @@ export default function PlansPage() {
                     apiFetch("/api/v1/services"),
                     apiFetch("/api/v1/settings/company"),
                 ])
-                const [bookingRes, settingsRes] = await Promise.all([
+                const [bookingRes, settingsRes, subscriptionRes] = await Promise.all([
                     apiFetch("/api/v1/settings/booking"),
                     apiFetch("/api/v1/client-plans/settings"),
+                    apiFetch("/api/v1/subscription"),
                 ])
                 if (ignore) return
                 if (await isPaidOnly(plansRes)) {
@@ -119,8 +123,13 @@ export default function PlansPage() {
                     toast.error(t("toasts.loadFailed"))
                     return
                 }
-                setPlans(await plansRes.json())
-                setSubscribers(await subsRes.json())
+                const [planList, subList] = await Promise.all([plansRes.json(), subsRes.json()])
+                const sells = !subscriptionRes.ok || (await subscriptionRes.json()).features.includes("client_plans")
+                if (ignore) return
+                setCanSell(sells)
+                setPaidOnly(!sells && planList.length === 0 && subList.length === 0)
+                setPlans(planList)
+                setSubscribers(subList)
                 if (servicesRes.ok) setServices(await servicesRes.json())
                 if (companyRes.ok) setCurrency((await companyRes.json()).currency)
                 if (bookingRes.ok) setSlug((await bookingRes.json()).slug ?? "")
@@ -265,11 +274,20 @@ export default function PlansPage() {
                     <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("description")}</p>
                 </div>
-                <button onClick={openCreate} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
-                    <Plus className="h-4 w-4" />
-                    {t("addPlan")}
-                </button>
+                {canSell && (
+                    <button onClick={openCreate} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
+                        <Plus className="h-4 w-4" />
+                        {t("addPlan")}
+                    </button>
+                )}
             </header>
+
+            {!isLoading && !canSell && (
+                <p className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground-muted">
+                    {t("keepNotice")}{" "}
+                    <Link href="/dashboard/settings?tab=plan" className="font-medium text-link hover:underline">{tPaid("cta")}</Link>
+                </p>
+            )}
 
             {/* payment is manual for now */}
             <p className="flex gap-3 rounded-lg border border-primary-border bg-primary-light px-4 py-3 text-sm text-primary-dark">
@@ -279,7 +297,7 @@ export default function PlansPage() {
 
             {/* how online bookings find the plan */}
             <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-surface px-5 py-4 shadow-sm">
-                <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-primary" checked={linkOnly}
+                <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-primary" checked={linkOnly} disabled={!canSell}
                     onChange={e => toggleLinkOnly(e.target.checked)} />
                 <span>
                     <span className="block text-sm font-medium text-foreground">{t("linkOnly.label")}</span>
@@ -319,10 +337,10 @@ export default function PlansPage() {
                                 </div>
                                 {p.isActive && (
                                     <div className="flex shrink-0 gap-1">
-                                        <button onClick={() => openEdit(p)} aria-label={t("editLabel", { name: p.name })}
+                                        {canSell && <button onClick={() => openEdit(p)} aria-label={t("editLabel", { name: p.name })}
                                             className="rounded-md p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link cursor-pointer">
                                             <Edit className="h-4 w-4" />
-                                        </button>
+                                        </button>}
                                         <button onClick={() => setToDelete(p)} aria-label={t("deleteLabel", { name: p.name })}
                                             className="rounded-md p-2 text-danger transition-colors hover:bg-danger-light cursor-pointer">
                                             <Trash className="h-4 w-4" />
@@ -342,12 +360,12 @@ export default function PlansPage() {
                         <h2 className="font-display text-xl font-bold text-ink">{t("subscribersTitle")}</h2>
                         <p className="mt-0.5 text-sm text-foreground-muted">{t("subscribersHint")}</p>
                     </div>
-                    <button onClick={() => setSubModal(true)} disabled={activePlans.length === 0}
+                    {canSell && <button onClick={() => setSubModal(true)} disabled={activePlans.length === 0}
                         title={activePlans.length === 0 ? t("needPlanFirst") : undefined}
                         className={`${secondaryButtonClass} disabled:cursor-not-allowed disabled:opacity-50`}>
                         <Plus className="h-4 w-4" />
                         {t("addSubscriber")}
-                    </button>
+                    </button>}
                 </div>
                 {isLoading ? (
                     <div className="h-24 animate-pulse bg-border/40" />

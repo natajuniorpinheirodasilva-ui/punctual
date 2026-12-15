@@ -55,7 +55,7 @@ export default function NoShowCalculator({ plans }: Props) {
                 {payback.length > 0 && (
                     <div className="mt-7 border-t border-white/30 pt-5">
                         <p className="font-semibold">{t("paybackTitle")}</p>
-                        <ul className="mt-2 grid grid-cols-3 gap-3">
+                        <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4">
                             {payback.map(p => (
                                 <li key={p.name}>
                                     <span className="block text-sm text-white/90">{p.name}</span>

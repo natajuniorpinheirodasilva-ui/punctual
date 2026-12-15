@@ -118,7 +118,7 @@ func (s *Server) handleUpdateMe(w http.ResponseWriter, r *http.Request) {
 }
 
 // termsVersion is the date of the Terms/Privacy text shown at sign-up; bump it when they change.
-const termsVersion = "2026-12-14"
+const termsVersion = "2026-12-15"
 
 func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	var req registerRequest
@@ -216,9 +216,8 @@ func (s *Server) handleRegister(w http.ResponseWriter, r *http.Request) {
 	}
 
 	_, err = tx.Exec(ctx, `
-		INSERT INTO subscriptions (company_id, plan_id, status, trial_ends_at)
-		VALUES ($1, $2, 'TRIALING', now() + make_interval(days => $3))`,
-		companyID, trialPlanID, trialDays)
+		INSERT INTO subscriptions (company_id, plan_id, status) VALUES ($1, $2, $3)`,
+		companyID, freePlanID, statusFree)
 	if err != nil {
 		s.logger.Error("register: insert subscription", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)

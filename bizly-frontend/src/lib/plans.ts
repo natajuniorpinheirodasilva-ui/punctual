@@ -4,10 +4,13 @@ export const planLimits = {
     FREE: { staff: 1, bookings: 100 },
     SOLO: { staff: 1, bookings: 200 },
     TEAM: { staff: 5, bookings: 1000 },
-    BUSINESS: { staff: 15, bookings: null },
+    TEAM_PLUS: { staff: 15, bookings: 3000 },
+    BUSINESS: { staff: 50, bookings: null },
 } as const
 
-export type PaidPlanId = "SOLO" | "TEAM" | "BUSINESS"
+// the plans on sale, smallest first
+export const paidPlanIds = ["SOLO", "TEAM", "TEAM_PLUS", "BUSINESS"] as const
+export type PaidPlanId = (typeof paidPlanIds)[number]
 
 export const fitsStaff = (id: keyof typeof planLimits, staff: number) => staff <= planLimits[id].staff
 export const fitsBookings = (id: keyof typeof planLimits, monthly: number) => monthly <= (planLimits[id].bookings ?? Infinity)
@@ -15,5 +18,5 @@ export const fitsBookings = (id: keyof typeof planLimits, monthly: number) => mo
 // The cheapest paid plan that holds both the team and the month's bookings. The one rule for every suggestion:
 // cards and table on the site, plan cards in the dashboard.
 export function suggestPlan(staff: number, monthlyBookings: number): PaidPlanId {
-    return (["SOLO", "TEAM"] as const).find(id => fitsStaff(id, staff) && fitsBookings(id, monthlyBookings)) ?? "BUSINESS"
+    return paidPlanIds.find(id => fitsStaff(id, staff) && fitsBookings(id, monthlyBookings)) ?? "BUSINESS"
 }

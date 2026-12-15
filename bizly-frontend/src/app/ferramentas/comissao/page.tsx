@@ -61,7 +61,7 @@ export default function Page() {
                         No Punctual, você define o percentual de cada um e a comissão é gravada quando o atendimento é concluído. Cada
                         profissional vê o que ganhou, sem ver o faturamento da casa.
                     </p>
-                    <Link href="/register" className={`mt-8 ${primaryCta}`}>Testar 30 dias grátis</Link>
+                    <Link href="/register" className={`mt-8 ${primaryCta}`}>Criar conta grátis</Link>
                 </div>
             </section>
         </PublicPage>

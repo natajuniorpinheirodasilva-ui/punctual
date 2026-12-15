@@ -1,10 +1,10 @@
 {
   "meta": {
-    "description": "Seus clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhos. Agenda da equipe, caixa e comissões num lugar só. Teste grátis por 30 dias, sem cartão.",
+    "description": "Seus clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhos. Agenda da equipe, caixa e comissões num lugar só. Comece grátis, sem cartão.",
     "title": "Agenda online para barbearia e salão com lembrete no WhatsApp | {brand}",
     "register": {
       "title": "Criar conta grátis",
-      "description": "Crie a sua agenda online em poucos minutos. 30 dias grátis no plano Equipe, sem cartão, e plano Grátis sem prazo depois."
+      "description": "Crie a sua agenda online em poucos minutos. Comece no plano Grátis, sem prazo e sem cartão, e mude de plano quando precisar de mais."
     }
   },
   "common": {
@@ -59,7 +59,7 @@
   "banner": {
     "pastDue": "Sua mensalidade venceu. Pague em Configurações, Plano e uso, e tudo continua funcionando normalmente.",
     "trial": "{days, plural, =0 {Seu teste grátis termina hoje.} one {Seu teste grátis termina amanhã.} other {Você está no teste grátis até {date}.}}",
-    "freeNow": "Seu teste acabou e a conta passou para o plano Grátis. Agenda e link continuam funcionando; lembretes, caixa e planos de clientes ficam nos planos pagos.",
+    "freeNow": "Seu teste acabou e a conta passou para o plano Grátis. Agenda e link continuam funcionando; lembretes e caixa ficam nos planos pagos.",
     "teamPaused": "O plano Grátis é para 1 pessoa: só você está usando a conta. A equipe volta quando você assinar um plano (ou remova as pessoas em Equipe).",
     "trialPlans": "Ver planos"
   },
@@ -103,7 +103,7 @@
       "submitting": "Entrando...",
       "forgot": "Esqueceu a senha?",
       "noAccount": "Ainda não tem conta?",
-      "register": "Comece o teste grátis"
+      "register": "Criar conta grátis"
     },
     "register": {
       "title": "Crie sua conta",
@@ -117,10 +117,11 @@
       "submitting": "Criando conta...",
       "haveAccount": "Já tem uma conta?",
       "login": "Entrar",
-      "subtitle": "30 dias grátis no plano Equipe. Sem cartão.",
+      "subtitle": "Comece no plano Grátis: sem prazo e sem cartão.",
       "passwordHint": "Pelo menos 8 caracteres.",
       "confirmPassword": "Confirme a senha",
-      "passwordMismatch": "As senhas não são iguais."
+      "passwordMismatch": "As senhas não são iguais.",
+      "subtitlePlan": "Crie a conta e, em seguida, pague o plano {plan}."
     },
     "reset": {
       "title": "Esqueceu a senha?",
@@ -403,13 +404,13 @@
       "usageCount": "{used} de {quota} agendamentos online",
       "usageCountUnlimited": "{used, plural, one {# agendamento online} other {# agendamentos online}} neste mês",
       "stopped": "O seu link parou de aceitar agendamentos: você atingiu a cota deste mês.",
-      "stoppedTrial": "O seu link parou de aceitar agendamentos: você atingiu a cota do teste grátis.",
+      "stoppedTrial": "O seu link parou de aceitar agendamentos: você atingiu a cota do plano.",
       "overage": "Continuar aceitando depois da cota, pagando {price} por agendamento extra",
       "overageHint": "Pague pelo uso: os agendamentos extras entram na sua próxima fatura. Dá para desligar quando quiser.",
       "overageOn": "Pague pelo uso ativado.",
       "overageOff": "Pague pelo uso desativado.",
       "extraSoFar": "{extra, plural, one {# agendamento extra} other {# agendamentos extras}} neste mês: {cost}.",
-      "overageTrial": "Disponível nos planos pagos. O teste grátis inclui {quota} agendamentos online: assine um plano para continuar depois deles.",
+      "overageTrial": "Disponível nos planos pagos. O seu plano inclui {quota} agendamentos online: assine para continuar depois deles.",
       "ready": {
         "ok": "Tudo certo: o seu link já recebe agendamentos.",
         "missing": "Seu link ainda não recebe agendamentos. Falta:",
@@ -425,7 +426,9 @@
         "change": "Alterar endereço",
         "label": "Endereço do link",
         "hint": "De 3 a 40 letras minúsculas, números e hífen. O endereço antigo leva para o novo por 30 dias, com um aviso para o cliente; atualize a bio e os contatos.",
-        "saved": "Endereço do link alterado."
+        "saved": "Endereço do link alterado.",
+        "locked": "Escolher o endereço é do plano Equipe para cima.",
+        "seePlans": "Ver planos"
       },
       "cancel": "Cliente cancela ou remarca",
       "cancelHint": "Pelo link que ele recebe. Depois do prazo, ele precisa falar com você.",
@@ -440,6 +443,7 @@
       "plans": {
         "SOLO": "Solo",
         "TEAM": "Equipe",
+        "TEAM_PLUS": "Equipe Plus",
         "BUSINESS": "Negócio",
         "FREE": "Grátis"
       },
@@ -450,7 +454,7 @@
         "CANCELED": "Cancelado",
         "FREE": "Grátis"
       },
-      "trialEnds": "{days, plural, =0 {O teste termina hoje} one {Falta # dia de teste} other {Faltam # dias de teste}} (até {date}). No teste você usa o plano Equipe, com os limites do teste abaixo.",
+      "trialEnds": "{days, plural, =0 {O teste termina hoje} one {Falta # dia de teste} other {Faltam # dias de teste}} (até {date}). No teste você usa o plano {plan}, com os limites do teste abaixo.",
       "changeSoon": "Escolher e trocar de plano e pagar online chegam em breve.",
       "teamTitle": "Equipe",
       "teamCount": "{used} de {max} profissionais",
@@ -464,7 +468,7 @@
       "exportsHint": "A contagem recomeça todo dia.",
       "exportsTrial": "O teste grátis tem limites menores de PDF. Os planos pagos cobrem períodos maiores.",
       "loadFailed": "Não foi possível carregar o seu plano.",
-      "freeInfo": "Seu teste acabou e a conta está no plano Grátis: agenda, clientes e link de agendamento para 1 profissional. Lembrete no WhatsApp, caixa e planos de clientes são dos planos pagos. Seus dados continuam guardados.",
+      "freeInfo": "Agenda, clientes e link de agendamento para 1 profissional, sem prazo. Lembrete no WhatsApp, caixa e fidelidade começam no Solo.",
       "teamPaused": "O plano Grátis é para {max, plural, one {# pessoa} other {# pessoas}}: só o dono está usando a conta e o link só agenda com ele. A equipe volta quando você assinar (ou remova as pessoas em Equipe).",
       "billing": {
         "title": "Planos",
@@ -482,18 +486,27 @@
             "staff": "1 profissional",
             "bookings": "200 agendamentos pelo link por mês",
             "reminders": "Lembrete no WhatsApp com um toque",
-            "tools": "Caixa, planos de clientes e fidelidade"
+            "tools": "Caixa, fidelidade e clientes sumidos"
           },
           "TEAM": {
             "lead": "Tudo do Solo, e mais:",
             "staff": "Até 5 profissionais",
             "bookings": "1.000 agendamentos pelo link por mês",
             "commissions": "Relatório de comissão por profissional",
-            "pdf": "PDFs de até 3 meses"
+            "pdf": "PDFs de até 3 meses",
+            "clientPlans": "Planos mensais para os seus clientes",
+            "tabs": "Comanda, produtos e estoque",
+            "slug": "Você escolhe o endereço do link"
           },
-          "BUSINESS": {
+          "TEAM_PLUS": {
             "lead": "Tudo do Equipe, e mais:",
             "staff": "Até 15 profissionais",
+            "bookings": "3.000 agendamentos pelo link por mês",
+            "pdf": "PDFs de até 6 meses"
+          },
+          "BUSINESS": {
+            "lead": "Tudo do Equipe Plus, e mais:",
+            "staff": "Até 50 profissionais",
             "bookings": "Agendamentos pelo link sem limite",
             "pdf": "PDFs de até 1 ano"
           }
@@ -524,7 +537,7 @@
         "subscribeTitle": "Assinar o {plan}",
         "changeTitle": "Mudar para o {plan}",
         "confirmStart": "{price} por mês. Você escolhe Pix, boleto ou cartão na próxima página, e o plano é ativado assim que o pagamento cair.",
-        "confirmTrial": "Seus dias grátis continuam valendo: o mês pago só começa a contar depois deles.",
+        "confirmTrial": "O {plan} é liberado assim que o pagamento cair. Seus dias grátis continuam valendo: o mês pago só começa a contar depois deles.",
         "confirmUpgrade": "Hoje você paga só {amount}, a diferença até {date}, e o plano novo é ativado assim que o pagamento cair. Depois, {price} por mês.",
         "confirmDowngrade": "Você aproveita o {plan} até {date}, que já está pago. Depois passa para o {next}, por {price} ao mês.",
         "document": "CPF ou CNPJ",
@@ -544,7 +557,8 @@
         "fits": "Ideal para você",
         "perPerson": "Com {count} profissionais, sai por {price} cada",
         "perDay": "{price} por dia",
-        "fitsNote": "\"Ideal para você\" é uma recomendação nossa, pelo tamanho da sua equipe e pelos agendamentos do link neste mês. Confira os limites de cada plano antes de escolher."
+        "fitsNote": "\"Ideal para você\" é uma recomendação nossa, pelo tamanho da sua equipe e pelos agendamentos do link neste mês. Confira os limites de cada plano antes de escolher.",
+        "waitingTrialOther": "O {plan} é liberado assim que o pagamento cair, sem esperar o teste acabar. Seus dias grátis não se perdem: o mês pago começa depois deles."
       }
     },
     "permissions": {
@@ -1169,7 +1183,7 @@
     "title": "Equipe",
     "subtitle": "Convide seus profissionais. Cada um tem o seu login e vê a própria agenda.",
     "invite": "Convidar profissional",
-    "seats": "{used} de {max} profissionais do seu plano",
+    "seats": "{used} de {max, plural, one {# profissional} other {# profissionais}} do seu plano",
     "seatsUnlimited": "{used, plural, one {# profissional} other {# profissionais}}",
     "roles": {
       "OWNER": "Dono",
@@ -1257,7 +1271,8 @@
       "tabHours": "Horário",
       "unsaved": "Alterações não salvas",
       "upToDate": "Tudo salvo"
-    }
+    },
+    "needMore": "Mude de plano para convidar mais gente"
   },
   "invite": {
     "title": "Entre na equipe da {company}",
@@ -1616,9 +1631,9 @@
   },
   "bookingQuota": {
     "warning": "Você já usou {used} dos {quota} agendamentos online incluídos neste mês.",
-    "trialWarning": "Você já usou {used} dos {quota} agendamentos online incluídos no teste grátis.",
+    "trialWarning": "Você já usou {used} dos {quota} agendamentos online incluídos no seu plano.",
     "reached": "O seu link de agendamento atingiu os {quota} agendamentos online deste mês e parou de aceitar novos. Ativar o pague pelo uso ({price} por agendamento extra)?",
-    "trialReached": "O seu link de agendamento atingiu os {quota} agendamentos online do teste grátis e parou de aceitar novos. Assine um plano para continuar.",
+    "trialReached": "O seu link de agendamento atingiu os {quota} agendamentos online do seu plano e parou de aceitar novos. Assine um plano para continuar.",
     "enable": "Ativar ({price} cada)",
     "notNow": "Agora não",
     "enabled": "Pague pelo uso ativado: o seu link voltou a aceitar agendamentos.",
@@ -1631,14 +1646,14 @@
       "pricing": "Planos",
       "faq": "Perguntas",
       "login": "Entrar",
-      "start": "Testar grátis",
+      "start": "Começar grátis",
       "who": "Para quem",
       "guides": "Guias",
       "menu": "Menu",
       "menuClose": "Fechar menu"
     },
-    "cta": "Começar teste grátis",
-    "ctaNote": "30 dias grátis no plano Equipe. Sem cartão.",
+    "cta": "Começar grátis",
+    "ctaNote": "Plano Grátis sem prazo. Sem cartão.",
     "hero": {
       "title": "Cliente que esquece o horário é dinheiro que não volta.",
       "subtitle": "O Punctual manda o link de agendamento, lembra o cliente no WhatsApp na véspera e deixa ele remarcar sozinho. Você só atende.",
@@ -1646,12 +1661,13 @@
     },
     "plans": {
       "title": "Um preço por mês para a equipe toda",
-      "subtitle": "Sem cobrança por profissional, sem taxa de adesão e sem fidelidade. Teste 30 dias grátis, sem cartão.",
+      "subtitle": "Sem cobrança por profissional, sem taxa de adesão e sem fidelidade. Comece grátis e assine quando quiser mais.",
       "perMonth": "por mês",
       "priceUnavailable": "Preço em breve",
       "names": {
         "SOLO": "Solo",
         "TEAM": "Equipe",
+        "TEAM_PLUS": "Equipe Plus",
         "BUSINESS": "Negócio",
         "FREE": "Grátis"
       },
@@ -1670,7 +1686,8 @@
         "finance": "Caixa, despesas e lucro",
         "tabs": "Comanda, produtos e estoque",
         "commissions": "Relatório de comissão por profissional",
-        "pdf": "Período de cada PDF"
+        "pdf": "Período de cada PDF",
+        "slug": "Escolher o endereço do link"
       },
       "values": {
         "FREE": {
@@ -1688,39 +1705,33 @@
           "bookings": "1.000",
           "pdf": "3 meses"
         },
-        "BUSINESS": {
+        "TEAM_PLUS": {
           "staff": "Até 15",
+          "bookings": "3.000",
+          "pdf": "6 meses"
+        },
+        "BUSINESS": {
+          "staff": "Até 50",
           "bookings": "Sem limite",
           "pdf": "1 ano"
         }
       },
       "overage": "Passou dos agendamentos do mês? Você escolhe: ativar {price} por agendamento extra ou pausar o link até o mês virar. Agendamentos feitos por você no painel não contam.",
-      "trialNote": "O teste grátis é no plano Equipe completo, seja qual for o plano que você escolher depois. Se não assinar, a conta continua no Grátis.",
+      "trialNote": "O plano é liberado assim que o pagamento cair. Se você desistir em até 7 dias, devolvemos tudo.",
       "sizeQuestion": "Quantas pessoas atendem no seu negócio?",
       "perDay": "Dá {price} por dia",
       "perPerson": "Com {count} profissionais, sai por {price} cada",
       "cardPayback": "{count, plural, one {Evitou # falta no mês, o plano se pagou} other {Evitou # faltas no mês, o plano se pagou}} (atendimento de {price}).",
       "cards": {
-        "FREE": {
-          "note": "sem prazo",
-          "for": "Para começar hoje, sem pagar nada",
-          "detail": "Não é teste: é grátis para sempre",
-          "lead": "O essencial para marcar:",
-          "staff": "1 profissional",
-          "bookings": "100 agendamentos pelo link por mês",
-          "basics": "Agenda, clientes e serviços",
-          "page": "Página própria para o cliente marcar sozinho"
-        },
         "SOLO": {
           "for": "Para quem atende sozinho",
           "lead": "Tudo para encher a agenda:",
           "staff": "1 profissional",
           "bookings": "200 agendamentos pelo link por mês",
           "reminders": "Lembrete no WhatsApp com um toque",
-          "money": "Caixa, despesas e planos para clientes",
+          "money": "Caixa, despesas e lucro",
           "loyalty": "Cartão fidelidade",
           "winback": "Lista de clientes sumidos para chamar de volta",
-          "tabs": "Comanda, produtos e estoque",
           "noBranding": "Página de agendamento sem a nossa marca"
         },
         "TEAM": {
@@ -1729,15 +1740,26 @@
           "staff": "Até 5 profissionais",
           "bookings": "1.000 agendamentos pelo link por mês",
           "commissions": "Relatório de comissão por profissional",
-          "pdf": "Relatórios em PDF de até 3 meses"
+          "pdf": "Relatórios em PDF de até 3 meses",
+          "clientPlans": "Planos mensais para os seus clientes",
+          "tabs": "Comanda, produtos e estoque",
+          "slug": "Você escolhe o endereço do link"
+        },
+        "TEAM_PLUS": {
+          "lead": "Tudo do Equipe, e mais:",
+          "staff": "Até 15 profissionais",
+          "bookings": "3.000 agendamentos pelo link por mês",
+          "pdf": "Relatórios em PDF de até 6 meses",
+          "for": "Para a casa que está crescendo"
         },
         "BUSINESS": {
           "for": "Para equipes grandes",
-          "lead": "Tudo do Equipe, e mais:",
-          "staff": "Até 15 profissionais",
+          "lead": "Tudo do Equipe Plus, e mais:",
+          "staff": "Até 50 profissionais",
           "bookings": "Agendamentos pelo link sem limite",
           "pdf": "Relatórios em PDF de até 1 ano"
-        }
+        },
+        "nudge": "Por {price} a mais que o {plan}, cabem {count} pessoas"
       },
       "freeCta": "Criar conta grátis",
       "seeAll": "Comparar todos os recursos",
@@ -1753,21 +1775,22 @@
       "included": "Incluso",
       "notIncluded": "Não incluso",
       "freeShort": "Começar grátis",
-      "onlyOne": "Só para 1 profissional",
       "roomFor": "Cabe até {count} profissionais",
       "volumeQuestion": "Quantos atendimentos por semana?",
-      "tooFewBookings": "Vai até {limit} pelo link, e você faz uns {monthly, number} por mês"
+      "tooFewBookings": "Vai até {limit} pelo link, e você faz uns {monthly, number} por mês",
+      "freeLine": {
+        "title": "Só quer organizar a agenda? Comece grátis.",
+        "text": "1 profissional, {bookings} agendamentos pelo link por mês, clientes e página própria. Sem prazo e sem cartão."
+      },
+      "subscribe": "Assinar o {plan}",
+      "subscribeShort": "Assinar"
     },
     "faq": {
       "title": "Perguntas",
       "items": {
         "card": {
-          "q": "Preciso de cartão para testar?",
-          "a": "Não. Você cria a conta e usa por 30 dias sem informar cartão."
-        },
-        "trialEnd": {
-          "q": "O que acontece quando o teste acaba?",
-          "a": "Nada é apagado. A conta passa para o plano Grátis: agenda, clientes e link continuam funcionando para 1 profissional. Lembrete no WhatsApp, caixa e planos de clientes voltam quando você assinar."
+          "q": "Preciso de cartão para começar?",
+          "a": "Não. Você cria a conta no plano Grátis sem informar cartão e usa pelo tempo que quiser."
         },
         "app": {
           "q": "Meus clientes precisam baixar um aplicativo?",
@@ -1788,11 +1811,15 @@
         "data": {
           "q": "Meus dados ficam protegidos?",
           "a": "Cada empresa só enxerga os próprios dados, e as senhas são guardadas criptografadas. Você pode sair de todos os aparelhos com um clique."
+        },
+        "tryFirst": {
+          "q": "Dá para conhecer antes de pagar?",
+          "a": "Dá. O plano Grátis não tem prazo: agenda, clientes e link para 1 profissional. Se assinar um plano pago e desistir em até 7 dias, devolvemos o valor inteiro."
         }
       }
     },
     "final": {
-      "title": "Teste no seu negócio por 30 dias."
+      "title": "Comece grátis hoje."
     },
     "band": {
       "title": "Feito para quem trabalha com hora marcada",
@@ -1814,7 +1841,7 @@
       ]
     },
     "trust": [
-      "30 dias grátis no plano Equipe",
+      "Plano Grátis sem prazo",
       "Sem cartão de crédito",
       "Cancele quando quiser",
       "Preço fixo em reais"
@@ -1961,8 +1988,8 @@
           "text": "Dúvida ou problema? Mande um e-mail ou use o botão de sugestões no painel. Quem responde é quem faz o Punctual."
         },
         "card": {
-          "title": "Sem cartão para testar",
-          "text": "30 dias com tudo liberado. Não gostou, só não assina."
+          "title": "Sem cartão para começar",
+          "text": "O plano Grátis não tem prazo. Você só paga se quiser mais."
         },
         "data": {
           "title": "Os dados são seus",
@@ -1984,7 +2011,7 @@
     "niches": {
       "barbearia": {
         "metaTitle": "Agenda online para barbearia com lembrete no WhatsApp",
-        "metaDescription": "Agendamento online para barbearia: o cliente marca pelo link, recebe lembrete no WhatsApp e remarca sozinho. Agenda por barbeiro, caixa e comissão. 30 dias grátis.",
+        "metaDescription": "Agendamento online para barbearia: o cliente marca pelo link, recebe lembrete no WhatsApp e remarca sozinho. Agenda por barbeiro, caixa e comissão. Comece grátis.",
         "title": "Cadeira vazia é corte que não volta.",
         "subtitle": "Seus clientes marcam pelo link da bio, recebem lembrete no WhatsApp na véspera e remarcam sozinhos. Você vê a agenda de cada barbeiro, o caixa e a comissão de cada um.",
         "faq": {
@@ -2079,7 +2106,7 @@
       },
       "salao": {
         "metaTitle": "Agenda online para salão de beleza com lembrete no WhatsApp",
-        "metaDescription": "Sistema de agendamento para salão de beleza: link para as clientes marcarem, lembrete no WhatsApp, agenda por profissional, caixa e comissões. 30 dias grátis.",
+        "metaDescription": "Sistema de agendamento para salão de beleza: link para as clientes marcarem, lembrete no WhatsApp, agenda por profissional, caixa e comissões. Comece grátis.",
         "title": "Cliente que esquece o horário deixa a escova esfriando.",
         "subtitle": "No salão, cada serviço tem uma duração. As clientes marcam pelo link só nos horários que cabem, recebem lembrete no WhatsApp e remarcam sozinhas.",
         "faq": {
@@ -2089,7 +2116,7 @@
           },
           "q2": {
             "q": "Dá para usar com cabeleireiras, manicures e esteticistas juntas?",
-            "a": "Sim. Cada profissional tem a sua agenda e os seus serviços aparecem para a cliente escolher. No plano Equipe são até 5 profissionais; no Negócio, até 15."
+            "a": "Sim. Cada profissional tem a sua agenda e os seus serviços aparecem para a cliente escolher. No plano Equipe são até 5 profissionais; no Equipe Plus, até 15; no Negócio, até 50."
           }
         },
         "kicker": "Sistema de agendamento online para salão de beleza",
@@ -2174,7 +2201,7 @@
       },
       "manicure": {
         "metaTitle": "Agenda online para manicure com lembrete no WhatsApp",
-        "metaDescription": "Agendamento online para manicure: suas clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Controle de caixa incluso. 30 dias grátis.",
+        "metaDescription": "Agendamento online para manicure: suas clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Controle de caixa incluso. Comece grátis.",
         "title": "Pare de responder \"tem horário hoje?\" entre uma unha e outra.",
         "subtitle": "Mande o seu link uma vez. A cliente escolhe o serviço e o horário livre, recebe o lembrete no WhatsApp e, se precisar, remarca sozinha. Você segue atendendo.",
         "faq": {
@@ -2269,7 +2296,7 @@
       },
       "estetica": {
         "metaTitle": "Agenda online para clínica de estética com lembrete no WhatsApp",
-        "metaDescription": "Agendamento online para estética: clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Agenda por profissional, caixa e comissões. 30 dias grátis.",
+        "metaDescription": "Agendamento online para estética: clientes marcam pelo link, recebem lembrete no WhatsApp e remarcam sozinhas. Agenda por profissional, caixa e comissões. Comece grátis.",
         "title": "Uma sessão perdida pesa mais do que um corte.",
         "subtitle": "Procedimentos de estética são longos e caros: cada falta é um horário grande vazio. Com link de agendamento e lembrete no WhatsApp na véspera, a cliente confirma ou remarca a tempo.",
         "faq": {
@@ -2402,7 +2429,7 @@
     "dark": "escuro"
   },
   "legal": {
-    "updated": "Última atualização: 14 de dezembro de 2026.",
+    "updated": "Última atualização: 15 de dezembro de 2026.",
     "provider": "Responsável pelo Punctual: {provider}. Contato: {contact}.",
     "contactFallback": "o contato de suporte informado no site",
     "terms": {
@@ -2425,9 +2452,9 @@
           ]
         },
         {
-          "h": "Teste grátis, planos e pagamento",
+          "h": "Planos e pagamento",
           "p": [
-            "Toda conta nova tem 30 dias de teste grátis, sem cartão. Ao fim do teste, sem assinatura, a conta passa para o plano Grátis, com recursos limitados; nada é apagado por causa disso.",
+            "Toda conta nova começa no plano Grátis, sem cartão e sem prazo, com recursos limitados. Os planos pagos valem a partir do pagamento. Contas criadas antes de 15 de dezembro de 2026 com teste grátis usam o teste até a data de término e depois passam para o plano Grátis; nada é apagado por causa disso.",
             "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal e processada pelo Asaas: cada fatura pode ser paga por Pix, boleto ou cartão. Fatura com mais de 7 dias de atraso encerra a assinatura, e a conta passa para o plano Grátis. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
             "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte.",
             "Se você assinar um plano pago e desistir em até 7 dias depois do primeiro pagamento, devolvemos o valor integral (Código de Defesa do Consumidor, art. 49). Depois disso, você pode cancelar quando quiser, sem multa; o plano vale até o fim do período já pago."
@@ -2629,7 +2656,8 @@
       "trialsExpired": "Testes vencidos",
       "companies": "Empresas",
       "new30": "Novas em 30 dias",
-      "pastDue": "Atrasadas ou canceladas"
+      "pastDue": "Atrasadas ou canceladas",
+      "free": "No Grátis"
     },
     "activeByPlan": "Ativos por plano",
     "search": "Buscar por empresa ou e-mail do dono",
@@ -2652,13 +2680,16 @@
     "plans": {
       "SOLO": "Solo",
       "TEAM": "Equipe",
-      "BUSINESS": "Negócio"
+      "TEAM_PLUS": "Equipe Plus",
+      "BUSINESS": "Negócio",
+      "FREE": "Grátis"
     },
     "status": {
       "TRIALING": "Em teste",
       "ACTIVE": "Ativa",
       "PAST_DUE": "Atrasada",
-      "CANCELED": "Cancelada"
+      "CANCELED": "Cancelada",
+      "FREE": "Grátis"
     },
     "statusLabel": "Status",
     "trialEnds": "Fim do teste",
@@ -2796,7 +2827,7 @@
   "pricing": {
     "metaTitle": "Preços do {brand}: planos de agenda online",
     "metaTitleFrom": "Preços do {brand}: agenda online a partir de {price} por mês",
-    "metaDescription": "Planos Solo, Equipe e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. 30 dias grátis, sem cartão.",
+    "metaDescription": "Planos Solo, Equipe, Equipe Plus e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. Comece grátis, sem cartão.",
     "faq": {
       "fees": {
         "q": "Tem taxa escondida?",
@@ -2938,7 +2969,8 @@
     "planNoShowFree": "falta não gasta uso",
     "usageUnlimited": "{used} {used, plural, one {uso} other {usos}}",
     "moreOptions": "Mais opções",
-    "moreOptionsHint": "Já vem do jeito mais comum. Mexa só se precisar."
+    "moreOptionsHint": "Já vem do jeito mais comum. Mexa só se precisar.",
+    "keepNotice": "Quem já é assinante continua valendo: marque os pagamentos e mande os links normalmente. Criar planos e incluir clientes novos é do plano Equipe para cima."
   },
   "paidFeature": {
     "cta": "Ver planos",
@@ -2952,7 +2984,7 @@
     },
     "clientPlans": {
       "title": "Planos de clientes",
-      "body": "Venda mensalidades aos seus clientes (ex.: R$ 120 por mês, até 4 cortes) e acompanhe quem pagou. Disponível nos planos pagos."
+      "body": "Venda mensalidades aos seus clientes (ex.: R$ 120 por mês, até 4 cortes) e acompanhe quem pagou. Disponível a partir do plano Equipe."
     },
     "loyalty": {
       "title": "Cartão fidelidade",
@@ -2960,7 +2992,7 @@
     },
     "tabs": {
       "title": "Comanda e produtos",
-      "body": "Venda pomada, bebida e outros produtos junto com o atendimento, com estoque e comissão. Entra no caixa sozinho. Disponível nos planos pagos."
+      "body": "Venda pomada, bebida e outros produtos junto com o atendimento, com estoque e comissão. Entra no caixa sozinho. Disponível a partir do plano Equipe."
     }
   },
   "products": {
@@ -2993,7 +3025,8 @@
       "trackStock": "Controlar estoque",
       "trackStockHint": "Desconta a cada venda e avisa quando acabar.",
       "stock": "Quantidade em estoque"
-    }
+    },
+    "keepNotice": "Estes são os produtos que você já tinha. Vender na comanda e mudar os produtos é do plano Equipe para cima."
   },
   "paused": {
     "title": "Seu acesso está pausado",
@@ -3006,7 +3039,7 @@
     "title": "Central de ajuda",
     "intro": "Tudo o que o Punctual faz e como usar, tela por tela. Não achou o que procurava? Use o botão \"Sugestão ou problema\" no painel ou fale com o suporte.",
     "toc": "Nesta página",
-    "paidNote": "Recursos com o selo \"Pago\" existem nos planos Solo, Equipe e Negócio e no teste grátis.",
+    "paidNote": "Recursos com o selo \"Pago\" existem nos planos pagos. Comanda, produtos e planos para clientes começam no plano Equipe; o resto, no Solo.",
     "paid": "Pago",
     "sections": [
       {
@@ -3015,7 +3048,7 @@
         "items": [
           {
             "h": "Criar a conta",
-            "p": "Cadastre-se com nome, e-mail e o nome do negócio. A conta começa com 30 dias de teste grátis do plano Equipe, sem cartão."
+            "p": "Cadastre-se com nome, e-mail e o nome do negócio. A conta começa no plano Grátis, sem prazo e sem cartão."
           },
           {
             "h": "Deixar pronto para agendar",
@@ -3086,7 +3119,7 @@
           {
             "h": "Comanda",
             "paid": true,
-            "p": "Lance os produtos vendidos durante o atendimento. Ao concluir, o valor entra no caixa, o estoque baixa e a comissão de quem atendeu é calculada."
+            "p": "Lance os produtos vendidos durante o atendimento. Ao concluir, o valor entra no caixa, o estoque baixa e a comissão de quem atendeu é calculada. A partir do plano Equipe."
           },
           {
             "h": "PDF da agenda",
@@ -3161,7 +3194,7 @@
           {
             "h": "Produtos",
             "paid": true,
-            "p": "Preço, estoque (opcional) e comissão de quem vende. São lançados na comanda do atendimento."
+            "p": "Preço, estoque (opcional) e comissão de quem vende. São lançados na comanda do atendimento. A partir do plano Equipe."
           }
         ]
       },
@@ -3172,7 +3205,7 @@
           {
             "h": "Mensalidade",
             "paid": true,
-            "p": "Crie planos como \"4 cortes por mês por R$ 99,90\" ou \"corte ilimitado\", com cobrança semanal, quinzenal ou mensal, e escolha os serviços que entram."
+            "p": "Crie planos como \"4 cortes por mês por R$ 99,90\" ou \"corte ilimitado\", com cobrança semanal, quinzenal ou mensal, e escolha os serviços que entram. A partir do plano Equipe. Se você passar para o Solo, quem já é assinante continua, mas não dá para incluir gente nova."
           },
           {
             "h": "Assinantes",
@@ -3280,11 +3313,11 @@
         "items": [
           {
             "h": "Planos",
-            "p": "Grátis: 1 profissional e 100 agendamentos pelo link por mês. Solo (R$ 49,90/mês): 1 profissional, 200 pelo link e todos os recursos pagos. Equipe (R$ 99,90/mês): até 5 profissionais, 1.000 pelo link e relatório por profissional. Negócio (R$ 179,90/mês): até 15 profissionais e link sem limite."
+            "p": "Grátis: 1 profissional e 100 agendamentos pelo link por mês. Solo (R$ 49,90/mês): 1 profissional, 200 pelo link, lembrete, caixa e fidelidade. Equipe (R$ 99,90/mês): até 5 profissionais, 1.000 pelo link, comanda e estoque, planos para clientes, relatório por profissional e escolha do endereço do link. Equipe Plus (R$ 159,90/mês): até 15 profissionais e 3.000 pelo link. Negócio (R$ 179,90/mês): até 50 profissionais e link sem limite."
           },
           {
-            "h": "Teste grátis",
-            "p": "30 dias do plano Equipe, sem cartão, com até 50 agendamentos pelo link."
+            "h": "Assinar um plano",
+            "p": "Em Configurações > Plano e uso, escolha o plano e pague por Pix, boleto ou cartão. Ele é liberado assim que o pagamento cair. Se desistir em até 7 dias do primeiro pagamento, devolvemos o valor inteiro."
           },
           {
             "h": "Quando o plano acaba",
@@ -3292,7 +3325,7 @@
           },
           {
             "h": "Uso",
-            "p": "Em Configurações > Plano e uso você vê o plano, os dias de teste, o tamanho da equipe e quanto da cota do link já foi usada."
+            "p": "Em Configurações > Plano e uso você vê o plano, o tamanho da equipe e quanto da cota do link já foi usada."
           }
         ]
       },

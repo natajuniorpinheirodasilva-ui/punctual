@@ -352,6 +352,8 @@ func (s *Server) handleAdminUpdateSubscription(w http.ResponseWriter, r *http.Re
 	in.Reason = strings.TrimSpace(in.Reason)
 	switch in.Status {
 	case "TRIALING", "ACTIVE", "PAST_DUE", "CANCELED":
+	case statusFree: // back to the free plan: no dates
+		in.PlanID, in.TrialEndsAt, in.CurrentPeriodEnd = freePlanID, nil, nil
 	default:
 		writeError(w, http.StatusBadRequest, errAdminInvalid)
 		return
@@ -362,7 +364,8 @@ func (s *Server) handleAdminUpdateSubscription(w http.ResponseWriter, r *http.Re
 	}
 	trialEnd, err1 := parseAdminDate(in.TrialEndsAt)
 	periodEnd, err2 := parseAdminDate(in.CurrentPeriodEnd)
-	if err1 != nil || err2 != nil || (in.Status == "TRIALING" && trialEnd == nil) {
+	if err1 != nil || err2 != nil || (in.Status == "TRIALING" && trialEnd == nil) ||
+		(in.PlanID == freePlanID && in.Status != statusFree) {
 		writeError(w, http.StatusBadRequest, errAdminInvalid)
 		return
 	}
@@ -371,7 +374,7 @@ func (s *Server) handleAdminUpdateSubscription(w http.ResponseWriter, r *http.Re
 	ip := s.clientIP(r)
 	err := pgx.BeginFunc(ctx, s.db, func(tx pgx.Tx) error {
 		var exists bool
-		if err := tx.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM plans WHERE id = $1 AND is_active)", in.PlanID).Scan(&exists); err != nil {
+		if err := tx.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM plans WHERE id = $1 AND (is_active OR id = $2))", in.PlanID, freePlanID).Scan(&exists); err != nil {
 			return err
 		}
 		if !exists {

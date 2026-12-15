@@ -5,6 +5,7 @@ Run against a throwaway API (never the owner's 8080), from bizly-api/, with NO_R
 Standard library only. Exits 1 on any failure. Money totals: e2e/money.py; free plan: e2e/paid_access.py.
 """
 import json, sys, time, urllib.request, http.cookiejar, datetime, threading
+import winreset  # noqa: F401
 RUN = str(int(time.time()))
 API = "http://127.0.0.1:8091/api/v1"; PW = "senha-forte-123"
 fails = []

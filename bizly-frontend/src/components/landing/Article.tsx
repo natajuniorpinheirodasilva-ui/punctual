@@ -56,7 +56,7 @@ export default function Article({ slug, next, children }: { slug: GuideSlug; nex
                         <p className="font-display text-2xl font-bold">Quer que isso aconteça sozinho?</p>
                         <p className="mt-3 leading-relaxed text-white/90">No {BRAND}, o cliente marca pelo link, recebe o lembrete no WhatsApp na véspera e remarca sozinho se não puder ir. Agenda, caixa e comissão ficam no mesmo lugar.</p>
                         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4">
-                            <Link href="/register" className="inline-flex rounded-sm bg-white px-6 py-3.5 font-semibold text-[#1c3faa] transition-colors hover:bg-[#e8edf9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Testar 30 dias grátis</Link>
+                            <Link href="/register" className="inline-flex rounded-sm bg-white px-6 py-3.5 font-semibold text-[#1c3faa] transition-colors hover:bg-[#e8edf9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Começar grátis</Link>
                             <Link href="/precos" className="font-semibold underline underline-offset-4">Ver os preços</Link>
                         </div>
                     </div>
@@ -101,7 +101,7 @@ export function GuideIndex({ title, description }: { title: string; description:
                 </header>
                 <div className="mx-auto max-w-3xl px-4 pb-20 pt-10 sm:px-6">
                     <GuideList slugs={guideSlugs} />
-                    <Link href="/register" className={`mt-10 ${primaryCta}`}>Testar o {BRAND} por 30 dias grátis</Link>
+                    <Link href="/register" className={`mt-10 ${primaryCta}`}>Começar grátis no {BRAND}</Link>
                 </div>
             </main>
             <Footer />

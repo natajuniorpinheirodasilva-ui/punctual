@@ -30,7 +30,7 @@ type Stats = {
     finance: { today: Money; month: Money; expectedToday: number; awaitingToday: number; awaitingTodayCount: number } | null
     setup?: Setup // first steps; managers only
 }
-type Setup = { services: boolean; team: boolean; booking: boolean; appointment: boolean }
+type Setup = { services: boolean; team: boolean; onePerson?: boolean; booking: boolean; appointment: boolean }
 
 type StatCard = { label: string; value: string; detail?: string; icon: typeof Users; tone?: "negative" }
 type Scope = "mine" | "team"
@@ -478,7 +478,7 @@ function FirstSteps({ setup, companyId }: { setup: Setup; companyId: string }) {
     }
     const steps = [
         { id: "services", done: setup.services, href: "/dashboard/services" },
-        { id: "team", done: setup.team || !!local.solo, href: "/dashboard/team" },
+        ...(setup.onePerson ? [] : [{ id: "team", done: setup.team || !!local.solo, href: "/dashboard/team" }]),
         { id: "booking", done: setup.booking, href: "/dashboard/settings?tab=booking" },
         { id: "appointment", done: setup.appointment, href: "/dashboard/schedule" },
     ]

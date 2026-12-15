@@ -22,7 +22,12 @@ As chaves VAPID saem de `go run ./cmd/vapid-keys` (só `notifications.py` precis
 
 ## Rodar
 
+Conta de verdade começa no Grátis, mas os scripts usam convites, produtos e planos: `teamtrials` dá um teste do Equipe a
+cada cadastro desse banco (menos as empresas "Conta nova..."). O `run_all.py` já chama; para rodar um script só, chame uma vez antes.
+Os testes Go de cobrança (`BIZLY_TEST_DB_URL`) esperam o Grátis: rode-os **antes**, num banco sem esse gatilho.
+
 ```sh
+go run ./e2e/teamtrials         # uma vez por banco, antes de rodar um script sozinho
 python e2e/run_all.py           # todos (uns 2 minutos)
 python e2e/run_all.py --perf    # mais a empresa grande e os tempos
 python e2e/money.py             # um só
@@ -44,7 +49,7 @@ python e2e/money.py             # um só
 | `fuzz.py` | Lixo em cada campo, id e busca (uns 9 mil pedidos): recusa com 4xx, nunca quebra (500, conexão caída, demora) |
 | `races.py` | Vários cliques ao mesmo tempo: horário, prêmio da fidelidade, mensalidade, vagas do plano, convite, endereço do link |
 | `staff_privacy.py` | O que um profissional comum alcança, e o que sobra de um cliente apagado (LGPD) |
-| `perf.py` | Empresa com 15 pessoas, 5 mil clientes e 2 anos de agenda (`perfseed/`); falha acima de 1 s |
+| `perf.py` | Empresa com 15 pessoas (`--staff 50` é o teto do Negócio), 5 mil clientes e 2 anos de agenda (`perfseed/`); falha acima de 1 s |
 
 Os `--limits` precisam de uma API **sem** `NO_RATE_LIMITS`. `auth_session.py` termina travando o 2FA do admin por
 15 minutos (por isso roda por último); para rodar de novo antes disso, reinicie a API.

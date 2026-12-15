@@ -21,13 +21,14 @@ type bookingQuota struct {
 }
 
 var bookingQuotaByPlan = map[string]bookingQuota{
-	"SOLO":     {monthly: 200},
-	"TEAM":     {monthly: 1000},
-	"BUSINESS": {monthly: 5000, unlimited: true},
-	freePlanID: {monthly: 100},
+	"SOLO":      {monthly: 200},
+	"TEAM":      {monthly: 1000},
+	"TEAM_PLUS": {monthly: 3000},
+	"BUSINESS":  {monthly: 5000, unlimited: true},
+	freePlanID:  {monthly: 100},
 }
 
-// the trial gets enough to try it for real; it has no card, so no pay as you go
+// trials from before sign-ups started on Free; no card, so no pay as you go
 var trialBookingQuota = bookingQuota{monthly: 50} // for the whole trial (trialDays)
 
 // 0.15 of the company's currency (BRL, USD, EUR or GBP) per booking past the quota

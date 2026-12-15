@@ -339,7 +339,7 @@ func (s *Server) saveAppointment(w http.ResponseWriter, r *http.Request, id stri
 	}
 
 	ctx := r.Context()
-	clientPlans, err := s.hasFeature(ctx, claims.CompanyID, featureClientPlans)
+	clientPlans, err := s.hasFeature(ctx, claims.CompanyID, featurePlansKeep)
 	if err != nil {
 		s.logger.Error("save appointment: plan", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)

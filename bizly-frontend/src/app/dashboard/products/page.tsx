@@ -23,6 +23,7 @@ const num = (v: string) => Number(v.replace(",", "."))
 export default function ProductsPage() {
     const t = useTranslations("products")
     const tCommon = useTranslations("common")
+    const tPaid = useTranslations("paidFeature")
     const locale = useLocale()
     const apiError = useApiError()
     const [status, setStatus] = useState<{ paid: boolean; on: boolean } | null>(null)
@@ -53,7 +54,8 @@ export default function ProductsPage() {
     const money = (v: number) => new Intl.NumberFormat(locale, { style: "currency", currency }).format(v)
 
     if (!status) return <div className="h-64 animate-pulse rounded-xl border border-border bg-surface" />
-    if (!status.paid) return <PaidFeature feature="tabs" />
+    const canEdit = status.paid // moved to a smaller plan: what exists is still listed
+    if (!canEdit && products.length === 0) return <PaidFeature feature="tabs" />
 
     function open(p: Product | "new") {
         setEditing(p)
@@ -116,12 +118,18 @@ export default function ProductsPage() {
                     <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("description")}</p>
                 </div>
-                <button onClick={() => open("new")} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
+                {canEdit && <button onClick={() => open("new")} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
                     <Plus className="h-4 w-4" />{t("add")}
-                </button>
+                </button>}
             </header>
 
-            {!status.on && (
+            {!canEdit && (
+                <p className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground-muted">
+                    {t("keepNotice")}{" "}
+                    <Link href="/dashboard/settings?tab=plan" className="font-medium text-link hover:underline">{tPaid("cta")}</Link>
+                </p>
+            )}
+            {canEdit && !status.on && (
                 <p className="rounded-lg border border-border bg-surface px-4 py-3 text-sm text-foreground-muted">
                     {t("toolOff")}{" "}
                     <Link href="/dashboard/settings?tab=tools" className="font-medium text-link hover:underline">{t("turnOn")}</Link>
@@ -149,7 +157,7 @@ export default function ProductsPage() {
                                         {p.commission > 0 && <> · {t("commissionShort", { percent: p.commission })}</>}
                                     </p>
                                 </div>
-                                {p.is_active ? (
+                                {!canEdit ? null : p.is_active ? (
                                     <div className="flex shrink-0 gap-1">
                                         <button onClick={() => open(p)} aria-label={t("editLabel", { name: p.name })}
                                             className="rounded-md p-2 text-foreground-muted hover:bg-surface-hover hover:text-link cursor-pointer"><Edit className="h-4 w-4" /></button>

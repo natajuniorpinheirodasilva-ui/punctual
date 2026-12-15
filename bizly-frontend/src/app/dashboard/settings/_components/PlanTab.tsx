@@ -10,7 +10,7 @@ import BillingCard from "./BillingCard"
 import { Card } from "./ui"
 
 type Subscription = {
-    plan_id: "FREE" | "SOLO" | "TEAM" | "BUSINESS"
+    plan_id: "FREE" | "SOLO" | "TEAM" | "TEAM_PLUS" | "BUSINESS"
     status: "FREE" | "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED" // FREE: trial over or plan lapsed
     trial_ends_at: string | null
     max_staff: number | null
@@ -94,7 +94,7 @@ export default function PlanTab() {
                     </div>
                     {sub.status === "TRIALING" && sub.trial_ends_at && (
                         <p className="text-sm text-foreground-muted">
-                            {t("trialEnds", { days: trialDays, date: new Date(sub.trial_ends_at).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}
+                            {t("trialEnds", { plan: t(`plans.${sub.plan_id}`), days: trialDays, date: new Date(sub.trial_ends_at).toLocaleDateString(locale, { day: "numeric", month: "long" }) })}
                         </p>
                     )}
                     {sub.status === "FREE" && <p className="text-sm text-foreground-muted">{t("freeInfo")}</p>}

@@ -369,8 +369,15 @@ func (s *Server) handleRemoveTabItem(w http.ResponseWriter, r *http.Request) {
 	claims := claimsFrom(r)
 	id := r.PathValue("id")
 	ctx := r.Context()
+	// no plan check on the route: whoever moved to a smaller plan can still fix an open tab
+	status, err := s.loadTabsStatus(ctx, claims.CompanyID)
+	if err != nil {
+		s.logger.Error("remove tab item: plan", "err", err)
+		writeError(w, http.StatusInternalServerError, errInternal)
+		return
+	}
 	var tab tabResponse
-	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+	err = database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
 		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
 			return err
 		}
@@ -385,7 +392,7 @@ func (s *Server) handleRemoveTabItem(w http.ResponseWriter, r *http.Request) {
 			return newHTTPError(http.StatusNotFound, errTabItemNotFound)
 		}
 		tab, err = loadTab(ctx, tx, id)
-		tab.Enabled = true
+		tab.Enabled = status.Paid && status.On
 		return err
 	})
 	if s.writeAppointmentError(w, err, "remove tab item") {

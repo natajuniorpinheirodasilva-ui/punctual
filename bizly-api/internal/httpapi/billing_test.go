@@ -81,6 +81,8 @@ func TestNextBilling(t *testing.T) {
 		access       string
 	}{
 		{"trial waits for the payment", row("TEAM", "TRIALING", nil), []asaas.Payment{pay("PENDING", "2027-01-25")}, "TEAM", "TRIALING", false, ""},
+		{"free waits for the payment", row("FREE", "FREE", nil), []asaas.Payment{pay("PENDING", "2027-01-25")}, "FREE", "FREE", false, accessReadOnly},
+		{"paid starts the plan from free", row("FREE", "FREE", nil), []asaas.Payment{pay("RECEIVED", "2027-01-25")}, "SOLO", "ACTIVE", false, accessFull},
 		{"paid starts the plan", row("TEAM", "TRIALING", nil), []asaas.Payment{pay("RECEIVED", "2027-01-25")}, "SOLO", "ACTIVE", false, accessFull},
 		{"renewal late, inside the grace", row("SOLO", "ACTIVE", at("2027-01-15")),
 			[]asaas.Payment{pay("RECEIVED", "2026-12-15"), pay("OVERDUE", "2027-01-15")}, "SOLO", "PAST_DUE", false, accessFull},

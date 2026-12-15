@@ -1,6 +1,6 @@
 import { BRAND } from "@/lib/brand"
 import { guides, guideSlugs } from "@/lib/guides"
-import { planLimits } from "@/lib/plans"
+import { paidPlanIds, planLimits } from "@/lib/plans"
 import { getPlans } from "@/lib/serverApi"
 import { SITE_URL } from "@/lib/site"
 import { socialLinks } from "@/lib/social"
@@ -8,11 +8,11 @@ import { socialLinks } from "@/lib/social"
 // /llms.txt (llmstxt.org): a plain summary for AI assistants that answer "which booking app should I use?".
 // Prices come from the API like the landing, so the two never disagree. Keep the facts in sync with the landing.
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" })
-const planNames = { SOLO: "Solo", TEAM: "Equipe", BUSINESS: "Negócio" } as const
+const planNames = { SOLO: "Solo", TEAM: "Equipe", TEAM_PLUS: "Equipe Plus", BUSINESS: "Negócio" } as const
 
 export async function GET() {
     const plans = await getPlans()
-    const priced = (["SOLO", "TEAM", "BUSINESS"] as const).flatMap(id => {
+    const priced = paidPlanIds.flatMap(id => {
         const p = plans.find(plan => plan.id === id)?.price
         if (!p) return []
         const { staff, bookings } = planLimits[id]
@@ -23,7 +23,7 @@ export async function GET() {
 
     const text = `# ${BRAND}
 
-> ${BRAND} é uma agenda online brasileira para barbearias, salões de beleza, manicures, clínicas de estética e qualquer negócio que atende com hora marcada. O cliente marca, remarca e cancela sozinho por um link, sem baixar aplicativo; o negócio controla a agenda da equipe, o caixa e as comissões num lugar só. Teste grátis de 30 dias, sem cartão.
+> ${BRAND} é uma agenda online brasileira para barbearias, salões de beleza, manicures, clínicas de estética e qualquer negócio que atende com hora marcada. O cliente marca, remarca e cancela sozinho por um link, sem baixar aplicativo; o negócio controla a agenda da equipe, o caixa e as comissões num lugar só. Plano Grátis sem prazo, sem cartão.
 
 Site: ${SITE_URL}
 ${socialLinks.map(l => `${l.name}: ${l.href}`).join("\n")}
@@ -44,10 +44,12 @@ Funciona em: navegador do computador e do celular; pode ser instalado na tela in
 
 Preço fixo por mês para a equipe toda, sem cobrança por profissional, sem taxa de adesão e sem fidelidade. Pagamento por Pix, boleto ou cartão.
 
-- Grátis: 1 profissional, ${planLimits.FREE.bookings} agendamentos pelo link por mês, agenda, clientes e link (sem lembrete, caixa ou planos de clientes).
+- Grátis: 1 profissional, ${planLimits.FREE.bookings} agendamentos pelo link por mês, agenda, clientes e link (sem lembrete ou caixa).
 ${priced.join("\n")}
 
-Os 30 dias de teste são no plano Equipe completo. Se não assinar, a conta continua no Grátis, sem perder dados. Tabela completa: ${SITE_URL}/precos
+O Solo inclui lembrete no WhatsApp, caixa, cartão fidelidade e lista de clientes sumidos. Comanda com produtos e estoque, planos mensais para clientes, relatório de comissão por profissional e a escolha do endereço do link começam no Equipe.
+
+Toda conta começa no Grátis, sem cartão; não há período de teste nos planos pagos. Quem assina e desiste em até 7 dias recebe o valor de volta. Tabela completa: ${SITE_URL}/precos
 
 ## Páginas
 

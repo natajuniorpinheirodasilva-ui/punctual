@@ -14,6 +14,7 @@ SCRIPTS = ["rls_isolation", "paid_access", "public_booking", "money", "tabs", "c
 if "--perf" in sys.argv:
     SCRIPTS.insert(-1, "perf")
 
+subprocess.run(["go", "run", "./e2e/teamtrials"], check=True)  # the scripts use Team features during the trial
 results = []
 for name in SCRIPTS:
     t = time.time()

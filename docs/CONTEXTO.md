@@ -11,6 +11,10 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+- **15/12, branch `feat/plan-tiers`**: quatro planos e cadastro direto no Grátis, sem teste (ver "Planos"). Publicada em 15/12. Branch `feat/signup-source`
+  (origem dos cadastros) está pronta num `git stash`. As migrations são 00044 (origem) e 00045/00046 (planos): o goose recusa uma menor
+  depois da maior, então, se os planos forem ao ar primeiro, renomeie a da origem para 00047.
+
 **Pegadinha (14/12):** dentro de `WithTenant`/transação use sempre o `tx`, nunca `s.db` nem função que use `s.db` (ex.:
 `loadSubscriptionFrom(ctx, tx, ...)`, não `loadSubscription`). Pedir outra conexão ali trava a API sob carga.
 
@@ -123,25 +127,34 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 
 - Cobrança **mensal**, preço **fixo por plano**; o plano define o máximo de profissionais. Nunca limitar clientes,
   serviços nem agendamentos feitos no painel (só os que chegam pelo link têm cota; ver "Agendamento online").
-- **Solo** R$ 49,90 (1 profissional) · **Equipe** R$ 99,90 (até 5) · **Negócio** R$ 179,90 (até 15). Mudou em 07/12
-  para a faixa de 2 a 5 pessoas (o grosso do público) não cair num plano barato demais.
+- Quatro planos pagos (15/12, migration 00045): **Solo** R$ 49,90 (1 pessoa, 200 pelo link) · **Equipe** R$ 99,90 (5, 1.000) ·
+  **Equipe Plus** R$ 159,90 (15, 3.000; `TEAM_PLUS`) · **Negócio** R$ 179,90 (50, sem limite). O Plus custa quase o preço do
+  Negócio de propósito, para o maior parecer a melhor compra. Nunca cobrar por pessoa extra.
+- Começam no Equipe: comanda/produtos (`tabs`), planos de clientes (`client_plans`), escolher o endereço do link (`custom_slug`) e
+  relatório de comissão. Só do Negócio (ainda não existem; só entram na página de preços quando existirem): comissão por
+  serviço/produto, fechamento do mês com vales, resultado por profissional, planilha para o contador.
+- Básico, conta, dados (LGPD) e cancelamento são livres em todos. Quem desce de plano vê o que já tinha e não cria nada novo:
+  `client_plans_keep` (todos os pagos) deixa o Solo cobrar e atender os assinantes que já tem; item de comanda aberta pode ser tirado.
   `plan_prices` aceita base + valor por profissional extra, mas hoje `per_staff_cents = 0`.
 - **Plano Grátis** (08/12, para crescer por indicação): 1 profissional, agenda, clientes, serviços, link com 100
   agendamentos/mês e o rodapé "Agendamento por Punctual". Lembrete no WhatsApp, caixa (`/transactions`), planos de
   clientes e página sem o rodapé só nos pagos. Cobrança ainda manual (Pix) até alguém querer pagar.
-- Relatório e comissão por profissional a partir do Equipe. Várias unidades no Negócio (futuro).
-- **Teste grátis de 30 dias** (cota de 50 agendamentos pelo link) no plano **Equipe** (o Negócio é para os grandes), sem cartão.
+- **Sem teste grátis** (15/12): o cadastro começa no Grátis (plano e status `FREE`, migration 00046) e os planos pagos valem ao pagar,
+  com devolução em 7 dias. Quem escolhe um plano em `/precos` passa por `/register?plan=X` e cai no pagamento dele. Testes começados
+  antes disso seguem até acabar (30 dias depois deste deploy); depois, o código de teste pode sair (ver TODO).
 - Recursos com custo por uso (SMS, WhatsApp) entram como cota ou pacote extra, nunca ilimitados.
 - Só BRL por enquanto: USD/EUR depois de abrir conta para receber em moeda estrangeira. A landing lê os preços da API.
-- **Implementado** (migration `00002_plans.sql`): planos `SOLO`/`TEAM`/`BUSINESS`, preços por moeda em `plan_prices`
-  (BRL preenchido pela `00010`), assinatura `TRIALING` de `trialDays` (60 no beta) no plano Team (Equipe) criada no register.
+- **Implementado** (migration `00002_plans.sql`): planos `SOLO`/`TEAM`/`TEAM_PLUS`/`BUSINESS`, preços por moeda em `plan_prices`
+  (BRL preenchido pela `00010`), assinatura `FREE` criada no register.
 - Acesso: `ACTIVE` e teste em andamento = tudo; `PAST_DUE` = tudo por 7 dias após `current_period_end`;
-  teste vencido, `CANCELED` e `PAST_DUE` vencido = **plano Grátis** (migration 00026; `FREE` nunca é gravado em
-  `subscriptions`: `loadSubscription` responde `plan_id`/`status` `FREE`). Grátis com mais gente que `max_staff` = `team_paused`:
+  teste vencido, `CANCELED` e `PAST_DUE` vencido = **plano Grátis** (migration 00026; conta nova já é gravada como `FREE`;
+  nas outras a linha guarda o status real e `loadSubscription` responde `plan_id`/`status` `FREE`). Grátis com mais gente que `max_staff` = `team_paused`:
   só o dono usa; os outros levam 403 `auth.team_paused` no `requireAuth` (o front manda para `/paused`) e o link só
   agenda com o dono. Escrita bloqueada responde **402**,
   via `requireWriteAccess` (toda rota de escrita nova deve usar). Recurso pago: `requireFeature(feature, ...)` responde
   403 `plan.feature_unavailable`, e o front mostra `PaidFeature`. Regras puras em `accessFor`/`teamOverLimit`, com teste.
+- O site é montado com a API antiga no ar, então plano ou preço novo leva até 5 min para aparecer depois do deploy (`getPlans`).
+- e2e: `e2e/teamtrials` dá um teste do Equipe a cada cadastro do banco descartável; a conta nova de verdade é conferida em `paid_access.py`.
 - Plano de cliente com o período de hoje sem pagamento: `planCoverage` não cobre e o agendamento online do assinante
   responde 409 `booking.plan_unpaid` (`planUnpaid`). Testes de ponta a ponta com plano precisam marcar o pagamento.
 - `subscriptions` não tem RLS (webhooks leem sem empresa): filtrar sempre por `company_id`.
@@ -202,7 +215,7 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   `POST /public/booking/{slug}/plan` (mesma identificação do agendamento, nunca cria cliente, limite `planChecks`).
 - **Agenda:** STAFF vê e altera a agenda de todos, mas a tela pede confirmação ao mexer no atendimento de um colega.
 - **Exportações (PDF):** o período é sempre escolhido pelo usuário e limitado pelo plano (Solo 31 dias/1.500 linhas/
-  30 PDFs por dia, Equipe 93/4.000/60, Negócio 366/8.000/120; `exportLimitsByPlan`). O **teste grátis** tem os menores
+  30 PDFs por dia, Equipe 93/4.000/60, Equipe Plus 186/6.000/90, Negócio 366/8.000/120; `exportLimitsByPlan`). O **teste grátis** tem os menores
   limites, qualquer que seja o plano: 31 dias/1.000 linhas/10 por dia (`trialExportLimits`) — a maioria dos cadastros
   fica no teste, então ele precisa custar pouco. Toda exportação nova: valida → `s.takeExportSlot` (fila: 2 por
   servidor, 1 por empresa, cota diária; 429 `export.busy`/`export.daily_limit`) → busca os dados. Custo medido:
@@ -243,10 +256,9 @@ O backend Python foi removido. Para consultar uma regra antiga:
 
 ## Ambiente e pegadinhas
 
-- e2e no Windows: quando a API recusa um pedido **com corpo** antes de lê-lo (403, 401, 413), o Go fecha a conexão
-  (o Python manda `Connection: close`) e o Windows devolve `ConnectionResetError`. Não é bug da API (navegador mantém
-  a conexão e não vê isso). Acontece em `paid_access`, `public_booking`, `tabs` e `auth_session`; `pictures.py` aceita
-  o reset como recusa. `notifications.py` falha sem as chaves VAPID.
+- e2e no Windows: o `urllib` manda `Connection: close`, e aí a resposta de um pedido recusado antes de ler o corpo
+  (401, 403, 413) se perde (`ConnectionResetError`). `e2e/winreset.py` mantém a conexão aberta, como um navegador: todo
+  script novo importa ele. `notifications.py` falha sem as chaves VAPID.
 - Fotos (`pictures.go`): o navegador manda JPEG quadrado; a API decodifica, recorta, reduz para 256 px e recodifica
   tudo (some metadado e arquivo forjado). URL com `?v=` muda a cada envio, então a imagem é cacheada para sempre.
 

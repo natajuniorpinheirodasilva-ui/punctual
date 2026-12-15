@@ -6,7 +6,8 @@ import SiteHeader from "@/components/landing/SiteHeader"
 import NoShowCalculator from "@/components/landing/NoShowCalculator"
 import ClientSteps from "@/components/landing/ClientSteps"
 import { Phone } from "@/components/landing/PhoneFrames"
-import PlansSection, { navyCta, planIds } from "@/components/landing/PlansSection"
+import PlansSection, { navyCta } from "@/components/landing/PlansSection"
+import { paidPlanIds } from "@/lib/plans"
 import JsonLd from "@/components/JsonLd"
 import Footer from "@/components/Footer"
 import { BRAND } from "@/lib/brand"
@@ -33,7 +34,7 @@ const clientSteps = [
     { id: "remind", src: null },
 ] as const
 const trustItems = ["support", "card", "data", "beta"] as const
-const faqs = ["card", "trialEnd", "app", "fit", "staff", "quota", "data"] as const
+const faqs = ["card", "tryFirst", "app", "fit", "staff", "quota", "data"] as const
 // the guide that answers that trade's next question
 const nicheGuide: Record<Niche, GuideSlug> = {
     barbearia: "comissao-de-barbeiro",
@@ -58,7 +59,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
         ...faqs.map(k => ({ q: t(`faq.items.${k}.q`), a: t(`faq.items.${k}.a`) })),
     ]
 
-    const calcPlans = planIds.flatMap(id => {
+    const calcPlans = paidPlanIds.flatMap(id => {
         const p = plans.find(plan => plan.id === id)?.price
         return p ? [{ name: t(`plans.names.${id}`), price: p.base }] : []
     })
@@ -81,7 +82,7 @@ export default async function LandingPage({ niche }: { niche?: Niche }) {
             publisher: { "@id": organizationLd["@id"] },
             offers: [
                 { "@type": "Offer", name: t("plans.names.FREE"), price: 0, priceCurrency: "BRL" },
-                ...planIds.flatMap(id => {
+                ...paidPlanIds.flatMap(id => {
                     const p = plans.find(plan => plan.id === id)?.price
                     return p ? [{ "@type": "Offer", name: t(`plans.names.${id}`), price: p.base, priceCurrency: p.currency }] : []
                 }),

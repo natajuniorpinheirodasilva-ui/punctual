@@ -4,6 +4,7 @@ import { BRAND } from "@/lib/brand"
 import { useEffect, useRef, useState } from "react"
 import { useDialogA11y } from "@/components/ui/useDialogA11y"
 import { useLocale, useTranslations } from "next-intl"
+import Link from "next/link"
 import { toast } from "sonner"
 import { Clock, Copy, Mail, MessageCircle, Percent, Plus, Trash, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
@@ -91,6 +92,7 @@ export default function TeamPage() {
     if (me && !isManager) return null // the API refuses anyway; staff don't see this page in the menu
 
     const used = team ? team.members.length + team.invitations.length : 0
+    const full = !!team?.max_staff && used >= team.max_staff
     const formatDate = (iso: string) => new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short" })
 
     return (
@@ -100,7 +102,7 @@ export default function TeamPage() {
                     <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink">{t("title")}</h1>
                     <p className="mt-1 text-sm text-foreground-muted">{t("subtitle")}</p>
                 </div>
-                <button onClick={() => setInviteOpen(true)} className={`${primaryButtonClass} flex items-center justify-center gap-2`}>
+                <button onClick={() => setInviteOpen(true)} disabled={full} className={`${primaryButtonClass} disabled:cursor-not-allowed flex items-center justify-center gap-2`}>
                     <Plus className="h-4 w-4" />
                     {t("invite")}
                 </button>
@@ -109,6 +111,7 @@ export default function TeamPage() {
             {team && (
                 <p className="text-sm text-foreground-muted">
                     {team.max_staff ? t("seats", { used, max: team.max_staff }) : t("seatsUnlimited", { used })}
+                    {full && <>{". "}<Link href="/dashboard/settings?tab=plan" className="font-medium text-link hover:underline">{t("needMore")}</Link></>}
                 </p>
             )}
 

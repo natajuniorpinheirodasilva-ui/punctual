@@ -30,7 +30,7 @@ O script:
 ## Bom saber
 
 - **O link muda** toda vez que o túnel abre. Abra uns minutos antes da apresentação e mande o link novo.
-- Quem tiver o link pode criar conta (teste grátis de 14 dias). Os dados ficam no banco do seu PC
+- Quem tiver o link pode criar conta (plano Grátis). Os dados ficam no banco do seu PC
   (`bizly-api\.data`), junto com os seus.
 - Se o PC dormir, o site cai. Deixe na tomada e desligue a suspensão durante a demo.
 - O limite de tentativas por IP continua valendo: a Cloudflare manda o IP real de cada visitante.

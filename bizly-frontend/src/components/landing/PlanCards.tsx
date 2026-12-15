@@ -9,10 +9,10 @@ import type { Plan } from "@/lib/serverApi"
 import { fitsBookings, fitsStaff, planLimits } from "@/lib/plans"
 import { setCalcPerWeek, setCalcStaff, useCalcPerWeek, useCalcPrice, useRecommendedPlan } from "./priceStore"
 
-const FREE_FEATURES = ["staff", "bookings", "basics", "page"]
 const CARDS: { id: Plan["id"]; features: string[] }[] = [
-    { id: "SOLO", features: ["staff", "bookings", "reminders", "winback", "money", "loyalty", "tabs", "noBranding"] },
-    { id: "TEAM", features: ["staff", "bookings", "commissions", "pdf"] },
+    { id: "SOLO", features: ["staff", "bookings", "reminders", "winback", "money", "loyalty", "noBranding"] },
+    { id: "TEAM", features: ["staff", "bookings", "tabs", "clientPlans", "commissions", "slug", "pdf"] },
+    { id: "TEAM_PLUS", features: ["staff", "bookings", "pdf"] },
     { id: "BUSINESS", features: ["staff", "bookings", "pdf"] },
 ]
 
@@ -25,6 +25,8 @@ export default function PlanCards({ plans, askVolume }: { plans: Plan[]; askVolu
     const perWeek = useCalcPerWeek()
     const { staff, monthly, id: recommended } = useRecommendedPlan()
     const planName = t(`plans.names.${recommended}`)
+    const base = (id: Plan["id"]) => plans.find(p => p.id === id)?.price?.base ?? 0
+    const stepUp = base("TEAM_PLUS") && base("BUSINESS") - base("TEAM_PLUS") // how little the biggest plan adds
     const money = (value: number, currency: string) => format.number(value, { style: "currency", currency })
 
     return (
@@ -44,38 +46,6 @@ export default function PlanCards({ plans, askVolume }: { plans: Plan[]; askVolu
             </div>
 
             <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-4">
-                {/* free: never the suggestion, so it gets its own accent (thick pen border and a filled button) */}
-                <li className="flex flex-col rounded-sm border-2 border-primary bg-surface p-6 text-foreground">
-                    <div className="flex min-h-9 items-center justify-between gap-3">
-                        <h3 className="font-display text-2xl font-bold">{t("plans.names.FREE")}</h3>
-                        <span className="-rotate-3 whitespace-nowrap font-hand text-2xl font-bold leading-none text-link">{t("plans.cards.FREE.note")}</span>
-                    </div>
-                    <p className="mt-1 text-foreground-muted xl:min-h-12">{t("plans.cards.FREE.for")}</p>
-                    <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                        <span className="font-display text-4xl font-extrabold tracking-tight text-link">
-                            {format.number(0, { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}
-                        </span>
-                        <span className="text-foreground-muted">{t("plans.perMonth")}</span>
-                    </p>
-                    <p className="mt-4 text-sm text-foreground-muted xl:min-h-10">{!fitsStaff("FREE", staff)
-                            ? t("plans.onlyOne")
-                            : !fitsBookings("FREE", monthly)
-                                ? t("plans.tooFewBookings", { limit: planLimits.FREE.bookings, monthly })
-                                : t("plans.cards.FREE.detail")}</p>
-                    <div className="mt-5 xl:min-h-[6.25rem]"><TeamSeats seats={1} taken={1} /></div>
-                    <Link href="/register" className="mt-6 inline-flex items-center justify-center rounded-sm bg-primary px-4 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-                        {t("plans.freeCta")}
-                    </Link>
-                    <p className="mt-7 font-semibold">{t("plans.cards.FREE.lead")}</p>
-                    <ul className="mt-3 grid gap-2.5">
-                        {FREE_FEATURES.map(f => (
-                            <li key={f} className="flex gap-2.5">
-                                <Check className="mt-1 h-4 w-4 shrink-0 text-link" aria-hidden="true" />
-                                {t(`plans.cards.FREE.${f}`)}
-                            </li>
-                        ))}
-                    </ul>
-                </li>
                 {CARDS.map(card => {
                     const price = plans.find(p => p.id === card.id)?.price
                     const on = recommended === card.id
@@ -110,6 +80,8 @@ export default function PlanCards({ plans, askVolume }: { plans: Plan[]; askVolu
                                             ? t("plans.tooSmall", { count: staff })
                                             : !fitsBookings(card.id, monthly)
                                                 ? t("plans.tooFewBookings", { limit: planLimits[card.id].bookings ?? 0, monthly })
+                                            : !on && card.id === "BUSINESS" && stepUp > 0
+                                                ? t("plans.cards.nudge", { price: money(stepUp, price.currency), plan: t("plans.names.TEAM_PLUS"), count: seats })
                                             : !on
                                                 ? t("plans.roomFor", { count: seats })
                                                 : staff === 1
@@ -124,10 +96,10 @@ export default function PlanCards({ plans, askVolume }: { plans: Plan[]; askVolu
                                 <TeamSeats seats={seats} taken={Math.min(staff, seats)} inverted={on} />
                             </div>
 
-                            <Link href="/register" className={`mt-6 inline-flex items-center justify-center rounded-sm px-4 py-3.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${on
+                            <Link href={`/register?plan=${card.id}`} className={`mt-6 inline-flex items-center justify-center rounded-sm px-4 py-3.5 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${on
                                 ? "bg-white text-[#1c3faa] hover:bg-[#e8edf9] focus-visible:outline-white"
                                 : "border border-border-strong text-foreground hover:border-primary hover:text-link focus-visible:outline-primary"}`}>
-                                {t("cta")}
+                                {t("plans.subscribe", { plan: t(`plans.names.${card.id}`) })}
                             </Link>
 
                             <p className="mt-7 font-semibold">{t(`plans.cards.${card.id}.lead`)}</p>
@@ -152,6 +124,17 @@ export default function PlanCards({ plans, askVolume }: { plans: Plan[]; askVolu
                     )
                 })}
             </ul>
+
+            {/* free isn't one more card to weigh: a way in for whoever won't pay now */}
+            <div className="mt-8 flex flex-col gap-5 rounded-sm border border-border-strong bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+                <div>
+                    <p className="font-display text-2xl font-bold text-ink">{t("plans.freeLine.title")}</p>
+                    <p className="mt-1 text-foreground-muted">{t("plans.freeLine.text", { bookings: planLimits.FREE.bookings })}</p>
+                </div>
+                <Link href="/register" className="inline-flex shrink-0 items-center justify-center rounded-sm bg-primary px-5 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    {t("plans.freeCta")}
+                </Link>
+            </div>
         </>
     )
 }

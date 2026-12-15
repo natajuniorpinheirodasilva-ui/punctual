@@ -6,6 +6,7 @@ Run against a throwaway API (never the owner's 8080), e.g. from bizly-api/:
 Passes when every check is OK, nothing of A shows up in B's answers and A's data is unchanged.
 """
 import json, sys, time, urllib.request, http.cookiejar, datetime, re
+import winreset  # noqa: F401
 API = "http://127.0.0.1:8091/api/v1"; PW = "senha-forte-123"
 fails, leaks = [], []
 def check(n, c, x=""):

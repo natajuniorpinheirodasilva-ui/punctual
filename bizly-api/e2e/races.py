@@ -3,6 +3,7 @@
 Run against the throwaway API (README.md in this folder). Standard library only. Exits 1 on any failure.
 """
 import base64, datetime, hashlib, hmac, http.cookiejar, json, struct, sys, threading, time, urllib.error, urllib.request
+import winreset  # noqa: F401
 
 sys.stdout.reconfigure(encoding="utf-8")
 API = "http://127.0.0.1:8091/api/v1"

@@ -14,7 +14,7 @@ func TestExportLimitsFor(t *testing.T) {
 	if exportLimitsFor("BUSINESS", "ACTIVE").MaxDays != 366 {
 		t.Error("a paying BUSINESS should allow a year")
 	}
-	// the trial runs on the BUSINESS plan but must cost the least
+	// the trial costs the least, whatever plan it runs on
 	if l := exportLimitsFor("BUSINESS", "TRIALING"); l != trialExportLimits {
 		t.Errorf("trial = %+v, want %+v", l, trialExportLimits)
 	}
@@ -38,7 +38,7 @@ func TestExportLimitsFor(t *testing.T) {
 		t.Error("fallback should be SOLO")
 	}
 	// bigger plans never allow less
-	order := []string{"SOLO", "TEAM", "BUSINESS"}
+	order := []string{"SOLO", "TEAM", "TEAM_PLUS", "BUSINESS"}
 	for i := 1; i < len(order); i++ {
 		a, b := exportLimitsByPlan[order[i-1]], exportLimitsByPlan[order[i]]
 		if b.MaxDays < a.MaxDays || b.MaxRows < a.MaxRows || b.PerDay < a.PerDay {

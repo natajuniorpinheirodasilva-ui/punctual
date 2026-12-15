@@ -8,6 +8,7 @@ import Logo from "@/components/Logo"
 import NotFoundView from "@/components/NotFoundView"
 import Pagination from "@/components/ui/Pagination"
 import { useApiError } from "@/lib/apiError"
+import { paidPlanIds } from "@/lib/plans"
 
 type Overview = {
     companies: number; newLast30Days: number; mrr: number
@@ -24,8 +25,8 @@ type AuditEntry = { adminEmail: string; action: string; companyName: string | nu
 type FeedbackEntry = { companyName: string; userName: string; userEmail: string; page: string; message: string; createdAt: string }
 type Phase = "loading" | "notfound" | "code" | "ready"
 
-const PLANS = ["SOLO", "TEAM", "BUSINESS"]
-const STATUSES = ["TRIALING", "ACTIVE", "PAST_DUE", "CANCELED"]
+const PLANS = paidPlanIds
+const STATUSES = ["FREE", "TRIALING", "ACTIVE", "PAST_DUE", "CANCELED"]
 const PAGE_SIZE = 20
 
 // Admin calls skip apiFetch on purpose: no redirect to /login, and every call carries the admin header.
@@ -128,6 +129,7 @@ export default function AdminPage() {
     const kpis = overview ? [
         [t("kpi.mrr"), money(overview.mrr)],
         [t("kpi.active"), overview.byStatus.ACTIVE ?? 0],
+        [t("kpi.free"), overview.byStatus.FREE ?? 0],
         [t("kpi.trialing"), overview.byStatus.TRIALING ?? 0],
         [t("kpi.trialsEnding"), overview.trialsEndingIn7Days],
         [t("kpi.trialsExpired"), overview.trialsExpired],
@@ -240,7 +242,7 @@ function EditDialog({ company, onClose, onSaved, onAuthLost }: { company: Compan
     const t = useTranslations("admin")
     const apiError = useApiError()
     const [form, setForm] = useState({
-        planId: company.planId ?? "SOLO",
+        planId: company.planId && company.planId !== "FREE" ? company.planId : "SOLO",
         status: company.status ?? "ACTIVE",
         trialEndsAt: dateOnly(company.trialEndsAt),
         currentPeriodEnd: dateOnly(company.currentPeriodEnd),
@@ -278,7 +280,7 @@ function EditDialog({ company, onClose, onSaved, onAuthLost }: { company: Compan
                 </button>
                 <div className="grid grid-cols-2 gap-3">
                     <label className="text-sm text-foreground-muted">{t("cols.plan")}
-                        <select value={form.planId} onChange={e => setForm({ ...form, planId: e.target.value })} className={`mt-1 ${field}`}>
+                        <select value={form.planId} disabled={form.status === "FREE"} onChange={e => setForm({ ...form, planId: e.target.value })} className={`mt-1 ${field}`}>
                             {PLANS.map(p => <option key={p} value={p}>{t(`plans.${p}`)}</option>)}
                         </select>
                     </label>

@@ -25,7 +25,7 @@ in, what went out and what each professional is owed.
 
 ## What works today
 
-The MVP is ready for demos and real use on the free trial. The full user guide, screen by screen, is the site's
+The MVP is ready for real use. The full user guide, screen by screen, is the site's
 **/docs** page ([source](bizly-frontend/src/app/docs/page.tsx)).
 
 | Area | What it does |
@@ -48,21 +48,21 @@ The MVP is ready for demos and real use on the free trial. The full user guide, 
 
 ## Plans
 
-Flat monthly price. Plans differ by team size and how many bookings come through the link.
+Flat monthly price. Plans differ by team size, link bookings and features.
 
-| | **Free** | **Solo** | **Team** | **Business** |
-|---|---|---|---|---|
-| Price | R$ 0 | **R$ 49.90**/month | **R$ 99.90**/month | **R$ 179.90**/month |
-| Professionals | 1 | 1 | up to 5 | up to 15 |
-| Link bookings per month | 100 | 200 | 1,000 | unlimited |
-| Per-professional commission report | — | — | ✓ | ✓ |
-| Period per PDF | up to 1 month | up to 1 month | up to 3 months | up to 1 year |
-| Schedule, clients, services and finances | ✓ | ✓ | ✓ | ✓ |
+| | **Free** | **Solo** | **Team** | **Team Plus** | **Business** |
+|---|---|---|---|---|---|
+| Price | R$ 0 | **R$ 49.90**/month | **R$ 99.90**/month | **R$ 159.90**/month | **R$ 179.90**/month |
+| Professionals | 1 | 1 | up to 5 | up to 15 | up to 50 |
+| Link bookings per month | 100 | 200 | 1,000 | 3,000 | unlimited |
+| Schedule, clients and services | ✓ | ✓ | ✓ | ✓ | ✓ |
+| WhatsApp reminders, cash book, loyalty | — | ✓ | ✓ | ✓ | ✓ |
+| Products and stock, client memberships, choosing the link's address, commission report | — | — | ✓ | ✓ | ✓ |
+| Period per PDF | up to 1 month | up to 1 month | up to 3 months | up to 6 months | up to 1 year |
 
 On Free, the booking page shows the Punctual brand.
 
-- **30-day free trial** on Team, no card (up to 50 link bookings). When it ends nothing is deleted: the account
-  moves to Free.
+- Every account starts on **Free**, with no card and no time limit. A paid plan starts once it is paid.
 - Over the link quota? The owner chooses to pay **R$ 0.15 per extra booking** or pause the link until next month.
   Bookings made in the dashboard never count.
 - Prices live in the database (`plan_prices`), per currency. BRL today; USD, EUR and GBP are already supported.
@@ -105,7 +105,7 @@ frontend. Every change and how it was verified is logged in [docs/PROGRESSO.md](
 
 **Missing before charging:**
 
-1. **Payments** (Asaas): without it, nobody can subscribe after the trial.
+1. **Payments** (Asaas): without it, nobody can subscribe.
 2. **Company registration (CNPJ)** and provider details in the terms (open items in [docs/LEGAL.md](docs/LEGAL.md)).
 3. **Go live** with a domain, a tested daily backup (actually restored) and a support contact.
 4. Update `next` (critical `npm audit` finding).

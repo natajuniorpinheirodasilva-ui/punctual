@@ -129,17 +129,17 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("DELETE /api/v1/services/{id}", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handleDeleteService))))
 
 	// client plans (monthly plans the business sells to its clients); owner and admin only
-	mux.HandleFunc("GET /api/v1/client-plans", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.handleListClientPlans))))
+	mux.HandleFunc("GET /api/v1/client-plans", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.handleListClientPlans))))
 	mux.HandleFunc("POST /api/v1/client-plans", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleCreateClientPlan)))))
 	mux.HandleFunc("PUT /api/v1/client-plans/{id}", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleUpdateClientPlan)))))
-	mux.HandleFunc("DELETE /api/v1/client-plans/{id}", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleDeleteClientPlan)))))
-	mux.HandleFunc("GET /api/v1/client-plans/subscribers", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.handleListPlanSubscribers))))
+	mux.HandleFunc("DELETE /api/v1/client-plans/{id}", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.requireWriteAccess(s.handleDeleteClientPlan)))))
+	mux.HandleFunc("GET /api/v1/client-plans/subscribers", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.handleListPlanSubscribers))))
 	mux.HandleFunc("POST /api/v1/clients/{id}/plan", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleSubscribeClient)))))
-	mux.HandleFunc("DELETE /api/v1/clients/{id}/plan", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleCancelClientPlan)))))
-	mux.HandleFunc("POST /api/v1/client-subscriptions/{id}/payment", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleMarkPlanPaid)))))
-	mux.HandleFunc("DELETE /api/v1/client-subscriptions/{id}/payment", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleUnmarkPlanPaid)))))
-	mux.HandleFunc("POST /api/v1/client-subscriptions/{id}/link", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleNewPlanLink)))))
-	mux.HandleFunc("GET /api/v1/client-plans/settings", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.handleGetPlanSettings))))
+	mux.HandleFunc("DELETE /api/v1/clients/{id}/plan", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.requireWriteAccess(s.handleCancelClientPlan)))))
+	mux.HandleFunc("POST /api/v1/client-subscriptions/{id}/payment", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.requireWriteAccess(s.handleMarkPlanPaid)))))
+	mux.HandleFunc("DELETE /api/v1/client-subscriptions/{id}/payment", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.requireWriteAccess(s.handleUnmarkPlanPaid)))))
+	mux.HandleFunc("POST /api/v1/client-subscriptions/{id}/link", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.requireWriteAccess(s.handleNewPlanLink)))))
+	mux.HandleFunc("GET /api/v1/client-plans/settings", s.requireAuth(s.requireFeature(featurePlansKeep, s.requireManager(s.handleGetPlanSettings))))
 	mux.HandleFunc("PUT /api/v1/client-plans/settings", s.requireAuth(s.requireFeature(featureClientPlans, s.requireManager(s.requireWriteAccess(s.handleUpdatePlanSettings)))))
 
 	// the whole team uses the schedule
@@ -156,7 +156,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("PUT /api/v1/products/{id}", s.requireAuth(s.requireFeature(featureTabs, s.requireManager(s.requireWriteAccess(s.handleUpdateProduct)))))
 	mux.HandleFunc("GET /api/v1/appointments/{id}/items", s.requireAuth(s.handleGetTab))
 	mux.HandleFunc("POST /api/v1/appointments/{id}/items", s.requireAuth(s.requireFeature(featureTabs, s.requireWriteAccess(s.handleAddTabItem))))
-	mux.HandleFunc("DELETE /api/v1/appointments/{id}/items/{item}", s.requireAuth(s.requireFeature(featureTabs, s.requireWriteAccess(s.handleRemoveTabItem))))
+	mux.HandleFunc("DELETE /api/v1/appointments/{id}/items/{item}", s.requireAuth(s.requireWriteAccess(s.handleRemoveTabItem)))
 	mux.HandleFunc("GET /api/v1/settings/reminders", s.requireAuth(s.requireManager(s.handleGetReminderSettings)))
 	mux.HandleFunc("PUT /api/v1/settings/reminders", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutReminderSettings))))
 	mux.HandleFunc("GET /api/v1/settings/tools", s.requireAuth(s.requireManager(s.handleGetTools)))
@@ -196,7 +196,7 @@ func (s *Server) Routes() http.Handler {
 	// online booking: settings for owner/admin; the page itself is public (rate limited per IP)
 	mux.HandleFunc("GET /api/v1/settings/booking", s.requireAuth(s.requireManager(s.handleGetBookingSettings)))
 	mux.HandleFunc("PUT /api/v1/settings/booking", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutBookingSettings))))
-	mux.HandleFunc("PUT /api/v1/settings/booking/slug", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutBookingSlug))))
+	mux.HandleFunc("PUT /api/v1/settings/booking/slug", s.requireAuth(s.requireFeature(featureCustomSlug, s.requireManager(s.requireWriteAccess(s.handlePutBookingSlug)))))
 	mux.HandleFunc("PUT /api/v1/settings/booking/overage", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutBookingOverage))))
 	mux.HandleFunc("GET /api/v1/public/booking/{slug}", s.handlePublicBookingPage)
 	// logos and team photos (pictures.go): public, cached by versioned URL

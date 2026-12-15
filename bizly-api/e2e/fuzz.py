@@ -3,6 +3,7 @@
 Run against the throwaway API (README.md in this folder). Standard library only. Exits 1 on any failure.
 """
 import copy, datetime, http.client, http.cookiejar, json, sys, time, urllib.error, urllib.parse, urllib.request
+import winreset  # noqa: F401
 
 sys.stdout.reconfigure(encoding="utf-8")
 HOST = "http://127.0.0.1:8091"

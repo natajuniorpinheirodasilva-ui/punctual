@@ -255,20 +255,20 @@ func TestBillingFlowDB(t *testing.T) {
 		t.Fatalf("%d live subscriptions after a double click\n%s", len(subs), logs.String())
 	}
 	solo := subs[0]
-	want("trial goes on until paid", plan(a), "TEAM TRIALING")
+	want("free until paid", plan(a), "FREE FREE")
 	_, bill := call(a, "GET", "/billing", nil, nil)
 	if inv, _ := bill["invoice"].(map[string]any); inv == nil || inv["amount"] != 49.9 || inv["url"] == "" || bill["state"] != "waiting" {
 		t.Fatalf("billing after subscribing: %v", bill)
 	}
-	if due := fake.subs[solo].NextDueDate; due < time.Now().AddDate(0, 0, trialDays-2).Format(dateLayout) {
-		t.Fatalf("first due date %s eats the trial", due)
+	if due := fake.subs[solo].NextDueDate; due != time.Now().In(billingLocation).AddDate(0, 0, billingFirstDueDays).Format(dateLayout) {
+		t.Fatalf("first due date %s", due)
 	}
 
 	// --- webhook: wrong token, forged "paid" (Asaas still says pending), unknown subscription
 	want("wrong token", fmt.Sprint(hook("PAYMENT_RECEIVED", solo, "wrong")), "401")
 	want("no token", fmt.Sprint(hook("PAYMENT_RECEIVED", solo, "")), "401")
 	want("forged event", fmt.Sprint(hook("PAYMENT_RECEIVED", solo, token)), "204")
-	want("a forged event gives nothing", plan(a), "TEAM TRIALING")
+	want("a forged event gives nothing", plan(a), "FREE FREE")
 	want("unknown subscription", fmt.Sprint(hook("PAYMENT_RECEIVED", "sub_unknown", token)), "204")
 
 	// --- paid: only this company changes; the same event again changes nothing
@@ -280,7 +280,7 @@ func TestBillingFlowDB(t *testing.T) {
 		want("paid event", fmt.Sprint(hook("PAYMENT_RECEIVED", solo, token)), "204")
 		want("paid", plan(a), "SOLO ACTIVE")
 	}
-	want("the other company is untouched", plan(b), "TEAM TRIALING")
+	want("the other company is untouched", plan(b), "FREE FREE")
 	_, other := call(b, "GET", "/billing", nil, nil)
 	if other["has_customer"] != false || other["invoice"] != nil || other["state"] != "none" {
 		t.Fatalf("the other owner sees billing that isn't theirs: %v", other)
@@ -332,7 +332,7 @@ func TestBillingFlowDB(t *testing.T) {
 	if len(subs) != 1 || subs[0] == solo {
 		t.Fatalf("after the upgrade: %v", subs)
 	}
-	if fake.subs[subs[0]].Value != 179.9 || fake.subs[subs[0]].NextDueDate < time.Now().AddDate(0, 0, trialDays+20).Format(dateLayout) {
+	if fake.subs[subs[0]].Value != 179.9 || fake.subs[subs[0]].NextDueDate < time.Now().AddDate(0, 0, 25).Format(dateLayout) {
 		t.Fatalf("next months after the upgrade: %+v", fake.subs[subs[0]])
 	}
 	want("the saved card pays the new plan", fake.cards[subs[0]], card)

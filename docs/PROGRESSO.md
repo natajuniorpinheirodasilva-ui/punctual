@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 15/12/2026 — Quatro planos e fim do teste grátis (branch `feat/plan-tiers`)
+
+Novo Equipe Plus (15 pessoas, R$ 159,90) e Negócio com até 50. Comanda, planos de clientes e endereço do link começam no Equipe. O
+cadastro começa no Grátis, sem teste; quem escolhe um plano em `/precos` se cadastra e cai no pagamento dele. Quem desce de plano
+mantém o que já tinha. Termos atualizados.
+Verificado: go vet, testes (cobrança incluída), 14 de 14 testes de ponta a ponta, tsc, eslint, build, preços em 1280 e 390 px, e cadastro com e sem plano escolhido no navegador.
+
 ## 15/12/2026 — Ícone redondo (branch `fix/favicon-round`)
 
 O Google mostra o ícone dentro de um círculo branco e o nosso, quadrado, parecia encaixotado. `icon.svg` e `favicon.ico` agora são

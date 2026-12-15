@@ -1,4 +1,4 @@
-"""Performance: a big business (15 professionals, the Business plan's cap; 5,000 clients, two years of appointments) and the time of the
+"""Performance: a big business (15 professionals, 5,000 clients, two years of appointments) and the time of the
 routes used most. Prints the median of 5 calls per route, slowest first; fails over 1 s.
 
 Run against a throwaway API (never the owner's 8080), from bizly-api/, with NO_RATE_LIMITS=true:
@@ -6,11 +6,14 @@ Run against a throwaway API (never the owner's 8080), from bizly-api/, with NO_R
 Standard library only.
 """
 import base64, datetime, hashlib, hmac, http.cookiejar, json, statistics, struct, subprocess, sys, time, urllib.request
+import winreset  # noqa: F401
 
 API = "http://127.0.0.1:8091/api/v1"
 PW = "senha-forte-123"
 RUN = str(int(time.time()))
 LIMIT_MS = 1000
+# people in the business: the Business plan holds up to 50
+STAFF = int(sys.argv[sys.argv.index("--staff") + 1]) if "--staff" in sys.argv else 15
 
 
 class Sess:
@@ -44,7 +47,7 @@ def totp(at):
 
 
 def business_plan(company_id):
-    """20 people need the Business plan: set through the admin area (ADMIN_EMAILS=admin@e2e.test)."""
+    """The team needs the Business plan: set through the admin area (ADMIN_EMAILS=admin@e2e.test)."""
     H = {"X-Bizly-Admin": "1"}
     Sess().call("POST", "/auth/register", {"company_name": "Admin Co", "name": "Admin", "email": "admin@e2e.test", "password": PW, "locale": "pt-BR"})
     adm = login("admin@e2e.test")
@@ -62,7 +65,7 @@ def main():
     o = login(email)
     me = o.call("GET", "/auth/me")[1]
     business_plan(me["company_id"])
-    for i in range(14):  # Business, the biggest plan: 15 people
+    for i in range(STAFF - 1):
         inv = o.call("POST", "/team/invitations", {"email": f"perf-st{i}-{RUN}@audit.test", "role": "STAFF"})[1]
         Sess().call("POST", f"/invitations/{inv['token']}/accept", {"name": f"Profissional {i:02d}", "password": PW, "locale": "pt-BR"})
     for name, dur, price in [("Corte", 30, 50), ("Barba", 30, 35), ("Corte e barba", 45, 80), ("Sobrancelha", 15, 20), ("Pigmentação", 40, 60)]:

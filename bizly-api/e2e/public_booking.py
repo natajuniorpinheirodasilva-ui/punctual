@@ -6,6 +6,7 @@ Run against a throwaway API (never the owner's 8080), from bizly-api/, same env 
 Standard library only. Exits 1 on any failure.
 """
 import datetime, json, sys, threading, time, urllib.request, http.cookiejar
+import winreset  # noqa: F401
 
 API = "http://127.0.0.1:8091/api/v1"
 PW = "senha-forte-123"

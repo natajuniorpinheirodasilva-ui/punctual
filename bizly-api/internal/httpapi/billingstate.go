@@ -82,6 +82,8 @@ func billingPlanName(planID string) string {
 	switch planID {
 	case "TEAM":
 		return "Equipe"
+	case "TEAM_PLUS":
+		return "Equipe Plus"
 	case "BUSINESS":
 		return "Negócio"
 	}
@@ -331,7 +333,7 @@ func nextBilling(row billingRow, st billingState, now time.Time) (next billingRo
 		endIt = true
 		next.CanceledAt = &now
 		next.InvoiceURL, next.InvoiceDue, next.InvoiceCents = nil, nil, nil
-		if next.Status != "TRIALING" {
+		if next.Status != "TRIALING" && next.Status != statusFree {
 			next.Status = "CANCELED"
 		}
 	}

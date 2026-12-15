@@ -32,7 +32,7 @@ func percentToBps(percent float64) (int, bool) {
 
 func bpsToPercent(bps int) float64 { return float64(bps) / 100 }
 
-// hasFeature reports whether the company's plan includes a feature (the trial includes everything).
+// hasFeature reports whether the company's plan includes a feature.
 func (s *Server) hasFeature(ctx context.Context, companyID, feature string) (bool, error) {
 	sub, err := s.loadSubscription(ctx, companyID)
 	if errors.Is(err, errNoSubscription) {

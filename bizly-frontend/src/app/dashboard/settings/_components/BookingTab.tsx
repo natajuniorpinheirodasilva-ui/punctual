@@ -15,6 +15,7 @@ import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } fro
 type Settings = {
     enabled: boolean
     slug: string
+    canChangeSlug: boolean // the plan lets the business choose its address
     leadMinutes: number
     maxDaysAhead: number
     cancelMinutes: number
@@ -148,7 +149,12 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                                 className={secondaryButtonClass}><QrCode className="h-4 w-4" />{t("qr")}</button>
                             <span className="text-xs text-foreground-muted">{t("qrHint")}</span>
                         </div>
-                        <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} />
+                        {s.canChangeSlug ? <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} /> : (
+                            <p className="text-xs text-foreground-muted">
+                                {t("slug.locked")}{" "}
+                                <Link href="/dashboard/settings?tab=plan" className="font-medium text-link hover:underline">{t("slug.seePlans")}</Link>
+                            </p>
+                        )}
                     </div>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

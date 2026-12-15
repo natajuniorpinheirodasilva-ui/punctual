@@ -1,10 +1,10 @@
 {
   "meta": {
-    "description": "Clients book through a link, get a WhatsApp reminder and reschedule on their own. Team schedule, cash and commissions in one place. 30-day free trial, no card.",
+    "description": "Clients book through a link, get a WhatsApp reminder and reschedule on their own. Team schedule, cash and commissions in one place. Start free, no card.",
     "title": "Online booking for barbershops and salons with WhatsApp reminders | {brand}",
     "register": {
       "title": "Create a free account",
-      "description": "Set up your online booking in a few minutes. 30 days free on the Team plan, no card, and a Free plan with no time limit after that."
+      "description": "Set up your online booking in a few minutes. Start on the Free plan, with no time limit and no card, and move up when you need more."
     }
   },
   "common": {
@@ -59,7 +59,7 @@
   "banner": {
     "pastDue": "Your monthly payment is past due. Pay it in Settings, Plan & usage, and everything keeps working as usual.",
     "trial": "{days, plural, =0 {Your free trial ends today.} one {Your free trial ends tomorrow.} other {You are on the free trial until {date}.}}",
-    "freeNow": "Your trial ended and the account moved to the Free plan. The schedule and link keep working; reminders, the cash book and client plans are in the paid plans.",
+    "freeNow": "Your trial ended and the account moved to the Free plan. The schedule and link keep working; reminders and the cash book are in the paid plans.",
     "teamPaused": "The Free plan is for 1 person: only you are using the account. Your team comes back when you subscribe (or remove people in Team).",
     "trialPlans": "See plans"
   },
@@ -103,7 +103,7 @@
       "submitting": "Logging in...",
       "forgot": "Forgot your password?",
       "noAccount": "No account yet?",
-      "register": "Start the free trial"
+      "register": "Create a free account"
     },
     "register": {
       "title": "Create your account",
@@ -117,10 +117,11 @@
       "submitting": "Creating account...",
       "haveAccount": "Already have an account?",
       "login": "Log in",
-      "subtitle": "30 days free on the Team plan. No card needed.",
+      "subtitle": "Start on the Free plan: no time limit, no card.",
       "passwordHint": "At least 8 characters.",
       "confirmPassword": "Confirm password",
-      "passwordMismatch": "The passwords don't match."
+      "passwordMismatch": "The passwords don't match.",
+      "subtitlePlan": "Create your account, then pay for the {plan} plan."
     },
     "reset": {
       "title": "Forgot your password?",
@@ -403,13 +404,13 @@
       "usageCount": "{used} of {quota} online bookings",
       "usageCountUnlimited": "{used, plural, one {# online booking} other {# online bookings}} this month",
       "stopped": "Your link stopped taking bookings: you reached this month's quota.",
-      "stoppedTrial": "Your link stopped taking bookings: you reached the free trial's quota.",
+      "stoppedTrial": "Your link stopped taking bookings: you reached your plan's quota.",
       "overage": "Keep taking bookings past the quota, paying {price} per extra booking",
       "overageHint": "Pay as you go: the extra bookings are added to your next bill. Turn it off at any time.",
       "overageOn": "Pay as you go turned on.",
       "overageOff": "Pay as you go turned off.",
       "extraSoFar": "{extra, plural, one {# extra booking} other {# extra bookings}} this month: {cost}.",
-      "overageTrial": "Available on paid plans. The free trial includes {quota} online bookings: subscribe to a plan to keep going past them.",
+      "overageTrial": "Available on paid plans. Your plan includes {quota} online bookings: subscribe to keep going past them.",
       "ready": {
         "ok": "All set: your link is taking bookings.",
         "missing": "Your link isn't taking bookings yet. Still to do:",
@@ -425,7 +426,9 @@
         "change": "Change address",
         "label": "Link address",
         "hint": "3 to 40 lower-case letters, numbers and hyphens. The old address leads to the new one for 30 days, with a notice for clients; update your bio and contacts.",
-        "saved": "Link address changed."
+        "saved": "Link address changed.",
+        "locked": "Choosing the address is on Team and above.",
+        "seePlans": "See plans"
       },
       "cancel": "Client cancels or reschedules",
       "cancelHint": "Through the link they get. After the deadline, they need to contact you.",
@@ -440,6 +443,7 @@
       "plans": {
         "SOLO": "Solo",
         "TEAM": "Team",
+        "TEAM_PLUS": "Team Plus",
         "BUSINESS": "Business",
         "FREE": "Free"
       },
@@ -450,7 +454,7 @@
         "CANCELED": "Canceled",
         "FREE": "Free"
       },
-      "trialEnds": "{days, plural, =0 {The trial ends today} one {# day left in the trial} other {# days left in the trial}} (until {date}). During the trial you use the Team plan, with the trial limits below.",
+      "trialEnds": "{days, plural, =0 {The trial ends today} one {# day left in the trial} other {# days left in the trial}} (until {date}). During the trial you use the {plan} plan, with the trial limits below.",
       "changeSoon": "Choosing and changing plans, and paying online, are coming soon.",
       "teamTitle": "Team",
       "teamCount": "{used} of {max} professionals",
@@ -464,7 +468,7 @@
       "exportsHint": "The count restarts every day.",
       "exportsTrial": "The free trial has smaller PDF limits. Paid plans cover longer periods.",
       "loadFailed": "Couldn't load your plan.",
-      "freeInfo": "Your trial ended and the account is on the Free plan: schedule, clients and booking link for 1 professional. WhatsApp reminders, the cash book and client plans are in the paid plans. Your data stays saved.",
+      "freeInfo": "Schedule, clients and booking link for 1 professional, with no time limit. WhatsApp reminders, the cash book and loyalty start on Solo.",
       "teamPaused": "The Free plan is for {max, plural, one {# person} other {# people}}: only the owner is using the account and the link only books with them. Your team comes back when you subscribe (or remove people in Team).",
       "billing": {
         "title": "Plans",
@@ -482,18 +486,27 @@
             "staff": "1 professional",
             "bookings": "200 link bookings per month",
             "reminders": "One-tap WhatsApp reminder",
-            "tools": "Cash book, client plans and loyalty"
+            "tools": "Cash book, loyalty and win-back list"
           },
           "TEAM": {
             "lead": "Everything in Solo, plus:",
             "staff": "Up to 5 professionals",
             "bookings": "1,000 link bookings per month",
             "commissions": "Commission report per professional",
-            "pdf": "PDFs of up to 3 months"
+            "pdf": "PDFs of up to 3 months",
+            "clientPlans": "Monthly plans for your clients",
+            "tabs": "Tab, products and stock",
+            "slug": "You choose the link's address"
           },
-          "BUSINESS": {
+          "TEAM_PLUS": {
             "lead": "Everything in Team, plus:",
             "staff": "Up to 15 professionals",
+            "bookings": "3,000 link bookings per month",
+            "pdf": "PDFs of up to 6 months"
+          },
+          "BUSINESS": {
+            "lead": "Everything in Team Plus, plus:",
+            "staff": "Up to 50 professionals",
             "bookings": "Unlimited link bookings",
             "pdf": "PDFs of up to 1 year"
           }
@@ -524,7 +537,7 @@
         "subscribeTitle": "Get {plan}",
         "changeTitle": "Switch to {plan}",
         "confirmStart": "{price} per month. Choose Pix, boleto or card on the next page, and the plan turns on as soon as the payment arrives.",
-        "confirmTrial": "Your free days still count: the paid month only starts after them.",
+        "confirmTrial": "{plan} starts as soon as the payment goes through. Your free days still count: the paid month only starts after them.",
         "confirmUpgrade": "Pay only {amount} today, the difference until {date}, and the new plan turns on as soon as the payment arrives. After that, {price} per month.",
         "confirmDowngrade": "You enjoy {plan} until {date}, which is already paid. Then you move to {next}, at {price} per month.",
         "document": "CPF or CNPJ",
@@ -544,7 +557,8 @@
         "fits": "Best for you",
         "perPerson": "With {count} professionals, {price} each",
         "perDay": "{price} a day",
-        "fitsNote": "\"Best for you\" is our recommendation, based on your team size and this month's link bookings. Check each plan's limits before choosing."
+        "fitsNote": "\"Best for you\" is our recommendation, based on your team size and this month's link bookings. Check each plan's limits before choosing.",
+        "waitingTrialOther": "{plan} starts as soon as the payment goes through, without waiting for the trial to end. You don't lose your free days: the paid month starts after them."
       }
     },
     "permissions": {
@@ -1169,7 +1183,7 @@
     "title": "Team",
     "subtitle": "Invite your professionals. Each one gets their own login and sees their own schedule.",
     "invite": "Invite professional",
-    "seats": "{used} of {max} professionals in your plan",
+    "seats": "{used} of your plan's {max, plural, one {# professional} other {# professionals}}",
     "seatsUnlimited": "{used, plural, one {# professional} other {# professionals}}",
     "roles": {
       "OWNER": "Owner",
@@ -1257,7 +1271,8 @@
       "tabHours": "Hours",
       "unsaved": "Unsaved changes",
       "upToDate": "All saved"
-    }
+    },
+    "needMore": "Upgrade your plan to invite more people"
   },
   "invite": {
     "title": "Join {company}",
@@ -1616,9 +1631,9 @@
   },
   "bookingQuota": {
     "warning": "You've used {used} of the {quota} online bookings included this month.",
-    "trialWarning": "You've used {used} of the {quota} online bookings included in the free trial.",
+    "trialWarning": "You've used {used} of the {quota} online bookings included in your plan.",
     "reached": "Your booking link reached this month's {quota} online bookings and stopped taking new ones. Turn on pay as you go ({price} per extra booking)?",
-    "trialReached": "Your booking link reached the {quota} online bookings of the free trial and stopped taking new ones. Subscribe to a plan to keep going.",
+    "trialReached": "Your booking link reached the {quota} online bookings in your plan and stopped taking new ones. Subscribe to a plan to keep going.",
     "enable": "Turn on ({price} each)",
     "notNow": "Not now",
     "enabled": "Pay as you go turned on: your link is taking bookings again.",
@@ -1631,14 +1646,14 @@
       "pricing": "Pricing",
       "faq": "Questions",
       "login": "Log in",
-      "start": "Try it free",
+      "start": "Start free",
       "who": "Who it's for",
       "guides": "Guides",
       "menu": "Menu",
       "menuClose": "Close menu"
     },
-    "cta": "Start free trial",
-    "ctaNote": "30 days free on the Team plan. No card needed.",
+    "cta": "Start free",
+    "ctaNote": "Free plan with no time limit. No card.",
     "hero": {
       "title": "A client who forgets the appointment is money you don't get back.",
       "subtitle": "Punctual gives clients a booking link, reminds them on WhatsApp the day before and lets them reschedule on their own. You just do the work.",
@@ -1646,12 +1661,13 @@
     },
     "plans": {
       "title": "One monthly price for the whole team",
-      "subtitle": "No per-professional fee, no setup fee, no contract. Try it free for 30 days, no card.",
+      "subtitle": "No per-professional fee, no setup fee, no contract. Start free and subscribe when you want more.",
       "perMonth": "per month",
       "priceUnavailable": "Price coming soon",
       "names": {
         "SOLO": "Solo",
         "TEAM": "Team",
+        "TEAM_PLUS": "Team Plus",
         "BUSINESS": "Business",
         "FREE": "Free"
       },
@@ -1670,7 +1686,8 @@
         "finance": "Cash book, expenses and profit",
         "tabs": "Tab, products and stock",
         "commissions": "Commission report per professional",
-        "pdf": "Period per PDF"
+        "pdf": "Period per PDF",
+        "slug": "Choose the link's address"
       },
       "values": {
         "FREE": {
@@ -1688,39 +1705,33 @@
           "bookings": "1,000",
           "pdf": "3 months"
         },
-        "BUSINESS": {
+        "TEAM_PLUS": {
           "staff": "Up to 15",
+          "bookings": "3,000",
+          "pdf": "6 months"
+        },
+        "BUSINESS": {
+          "staff": "Up to 50",
           "bookings": "Unlimited",
           "pdf": "1 year"
         }
       },
       "overage": "Went past the month's bookings? You choose: turn on {price} per extra booking or pause the link until the next month. Bookings you add yourself in the dashboard don't count.",
-      "trialNote": "The free trial is on the full Team plan, whichever plan you pick later. If you don't subscribe, the account stays on Free.",
+      "trialNote": "The plan starts as soon as the payment goes through. Change your mind within 7 days and we refund it in full.",
       "sizeQuestion": "How many people see clients at your business?",
       "perDay": "That is {price} a day",
       "perPerson": "With {count} professionals, {price} each",
       "cardPayback": "{count, plural, one {Avoid # no-show a month and the plan pays for itself} other {Avoid # no-shows a month and the plan pays for itself}} (at {price} per visit).",
       "cards": {
-        "FREE": {
-          "note": "no time limit",
-          "for": "Start today without paying",
-          "detail": "Not a trial: it's free forever",
-          "lead": "The essentials for booking:",
-          "staff": "1 professional",
-          "bookings": "100 link bookings per month",
-          "basics": "Schedule, clients and services",
-          "page": "Your own page where clients book by themselves"
-        },
         "SOLO": {
           "for": "For people who work alone",
           "lead": "Everything to fill your schedule:",
           "staff": "1 professional",
           "bookings": "200 link bookings per month",
           "reminders": "One-tap WhatsApp reminder",
-          "money": "Cash book, expenses and client plans",
+          "money": "Cash book, expenses and profit",
           "loyalty": "Loyalty card",
           "winback": "List of clients who stopped coming, to invite back",
-          "tabs": "Tab, products and stock",
           "noBranding": "Booking page without our brand"
         },
         "TEAM": {
@@ -1729,15 +1740,26 @@
           "staff": "Up to 5 professionals",
           "bookings": "1,000 link bookings per month",
           "commissions": "Commission report per professional",
-          "pdf": "PDF reports of up to 3 months"
+          "pdf": "PDF reports of up to 3 months",
+          "clientPlans": "Monthly plans for your clients",
+          "tabs": "Tab, products and stock",
+          "slug": "You choose the link's address"
+        },
+        "TEAM_PLUS": {
+          "lead": "Everything in Team, plus:",
+          "staff": "Up to 15 professionals",
+          "bookings": "3,000 link bookings per month",
+          "pdf": "PDF reports of up to 6 months",
+          "for": "For a growing business"
         },
         "BUSINESS": {
           "for": "For large teams",
-          "lead": "Everything in Team, plus:",
-          "staff": "Up to 15 professionals",
+          "lead": "Everything in Team Plus, plus:",
+          "staff": "Up to 50 professionals",
           "bookings": "Unlimited link bookings",
           "pdf": "PDF reports of up to 1 year"
-        }
+        },
+        "nudge": "For {price} more than {plan}, it holds {count} people"
       },
       "freeCta": "Create a free account",
       "seeAll": "Compare all features",
@@ -1753,21 +1775,22 @@
       "included": "Included",
       "notIncluded": "Not included",
       "freeShort": "Start free",
-      "onlyOne": "For 1 professional only",
       "roomFor": "Fits up to {count} professionals",
       "volumeQuestion": "How many appointments a week?",
-      "tooFewBookings": "Up to {limit} through the link, and you do about {monthly, number} a month"
+      "tooFewBookings": "Up to {limit} through the link, and you do about {monthly, number} a month",
+      "freeLine": {
+        "title": "Only want an organized schedule? Start free.",
+        "text": "1 professional, {bookings} link bookings a month, clients and your own page. No time limit, no card."
+      },
+      "subscribe": "Get {plan}",
+      "subscribeShort": "Subscribe"
     },
     "faq": {
       "title": "Questions",
       "items": {
         "card": {
-          "q": "Do I need a card to try it?",
-          "a": "No. Create your account and use it for 30 days without a card."
-        },
-        "trialEnd": {
-          "q": "What happens when the trial ends?",
-          "a": "Nothing is deleted. The account moves to the Free plan: schedule, clients and link keep working for 1 professional. WhatsApp reminders, the cash book and client plans come back when you subscribe."
+          "q": "Do I need a card to start?",
+          "a": "No. You create your account on the Free plan without a card and use it for as long as you like."
         },
         "app": {
           "q": "Do my clients need to install an app?",
@@ -1788,11 +1811,15 @@
         "data": {
           "q": "Is my data protected?",
           "a": "Each business only sees its own data, and passwords are stored encrypted. You can log out of every device with one click."
+        },
+        "tryFirst": {
+          "q": "Can I try it before paying?",
+          "a": "Yes. The Free plan has no time limit: schedule, clients and link for 1 professional. If you subscribe to a paid plan and change your mind within 7 days, we refund it in full."
         }
       }
     },
     "final": {
-      "title": "Try it in your business for 30 days."
+      "title": "Start free today."
     },
     "band": {
       "title": "Made for anyone who works by appointment",
@@ -1814,7 +1841,7 @@
       ]
     },
     "trust": [
-      "30 days free on the Team plan",
+      "Free plan, no time limit",
       "No credit card",
       "Cancel anytime",
       "Fixed monthly price"
@@ -1961,8 +1988,8 @@
           "text": "Questions or problems? Send an email or use the suggestions button in the dashboard. The people who build Punctual answer."
         },
         "card": {
-          "title": "No card to try it",
-          "text": "30 days with everything unlocked. Don't like it, don't subscribe."
+          "title": "No card to start",
+          "text": "The Free plan has no time limit. You only pay if you want more."
         },
         "data": {
           "title": "Your data is yours",
@@ -1984,7 +2011,7 @@
     "niches": {
       "barbearia": {
         "metaTitle": "Online booking for barbershops with WhatsApp reminders",
-        "metaDescription": "Barbershop booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per barber, cash and commissions. 30-day free trial.",
+        "metaDescription": "Barbershop booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per barber, cash and commissions. Start free.",
         "title": "An empty chair is a haircut you don't get back.",
         "subtitle": "Clients book through the link in your bio, get a WhatsApp reminder the day before and reschedule on their own. You see each barber's schedule, the cash and everyone's commission.",
         "faq": {
@@ -2079,7 +2106,7 @@
       },
       "salao": {
         "metaTitle": "Online booking for beauty salons with WhatsApp reminders",
-        "metaDescription": "Salon booking software: a link for clients to book, WhatsApp reminders, schedule per professional, cash and commissions. 30-day free trial.",
+        "metaDescription": "Salon booking software: a link for clients to book, WhatsApp reminders, schedule per professional, cash and commissions. Start free.",
         "title": "A client who forgets leaves your chair empty.",
         "subtitle": "In a salon every service has its own length. Clients book through the link only at times that fit, get a WhatsApp reminder and reschedule on their own.",
         "faq": {
@@ -2089,7 +2116,7 @@
           },
           "q2": {
             "q": "Can hairdressers, manicurists and estheticians work together?",
-            "a": "Yes. Each professional has their own schedule and services for clients to choose. Team covers up to 5 professionals; Business, up to 15."
+            "a": "Yes. Each professional has their own schedule and services for clients to choose. Team covers up to 5 professionals; Team Plus, up to 15; Business, up to 50."
           }
         },
         "kicker": "Online booking system for hair salons",
@@ -2174,7 +2201,7 @@
       },
       "manicure": {
         "metaTitle": "Online booking for nail techs with WhatsApp reminders",
-        "metaDescription": "Nail booking: clients book through your link, get a WhatsApp reminder and reschedule on their own. Cash tracking included. 30-day free trial.",
+        "metaDescription": "Nail booking: clients book through your link, get a WhatsApp reminder and reschedule on their own. Cash tracking included. Start free.",
         "title": "Stop answering \"any time today?\" between one nail and the next.",
         "subtitle": "Send your link once. Clients pick the service and an open time, get the WhatsApp reminder and reschedule on their own if they need to. You keep working.",
         "faq": {
@@ -2269,7 +2296,7 @@
       },
       "estetica": {
         "metaTitle": "Online booking for esthetic clinics with WhatsApp reminders",
-        "metaDescription": "Esthetics booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per professional, cash and commissions. 30-day free trial.",
+        "metaDescription": "Esthetics booking: clients book through a link, get a WhatsApp reminder and reschedule on their own. Schedule per professional, cash and commissions. Start free.",
         "title": "A missed session costs more than a haircut.",
         "subtitle": "Esthetic treatments are long and expensive: each no-show leaves a big empty slot. With a booking link and a WhatsApp reminder the day before, clients confirm or reschedule in time.",
         "faq": {
@@ -2402,7 +2429,7 @@
     "dark": "dark"
   },
   "legal": {
-    "updated": "Last updated: December 14, 2026.",
+    "updated": "Last updated: December 15, 2026.",
     "provider": "Provider of Punctual: {provider}. Contact: {contact}.",
     "contactFallback": "the support contact shown on the website",
     "terms": {
@@ -2425,9 +2452,9 @@
           ]
         },
         {
-          "h": "Free trial, plans and payment",
+          "h": "Plans and payment",
           "p": [
-            "Every new account has a 30-day free trial, no card needed. When the trial ends without a subscription, the account moves to the Free plan, with limited features; nothing is deleted because of that.",
+            "Every new account starts on the Free plan, with no card and no time limit, and with limited features. Paid plans start once they are paid. Accounts created before December 15, 2026 with a free trial keep it until its end date and then move to the Free plan; nothing is deleted because of that.",
             "Plans, prices and limits are on the Punctual home page. Billing is monthly and processed by Asaas: each invoice can be paid by Pix, boleto or card. An invoice more than 7 days overdue ends the subscription, and the account moves to the Free plan. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
             "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle.",
             "If you subscribe to a paid plan and change your mind within 7 days of the first payment, we refund it in full (Brazil's Consumer Defense Code, art. 49). After that you can cancel at any time, with no fee; the plan stays active until the end of the period already paid."
@@ -2629,7 +2656,8 @@
       "trialsExpired": "Expired trials",
       "companies": "Businesses",
       "new30": "New in 30 days",
-      "pastDue": "Past due or canceled"
+      "pastDue": "Past due or canceled",
+      "free": "On Free"
     },
     "activeByPlan": "Active by plan",
     "search": "Search by business or owner email",
@@ -2652,13 +2680,16 @@
     "plans": {
       "SOLO": "Solo",
       "TEAM": "Team",
-      "BUSINESS": "Business"
+      "TEAM_PLUS": "Team Plus",
+      "BUSINESS": "Business",
+      "FREE": "Free"
     },
     "status": {
       "TRIALING": "Trial",
       "ACTIVE": "Active",
       "PAST_DUE": "Past due",
-      "CANCELED": "Canceled"
+      "CANCELED": "Canceled",
+      "FREE": "Free"
     },
     "statusLabel": "Status",
     "trialEnds": "Trial ends",
@@ -2796,7 +2827,7 @@
   "pricing": {
     "metaTitle": "{brand} pricing: online booking plans",
     "metaTitleFrom": "{brand} pricing: online booking from {price} a month",
-    "metaDescription": "Solo, Team and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. 30-day free trial, no card.",
+    "metaDescription": "Solo, Team, Team Plus and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. Start free, no card.",
     "faq": {
       "fees": {
         "q": "Are there hidden fees?",
@@ -2938,7 +2969,8 @@
     "planNoShowFree": "no-shows don't use it",
     "usageUnlimited": "{used} {used, plural, one {use} other {uses}}",
     "moreOptions": "More options",
-    "moreOptionsHint": "Set up the most common way. Change only if you need to."
+    "moreOptionsHint": "Set up the most common way. Change only if you need to.",
+    "keepNotice": "Current members keep their plans: mark payments and send links as usual. Creating plans and adding new members is on Team and above."
   },
   "paidFeature": {
     "cta": "See plans",
@@ -2952,7 +2984,7 @@
     },
     "clientPlans": {
       "title": "Client plans",
-      "body": "Sell memberships to your clients (e.g. R$ 120 a month, up to 4 haircuts) and track who paid. Available on paid plans."
+      "body": "Sell memberships to your clients (e.g. R$ 120 a month, up to 4 haircuts) and track who paid. Available from the Team plan."
     },
     "loyalty": {
       "title": "Loyalty card",
@@ -2960,7 +2992,7 @@
     },
     "tabs": {
       "title": "Tab and products",
-      "body": "Sell pomade, drinks and other products with the appointment, with stock and commission. It goes into the cash book by itself. Available on paid plans."
+      "body": "Sell pomade, drinks and other products with the appointment, with stock and commission. It goes into the cash book by itself. Available from the Team plan."
     }
   },
   "products": {
@@ -2993,7 +3025,8 @@
       "trackStock": "Track stock",
       "trackStockHint": "Takes one off each sale and warns when it runs out.",
       "stock": "Quantity in stock"
-    }
+    },
+    "keepNotice": "These are the products you already had. Selling on the tab and changing products is on Team and above."
   },
   "paused": {
     "title": "Your access is paused",
@@ -3006,7 +3039,7 @@
     "title": "Help center",
     "intro": "Everything Punctual does and how to use it, screen by screen. Can't find what you need? Use the \"Feedback\" button in the dashboard or contact support.",
     "toc": "On this page",
-    "paidNote": "Features marked \"Paid\" are in the Solo, Team and Business plans and in the free trial.",
+    "paidNote": "Features marked \"Paid\" are in the paid plans. The tab, products and client memberships start on Team; the rest, on Solo.",
     "paid": "Paid",
     "sections": [
       {
@@ -3015,7 +3048,7 @@
         "items": [
           {
             "h": "Create your account",
-            "p": "Sign up with your name, email and business name. You start with a 30-day free trial of the Team plan, no card needed."
+            "p": "Sign up with your name, email and business name. You start on the Free plan, with no time limit and no card."
           },
           {
             "h": "Get ready to take bookings",
@@ -3086,7 +3119,7 @@
           {
             "h": "Tab",
             "paid": true,
-            "p": "Add products sold during the appointment. When it's completed, the amount goes to your cash flow, stock goes down and the professional's commission is calculated."
+            "p": "Add products sold during the appointment. When it's completed, the amount goes to your cash flow, stock goes down and the professional's commission is calculated. From the Team plan."
           },
           {
             "h": "Schedule PDF",
@@ -3161,7 +3194,7 @@
           {
             "h": "Products",
             "paid": true,
-            "p": "Price, optional stock and seller commission. Added to an appointment's tab."
+            "p": "Price, optional stock and seller commission. Added to an appointment's tab. From the Team plan."
           }
         ]
       },
@@ -3172,7 +3205,7 @@
           {
             "h": "Memberships",
             "paid": true,
-            "p": "Create plans like \"4 haircuts a month\" or \"unlimited haircuts\", billed weekly, every two weeks or monthly, and choose the services included."
+            "p": "Create plans like \"4 haircuts a month\" or \"unlimited haircuts\", billed weekly, every two weeks or monthly, and choose the services included. From the Team plan. If you move to Solo, current members stay, but you can't add new ones."
           },
           {
             "h": "Members",
@@ -3280,11 +3313,11 @@
         "items": [
           {
             "h": "Plans",
-            "p": "Free: 1 professional and 100 link bookings a month. Solo: 1 professional, 200 link bookings and every paid feature. Team: up to 5 professionals, 1,000 link bookings and per-professional reports. Business: up to 15 professionals and unlimited link bookings. Prices are on the pricing page."
+            "p": "Free: 1 professional and 100 link bookings a month. Solo: 1 professional, 200 link bookings, reminders, cash book and loyalty. Team: up to 5 professionals, 1,000 link bookings, tab and stock, client memberships, per-professional reports and your choice of link address. Team Plus: up to 15 professionals and 3,000 link bookings. Business: up to 50 professionals and unlimited link bookings. Prices are on the pricing page."
           },
           {
-            "h": "Free trial",
-            "p": "30 days of the Team plan, no card, with up to 50 link bookings."
+            "h": "Subscribing",
+            "p": "In Settings > Plan and usage, choose a plan and pay by Pix, boleto or card. It starts as soon as the payment goes through. If you change your mind within 7 days of the first payment, we refund it in full."
           },
           {
             "h": "When a plan ends",
@@ -3292,7 +3325,7 @@
           },
           {
             "h": "Usage",
-            "p": "In Settings > Plan and usage you see your plan, trial days left, team size and how much of the link quota is used."
+            "p": "In Settings > Plan and usage you see your plan, team size and how much of the link quota is used."
           }
         ]
       },

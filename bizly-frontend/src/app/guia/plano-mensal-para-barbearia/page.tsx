@@ -72,7 +72,7 @@ export default function Page() {
             </ul>
             <p>
                 No Punctual, você cria o plano, escolhe os serviços e o limite, marca cada mês como pago e o assinante agenda
-                por um link só dele. Os planos de clientes fazem parte dos <Link href="/precos">planos pagos</Link>.
+                por um link só dele. Os planos de clientes começam no <Link href="/precos">plano Equipe</Link>.
             </p>
         </Article>
     )

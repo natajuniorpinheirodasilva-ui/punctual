@@ -92,6 +92,13 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 
 ## Planos
 
+- [x] **Separar os planos (15/12):** quatro planos e cadastro no Grátis, sem teste (regras no CONTEXTO, "Planos").
+  - Benchmark (`e2e/perf.py --staff N`, 2 anos de agenda, API com 2 núcleos num PC mais forte que a VPS): tela mais lenta em
+    0,15 s com 15 pessoas, 0,33 s com 50 e 0,64 s com 100; 210 pessoas de 5 empresas clicando a cada segundo, sem erro. Cerca de
+    1,5 MB por pessoa por ano. Telas do painel com 50 pessoas ainda não foram olhadas.
+- [ ] 30 dias depois do deploy dos planos novos (fim do último teste): tirar o código do teste grátis (`trialnotice.go`, cota e PDF do teste, avisos no painel).
+- [ ] **Recursos só do Negócio**, nesta ordem, mostrando na página de preços quando existirem: comissão por serviço/produto;
+  fechamento do mês (vales, pago, recibo); resultado por profissional; planilha para o contador.
 - [x] Planos Solo (1 profissional), Team (até 10) e Business (ilimitado) na migration `00002_plans.sql`.
 - [x] Preços por moeda na tabela `plan_prices` (base + profissionais incluídos + valor por profissional extra).
 - [x] Register cria a assinatura em teste grátis (30 dias desde 09/12).

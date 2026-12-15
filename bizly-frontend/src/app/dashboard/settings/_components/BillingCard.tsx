@@ -6,12 +6,12 @@ import { useLocale, useTranslations } from "next-intl"
 import { Check, Loader2, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
-import { suggestPlan } from "@/lib/plans"
+import { suggestPlan, type PaidPlanId } from "@/lib/plans"
 import TeamSeats from "@/components/ui/TeamSeats"
 import { useDialogA11y } from "@/components/ui/useDialogA11y"
 import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
 
-type PlanId = "SOLO" | "TEAM" | "BUSINESS"
+type PlanId = PaidPlanId
 
 // states explained in billing.go (billingResponse)
 type Billing = {
@@ -32,7 +32,8 @@ type Choice = { plan: Plan; kind: "start" | "upgrade" | "downgrade" | "keep" }
 // texts in settings.plan.billing.perks; each plan lists only what it adds to the one before
 const PERKS: Record<PlanId, string[]> = {
     SOLO: ["staff", "bookings", "reminders", "tools"],
-    TEAM: ["staff", "bookings", "commissions", "pdf"],
+    TEAM: ["staff", "bookings", "tabs", "clientPlans", "commissions", "slug", "pdf"],
+    TEAM_PLUS: ["staff", "bookings", "pdf"],
     BUSINESS: ["staff", "bookings", "pdf"],
 }
 const POLL_MS = 15_000
@@ -81,11 +82,20 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                 if (ignore) return
                 setBilling(b)
                 setPlans(p)
+                // came from the pricing page with a plan picked: open its payment, once
+                const url = new URL(window.location.href)
+                const picked = (p as Plan[]).find(x => x.id === url.searchParams.get("plan"))
+                if (url.searchParams.has("plan")) {
+                    url.searchParams.delete("plan")
+                    window.history.replaceState(null, "", url)
+                }
+                const fits = picked?.price && (picked.max_staff === null || staffCount <= picked.max_staff)
+                if (picked && fits && b.enabled && b.state === "none" && !b.until) setChoice({ plan: picked, kind: "start" })
                 try { setHidden(localStorage.getItem(HIDE_KEY) === b.plan_id) } catch { /* storage blocked: show it */ }
             })
             .catch(() => { if (!ignore) toast.error(tPlan("loadFailed")) })
         return () => { ignore = true }
-    }, [tPlan])
+    }, [tPlan, staffCount])
 
     const toPay = billing?.state === "waiting" || billing?.state === "upgrade" || billing?.state === "late"
 
@@ -223,7 +233,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                                         : t(`${state}Title`, { plan: target })}
                             </p>
                             <p className="text-sm text-foreground-muted">
-                                {state === "waiting" && (onTrial ? t("waitingTrial", { plan: target }) : t("waitingBody"))}
+                                {state === "waiting" && (onTrial ? t(billing.plan_id === currentPlan ? "waitingTrial" : "waitingTrialOther", { plan: target }) : t("waitingBody"))}
                                 {state === "upgrade" && t("upgradeBody", { plan: planName(currentPlan), next: target })}
                                 {state === "scheduled" && t("scheduledBody", { plan: target, price: money(plans.find(p => p.id === billing.plan_id)?.price?.base ?? 0) })}
                                 {state === "running" && (invoice
@@ -263,7 +273,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                     </div>
                 )}
 
-                <ul className="grid gap-3 lg:grid-cols-3">
+                <ul className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
                     {plans.filter(p => p.price).map(p => {
                         const kind = kindOf(p)
                         const isCurrent = inPaidPeriod && p.id === currentPlan
@@ -290,7 +300,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                                     </p>
                                 </div>
                                 {p.max_staff !== null && (
-                                    <div className="lg:min-h-[6.25rem]">
+                                    <div className="2xl:min-h-[6.25rem]">
                                         <TeamSeats seats={p.max_staff} taken={Math.min(staffCount, p.max_staff)} inverted={on} />
                                     </div>
                                 )}
@@ -359,7 +369,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                                             ? t("confirmDowngrade", { plan: planName(currentPlan), next: planName(choice.plan.id), date: day(until!), price: money(choice.plan.price.base) })
                                             : t("confirmStart", { price: money(choice.plan.price.base) })}
                                 </p>
-                                {choice.kind === "start" && onTrial && <p className="text-sm text-foreground-muted">{t("confirmTrial")}</p>}
+                                {choice.kind === "start" && onTrial && <p className="text-sm text-foreground-muted">{t("confirmTrial", { plan: planName(choice.plan.id) })}</p>}
                                 {!billing.has_customer && (
                                     <Field label={t("document")} htmlFor="billing-document" hint={t("documentHint")}>
                                         <input id="billing-document" required autoFocus autoComplete="off" maxLength={18}
