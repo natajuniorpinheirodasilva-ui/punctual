@@ -37,6 +37,8 @@ const (
 	featureLoyalty     = "loyalty"
 	featureTabs        = "tabs"
 	featureCustomSlug  = "custom_slug" // choose the address of the booking link
+	// a professional's own rate per service and product
+	featureCommissionRules = "commission_rules"
 	// every paid plan: whoever moved down to Solo goes on serving (and charging) the subscribers it already has
 	featurePlansKeep = "client_plans_keep"
 )

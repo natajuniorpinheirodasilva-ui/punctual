@@ -47,7 +47,7 @@ Preço fixo por mês para a equipe toda, sem cobrança por profissional, sem tax
 - Grátis: 1 profissional, ${planLimits.FREE.bookings} agendamentos pelo link por mês, agenda, clientes e link (sem lembrete ou caixa).
 ${priced.join("\n")}
 
-O Solo inclui lembrete no WhatsApp, caixa, cartão fidelidade e lista de clientes sumidos. Comanda com produtos e estoque, planos mensais para clientes, relatório de comissão por profissional e a escolha do endereço do link começam no Equipe.
+O Solo inclui lembrete no WhatsApp, caixa, cartão fidelidade e lista de clientes sumidos. Comanda com produtos e estoque, planos mensais para clientes, relatório de comissão por profissional e a escolha do endereço do link começam no Equipe. Comissão diferente por serviço e produto é do Negócio.
 
 Toda conta começa no Grátis, sem cartão; não há período de teste nos planos pagos. Quem assina e desiste em até 7 dias recebe o valor de volta. Tabela completa: ${SITE_URL}/precos
 

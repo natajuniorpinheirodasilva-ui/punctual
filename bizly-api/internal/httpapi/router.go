@@ -174,6 +174,7 @@ func (s *Server) Routes() http.Handler {
 	// staff get only their own row ("my earnings"); checked in the handler
 	mux.HandleFunc("GET /api/v1/reports/commissions", s.requireAuth(s.handleCommissionReport))
 	// owner only (checked in the handler)
+	mux.HandleFunc("GET /api/v1/team/members/{id}/commission", s.requireAuth(s.requireManager(s.handleGetCommission)))
 	mux.HandleFunc("PUT /api/v1/team/members/{id}/commission", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handleSetCommission))))
 
 	mux.HandleFunc("GET /api/v1/members", s.requireAuth(s.handleListMembers))

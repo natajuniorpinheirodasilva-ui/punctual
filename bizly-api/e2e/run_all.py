@@ -8,7 +8,7 @@ import os, subprocess, sys, time
 sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles
 mark = "::error::" if os.environ.get("GITHUB_ACTIONS") else "        "  # failures show up in the run summary
 
-SCRIPTS = ["rls_isolation", "paid_access", "public_booking", "money", "tabs", "client_plans", "timezones",
+SCRIPTS = ["rls_isolation", "paid_access", "public_booking", "money", "commission_rules", "tabs", "client_plans", "timezones",
            "notifications", "search_services", "pictures", "fuzz", "races", "staff_privacy", "auth_session"]
 
 if "--perf" in sys.argv:

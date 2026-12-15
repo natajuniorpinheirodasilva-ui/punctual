@@ -97,7 +97,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
     0,15 s com 15 pessoas, 0,33 s com 50 e 0,64 s com 100; 210 pessoas de 5 empresas clicando a cada segundo, sem erro. Cerca de
     1,5 MB por pessoa por ano. Telas do painel com 50 pessoas ainda não foram olhadas.
 - [ ] 30 dias depois do deploy dos planos novos (fim do último teste): tirar o código do teste grátis (`trialnotice.go`, cota e PDF do teste, avisos no painel).
-- [ ] **Recursos só do Negócio**, nesta ordem, mostrando na página de preços quando existirem: comissão por serviço/produto;
+- [ ] **Recursos só do Negócio**, nesta ordem, mostrando na página de preços quando existirem: ~~comissão por serviço/produto~~ (feita 15/12);
   fechamento do mês (vales, pago, recibo); resultado por profissional; planilha para o contador.
 - [x] Planos Solo (1 profissional), Team (até 10) e Business (ilimitado) na migration `00002_plans.sql`.
 - [x] Preços por moeda na tabela `plan_prices` (base + profissionais incluídos + valor por profissional extra).
@@ -208,7 +208,7 @@ Referência: `git show python-backend-final:bizly-backend/app/api/<arquivo>.py`
 - [x] Lançamentos (entradas e despesas), painel com faturamento do dia e lucro do mês, página "Financeiro" com gráficos.
 - [x] Comissão por profissional: percentual na Equipe (só o dono), relatório mensal no Financeiro, entra no lucro.
 - [x] O barbeiro (STAFF) ver quanto ganhou de comissão no mês: página "Meus ganhos".
-- [ ] Comissão por serviço (ex.: 50% no corte, 30% na química), se os barbeiros pedirem.
+- [x] (15/12) Comissão por serviço e produto (ex.: 50% no corte, 30% na química), no Negócio.
 - [ ] Marcar comissão como paga / fechar o mês.
 - [ ] Recurso `staff_reports` também nos gráficos por profissional (hoje só o relatório de comissões confere o plano).
 - [ ] Entrada da categoria "Serviços" soma com os atendimentos concluídos: avisar na tela para não lançar duas vezes

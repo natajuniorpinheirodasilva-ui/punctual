@@ -1,6 +1,5 @@
 'use client'
 
-import GuideLink from "@/components/GuideLink"
 import { BRAND } from "@/lib/brand"
 import { useEffect, useRef, useState } from "react"
 import { useDialogA11y } from "@/components/ui/useDialogA11y"
@@ -12,6 +11,7 @@ import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { useSession, type Role } from "@/components/Session"
 import RoleBadge from "@/components/RoleBadge"
+import CommissionModal from "./_components/CommissionModal"
 import StaffScheduleModal from "./_components/StaffScheduleModal"
 import { Field, inputClass, primaryButtonClass, secondaryButtonClass } from "../settings/_components/ui"
 
@@ -222,6 +222,7 @@ export default function TeamPage() {
             {commissionOf && (
                 <CommissionModal
                     member={commissionOf}
+                    teamSize={team?.members.length ?? 1}
                     onClose={() => setCommissionOf(null)}
                     onSaved={percent => setTeam(prev => prev && {
                         ...prev,
@@ -246,96 +247,6 @@ export default function TeamPage() {
                 </div>
             )}
         </main>
-    )
-}
-
-// first day of the current month on the user's clock, YYYY-MM-DD
-function monthStart() {
-    const d = new Date()
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-01`
-}
-
-function CommissionModal({ member, onClose, onSaved }: {
-    member: Member
-    onClose: () => void
-    onSaved: (percent: number) => void
-}) {
-    const t = useTranslations("team")
-    const tCommon = useTranslations("common")
-    const formRef = useRef<HTMLFormElement>(null)
-    useDialogA11y(formRef, onClose)
-    const locale = useLocale()
-    const apiError = useApiError()
-
-    const [percent, setPercent] = useState(String(member.commission_percent).replace(".", locale.startsWith("pt") ? "," : "."))
-    const [applyThisMonth, setApplyThisMonth] = useState(true)
-    const [isSaving, setIsSaving] = useState(false)
-
-    async function handleSubmit(e: React.FormEvent) {
-        e.preventDefault()
-        const value = Number(percent.trim().replace(",", "."))
-        if (percent.trim() === "" || Number.isNaN(value) || value < 0 || value > 100) {
-            toast.error(t("commission.invalid"))
-            return
-        }
-        setIsSaving(true)
-        try {
-            const res = await apiFetch(`/api/v1/team/members/${member.id}/commission`, {
-                method: "PUT",
-                body: JSON.stringify({ percent: value, apply_from: applyThisMonth ? monthStart() : "" }),
-            })
-            const data = await res.json().catch(() => null)
-            if (!res.ok) {
-                toast.error(apiError(data, tCommon("unexpectedError")))
-                return
-            }
-            const saved: number = data.commission_percent
-            onSaved(saved)
-            const formatted = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(saved)
-            const recalculated = data.recalculated > 0 ? ` ${t("commission.recalculated", { count: data.recalculated })}` : ""
-            toast.success(t("commission.saved", { name: member.name, percent: formatted }) + recalculated)
-            onClose()
-        } catch {
-            toast.error(tCommon("unexpectedError"))
-        } finally {
-            setIsSaving(false)
-        }
-    }
-
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-            <form ref={formRef} onSubmit={handleSubmit} role="dialog" aria-modal="true"
-                className="w-full max-w-md space-y-4 rounded-2xl border border-border bg-surface p-6 shadow-2xl">
-                <div className="flex items-start justify-between gap-4">
-                    <div>
-                        <h3 className="font-display text-2xl font-bold text-ink">{t("commission.title", { name: member.name })}</h3>
-                        <p className="mt-1 text-sm text-foreground-muted">{t("commission.body")}</p>
-                    </div>
-                    <button type="button" onClick={onClose} aria-label={tCommon("close")}
-                        className="rounded-md p-1 text-foreground-muted hover:text-foreground cursor-pointer">
-                        <X className="h-5 w-5" />
-                    </button>
-                </div>
-                <Field label={t("commission.percent")} htmlFor="commission-percent">
-                    <input id="commission-percent" inputMode="decimal" autoFocus required className={inputClass}
-                        value={percent} onChange={e => setPercent(e.target.value)} />
-                </Field>
-                <GuideLink page="commission" />
-                <label className="flex items-start gap-2 text-sm text-foreground">
-                    <input type="checkbox" className="mt-0.5" checked={applyThisMonth} onChange={e => setApplyThisMonth(e.target.checked)} />
-                    <span>
-                        {t("commission.applyThisMonth")}
-                        <span className="block text-xs text-foreground-muted">{t("commission.applyHint")}</span>
-                    </span>
-                </label>
-                <div className="flex justify-end gap-3">
-                    <button type="button" onClick={onClose} className={secondaryButtonClass}>{tCommon("cancel")}</button>
-                    <button type="submit" disabled={isSaving} className={primaryButtonClass}>
-                        {isSaving ? tCommon("saving") : tCommon("save")}
-                    </button>
-                </div>
-            </form>
-        </div>
     )
 }
 

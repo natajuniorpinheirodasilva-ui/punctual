@@ -160,6 +160,7 @@ var (
 	errAnalyticsInvalidPeriod = apiError{"analytics.invalid_period", "Period must be 3, 6 or 12 months"}
 
 	errCommissionInvalidPercent = apiError{"commission.invalid_percent", "Commission must be between 0% and 100%"}
+	errCommissionInvalidRule    = apiError{"commission.invalid_rule", "Each exception needs one service or product, only once"}
 	errCommissionOwnerOnly      = apiError{"commission.owner_only", "Only the owner can change commissions"}
 	errCommissionInvalidDate    = apiError{"commission.invalid_date", "Invalid date. Use YYYY-MM-DD"}
 	errCommissionInvalidRange   = apiError{"commission.invalid_range", "Invalid period. Use from and to as YYYY-MM-DD, at most one year"}

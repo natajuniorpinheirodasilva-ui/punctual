@@ -3,12 +3,14 @@
 // "Conta nova..." stay as the API made them (paid_access.py checks those). Tests only; run_all.py calls it.
 //
 //	go run ./e2e/teamtrials
+//	go run ./e2e/teamtrials <company id> <plan>   # a paid plan, without the admin area (5 tries of 2FA per run)
 package main
 
 import (
 	"context"
 	"fmt"
 	"net/url"
+	"os"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -34,6 +36,14 @@ func main() {
 		panic(err)
 	}
 	defer c.Close(ctx)
+	if len(os.Args) == 3 {
+		tag, err := c.Exec(ctx, `UPDATE subscriptions SET plan_id = $2, status = 'ACTIVE', trial_ends_at = NULL,
+			current_period_end = '2030-01-01' WHERE company_id = $1`, os.Args[1], os.Args[2])
+		if err != nil || tag.RowsAffected() != 1 {
+			panic(fmt.Sprint("plan not set: ", err))
+		}
+		return
+	}
 	if _, err := c.Exec(ctx, trigger); err != nil {
 		panic(err)
 	}

@@ -12,6 +12,7 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 ## Onde paramos
 
 - **15/12:** quatro planos e cadastro direto no Grátis, sem teste (ver "Planos"), e origem dos cadastros no `/admin`. Publicados em 15/12.
+- **15/12, branch `feat/commission-rules`:** comissão por serviço e produto (Negócio), publicada em 15/12. Próximo do Negócio: fechamento do mês.
 
 **Divulgação (15/12):** todo link divulgado leva `?ref=nome` (ex.: `/?ref=instagram`); o resultado está no `/admin`. Ferramenta ou
 guia público novo ganha um `GuideLink` na tela do painel onde a dúvida aparece, nunca uma aba no menu (decisão do dono). Próximos: ferramenta "quanto cobrar
@@ -50,7 +51,7 @@ com `$`: no `.env` vai entre aspas simples. Chave do sandbox só em desenvolvime
 contrário). O stash "asaas wip (home PC, 07/12)" não foi usado e pode ser descartado quando isto estiver no ar.
 
 **Auditoria pré-deploy (11/12):** tudo resolvido, menos o backup fora da VPS e os itens que foram para o TODO. O relatório
-saiu do repositório (está no histórico do git). A próxima migration é 00048 (não existe 00044; o goose recusa um número menor que o último aplicado).
+saiu do repositório (está no histórico do git). A próxima migration é 00049 (não existe 00044; o goose recusa um número menor que o último aplicado).
 
 **Auditoria (09/12):** as 11 etapas feitas. Resumo e pendências em
 PROGRESSO e REVISAR. Os testes de ponta a ponta ficam em `bizly-api/e2e/` (README lá dentro; `run_all.py` roda
@@ -133,8 +134,8 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   **Equipe Plus** R$ 159,90 (15, 3.000; `TEAM_PLUS`) · **Negócio** R$ 179,90 (50, sem limite). O Plus custa quase o preço do
   Negócio de propósito, para o maior parecer a melhor compra. Nunca cobrar por pessoa extra.
 - Começam no Equipe: comanda/produtos (`tabs`), planos de clientes (`client_plans`), escolher o endereço do link (`custom_slug`) e
-  relatório de comissão. Só do Negócio (ainda não existem; só entram na página de preços quando existirem): comissão por
-  serviço/produto, fechamento do mês com vales, resultado por profissional, planilha para o contador.
+  relatório de comissão. Só do Negócio: comissão por serviço/produto (`commission_rules`). Ainda não existem (só entram na página
+  de preços quando existirem): fechamento do mês com vales, resultado por profissional, planilha para o contador.
 - Básico, conta, dados (LGPD) e cancelamento são livres em todos. Quem desce de plano vê o que já tinha e não cria nada novo:
   `client_plans_keep` (todos os pagos) deixa o Solo cobrar e atender os assinantes que já tem; item de comanda aberta pode ser tirado.
   `plan_prices` aceita base + valor por profissional extra, mas hoje `per_staff_cents = 0`.
@@ -197,6 +198,8 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 - **Comissões:** percentual por profissional em `memberships.commission_bps` (pontos-base). Cada atendimento concluído
   guarda a sua em `appointments.commission_cents`, gravada por **trigger** no banco (não calcular no Go). Mudar o
   percentual não muda o passado, a não ser com `apply_from`. Comissões entram nas despesas (lucro já descontado).
+  Exceções por serviço/produto em `commission_rules` (`commissionrules.go`, migration 00048): vencem o percentual geral (serviço) e o do
+  produto. Taxa de um serviço: sempre pela função SQL `service_commission_bps`. A do produto é gravada no item da comanda na venda.
   Só o dono altera percentuais. Relatório exige o recurso `staff_reports` do plano (`hasFeature`); dono/admin veem
   todos (aba "Comissões" do Financeiro), STAFF vê só a própria linha ("Meus ganhos"). Inclui o previsto.
 - **Agendamento online:** todos os planos, com cota mensal de agendamentos online (teste 50 no total do teste, Solo 200, Equipe 1.000,

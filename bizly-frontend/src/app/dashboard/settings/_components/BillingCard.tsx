@@ -34,7 +34,7 @@ const PERKS: Record<PlanId, string[]> = {
     SOLO: ["staff", "bookings", "reminders", "tools"],
     TEAM: ["staff", "bookings", "tabs", "clientPlans", "commissions", "slug", "pdf"],
     TEAM_PLUS: ["staff", "bookings", "pdf"],
-    BUSINESS: ["staff", "bookings", "pdf"],
+    BUSINESS: ["staff", "bookings", "commissionRules", "pdf"],
 }
 const POLL_MS = 15_000
 const HIDE_KEY = "punctual-trial-plan-dismissed" // holds the plan it was closed for

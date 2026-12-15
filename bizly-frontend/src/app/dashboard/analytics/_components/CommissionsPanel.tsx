@@ -17,6 +17,7 @@ type Row = {
     expectedAppointments: number
     expectedRevenue: number
     expectedCommission: number
+    rules: { service_id: string | null; product_id: string | null; name: string; percent: number }[]
 }
 type Report = {
     currency: string
@@ -84,6 +85,7 @@ export default function CommissionsPanel({ mode, reloadKey = 0 }: { mode: "all" 
         return (v: number) => f.format(v)
     }, [locale, report?.currency])
     const percent = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 })
+    const rulesText = (r: Row) => r.rules.map(x => `${x.name}: ${percent.format(x.percent)}%`).join("\n") || undefined
     const monthName = monthBounds(offset).first.toLocaleDateString(locale, { month: "long", year: "numeric" })
     const totals = report?.totals
     const me = mode === "self" ? report?.items[0] : undefined
@@ -144,7 +146,7 @@ export default function CommissionsPanel({ mode, reloadKey = 0 }: { mode: "all" 
                             <Tile
                                 label={t("tiles.rate")}
                                 value={me ? `${percent.format(me.percent)}%` : "—"}
-                                detail={me && me.percent === 0 ? t("selfNoRate") : t("tiles.rateDetail")}
+                                detail={me && me.percent === 0 && me.rules.length === 0 ? t("selfNoRate") : t("tiles.rateDetail")}
                             />
                         ) : (
                             <Tile
@@ -154,6 +156,21 @@ export default function CommissionsPanel({ mode, reloadKey = 0 }: { mode: "all" 
                             />
                         )}
                     </section>
+
+                    {me && me.rules.length > 0 && (
+                        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+                            <h2 className="font-display text-xl font-bold text-ink">{t("myRules.title")}</h2>
+                            <p className="mt-1 text-xs text-foreground-muted">{t("myRules.hint", { percent: percent.format(me.percent) })}</p>
+                            <ul className="mt-3 divide-y divide-border text-sm">
+                                {me.rules.map(r => (
+                                    <li key={r.service_id ?? r.product_id} className="flex justify-between gap-4 py-2">
+                                        <span className="text-foreground">{r.name}</span>
+                                        <span className="font-semibold tabular-nums text-foreground">{percent.format(r.percent)}%</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
 
                     {mode === "all" && (
                         <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
@@ -181,7 +198,10 @@ export default function CommissionsPanel({ mode, reloadKey = 0 }: { mode: "all" 
                                                         {r.name}
                                                         {!r.active && <span className="ml-2 text-xs text-foreground-muted">({t("removed")})</span>}
                                                     </td>
-                                                    <td className="py-2.5 pr-2 text-right tabular-nums text-foreground-muted">{percent.format(r.percent)}%</td>
+                                                    <td className="py-2.5 pr-2 text-right tabular-nums text-foreground-muted" title={rulesText(r)}>
+                                                        {percent.format(r.percent)}%
+                                                        {r.rules.length > 0 && <span className="block text-xs">{t("exceptions", { count: r.rules.length })}</span>}
+                                                    </td>
                                                     <td className="py-2.5 pr-2 text-right tabular-nums text-foreground-muted">{r.appointments}</td>
                                                     <td className="py-2.5 pr-2 text-right tabular-nums text-foreground-muted">{money(r.revenue)}</td>
                                                     <td className="py-2.5 pr-2 text-right font-semibold tabular-nums text-foreground">{money(r.commission)}</td>

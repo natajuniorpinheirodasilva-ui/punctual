@@ -513,7 +513,8 @@
             "lead": "Everything in Team Plus, plus:",
             "staff": "Up to 50 professionals",
             "bookings": "Unlimited link bookings",
-            "pdf": "PDFs of up to 1 year"
+            "pdf": "PDFs of up to 1 year",
+            "commissionRules": "Different commission per service and product"
           }
         },
         "waitingTitle": "Your {plan} plan is reserved",
@@ -874,7 +875,8 @@
       "invalid_percent": "The commission must be between 0% and 100%.",
       "owner_only": "Only the owner can change commissions.",
       "invalid_date": "Invalid date.",
-      "invalid_range": "Invalid period (at most one year)."
+      "invalid_range": "Invalid period (at most one year).",
+      "invalid_rule": "Each exception needs one service or product, without repeats."
     },
     "plan": {
       "feature_unavailable": "Your plan doesn't include this feature."
@@ -1243,10 +1245,27 @@
       "body": "Share of the price of each completed appointment that goes to this professional. It counts as a cost in the finances.",
       "percent": "Commission (%)",
       "applyThisMonth": "Also apply to appointments already completed this month",
-      "applyHint": "Otherwise only appointments completed from now on use the new rate.",
+      "applyHint": "Otherwise only appointments completed and products sold from now on use the new rates.",
       "saved": "Commission of {name} is now {percent}%.",
       "recalculated": "{count, plural, =0 {} one {# appointment recalculated.} other {# appointments recalculated.}}",
-      "invalid": "Enter a percentage between 0 and 100."
+      "invalid": "Enter a percentage between 0 and 100.",
+      "rules": {
+        "title": "Exceptions by service and product",
+        "hint": "Anything not listed uses the rate above (services) or the product's own rate.",
+        "locked": "Paying another rate on a service or product is on the Business plan.",
+        "lockedKeep": "These exceptions still count and you can remove them. Changing or adding more needs the Business plan.",
+        "seePlans": "See plans",
+        "loadFailed": "Couldn't load the exceptions. They won't be changed.",
+        "add": "Add a service or product",
+        "services": "Services",
+        "products": "Products",
+        "service": "Service",
+        "product": "Product",
+        "remove": "Remove the exception for {name}",
+        "invalid": "Enter a percentage between 0 and 100 for {name}.",
+        "forAll": "Use these exceptions for the whole team",
+        "forAllHint": "Replaces the other professionals' exceptions. Each one's general rate stays the same."
+      }
     },
     "schedule": {
       "button": "Hours",
@@ -1480,7 +1499,12 @@
       "empty": "No professionals in this month.",
       "planLocked": "Commissions per professional are available from the Team plan.",
       "loadFailed": "Couldn't load the commissions.",
-      "selfNoRate": "The owner hasn't set your commission rate yet."
+      "selfNoRate": "The owner hasn't set your commission rate yet.",
+      "exceptions": "{count, plural, one {# exception} other {# exceptions}}",
+      "myRules": {
+        "title": "Services and products with another rate",
+        "hint": "Other services pay {percent}%."
+      }
     },
     "tabs": {
       "overview": "Overview",
@@ -1693,7 +1717,8 @@
         "tabs": "Tab, products and stock",
         "commissions": "Commission report per professional",
         "pdf": "Period per PDF",
-        "slug": "Choose the link's address"
+        "slug": "Choose the link's address",
+        "commissionRules": "Different commission per service and product"
       },
       "values": {
         "FREE": {
@@ -1763,7 +1788,8 @@
           "lead": "Everything in Team Plus, plus:",
           "staff": "Up to 50 professionals",
           "bookings": "Unlimited link bookings",
-          "pdf": "PDF reports of up to 1 year"
+          "pdf": "PDF reports of up to 1 year",
+          "commissionRules": "Different commission per service and product"
         },
         "nudge": "For {price} more than {plan}, it holds {count} people"
       },
@@ -3254,7 +3280,7 @@
           {
             "h": "Commissions",
             "paid": true,
-            "p": "Set each professional's percentage. It's recorded on every completed appointment, and each professional sees their own in \"My earnings\". The per-professional report is on Team and above."
+            "p": "Set each professional's percentage. It's recorded on every completed appointment, and each professional sees their own in \"My earnings\". The per-professional report is on Team and above. On the Business plan, a service or product can pay each professional a different rate."
           }
         ]
       },

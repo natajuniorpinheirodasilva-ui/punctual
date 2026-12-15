@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"strings"
 	"unicode/utf8"
@@ -336,6 +337,14 @@ func (s *Server) handleAddTabItem(w http.ResponseWriter, r *http.Request) {
 			if isNotFound(err) {
 				return newHTTPError(http.StatusNotFound, errProductNotFound)
 			}
+			return err
+		}
+		// the professional may earn another rate on this product
+		err = tx.QueryRow(ctx, `
+			SELECT r.commission_bps FROM commission_rules r
+			JOIN appointments a ON a.company_id = r.company_id AND a.staff_user_id = r.user_id
+			WHERE a.id = $1 AND r.product_id = $2`, id, p.ID).Scan(&p.CommissionBps)
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 			return err
 		}
 		takeStock := p.Stock != nil && !in.SkipStock

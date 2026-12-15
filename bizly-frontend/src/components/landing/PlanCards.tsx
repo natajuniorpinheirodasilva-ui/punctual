@@ -13,7 +13,7 @@ const CARDS: { id: Plan["id"]; features: string[] }[] = [
     { id: "SOLO", features: ["staff", "bookings", "reminders", "winback", "money", "loyalty", "noBranding"] },
     { id: "TEAM", features: ["staff", "bookings", "tabs", "clientPlans", "commissions", "slug", "pdf"] },
     { id: "TEAM_PLUS", features: ["staff", "bookings", "pdf"] },
-    { id: "BUSINESS", features: ["staff", "bookings", "pdf"] },
+    { id: "BUSINESS", features: ["staff", "bookings", "commissionRules", "pdf"] },
 ]
 
 // The visitor drags the team size: seats fill up in every card, and the plan that fits turns pen blue and steps forward.

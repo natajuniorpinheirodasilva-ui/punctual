@@ -513,7 +513,8 @@
             "lead": "Tudo do Equipe Plus, e mais:",
             "staff": "Até 50 profissionais",
             "bookings": "Agendamentos pelo link sem limite",
-            "pdf": "PDFs de até 1 ano"
+            "pdf": "PDFs de até 1 ano",
+            "commissionRules": "Comissão diferente por serviço e produto"
           }
         },
         "waitingTitle": "Seu {plan} está reservado",
@@ -874,7 +875,8 @@
       "invalid_percent": "A comissão precisa estar entre 0% e 100%.",
       "owner_only": "Só o dono pode mudar as comissões.",
       "invalid_date": "Data inválida.",
-      "invalid_range": "Período inválido (no máximo um ano)."
+      "invalid_range": "Período inválido (no máximo um ano).",
+      "invalid_rule": "Cada exceção precisa de um serviço ou produto, sem repetir."
     },
     "plan": {
       "feature_unavailable": "O seu plano não inclui este recurso."
@@ -1243,10 +1245,27 @@
       "body": "Parte do preço de cada atendimento concluído que fica com este profissional. Entra como custo no financeiro.",
       "percent": "Comissão (%)",
       "applyThisMonth": "Aplicar também aos atendimentos já concluídos neste mês",
-      "applyHint": "Se não marcar, só os atendimentos concluídos daqui em diante usam o novo percentual.",
+      "applyHint": "Se não marcar, só os atendimentos concluídos e os produtos vendidos daqui em diante usam os novos percentuais.",
       "saved": "A comissão de {name} agora é {percent}%.",
       "recalculated": "{count, plural, =0 {} one {# atendimento recalculado.} other {# atendimentos recalculados.}}",
-      "invalid": "Informe um percentual entre 0 e 100."
+      "invalid": "Informe um percentual entre 0 e 100.",
+      "rules": {
+        "title": "Exceções por serviço e produto",
+        "hint": "O que não estiver na lista segue a comissão acima (serviços) ou a do cadastro do produto.",
+        "locked": "Pagar outro percentual em um serviço ou produto é do plano Negócio.",
+        "lockedKeep": "Estas exceções continuam valendo e você pode remover. Para mudar ou criar outras, só no plano Negócio.",
+        "seePlans": "Ver planos",
+        "loadFailed": "Não foi possível carregar as exceções. Elas não serão alteradas.",
+        "add": "Adicionar serviço ou produto",
+        "services": "Serviços",
+        "products": "Produtos",
+        "service": "Serviço",
+        "product": "Produto",
+        "remove": "Remover a exceção de {name}",
+        "invalid": "Informe um percentual entre 0 e 100 para {name}.",
+        "forAll": "Usar estas exceções para toda a equipe",
+        "forAllHint": "Substitui as exceções dos outros profissionais. A comissão geral de cada um não muda."
+      }
     },
     "schedule": {
       "button": "Horários",
@@ -1480,7 +1499,12 @@
       "empty": "Nenhum profissional neste mês.",
       "planLocked": "A comissão por profissional está disponível a partir do plano Equipe.",
       "loadFailed": "Não foi possível carregar as comissões.",
-      "selfNoRate": "O dono ainda não definiu o seu percentual de comissão."
+      "selfNoRate": "O dono ainda não definiu o seu percentual de comissão.",
+      "exceptions": "{count, plural, one {# exceção} other {# exceções}}",
+      "myRules": {
+        "title": "Serviços e produtos com outro percentual",
+        "hint": "Nos outros serviços vale {percent}%."
+      }
     },
     "tabs": {
       "overview": "Visão geral",
@@ -1693,7 +1717,8 @@
         "tabs": "Comanda, produtos e estoque",
         "commissions": "Relatório de comissão por profissional",
         "pdf": "Período de cada PDF",
-        "slug": "Escolher o endereço do link"
+        "slug": "Escolher o endereço do link",
+        "commissionRules": "Comissão diferente por serviço e produto"
       },
       "values": {
         "FREE": {
@@ -1763,7 +1788,8 @@
           "lead": "Tudo do Equipe Plus, e mais:",
           "staff": "Até 50 profissionais",
           "bookings": "Agendamentos pelo link sem limite",
-          "pdf": "Relatórios em PDF de até 1 ano"
+          "pdf": "Relatórios em PDF de até 1 ano",
+          "commissionRules": "Comissão diferente por serviço e produto"
         },
         "nudge": "Por {price} a mais que o {plan}, cabem {count} pessoas"
       },
@@ -3254,7 +3280,7 @@
           {
             "h": "Comissões",
             "paid": true,
-            "p": "Defina o percentual de cada profissional. A comissão é gravada em cada atendimento concluído, e cada profissional vê os próprios ganhos em \"Meus ganhos\". O relatório por profissional é do plano Equipe para cima."
+            "p": "Defina o percentual de cada profissional. A comissão é gravada em cada atendimento concluído, e cada profissional vê os próprios ganhos em \"Meus ganhos\". O relatório por profissional é do plano Equipe para cima. No plano Negócio, um serviço ou produto pode pagar um percentual diferente para cada profissional."
           }
         ]
       },

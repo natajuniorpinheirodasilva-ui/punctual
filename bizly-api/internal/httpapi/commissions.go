@@ -14,7 +14,8 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// Commissions: a rate per professional (memberships.commission_bps); each completed appointment keeps
+// Commissions: a rate per professional (memberships.commission_bps), with exceptions per service and product
+// (commissionrules.go); each completed appointment keeps
 // the commission of the moment it was completed (appointments.commission_cents, set by a trigger).
 
 const (
@@ -48,6 +49,10 @@ type commissionInput struct {
 	Percent float64 `json:"percent"`
 	// optional YYYY-MM-DD: also recompute completed appointments from this day on with the new rate
 	ApplyFrom string `json:"apply_from"`
+	// services and products with a rate of their own; nil keeps the saved ones (commissionrules.go)
+	Rules *[]commissionRuleInput `json:"rules"`
+	// everyone on the team gets these rules in place of their own
+	RulesForAll bool `json:"rules_for_all"`
 }
 
 // handleSetCommission: PUT /team/members/{id}/commission. Money decision, so the owner only.
@@ -73,11 +78,29 @@ func (s *Server) handleSetCommission(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, errCommissionInvalidPercent)
 		return
 	}
+	var rules []commissionRule
+	if in.Rules != nil {
+		var err error
+		if rules, err = parseCommissionRules(*in.Rules); err != nil {
+			writeError(w, http.StatusBadRequest, asAPIError(err))
+			return
+		}
+	}
 	in.ApplyFrom = strings.TrimSpace(in.ApplyFrom)
 
 	ctx := r.Context()
+	canAdd, err := s.hasFeature(ctx, claims.CompanyID, featureCommissionRules)
+	if err != nil {
+		s.logger.Error("set commission: plan", "err", err)
+		writeError(w, http.StatusInternalServerError, errInternal)
+		return
+	}
 	var updated int64
-	err := database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+	err = database.WithTenant(ctx, s.db, claims.CompanyID, func(tx pgx.Tx) error {
+		// a product sold meanwhile must not keep the old rate
+		if err := lockCompany(ctx, tx, claims.CompanyID); err != nil {
+			return err
+		}
 		// memberships has no RLS: filter by company
 		tag, err := tx.Exec(ctx,
 			"UPDATE memberships SET commission_bps = $1 WHERE company_id = $2 AND user_id = $3 AND removed_at IS NULL",
@@ -85,8 +108,18 @@ func (s *Server) handleSetCommission(w http.ResponseWriter, r *http.Request) {
 		if isNotFound(err) || (err == nil && tag.RowsAffected() == 0) {
 			return newHTTPError(http.StatusNotFound, errTeamMemberNotFound)
 		}
-		if err != nil || in.ApplyFrom == "" {
+		if err != nil {
 			return err
+		}
+		forAll := in.Rules != nil && in.RulesForAll
+		var touched ruleTargets
+		if in.Rules != nil {
+			if touched, err = saveCommissionRules(ctx, tx, claims.CompanyID, target, rules, forAll, canAdd); err != nil {
+				return err
+			}
+		}
+		if in.ApplyFrom == "" {
+			return nil
 		}
 
 		prefs, err := loadCompanyPrefs(ctx, tx, claims.CompanyID)
@@ -97,10 +130,7 @@ func (s *Server) handleSetCommission(w http.ResponseWriter, r *http.Request) {
 		if err != nil || from.Year() < 2000 {
 			return newHTTPError(http.StatusBadRequest, errCommissionInvalidDate)
 		}
-		tag, err = tx.Exec(ctx, `
-			UPDATE appointments SET commission_cents = round(COALESCE(commission_base_cents, price_cents) * $1 / 10000.0)
-			WHERE staff_user_id = $2 AND status = 'COMPLETED' AND starts_at >= $3`, bps, target, from)
-		updated = tag.RowsAffected()
+		updated, err = recomputeCommissions(ctx, tx, claims.CompanyID, target, from, forAll, touched)
 		return err
 	})
 	if writeHTTPError(w, err) {
@@ -127,6 +157,8 @@ type commissionRow struct {
 	ExpectedAppointments int     `json:"expectedAppointments"`
 	ExpectedRevenue      float64 `json:"expectedRevenue"`
 	ExpectedCommission   float64 `json:"expectedCommission"`
+	// services and products that pay this person another rate
+	Rules []commissionRuleItem `json:"rules"`
 }
 
 type commissionTotals struct {
@@ -206,25 +238,28 @@ func (s *Server) handleCommissionReport(w http.ResponseWriter, r *http.Request) 
 		// Expected = scheduled/confirmed at the current rate (the real value is fixed when completed).
 		rows, err := tx.Query(ctx, `
 			WITH agg AS (
-				SELECT staff_user_id,
+				SELECT a.staff_user_id,
 				       count(*) FILTER (WHERE status = 'COMPLETED')::int AS n,
 				       COALESCE(sum(price_cents + products_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS revenue,
 				       COALESCE(sum(COALESCE(commission_cents, 0) + products_commission_cents) FILTER (WHERE status = 'COMPLETED'), 0) AS commission,
 				       count(*) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED'))::int AS expected_n,
 				       COALESCE(sum(price_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_service,
 				       -- a plan appointment costs 0 but may pay commission on the service's normal price
-				       COALESCE(sum(COALESCE(commission_base_cents, price_cents)) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_base,
+				       COALESCE(sum(COALESCE(commission_base_cents, price_cents) * COALESCE(r.commission_bps, m.commission_bps))
+				           FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_base_bps,
 				       COALESCE(sum(products_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_products,
 				       COALESCE(sum(products_commission_cents) FILTER (WHERE status IN ('SCHEDULED', 'CONFIRMED')), 0) AS expected_products_commission
-				FROM appointments
-				WHERE staff_user_id IS NOT NULL AND starts_at >= $1 AND starts_at < $2
+				FROM appointments a
+				JOIN memberships m ON m.company_id = a.company_id AND m.user_id = a.staff_user_id
+				LEFT JOIN commission_rules r ON r.company_id = a.company_id AND r.user_id = a.staff_user_id AND r.service_id = a.service_id
+				WHERE starts_at >= $1 AND starts_at < $2
 				  AND status IN ('COMPLETED', 'SCHEDULED', 'CONFIRMED')
-				GROUP BY staff_user_id
+				GROUP BY a.staff_user_id
 			)
 			SELECT u.id, u.name, m.role::text, m.removed_at IS NULL, m.commission_bps,
 			       COALESCE(agg.n, 0), COALESCE(agg.revenue, 0), COALESCE(agg.commission, 0),
 			       COALESCE(agg.expected_n, 0), COALESCE(agg.expected_service + agg.expected_products, 0),
-			       round(COALESCE(agg.expected_base, 0) * m.commission_bps / 10000.0)::bigint
+			       round(COALESCE(agg.expected_base_bps, 0) / 10000.0)::bigint
 			           + COALESCE(agg.expected_products_commission, 0)
 			FROM memberships m
 			JOIN users u ON u.id = m.user_id
@@ -257,6 +292,13 @@ func (s *Server) handleCommissionReport(w http.ResponseWriter, r *http.Request) 
 			t.expectedCommission += expectedCommission
 			return nil
 		})
+		if err != nil {
+			return err
+		}
+		rulesOf, err := loadCommissionRules(ctx, tx, onlyUser)
+		for i := range report.Items {
+			report.Items[i].Rules = append([]commissionRuleItem{}, rulesOf[report.Items[i].StaffID]...)
+		}
 		report.Totals.Revenue = centsToAmount(t.revenue)
 		report.Totals.Commission = centsToAmount(t.commission)
 		report.Totals.ExpectedRevenue = centsToAmount(t.expectedRevenue)

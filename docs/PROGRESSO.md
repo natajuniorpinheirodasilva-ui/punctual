@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 15/12/2026 — Comissão por serviço e produto, só do Negócio (branch `feat/commission-rules`)
+
+Na janela de comissão da Equipe, o dono cria exceções: um serviço ou produto paga outro percentual para aquele profissional, com a opção de
+usar as mesmas na equipe toda. Relatório, previsto, "Meus ganhos", página de preços e manual atualizados.
+Verificado: go vet, testes (cobrança incluída), 15 de 15 testes de ponta a ponta (novo `commission_rules.py`, 37 cenários), tsc, eslint,
+build; janela em 390 e 1280 px, relatório e preços vistos no navegador. A lista em "Meus ganhos" não foi vista na tela.
+
 ## 15/12/2026 — Guias no painel e origem dos cadastros (branch `feat/signup-source`)
 
 Quem está logado vai de `/` para o painel e nunca via as ferramentas. Agora há um link onde a dúvida aparece: calculadora na
