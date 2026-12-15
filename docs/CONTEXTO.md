@@ -28,6 +28,8 @@ Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; seleciona
 **CI/CD (15/12):** `ci.yml` (push e PR) e `deploy.yml` (só testes; botão ou push na `main` com `AUTO_DEPLOY=true`). O GitHub não
 entra na VPS: ela pergunta a cada 5 minutos qual commit passou e se atualiza (`deploy/oracle/pull-deploy.sh`, instalado à
 mão em `/usr/local/sbin/bizly-pull-deploy`: mudou no repositório, reinstale). Antes era SSH e um terço falhava com 255.
+O site roda de `/opt/bizly/web/current`, link para a pasta `a` ou `b`: o build vai para a que está parada e troca no fim
+(`build.sh`). `.env.production.local` continua em `/opt/bizly/app/bizly-frontend` e é copiado a cada build.
 
 **Produção (14/12):** VPS Hostinger, `punctual.com.br`, kit `deploy/oracle`. Segredos em `/etc/bizly/api.env`; dados do
 site (`SITE_URL`, `NEXT_PUBLIC_PROVIDER`, `NEXT_PUBLIC_SUPPORT_EMAIL`) em `bizly-frontend/.env.production.local` no

@@ -31,8 +31,8 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 
 ## Prioridade
 
-- [ ] **Instalar o deploy novo na VPS** (uma vez, comandos no README do deploy) e depois apagar a chave `github-deploy` do
-  `authorized_keys` e os segredos `DEPLOY_*` do GitHub.
+- [x] Deploy novo instalado na VPS e chave `github-deploy` apagada dela (15/12). Conferir se os segredos `DEPLOY_*` saíram do GitHub.
+- [ ] Desligar o login por senha no SSH da VPS, depois de confirmar a chave nos dois PCs.
 
 - [x] **Paginação nas listas.** Feita nos clients. As próximas listas (appointments, expenses, incomes)
   já nascem paginadas, usando `parsePagination`, `searchPattern` e `pageResponse[T]`.

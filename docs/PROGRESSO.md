@@ -4,10 +4,16 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
-## 15/12/2026 — A VPS busca o deploy (branch `ci/pull-deploy`)
+## 15/12/2026 — Deploy sem derrubar o site (branch `ci/no-downtime`)
+
+O build gravava por cima da versão no ar: a página inicial e a API davam 500 por até 19 s a cada deploy. Agora monta em outra pasta e
+troca só no fim; build com erro não mexe no site. Teste novo no GitHub (`deploy-test.yml`) roda o script de verdade com visitas
+durante o build. **Ainda não rodou no GitHub nem na VPS.**
+
+## 15/12/2026 — A VPS busca o deploy
 
 O deploy por SSH falhou em 6 de 18 vezes porque algumas máquinas do GitHub não alcançam a porta 22. Agora a VPS consulta o GitHub a
-cada 5 minutos e se atualiza, com até 3 tentativas. Verificado: lógica do script com comandos simulados; **falta instalar na VPS**.
+cada 5 minutos e se atualiza, com até 3 tentativas. Verificado: lógica do script com comandos simulados, e na VPS: ela achou o commit, atualizou e agendou a próxima checagem.
 
 ## 15/12/2026 — SEO: calculadora, agenda grátis e guia de escolha (branch `seo`)
 

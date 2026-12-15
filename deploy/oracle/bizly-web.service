@@ -6,7 +6,8 @@ Wants=network-online.target
 [Service]
 User=bizly
 Group=bizly
-WorkingDirectory=/opt/bizly/app/bizly-frontend
+# the version in use (build.sh switches this link)
+WorkingDirectory=/opt/bizly/web/current
 Environment=NODE_ENV=production
 Environment=NEXT_TELEMETRY_DISABLED=1
 # used by the landing page to read plan prices on the server

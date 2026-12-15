@@ -1,0 +1,72 @@
+# Runs the server's real build script on a throwaway Linux machine, with the site being visited all along: an update
+# must not cause a single error before the restart, and a broken build must leave the running version alone.
+name: Deploy script
+
+on:
+  push:
+    paths: ["deploy/oracle/**", ".github/workflows/deploy-test.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  no-downtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: bizly-api/go.mod
+          cache-dependency-path: bizly-api/go.sum
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Same layout as the server
+        run: |
+          sudo useradd --system --create-home --home-dir /opt/bizly --shell /bin/bash bizly
+          sudo cp -r "$GITHUB_WORKSPACE" /opt/bizly/app
+          echo "SITE_URL=https://example.test" | sudo tee /opt/bizly/app/bizly-frontend/.env.production.local >/dev/null
+          sudo chown -R bizly:bizly /opt/bizly
+          sudo ln -sfn "$(go env GOROOT)" /usr/local/go
+          for tool in node npm npx; do sudo ln -sf "$(command -v $tool)" "/usr/bin/$tool"; sudo ln -sf "$(command -v $tool)" "/usr/local/bin/$tool"; done
+      - name: First version
+        run: |
+          sudo bash /opt/bizly/app/deploy/oracle/build.sh
+          sudo systemctl start bizly-web
+          for _ in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:3000/login && break; sleep 1; done
+          curl -fsS -o /dev/null http://127.0.0.1:3000/
+          test "$(readlink /opt/bizly/web/current)" = /opt/bizly/web/a
+          curl -fsS http://127.0.0.1:3000/sitemap.xml | grep -q https://example.test/precos
+      - name: Update while people visit
+        run: |
+          touch "$RUNNER_TEMP/visiting"
+          ( while [ -f "$RUNNER_TEMP/visiting" ]; do
+              for path in / /login /precos; do
+                echo "$(curl -s -m 10 -o /dev/null -w '%{http_code}' "http://127.0.0.1:3000$path") $path"
+              done
+              sleep 0.2
+            done ) > "$RUNNER_TEMP/visits.log" &
+          sudo bash /opt/bizly/app/deploy/oracle/build.sh
+          rm "$RUNNER_TEMP/visiting"; wait
+          echo "visits during the build: $(wc -l < "$RUNNER_TEMP/visits.log")"
+          test "$(wc -l < "$RUNNER_TEMP/visits.log")" -gt 50
+          if grep -v '^200 ' "$RUNNER_TEMP/visits.log" | sort | uniq -c | grep .; then echo "::error::the site failed during the build"; exit 1; fi
+          test "$(readlink /opt/bizly/web/current)" = /opt/bizly/web/b
+          sudo systemctl restart bizly-web
+          for _ in $(seq 1 30); do curl -fs -o /dev/null http://127.0.0.1:3000/ && break; sleep 1; done
+          curl -fsS -o /dev/null http://127.0.0.1:3000/precos
+          sudo readlink "/proc/$(systemctl show -p MainPID --value bizly-web)/cwd" | grep -x /opt/bizly/web/b
+      - name: A broken version changes nothing
+        run: |
+          cd /opt/bizly
+          echo 'export default nope(' | sudo -u bizly tee /opt/bizly/app/bizly-frontend/src/app/page.tsx >/dev/null
+          sudo -u bizly git -C /opt/bizly/app -c user.name=test -c user.email=test@example.test commit -qam broken
+          if sudo bash /opt/bizly/app/deploy/oracle/build.sh > "$RUNNER_TEMP/broken.log" 2>&1; then echo "::error::a broken build passed"; exit 1; fi
+          test "$(readlink /opt/bizly/web/current)" = /opt/bizly/web/b
+          curl -fsS -o /dev/null http://127.0.0.1:3000/
+      - name: Site log
+        if: failure()
+        run: sudo journalctl -u bizly-web -n 60 --no-pager
