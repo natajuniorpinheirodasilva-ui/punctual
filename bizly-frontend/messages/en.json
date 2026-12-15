@@ -71,6 +71,9 @@
     "supportMessage": "Hi! I need help with Punctual.",
     "linksLabel": "More pages",
     "links": {
+      "freePlan": "Free online booking",
+      "commissionCalc": "Commission calculator",
+      "choose": "How to choose a system",
       "barbershop": "Barbershop booking",
       "salon": "Salon booking",
       "nails": "Nail tech booking",

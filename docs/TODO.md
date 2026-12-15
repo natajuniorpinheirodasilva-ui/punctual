@@ -31,6 +31,9 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 
 ## Prioridade
 
+- [ ] **Instalar o deploy novo na VPS** (uma vez, comandos no README do deploy) e depois apagar a chave `github-deploy` do
+  `authorized_keys` e os segredos `DEPLOY_*` do GitHub.
+
 - [x] **Paginação nas listas.** Feita nos clients. As próximas listas (appointments, expenses, incomes)
   já nascem paginadas, usando `parsePagination`, `searchPattern` e `pageResponse[T]`.
 - [ ] **Planos e assinatura** (ver seção "Planos"). Estrutura, preços em BRL e landing prontos; falta o pagamento.

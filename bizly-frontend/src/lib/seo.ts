@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { getLocale } from "next-intl/server"
 import { BRAND } from "@/lib/brand"
 import { SITE_URL } from "@/lib/site"
+import { socialLinks } from "@/lib/social"
 
 // Metadata of a public page. A page that sets `openGraph` replaces the parent's whole object, image included,
 // so every page goes through here to keep the preview picture.
@@ -35,6 +36,16 @@ export const organizationLd = {
     name: BRAND,
     url: SITE_URL,
     logo: `${SITE_URL}/pwa/icon-512.png`,
+    description: "Agenda online para barbearia, salão de beleza, manicure e estética",
+    sameAs: socialLinks.map(l => l.href),
+}
+
+export function faqLd(faqs: readonly { q: string; a: string }[]) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    }
 }
 
 // crumbs: the pages above and the page itself, in order (the home page is added here)

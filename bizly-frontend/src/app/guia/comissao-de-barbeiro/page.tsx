@@ -23,7 +23,8 @@ export default function Page() {
             <p>
                 Exemplo: R$ 4.500 de custos e 300 atendimentos dão R$ 15 por atendimento. Num corte de R$ 50, pagando 40%
                 (R$ 20), sobram R$ 30. Tirando os R$ 15 de custo, a barbearia lucra R$ 15. Com 50% de comissão, lucraria
-                R$ 10. Com 60%, R$ 5: qualquer semana fraca vira prejuízo.
+                R$ 10. Com 60%, R$ 5: qualquer semana fraca vira prejuízo. Faça com os seus números na{" "}
+                <Link href="/ferramentas/comissao">calculadora de comissão</Link>.
             </p>
 
             <h2>O que combinar antes de começar</h2>

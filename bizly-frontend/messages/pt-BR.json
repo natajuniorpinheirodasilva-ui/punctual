@@ -71,6 +71,9 @@
     "supportMessage": "Oi! Preciso de ajuda com o Punctual.",
     "linksLabel": "Mais páginas",
     "links": {
+      "freePlan": "Agenda online grátis",
+      "commissionCalc": "Calculadora de comissão",
+      "choose": "Como escolher um sistema",
       "barbershop": "Agenda para barbearia",
       "salon": "Agenda para salão",
       "nails": "Agenda para manicure",

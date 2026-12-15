@@ -120,7 +120,7 @@ function Week({ perWeek, missed, title, legendDone, legendMissed }: { perWeek: n
     )
 }
 
-function Slider(props: {
+export function Slider(props: {
     label: string
     value: number
     min: number

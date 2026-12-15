@@ -3,6 +3,7 @@ import { guides, guideSlugs } from "@/lib/guides"
 import { planLimits } from "@/lib/plans"
 import { getPlans } from "@/lib/serverApi"
 import { SITE_URL } from "@/lib/site"
+import { socialLinks } from "@/lib/social"
 
 // /llms.txt (llmstxt.org): a plain summary for AI assistants that answer "which booking app should I use?".
 // Prices come from the API like the landing, so the two never disagree. Keep the facts in sync with the landing.
@@ -25,6 +26,7 @@ export async function GET() {
 > ${BRAND} é uma agenda online brasileira para barbearias, salões de beleza, manicures, clínicas de estética e qualquer negócio que atende com hora marcada. O cliente marca, remarca e cancela sozinho por um link, sem baixar aplicativo; o negócio controla a agenda da equipe, o caixa e as comissões num lugar só. Teste grátis de 30 dias, sem cartão.
 
 Site: ${SITE_URL}
+${socialLinks.map(l => `${l.name}: ${l.href}`).join("\n")}
 Idioma: português do Brasil (o painel também tem inglês)
 Funciona em: navegador do computador e do celular; pode ser instalado na tela inicial (Android e iPhone)
 
@@ -51,6 +53,8 @@ Os 30 dias de teste são no plano Equipe completo. Se não assinar, a conta cont
 
 - [Início](${SITE_URL}/): o que o ${BRAND} faz, com prints e perguntas frequentes
 - [Preços](${SITE_URL}/precos): planos e o que cada um inclui
+- [Agenda online grátis](${SITE_URL}/agenda-gratis): o que o plano Grátis inclui e o que fica de fora
+- [Calculadora de comissão](${SITE_URL}/ferramentas/comissao): quanto o profissional recebe e quanto sobra para a casa, sem cadastro
 - [Para barbearia](${SITE_URL}/barbearia)
 - [Para salão de beleza](${SITE_URL}/salao)
 - [Para manicure](${SITE_URL}/manicure)

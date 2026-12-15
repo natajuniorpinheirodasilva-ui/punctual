@@ -2,10 +2,15 @@
 // in src/app/guia/<slug>/page.tsx. Portuguese only: they answer searches by Brazilian business owners.
 // updated: change it only when the text really changes.
 export const guides = {
+    "como-escolher-sistema-para-barbearia": {
+        title: "Como escolher um sistema para barbearia: o que olhar antes",
+        description: "O que testar, quanto custa de verdade conforme a equipe cresce, o que perguntar antes de assinar e quando o caderno ainda resolve.",
+        published: "2026-12-15", updated: "2026-12-15",
+    },
     "comissao-de-barbeiro": {
         title: "Comissão de barbeiro: como calcular e acertar sem briga",
         description: "Como definir o percentual, o que descontar antes, o que fazer com produtos, descontos e planos mensais, com exemplos de conta prontos.",
-        published: "2026-12-14", updated: "2026-12-14",
+        published: "2026-12-14", updated: "2026-12-15",
     },
     "plano-mensal-para-barbearia": {
         title: "Plano mensal para barbearia: como montar e quanto cobrar",

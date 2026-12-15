@@ -2,9 +2,10 @@ import Link from "next/link"
 import { useTranslations } from "next-intl"
 import LocaleSwitcher from "@/components/LocaleSwitcher"
 import { provider, supportEmail, supportLink } from "@/lib/support"
+import { socialLinks } from "@/lib/social"
 import { guideLinks, nicheLinks } from "@/lib/siteLinks"
 
-const footerLinks = [...nicheLinks, { id: "pricing", href: "/precos" }, ...guideLinks] as const
+const footerLinks = [...nicheLinks, { id: "pricing", href: "/precos" }, { id: "freePlan", href: "/agenda-gratis" }, ...guideLinks] as const
 
 export default function Footer() {
     const t = useTranslations("footer")
@@ -29,6 +30,9 @@ export default function Footer() {
                     <Link href="/privacy" className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{t("privacy")}</Link>
                     <Link href="/cookies" className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{t("cookies")}</Link>
                     {support && <a href={support} target="_blank" rel="noopener noreferrer" className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{t("support")}</a>}
+                    {socialLinks.map(l => (
+                        <a key={l.href} href={l.href} target="_blank" rel="me noopener noreferrer" className="underline-offset-4 transition-colors hover:text-foreground hover:underline">{l.name}</a>
+                    ))}
                     <LocaleSwitcher />
                 </div>
             </div>

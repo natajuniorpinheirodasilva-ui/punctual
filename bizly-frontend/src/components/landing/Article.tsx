@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import JsonLd from "@/components/JsonLd"
 import SiteHeader from "@/components/landing/SiteHeader"
 import Footer from "@/components/Footer"
+import { prose } from "@/components/landing/PublicPage"
 import { primaryCta } from "@/components/landing/PlansSection"
 import { BRAND } from "@/lib/brand"
 import { guides, guideSlugs, type GuideSlug } from "@/lib/guides"
@@ -46,7 +47,7 @@ export default function Article({ slug, next, children }: { slug: GuideSlug; nex
                         <p className="mt-5 text-sm text-foreground-muted">Atualizado em <time dateTime={updated}>{longDate(updated)}</time></p>
                     </div>
                 </header>
-                <article className="mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-ink [&_li]:mt-2 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_p]:leading-relaxed [&_p_a]:font-medium [&_p_a]:text-link [&_p_a]:underline [&_p_a]:underline-offset-4 [&_li_a]:font-medium [&_li_a]:text-link [&_li_a]:underline [&_li_a]:underline-offset-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6">
+                <article className={`mx-auto max-w-2xl px-4 pb-16 pt-8 sm:px-6 ${prose}`}>
                     {children}
                 </article>
 
