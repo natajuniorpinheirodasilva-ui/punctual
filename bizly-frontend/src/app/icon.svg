@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#1c3faa"/>
+  <!-- round: Google shows favicons inside a white circle, where a square looked small and boxed in -->
+  <circle cx="32" cy="32" r="32" fill="#1c3faa"/>
   <!-- the wordmark's "p" and its red full stop -->
-  <path d="M20 22V54M20 32A10 10 0 1 1 20 33" fill="none" stroke="#f7f8fb" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="48" cy="44" r="5.5" fill="#d8342c"/>
+  <g transform="translate(-2.5 -5)">
+    <path d="M20 22V54M20 32A10 10 0 1 1 20 33" fill="none" stroke="#f7f8fb" stroke-width="7.5" stroke-linecap="round"/>
+    <circle cx="49" cy="44" r="6" fill="#d8342c"/>
+  </g>
 </svg>

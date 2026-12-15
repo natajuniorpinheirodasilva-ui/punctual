@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 15/12/2026 — Ícone redondo (branch `fix/favicon-round`)
+
+O Google mostra o ícone dentro de um círculo branco e o nosso, quadrado, parecia encaixotado. `icon.svg` e `favicon.ico` agora são
+redondos; os ícones do app (PWA e Apple) seguem quadrados, como o celular pede. Verificado: prévia no formato do Google e em 16 px.
+
 ## 15/12/2026 — Deploy sem derrubar o site (branch `ci/no-downtime`)
 
 O build gravava por cima da versão no ar: a página inicial e a API davam 500 por até 19 s a cada deploy. Agora monta em outra pasta e
