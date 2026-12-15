@@ -29,6 +29,7 @@ systemctl restart bizly-web
 for _ in $(seq 1 30); do
     if curl -fs -o /dev/null http://127.0.0.1:8080/health && curl -fs -o /dev/null http://127.0.0.1:3000/login; then
         echo "updated to $(git_app log -1 --format='%h %s')"
+        bash "$APP_DIR/deploy/oracle/indexnow.sh" # tell search engines what changed; never fails the update
         exit 0
     fi
     sleep 1

@@ -19,7 +19,8 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 `memberships` que decide quem vê ou recebe algo precisa de `removed_at IS NULL`.
 
 **Imagens da landing:** ao trocar um arquivo, mude o nome dele. O Next guarda a versão otimizada em cache pela URL e continuaria
-mostrando a antiga. Não apague `public/google2242d4a6245bd063.html`: é a verificação do Search Console.
+mostrando a antiga. Não apague `public/google2242d4a6245bd063.html` (verificação do Search Console) nem
+`public/fcbf190ded97da0c4625242f11362834.txt` (chave do IndexNow, usada por `deploy/oracle/indexnow.sh`).
 
 **Estilo do painel (14/12):** a classe `.panel` (globals.css) deixa os cantos retos em todo o painel, inclusive menus em portal.
 Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.

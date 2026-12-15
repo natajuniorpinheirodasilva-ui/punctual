@@ -9,6 +9,8 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - No deploy: `SITE_URL` com o domínio real.
 
 ## Novas (14/12)
+- O texto do `/llms.txt` (o que a IA lê sobre o Punctual) é meu: confira se descreve o produto do jeito que você quer.
+  Fica em `bizly-frontend/src/app/llms.txt/route.ts`.
 
 - **Cliente apagado:** o nome também sai das mensalidades no financeiro e dos avisos do sino (o valor fica). Avisos de outra pessoa
   com nome idêntico perdem o nome junto. Quem foi apagado antes desta mudança ainda pode aparecer no financeiro.

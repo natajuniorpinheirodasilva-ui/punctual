@@ -18,6 +18,7 @@ Arquivos desta pasta:
 |---|---|
 | `setup.sh` | Instala tudo e sobe o sistema (rodar uma vez; pode repetir sem perder dados) |
 | `update.sh` | Puxa a `main`, faz backup, recompila e reinicia |
+| `indexnow.sh` | Chamado pelo `update.sh`: avisa o Bing das páginas que mudaram no sitemap |
 | `build.sh` | Compila a API e o Next (usado pelos dois acima) |
 | `backup.sh` | Backup diário do banco às 03:30, guarda 14 dias; cópia criptografada fora da máquina (opcional) |
 | `*.service`, `*.timer` | Serviços do systemd |

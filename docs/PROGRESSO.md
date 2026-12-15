@@ -4,6 +4,12 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 14/12/2026 — Site preparado para IAs e para o Bing
+
+Novo `/llms.txt`: resumo do Punctual para assistentes de IA, com os preços vindos da API. Cada deploy agora avisa o Bing
+(IndexNow) das páginas que mudaram, o que importa para o ChatGPT, que busca pelo Bing. Verificado: tsc, eslint, `/llms.txt` e a
+chave abertos no site local, script testado contra o sitemap público sem enviar nada (manda tudo na 1ª vez, depois só o que mudou).
+
 ## 14/12/2026 — E-mail de contato: support.punctual@gmail.com
 
 O contato enviado ao Google/Apple com cada aviso (padrão do `VAPID_SUBJECT`) deixou de ser o e-mail pessoal do dono. O e-mail que

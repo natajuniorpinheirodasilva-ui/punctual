@@ -26,6 +26,9 @@ O que já está no código fica no fim. A parte do dono vem primeiro: nada disso
 - `robots.txt`, `sitemap.xml`, imagem de prévia, canonical em cada página, `noindex` no painel e telas privadas.
 - JSON-LD: produto com preços e FAQ (landing e páginas por ramo), artigo (guias), negócio local com serviços
   e preços (página de agendamento de cada cliente).
+- `/llms.txt`: resumo do Punctual para assistentes de IA (o que faz, preços vindos da API, páginas e guias).
+- IndexNow: a cada deploy, `deploy/oracle/indexnow.sh` avisa o Bing (e quem usa IndexNow) das páginas cujo
+  `lastModified` mudou no sitemap. Por isso, mude a data no `sitemap.ts` quando o texto de uma página mudar.
 - Páginas: `/barbearia`, `/salao`, `/manicure`, `/estetica`, `/precos`, `/guia/como-diminuir-faltas`,
   `/guia/mensagem-de-lembrete-whatsapp`. Links para elas no rodapé.
 - Página de agendamento de cada cliente com título próprio ("Barbearia X: agende seu horário online").
