@@ -8,7 +8,7 @@ o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
 O build gravava por cima da versão no ar: a página inicial e a API davam 500 por até 19 s a cada deploy. Agora monta em outra pasta e
 troca só no fim; build com erro não mexe no site. Teste novo no GitHub (`deploy-test.yml`) roda o script de verdade com visitas
-durante o build. **Ainda não rodou no GitHub nem na VPS.**
+durante o build. Passou no GitHub em 15/12.
 
 ## 15/12/2026 — A VPS busca o deploy
 
