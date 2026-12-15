@@ -25,9 +25,9 @@ mostrando a antiga. Não apague `public/google2242d4a6245bd063.html` (verificaç
 **Estilo do painel (14/12):** a classe `.panel` (globals.css) deixa os cantos retos em todo o painel, inclusive menus em portal.
 Hover de algo clicável: `hover:bg-surface-hover` + `hover:text-link`; selecionado: `bg-primary text-white`; título: `font-display`.
 
-**CI/CD (14/12):** `.github/workflows/ci.yml` (push e PR) e `deploy.yml` (botão, ou sozinho a cada push na `main` se a variável
-`AUTO_DEPLOY` for `true`; ligado desde 14/12: push na `main` = produção, até os só de documentação). A chave do GitHub na VPS só roda
-`/usr/local/sbin/punctual-deploy`, instalado à mão: mudou o arquivo no repositório, reinstale.
+**CI/CD (15/12):** `ci.yml` (push e PR) e `deploy.yml` (só testes; botão ou push na `main` com `AUTO_DEPLOY=true`). O GitHub não
+entra na VPS: ela pergunta a cada 5 minutos qual commit passou e se atualiza (`deploy/oracle/pull-deploy.sh`, instalado à
+mão em `/usr/local/sbin/bizly-pull-deploy`: mudou no repositório, reinstale). Antes era SSH e um terço falhava com 255.
 
 **Produção (14/12):** VPS Hostinger, `punctual.com.br`, kit `deploy/oracle`. Segredos em `/etc/bizly/api.env`; dados do
 site (`SITE_URL`, `NEXT_PUBLIC_PROVIDER`, `NEXT_PUBLIC_SUPPORT_EMAIL`) em `bizly-frontend/.env.production.local` no

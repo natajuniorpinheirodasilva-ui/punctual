@@ -111,6 +111,9 @@ install -m 644 "$HERE/bizly-api.service" /etc/systemd/system/bizly-api.service
 install -m 644 "$HERE/bizly-web.service" /etc/systemd/system/bizly-web.service
 install -m 644 "$HERE/bizly-backup.service" /etc/systemd/system/bizly-backup.service
 install -m 644 "$HERE/bizly-backup.timer" /etc/systemd/system/bizly-backup.timer
+install -m 644 "$HERE/bizly-deploy.service" /etc/systemd/system/bizly-deploy.service
+install -m 644 "$HERE/bizly-deploy.timer" /etc/systemd/system/bizly-deploy.timer
+install -m 755 "$HERE/pull-deploy.sh" /usr/local/sbin/bizly-pull-deploy
 install -d -o postgres -g postgres -m 700 /var/backups/bizly
 # outside /opt/bizly: the bizly home is not readable by the postgres user
 install -m 755 "$HERE/backup.sh" /usr/local/bin/bizly-backup

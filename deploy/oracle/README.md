@@ -125,23 +125,29 @@ sudo bash /opt/bizly/app/deploy/oracle/update.sh
 Faz um backup, puxa a `main`, recompila e reinicia. Migrations novas rodam quando a API sobe. Termina com erro se o site
 não voltar. Não desfaz a atualização sozinho.
 
-### Pelo botão do GitHub
+### Sozinho, depois dos testes
 
-**Actions → Deploy → Run workflow** roda todos os testes e, se passarem, atualiza a VPS para aquele commit. Configurar uma vez:
+Com a variável `AUTO_DEPLOY=true` no GitHub, todo push na `main` roda a execução **Deploy** (só testes). A cada 5 minutos a VPS
+pergunta ao GitHub qual foi o último commit aprovado e, se for novo, roda o `update.sh` nele. Se falhar, tenta 3 vezes e
+para até vir outro commit. O botão **Actions → Deploy → Run workflow** faz o mesmo à mão.
 
-1. Na VPS, como root: uma chave só para isso, que só consegue rodar o `punctual-deploy`.
+Instalar uma vez, como root (repita se `pull-deploy.sh` ou os `bizly-deploy.*` mudarem):
 
-   ```bash
-   install -m 755 /opt/bizly/app/deploy/oracle/punctual-deploy /usr/local/sbin/punctual-deploy
-   ssh-keygen -t ed25519 -N "" -C github-deploy -f /root/github-deploy
-   echo "restrict,command=\"/usr/local/sbin/punctual-deploy\" $(cat /root/github-deploy.pub)" >> /root/.ssh/authorized_keys
-   ```
+```bash
+cd /opt/bizly/app/deploy/oracle
+install -m 755 pull-deploy.sh /usr/local/sbin/bizly-pull-deploy
+install -m 644 bizly-deploy.service bizly-deploy.timer /etc/systemd/system/
+systemctl daemon-reload && systemctl enable --now bizly-deploy.timer
+```
 
-2. No GitHub: **Settings → Environments → production → Environment secrets**: `DEPLOY_HOST` (o IP), `DEPLOY_KEY` (o conteúdo de
-   `/root/github-deploy`) e `DEPLOY_KNOWN_HOSTS` (a saída de `ssh-keyscan -t ed25519 IP`, conferida com a chave do servidor).
-3. Apague `/root/github-deploy` e `/root/github-deploy.pub` da VPS.
+```bash
+journalctl -u bizly-deploy -n 50             # o que aconteceu nas últimas vezes
+cat /var/lib/bizly-deploy/deployed           # commit no ar
+rm -f /var/lib/bizly-deploy/failed           # tentar de novo um commit que falhou 3 vezes
+systemctl disable --now bizly-deploy.timer   # desligar
+```
 
-Para cortar o acesso do GitHub, apague a linha `github-deploy` de `/root/.ssh/authorized_keys`.
+A consulta usa a API pública do GitHub: **se o repositório virar privado, ela para** e vai precisar de um token.
 
 ## Ver se está tudo bem
 

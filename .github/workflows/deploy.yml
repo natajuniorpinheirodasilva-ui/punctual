@@ -1,6 +1,7 @@
-# Deploy to the VPS: by hand (Actions > Deploy > Run workflow) or on every push to main while the repository
-# variable AUTO_DEPLOY is "true" (Settings > Secrets and variables > Actions > Variables). Runs all the tests first and ships exactly the
-# tested commit. The SSH key only runs /usr/local/sbin/punctual-deploy there (deploy/oracle/README.md).
+# Marks a commit as ready for production: when this run passes, the VPS finds it within 5 minutes and updates itself
+# (deploy/oracle/pull-deploy.sh). Nothing here connects to the server, so there is no key to it on GitHub.
+# Runs by hand (Actions > Deploy > Run workflow) or on every push to main while the repository variable AUTO_DEPLOY is
+# "true" (Settings > Secrets and variables > Actions > Variables). A skipped run never deploys.
 name: Deploy
 
 on:
@@ -11,39 +12,7 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: production
-  cancel-in-progress: false
-
 jobs:
   test:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.AUTO_DEPLOY == 'true')
     uses: ./.github/workflows/ci.yml
-
-  deploy:
-    name: Update the VPS
-    needs: test
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    environment: production
-    steps:
-      - name: Deploy
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-        run: |
-          if [ -z "$DEPLOY_HOST" ] || [ -z "$DEPLOY_KEY" ] || [ -z "$DEPLOY_KNOWN_HOSTS" ]; then
-            echo "::error::set DEPLOY_HOST, DEPLOY_KEY and DEPLOY_KNOWN_HOSTS in the production environment"; exit 1
-          fi
-          umask 077
-          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$RUNNER_TEMP/key"
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > "$RUNNER_TEMP/known_hosts"
-          ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -o ServerAliveInterval=30 \
-            "root@$DEPLOY_HOST" "$GITHUB_SHA"
-      - name: Check the site
-        run: curl -fsS --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null https://punctual.com.br/login
-      - name: Clean up
-        if: always()
-        run: rm -f "$RUNNER_TEMP/key" "$RUNNER_TEMP/known_hosts"

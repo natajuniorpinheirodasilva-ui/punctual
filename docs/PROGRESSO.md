@@ -4,6 +4,11 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 15/12/2026 — A VPS busca o deploy (branch `ci/pull-deploy`)
+
+O deploy por SSH falhou em 6 de 18 vezes porque algumas máquinas do GitHub não alcançam a porta 22. Agora a VPS consulta o GitHub a
+cada 5 minutos e se atualiza, com até 3 tentativas. Verificado: lógica do script com comandos simulados; **falta instalar na VPS**.
+
 ## 15/12/2026 — Ícone do site no Google
 
 Faltava o `/favicon.ico` (dava 404; só havia SVG) e o resultado da busca saía sem ícone. Criado com 16, 32, 48 e 96 px a partir do

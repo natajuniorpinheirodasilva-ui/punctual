@@ -1,0 +1,9 @@
+[Unit]
+Description=Bizly update, when GitHub has a tested commit
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bizly-pull-deploy
+TimeoutStartSec=20min

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Pulls main, rebuilds and restarts. The API applies new migrations when it starts.
 #   sudo bash /opt/bizly/app/deploy/oracle/update.sh [commit]
-# With a commit (a full hash already in main), updates only up to it: the deploy button sends the tested one.
+# With a commit (a full hash already in main), updates only up to it: pull-deploy.sh sends the tested one.
 set -euo pipefail
 
 [ "$(id -u)" = 0 ] || { echo "run as root (sudo)"; exit 1; }
@@ -28,6 +28,7 @@ systemctl restart bizly-web
 # fail loudly if it did not come back
 for _ in $(seq 1 30); do
     if curl -fs -o /dev/null http://127.0.0.1:8080/health && curl -fs -o /dev/null http://127.0.0.1:3000/login; then
+        mkdir -p /var/lib/bizly-deploy && git_app rev-parse HEAD > /var/lib/bizly-deploy/deployed # read by pull-deploy.sh
         echo "updated to $(git_app log -1 --format='%h %s')"
         bash "$APP_DIR/deploy/oracle/indexnow.sh" # tell search engines what changed; never fails the update
         exit 0
