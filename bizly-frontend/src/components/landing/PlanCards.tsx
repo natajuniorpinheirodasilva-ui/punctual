@@ -11,7 +11,8 @@ import { setCalcPerWeek, setCalcStaff, useCalcPerWeek, useCalcPrice, useRecommen
 
 const CARDS: { id: Plan["id"]; features: string[] }[] = [
     { id: "SOLO", features: ["staff", "bookings", "reminders", "winback", "money", "loyalty", "noBranding"] },
-    { id: "TEAM", features: ["staff", "bookings", "tabs", "clientPlans", "commissions", "slug", "pdf"] },
+    { id: "DUO", features: ["staff", "bookings", "commissions", "pdf"] },
+    { id: "TEAM", features: ["staff", "bookings", "tabs", "clientPlans", "slug", "pdf"] },
     { id: "TEAM_PLUS", features: ["staff", "bookings", "pdf"] },
     { id: "BUSINESS", features: ["staff", "bookings", "commissionRules", "pdf"] },
 ]
@@ -45,14 +46,15 @@ export default function PlanCards({ plans, askVolume }: { plans: Plan[]; askVolu
                 <p className="mt-2 text-sm leading-relaxed text-[#b9caff]">{t("recommended.disclaimer")}</p>
             </div>
 
-            <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+            {/* five cards: the three smaller plans over the two big ones on wide screens */}
+            <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-6">
                 {CARDS.map(card => {
                     const price = plans.find(p => p.id === card.id)?.price
                     const on = recommended === card.id
                     const seats = planLimits[card.id].staff
                     const muted = on ? "text-white/85" : "text-foreground-muted"
                     return (
-                        <li key={card.id} className={`flex flex-col rounded-sm border p-6 transition-[background-color,border-color,translate,box-shadow] duration-300 motion-reduce:transition-none ${on
+                        <li key={card.id} className={`flex flex-col rounded-sm border p-6 md:max-xl:last:col-span-2 xl:col-span-2 xl:nth-[n+4]:col-span-3 transition-[background-color,border-color,translate,box-shadow] duration-300 motion-reduce:transition-none ${on
                             ? "border-white/30 bg-[#1c3faa] text-white shadow-[0_32px_56px_-24px_rgba(15,37,102,0.75)] max-md:order-first xl:-translate-y-4"
                             : "border-border-strong bg-surface text-foreground"}`}>
                             <div className="flex min-h-9 items-center justify-between gap-3">
@@ -91,8 +93,7 @@ export default function PlanCards({ plans, askVolume }: { plans: Plan[]; askVolu
                                 </>
                             ) : <p className={`mt-6 ${muted}`}>{t("plans.priceUnavailable")}</p>}
 
-                            {/* room for three rows of seats in every card, so the buttons line up */}
-                            <div className="mt-5 xl:min-h-[6.25rem]">
+                            <div className="mt-5">
                                 <TeamSeats seats={seats} taken={Math.min(staff, seats)} inverted={on} />
                             </div>
 

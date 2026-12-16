@@ -447,6 +447,7 @@
       "planDescription": "What your plan includes and how much of it you are using.",
       "plans": {
         "SOLO": "Solo",
+        "DUO": "Duo",
         "TEAM": "Team",
         "TEAM_PLUS": "Team Plus",
         "BUSINESS": "Business",
@@ -493,11 +494,17 @@
             "reminders": "One-tap WhatsApp reminder",
             "tools": "Cash book, loyalty and win-back list"
           },
-          "TEAM": {
+          "DUO": {
             "lead": "Everything in Solo, plus:",
+            "staff": "Up to 2 professionals",
+            "bookings": "500 link bookings a month",
+            "commissions": "Commission report per professional",
+            "pdf": "PDFs of up to 2 months"
+          },
+          "TEAM": {
+            "lead": "Everything in Duo, plus:",
             "staff": "Up to 5 professionals",
             "bookings": "1,000 link bookings per month",
-            "commissions": "Commission report per professional",
             "pdf": "PDFs of up to 3 months",
             "clientPlans": "Monthly plans for your clients",
             "tabs": "Tab, products and stock",
@@ -1497,7 +1504,7 @@
       "total": "Total",
       "removed": "removed",
       "empty": "No professionals in this month.",
-      "planLocked": "Commissions per professional are available from the Team plan.",
+      "planLocked": "Commissions per professional are available from the Duo plan.",
       "loadFailed": "Couldn't load the commissions.",
       "selfNoRate": "The owner hasn't set your commission rate yet.",
       "exceptions": "{count, plural, one {# exception} other {# exceptions}}",
@@ -1696,6 +1703,7 @@
       "priceUnavailable": "Price coming soon",
       "names": {
         "SOLO": "Solo",
+        "DUO": "Duo",
         "TEAM": "Team",
         "TEAM_PLUS": "Team Plus",
         "BUSINESS": "Business",
@@ -1731,6 +1739,11 @@
           "bookings": "200",
           "pdf": "1 month"
         },
+        "DUO": {
+          "staff": "Up to 2",
+          "bookings": "500",
+          "pdf": "2 months"
+        },
         "TEAM": {
           "staff": "Up to 5",
           "bookings": "1,000",
@@ -1765,12 +1778,19 @@
           "winback": "List of clients who stopped coming, to invite back",
           "noBranding": "Booking page without our brand"
         },
+        "DUO": {
+          "for": "For two people sharing the shop",
+          "lead": "Everything in Solo, plus:",
+          "staff": "Up to 2 professionals",
+          "bookings": "500 link bookings a month",
+          "commissions": "Commission report per professional",
+          "pdf": "PDF reports of up to 2 months"
+        },
         "TEAM": {
           "for": "For barbershops and salons with a team",
-          "lead": "Everything in Solo, plus:",
+          "lead": "Everything in Duo, plus:",
           "staff": "Up to 5 professionals",
           "bookings": "1,000 link bookings per month",
-          "commissions": "Commission report per professional",
           "pdf": "PDF reports of up to 3 months",
           "clientPlans": "Monthly plans for your clients",
           "tabs": "Tab, products and stock",
@@ -2148,7 +2168,7 @@
           },
           "q2": {
             "q": "Can hairdressers, manicurists and estheticians work together?",
-            "a": "Yes. Each professional has their own schedule and services for clients to choose. Team covers up to 5 professionals; Team Plus, up to 15; Business, up to 50."
+            "a": "Yes. Each professional has their own schedule and services for clients to choose. Duo covers 2 professionals; Team, up to 5; Team Plus, up to 15; Business, up to 50."
           }
         },
         "kicker": "Online booking system for hair salons",
@@ -2239,7 +2259,7 @@
         "faq": {
           "q1": {
             "q": "I work alone. Which plan fits?",
-            "a": "Solo, made for people who work alone: schedule, booking link, reminders and cash. If you bring someone in later, just switch to Team."
+            "a": "Solo, made for people who work alone: schedule, booking link, reminders and cash. If you bring someone in later, just switch to Duo."
           },
           "q2": {
             "q": "I work at clients' homes and in a studio. Does it work?",
@@ -2712,6 +2732,7 @@
     },
     "plans": {
       "SOLO": "Solo",
+      "DUO": "Duo",
       "TEAM": "Team",
       "TEAM_PLUS": "Team Plus",
       "BUSINESS": "Business",
@@ -2871,7 +2892,7 @@
   "pricing": {
     "metaTitle": "{brand} pricing: online booking plans",
     "metaTitleFrom": "{brand} pricing: online booking from {price} a month",
-    "metaDescription": "Solo, Team, Team Plus and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. Start free, no card.",
+    "metaDescription": "Solo, Duo, Team, Team Plus and Business plans at a fixed monthly price. Booking link, WhatsApp reminders, schedule, cash and commissions. Start free, no card.",
     "faq": {
       "fees": {
         "q": "Are there hidden fees?",
@@ -3083,7 +3104,7 @@
     "title": "Help center",
     "intro": "Everything Punctual does and how to use it, screen by screen. Can't find what you need? Use the \"Feedback\" button in the dashboard or contact support.",
     "toc": "On this page",
-    "paidNote": "Features marked \"Paid\" are in the paid plans. The tab, products and client memberships start on Team; the rest, on Solo.",
+    "paidNote": "Features marked \"Paid\" are in the paid plans. The tab, products and client memberships start on Team; the commission report, on Duo; the rest, on Solo.",
     "paid": "Paid",
     "sections": [
       {
@@ -3280,7 +3301,7 @@
           {
             "h": "Commissions",
             "paid": true,
-            "p": "Set each professional's percentage. It's recorded on every completed appointment, and each professional sees their own in \"My earnings\". The per-professional report is on Team and above. On the Business plan, a service or product can pay each professional a different rate."
+            "p": "Set each professional's percentage. It's recorded on every completed appointment, and each professional sees their own in \"My earnings\". The per-professional report is on Duo and above. On the Business plan, a service or product can pay each professional a different rate."
           }
         ]
       },
@@ -3357,7 +3378,7 @@
         "items": [
           {
             "h": "Plans",
-            "p": "Free: 1 professional and 100 link bookings a month. Solo: 1 professional, 200 link bookings, reminders, cash book and loyalty. Team: up to 5 professionals, 1,000 link bookings, tab and stock, client memberships, per-professional reports and your choice of link address. Team Plus: up to 15 professionals and 3,000 link bookings. Business: up to 50 professionals and unlimited link bookings. Prices are on the pricing page."
+            "p": "Free: 1 professional and 100 link bookings a month. Solo: 1 professional, 200 link bookings, reminders, cash book and loyalty. Duo: 2 professionals, 500 link bookings and the per-professional commission report. Team: up to 5 professionals, 1,000 link bookings, tab and stock, client memberships and your choice of link address. Team Plus: up to 15 professionals and 3,000 link bookings. Business: up to 50 professionals and unlimited link bookings. Prices are on the pricing page."
           },
           {
             "h": "Subscribing",

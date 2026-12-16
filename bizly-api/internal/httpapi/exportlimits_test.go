@@ -38,7 +38,7 @@ func TestExportLimitsFor(t *testing.T) {
 		t.Error("fallback should be SOLO")
 	}
 	// bigger plans never allow less
-	order := []string{"SOLO", "TEAM", "TEAM_PLUS", "BUSINESS"}
+	order := []string{"SOLO", "DUO", "TEAM", "TEAM_PLUS", "BUSINESS"}
 	for i := 1; i < len(order); i++ {
 		a, b := exportLimitsByPlan[order[i-1]], exportLimitsByPlan[order[i]]
 		if b.MaxDays < a.MaxDays || b.MaxRows < a.MaxRows || b.PerDay < a.PerDay {

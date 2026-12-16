@@ -9,6 +9,9 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - No deploy: `SITE_URL` com o domínio real.
 
 ## Novas (15/12)
+- **Plano Dupla** (R$ 69,90, 2 pessoas, 500 pelo link, PDF de 2 meses): tem tudo do Solo mais o relatório de comissão. Comanda, planos
+  de clientes e endereço do link seguem só do Equipe para cima, para ele continuar valendo os R$ 99,90.
+- **Link sem limite em todos os pagos:** não mudei. Deixei claro no `/llms.txt` que o limite conta só o que vem pelo link. Quer liberar?
 - **Quem já está no teste** continua nele até acabar; só cadastro novo começa no Grátis.
 - **Quem desce para o Solo** segue cobrando e atendendo os assinantes que já tem, sem criar plano nem incluir gente.
 - **Devolução em 7 dias** aparece na página de preços no lugar do teste (já estava nos Termos, é a lei).

@@ -10,7 +10,7 @@ import BillingCard from "./BillingCard"
 import { Card } from "./ui"
 
 type Subscription = {
-    plan_id: "FREE" | "SOLO" | "TEAM" | "TEAM_PLUS" | "BUSINESS"
+    plan_id: "FREE" | "SOLO" | "DUO" | "TEAM" | "TEAM_PLUS" | "BUSINESS"
     status: "FREE" | "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELED" // FREE: trial over or plan lapsed
     trial_ends_at: string | null
     max_staff: number | null

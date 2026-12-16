@@ -447,6 +447,7 @@
       "planDescription": "O que o seu plano inclui e quanto você está usando.",
       "plans": {
         "SOLO": "Solo",
+        "DUO": "Dupla",
         "TEAM": "Equipe",
         "TEAM_PLUS": "Equipe Plus",
         "BUSINESS": "Negócio",
@@ -493,11 +494,17 @@
             "reminders": "Lembrete no WhatsApp com um toque",
             "tools": "Caixa, fidelidade e clientes sumidos"
           },
-          "TEAM": {
+          "DUO": {
             "lead": "Tudo do Solo, e mais:",
+            "staff": "Até 2 profissionais",
+            "bookings": "500 agendamentos pelo link por mês",
+            "commissions": "Relatório de comissão por profissional",
+            "pdf": "PDFs de até 2 meses"
+          },
+          "TEAM": {
+            "lead": "Tudo do Dupla, e mais:",
             "staff": "Até 5 profissionais",
             "bookings": "1.000 agendamentos pelo link por mês",
-            "commissions": "Relatório de comissão por profissional",
             "pdf": "PDFs de até 3 meses",
             "clientPlans": "Planos mensais para os seus clientes",
             "tabs": "Comanda, produtos e estoque",
@@ -1497,7 +1504,7 @@
       "total": "Total",
       "removed": "removido",
       "empty": "Nenhum profissional neste mês.",
-      "planLocked": "A comissão por profissional está disponível a partir do plano Equipe.",
+      "planLocked": "A comissão por profissional está disponível a partir do plano Dupla.",
       "loadFailed": "Não foi possível carregar as comissões.",
       "selfNoRate": "O dono ainda não definiu o seu percentual de comissão.",
       "exceptions": "{count, plural, one {# exceção} other {# exceções}}",
@@ -1696,6 +1703,7 @@
       "priceUnavailable": "Preço em breve",
       "names": {
         "SOLO": "Solo",
+        "DUO": "Dupla",
         "TEAM": "Equipe",
         "TEAM_PLUS": "Equipe Plus",
         "BUSINESS": "Negócio",
@@ -1731,6 +1739,11 @@
           "bookings": "200",
           "pdf": "1 mês"
         },
+        "DUO": {
+          "staff": "Até 2",
+          "bookings": "500",
+          "pdf": "2 meses"
+        },
         "TEAM": {
           "staff": "Até 5",
           "bookings": "1.000",
@@ -1765,12 +1778,19 @@
           "winback": "Lista de clientes sumidos para chamar de volta",
           "noBranding": "Página de agendamento sem a nossa marca"
         },
+        "DUO": {
+          "for": "Para quem divide a casa com mais um",
+          "lead": "Tudo do Solo, e mais:",
+          "staff": "Até 2 profissionais",
+          "bookings": "500 agendamentos pelo link por mês",
+          "commissions": "Relatório de comissão por profissional",
+          "pdf": "Relatórios em PDF de até 2 meses"
+        },
         "TEAM": {
           "for": "Para barbearias e salões com equipe",
-          "lead": "Tudo do Solo, e mais:",
+          "lead": "Tudo do Dupla, e mais:",
           "staff": "Até 5 profissionais",
           "bookings": "1.000 agendamentos pelo link por mês",
-          "commissions": "Relatório de comissão por profissional",
           "pdf": "Relatórios em PDF de até 3 meses",
           "clientPlans": "Planos mensais para os seus clientes",
           "tabs": "Comanda, produtos e estoque",
@@ -2148,7 +2168,7 @@
           },
           "q2": {
             "q": "Dá para usar com cabeleireiras, manicures e esteticistas juntas?",
-            "a": "Sim. Cada profissional tem a sua agenda e os seus serviços aparecem para a cliente escolher. No plano Equipe são até 5 profissionais; no Equipe Plus, até 15; no Negócio, até 50."
+            "a": "Sim. Cada profissional tem a sua agenda e os seus serviços aparecem para a cliente escolher. No plano Dupla são 2 profissionais; no Equipe, até 5; no Equipe Plus, até 15; no Negócio, até 50."
           }
         },
         "kicker": "Sistema de agendamento online para salão de beleza",
@@ -2239,7 +2259,7 @@
         "faq": {
           "q1": {
             "q": "Trabalho sozinha, qual plano serve?",
-            "a": "O Solo, feito para quem atende sozinha: agenda, link de agendamento, lembretes e caixa. Se um dia chamar mais alguém, é só trocar para o Equipe."
+            "a": "O Solo, feito para quem atende sozinha: agenda, link de agendamento, lembretes e caixa. Se um dia chamar mais alguém, é só trocar para o Dupla."
           },
           "q2": {
             "q": "Atendo a domicílio e no estúdio, funciona?",
@@ -2712,6 +2732,7 @@
     },
     "plans": {
       "SOLO": "Solo",
+      "DUO": "Dupla",
       "TEAM": "Equipe",
       "TEAM_PLUS": "Equipe Plus",
       "BUSINESS": "Negócio",
@@ -2871,7 +2892,7 @@
   "pricing": {
     "metaTitle": "Preços do {brand}: planos de agenda online",
     "metaTitleFrom": "Preços do {brand}: agenda online a partir de {price} por mês",
-    "metaDescription": "Planos Solo, Equipe, Equipe Plus e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. Comece grátis, sem cartão.",
+    "metaDescription": "Planos Solo, Dupla, Equipe, Equipe Plus e Negócio com preço fixo por mês. Link de agendamento, lembrete no WhatsApp, agenda, caixa e comissões. Comece grátis, sem cartão.",
     "faq": {
       "fees": {
         "q": "Tem taxa escondida?",
@@ -3083,7 +3104,7 @@
     "title": "Central de ajuda",
     "intro": "Tudo o que o Punctual faz e como usar, tela por tela. Não achou o que procurava? Use o botão \"Sugestão ou problema\" no painel ou fale com o suporte.",
     "toc": "Nesta página",
-    "paidNote": "Recursos com o selo \"Pago\" existem nos planos pagos. Comanda, produtos e planos para clientes começam no plano Equipe; o resto, no Solo.",
+    "paidNote": "Recursos com o selo \"Pago\" existem nos planos pagos. Comanda, produtos e planos para clientes começam no plano Equipe; o relatório de comissão, no Dupla; o resto, no Solo.",
     "paid": "Pago",
     "sections": [
       {
@@ -3280,7 +3301,7 @@
           {
             "h": "Comissões",
             "paid": true,
-            "p": "Defina o percentual de cada profissional. A comissão é gravada em cada atendimento concluído, e cada profissional vê os próprios ganhos em \"Meus ganhos\". O relatório por profissional é do plano Equipe para cima. No plano Negócio, um serviço ou produto pode pagar um percentual diferente para cada profissional."
+            "p": "Defina o percentual de cada profissional. A comissão é gravada em cada atendimento concluído, e cada profissional vê os próprios ganhos em \"Meus ganhos\". O relatório por profissional é do plano Dupla para cima. No plano Negócio, um serviço ou produto pode pagar um percentual diferente para cada profissional."
           }
         ]
       },
@@ -3357,7 +3378,7 @@
         "items": [
           {
             "h": "Planos",
-            "p": "Grátis: 1 profissional e 100 agendamentos pelo link por mês. Solo (R$ 49,90/mês): 1 profissional, 200 pelo link, lembrete, caixa e fidelidade. Equipe (R$ 99,90/mês): até 5 profissionais, 1.000 pelo link, comanda e estoque, planos para clientes, relatório por profissional e escolha do endereço do link. Equipe Plus (R$ 159,90/mês): até 15 profissionais e 3.000 pelo link. Negócio (R$ 179,90/mês): até 50 profissionais e link sem limite."
+            "p": "Grátis: 1 profissional e 100 agendamentos pelo link por mês. Solo (R$ 49,90/mês): 1 profissional, 200 pelo link, lembrete, caixa e fidelidade. Dupla (R$ 69,90/mês): 2 profissionais, 500 pelo link e relatório de comissão por profissional. Equipe (R$ 99,90/mês): até 5 profissionais, 1.000 pelo link, comanda e estoque, planos para clientes e escolha do endereço do link. Equipe Plus (R$ 159,90/mês): até 15 profissionais e 3.000 pelo link. Negócio (R$ 179,90/mês): até 50 profissionais e link sem limite."
           },
           {
             "h": "Assinar um plano",

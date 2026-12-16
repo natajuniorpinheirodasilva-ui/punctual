@@ -50,15 +50,16 @@ The MVP is ready for real use. The full user guide, screen by screen, is the sit
 
 Flat monthly price. Plans differ by team size, link bookings and features.
 
-| | **Free** | **Solo** | **Team** | **Team Plus** | **Business** |
-|---|---|---|---|---|---|
-| Price | R$ 0 | **R$ 49.90**/month | **R$ 99.90**/month | **R$ 159.90**/month | **R$ 179.90**/month |
-| Professionals | 1 | 1 | up to 5 | up to 15 | up to 50 |
-| Link bookings per month | 100 | 200 | 1,000 | 3,000 | unlimited |
-| Schedule, clients and services | ✓ | ✓ | ✓ | ✓ | ✓ |
-| WhatsApp reminders, cash book, loyalty | — | ✓ | ✓ | ✓ | ✓ |
-| Products and stock, client memberships, choosing the link's address, commission report | — | — | ✓ | ✓ | ✓ |
-| Period per PDF | up to 1 month | up to 1 month | up to 3 months | up to 6 months | up to 1 year |
+| | **Free** | **Solo** | **Duo** | **Team** | **Team Plus** | **Business** |
+|---|---|---|---|---|---|---|
+| Price | R$ 0 | **R$ 49.90**/month | **R$ 69.90**/month | **R$ 99.90**/month | **R$ 159.90**/month | **R$ 179.90**/month |
+| Professionals | 1 | 1 | 2 | up to 5 | up to 15 | up to 50 |
+| Link bookings per month | 100 | 200 | 500 | 1,000 | 3,000 | unlimited |
+| Schedule, clients and services | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| WhatsApp reminders, cash book, loyalty | — | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Commission report | — | — | ✓ | ✓ | ✓ | ✓ |
+| Products and stock, client memberships, choosing the link's address | — | — | — | ✓ | ✓ | ✓ |
+| Period per PDF | up to 1 month | up to 1 month | up to 2 months | up to 3 months | up to 6 months | up to 1 year |
 
 On Free, the booking page shows the Punctual brand.
 

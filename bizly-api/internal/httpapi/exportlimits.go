@@ -22,6 +22,7 @@ type exportLimits struct {
 
 var exportLimitsByPlan = map[string]exportLimits{
 	"SOLO":      {MaxDays: 31, MaxRows: 1500, PerDay: 30},
+	"DUO":       {MaxDays: 62, MaxRows: 2500, PerDay: 45},
 	"TEAM":      {MaxDays: 93, MaxRows: 4000, PerDay: 60},
 	"TEAM_PLUS": {MaxDays: 186, MaxRows: 6000, PerDay: 90},
 	"BUSINESS":  {MaxDays: 366, MaxRows: 8000, PerDay: 120},

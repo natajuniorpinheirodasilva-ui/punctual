@@ -90,7 +90,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.
   Configurar `ADMIN_EMAILS` e `ADMIN_TOTP_SECRET` no Render (`go run ./cmd/admin-totp`).
 
-## Plano: ganhar equipes de 2 a 5 pessoas (15/12, só anotado, nada começado)
+## Plano: ganhar equipes de 2 a 5 pessoas (15/12, item 1 feito)
 
 Origem: o dono perguntou a outras IAs por que elas recomendam concorrentes (Bellory, Genda, Gendo). Motivos que deram: lembrete manual, sem
 sinal por Pix, salto de R$ 49,90 para R$ 99,90 para duas pessoas e imagem de sistema novo. **Os preços e recursos dos concorrentes não foram
@@ -98,9 +98,8 @@ conferidos**; olhar os sites deles antes de decidir preço.
 
 Ordem proposta (do mais rápido ao mais demorado; o dono decide, inclusive onde entra o fechamento do mês):
 
-1. [ ] **Plano Dupla** (2 pessoas, ideia de R$ 69,90). Só migration, textos e página de preços.
-   - Decidir: recursos (os do Solo ou também comissão/comanda?) e cota do link. Preferir plano fixo a "+1 por R$ 24,90": a regra é
-     nunca cobrar por pessoa extra.
+1. [x] (15/12) **Plano Dupla** (2 pessoas, R$ 69,90, 500 pelo link, com relatório de comissão). Preço dos concorrentes: a busca não
+   mostrou os de Bellory, Genda e Gendo; só o do Trinks, por terceiros (R$ 110 por mês para 1 a 2 profissionais).
    - Decidir: agendamentos pelo link sem limite em todos os pagos? A cota só conta o que vem pelo link, mas é lida como limite geral.
      Se ficar, deixar isso mais claro em `/precos` e no `/llms.txt`.
 2. [ ] **Sinal por Pix** (valor fixo ou % do serviço). O dinheiro cai direto na conta do negócio, nunca na nossa.

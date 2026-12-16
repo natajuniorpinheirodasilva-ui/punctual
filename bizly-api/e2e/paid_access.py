@@ -194,6 +194,25 @@ def main():
         check(f"sign-up: {m} {p} -> 403", st == 403, (st, body))
     check("sign-up: invitation refused", o3.call("POST", "/team/invitations", {"email": f"paid-y-{RUN}@audit.test", "role": "STAFF"})[0] in (402, 403, 409))
 
+    # --- Duo: two people and the commission report; stock, client plans and the address start at Team
+    o4 = owner("Dupla")
+    cid4 = o4.call("GET", "/auth/me")[1]["company_id"]
+    invs = [o4.call("POST", "/team/invitations", {"email": f"paid-duo-{i}-{RUN}@audit.test", "role": "STAFF"})[1] for i in (1, 2)]
+    set_plan(cid4, "DUO", "ACTIVE", period="2027-12-31")
+    s = o4.call("GET", "/subscription")[1]
+    bs4 = o4.call("GET", "/settings/booking")[1]
+    check("DUO: 2 people, 500 link bookings, can't change the address",
+          s["max_staff"] == 2 and bs4["usage"]["quota"] == 500 and bs4["canChangeSlug"] is False, (s, bs4["usage"]))
+    got = [Sess().call("POST", f"/invitations/{i['token']}/accept", {"name": "St", "password": PW, "locale": "pt-BR"})[0] for i in invs]
+    check("DUO: the second person gets in, the third doesn't", got[0] in (200, 201) and got[1] in (402, 403, 409), got)
+    check("DUO: cash book", o4.call("GET", "/transactions")[0] == 200)
+    check("DUO: commission report", o4.call("GET", f"/reports/commissions?from={D}&to={D1}")[0] == 200)
+    for m, p, b in [("POST", "/products", {"name": "x", "price": 1, "stock": 1, "commission": 0}),
+                    ("POST", "/client-plans", {"name": "x", "price": 1, "serviceIds": [], "uses": 1}),
+                    ("PUT", "/settings/booking/slug", {"slug": f"dupla-{RUN}x"})]:
+        st, body = o4.call(m, p, b)
+        check(f"DUO: {m} {p} -> 403", st == 403, (st, body))
+
     # --- Team Plus: 15 people, everything Team has
     cid3 = o3.call("GET", "/auth/me")[1]["company_id"]
     for p_id, seats, quota in [("TEAM", 5, 1000), ("TEAM_PLUS", 15, 3000), ("BUSINESS", 50, 5000)]:

@@ -8,7 +8,7 @@ import { socialLinks } from "@/lib/social"
 // /llms.txt (llmstxt.org): a plain summary for AI assistants that answer "which booking app should I use?".
 // Prices come from the API like the landing, so the two never disagree. Keep the facts in sync with the landing.
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" })
-const planNames = { SOLO: "Solo", TEAM: "Equipe", TEAM_PLUS: "Equipe Plus", BUSINESS: "Negócio" } as const
+const planNames = { SOLO: "Solo", DUO: "Dupla", TEAM: "Equipe", TEAM_PLUS: "Equipe Plus", BUSINESS: "Negócio" } as const
 
 export async function GET() {
     const plans = await getPlans()
@@ -47,7 +47,9 @@ Preço fixo por mês para a equipe toda, sem cobrança por profissional, sem tax
 - Grátis: 1 profissional, ${planLimits.FREE.bookings} agendamentos pelo link por mês, agenda, clientes e link (sem lembrete ou caixa).
 ${priced.join("\n")}
 
-O Solo inclui lembrete no WhatsApp, caixa, cartão fidelidade e lista de clientes sumidos. Comanda com produtos e estoque, planos mensais para clientes, relatório de comissão por profissional e a escolha do endereço do link começam no Equipe. Comissão diferente por serviço e produto é do Negócio.
+O Solo inclui lembrete no WhatsApp, caixa, cartão fidelidade e lista de clientes sumidos. Comanda com produtos e estoque, planos mensais para clientes e a escolha do endereço do link começam no Equipe; o relatório de comissão por profissional, no Dupla. Comissão diferente por serviço e produto é do Negócio.
+
+O limite de agendamentos conta só os que o cliente marca pelo link. Os que a equipe marca no painel são ilimitados em todos os planos, inclusive no Grátis.
 
 Toda conta começa no Grátis, sem cartão; não há período de teste nos planos pagos. Quem assina e desiste em até 7 dias recebe o valor de volta. Tabela completa: ${SITE_URL}/precos
 

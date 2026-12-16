@@ -3,13 +3,14 @@
 export const planLimits = {
     FREE: { staff: 1, bookings: 100 },
     SOLO: { staff: 1, bookings: 200 },
+    DUO: { staff: 2, bookings: 500 },
     TEAM: { staff: 5, bookings: 1000 },
     TEAM_PLUS: { staff: 15, bookings: 3000 },
     BUSINESS: { staff: 50, bookings: null },
 } as const
 
 // the plans on sale, smallest first
-export const paidPlanIds = ["SOLO", "TEAM", "TEAM_PLUS", "BUSINESS"] as const
+export const paidPlanIds = ["SOLO", "DUO", "TEAM", "TEAM_PLUS", "BUSINESS"] as const
 export type PaidPlanId = (typeof paidPlanIds)[number]
 
 export const fitsStaff = (id: keyof typeof planLimits, staff: number) => staff <= planLimits[id].staff

@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 15/12/2026 — Plano Dupla (branch `feat/duo-plan`)
+
+Novo plano para duas pessoas entre o Solo e o Equipe: R$ 69,90, 500 agendamentos pelo link e relatório de comissão. Cartões de preço em
+3 + 2, tabela, plano no painel, manual, READMEs e `/llms.txt` atualizados. Verificado: go vet, testes (cobrança com banco incluída), 15 de 15
+testes de ponta a ponta (casos novos do Dupla), migration desfeita e refeita, tsc, eslint, build; preços em 390, 820 e 1440 px e
+assinatura no painel vistos no navegador. Não testado: cobrança do Dupla no Asaas de verdade.
+
 ## 15/12/2026 — Comissão por serviço e produto, só do Negócio (branch `feat/commission-rules`)
 
 Na janela de comissão da Equipe, o dono cria exceções: um serviço ou produto paga outro percentual para aquele profissional, com a opção de

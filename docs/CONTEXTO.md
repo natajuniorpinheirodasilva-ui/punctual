@@ -11,6 +11,7 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+- **15/12, branch `feat/duo-plan`:** plano Dupla publicado em 15/12. Roadmap "ganhar equipes de 2 a 5 pessoas" no TODO; próximo: sinal por Pix.
 - **15/12:** quatro planos e cadastro direto no Grátis, sem teste (ver "Planos"), e origem dos cadastros no `/admin`. Publicados em 15/12.
 - **15/12, branch `feat/commission-rules`:** comissão por serviço e produto (Negócio), publicada em 15/12. Próximo do Negócio: fechamento do mês.
 
@@ -51,7 +52,7 @@ com `$`: no `.env` vai entre aspas simples. Chave do sandbox só em desenvolvime
 contrário). O stash "asaas wip (home PC, 07/12)" não foi usado e pode ser descartado quando isto estiver no ar.
 
 **Auditoria pré-deploy (11/12):** tudo resolvido, menos o backup fora da VPS e os itens que foram para o TODO. O relatório
-saiu do repositório (está no histórico do git). A próxima migration é 00049 (não existe 00044; o goose recusa um número menor que o último aplicado).
+saiu do repositório (está no histórico do git). A próxima migration é 00050 (não existe 00044; o goose recusa um número menor que o último aplicado).
 
 **Auditoria (09/12):** as 11 etapas feitas. Resumo e pendências em
 PROGRESSO e REVISAR. Os testes de ponta a ponta ficam em `bizly-api/e2e/` (README lá dentro; `run_all.py` roda
@@ -130,11 +131,11 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
 
 - Cobrança **mensal**, preço **fixo por plano**; o plano define o máximo de profissionais. Nunca limitar clientes,
   serviços nem agendamentos feitos no painel (só os que chegam pelo link têm cota; ver "Agendamento online").
-- Quatro planos pagos (15/12, migration 00045): **Solo** R$ 49,90 (1 pessoa, 200 pelo link) · **Equipe** R$ 99,90 (5, 1.000) ·
+- Cinco planos pagos (15/12, migrations 00045 e 00049): **Solo** R$ 49,90 (1 pessoa, 200 pelo link) · **Dupla** R$ 69,90 (2, 500; `DUO`) · **Equipe** R$ 99,90 (5, 1.000) ·
   **Equipe Plus** R$ 159,90 (15, 3.000; `TEAM_PLUS`) · **Negócio** R$ 179,90 (50, sem limite). O Plus custa quase o preço do
   Negócio de propósito, para o maior parecer a melhor compra. Nunca cobrar por pessoa extra.
-- Começam no Equipe: comanda/produtos (`tabs`), planos de clientes (`client_plans`), escolher o endereço do link (`custom_slug`) e
-  relatório de comissão. Só do Negócio: comissão por serviço/produto (`commission_rules`). Ainda não existem (só entram na página
+- Começa no Dupla: relatório de comissão (`staff_reports`). No Equipe: comanda/produtos (`tabs`), planos de clientes (`client_plans`) e
+  escolher o endereço do link (`custom_slug`). Só do Negócio: comissão por serviço/produto (`commission_rules`). Ainda não existem (só entram na página
   de preços quando existirem): fechamento do mês com vales, resultado por profissional, planilha para o contador.
 - Básico, conta, dados (LGPD) e cancelamento são livres em todos. Quem desce de plano vê o que já tinha e não cria nada novo:
   `client_plans_keep` (todos os pagos) deixa o Solo cobrar e atender os assinantes que já tem; item de comanda aberta pode ser tirado.
@@ -147,7 +148,7 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   antes disso seguem até acabar (30 dias depois deste deploy); depois, o código de teste pode sair (ver TODO).
 - Recursos com custo por uso (SMS, WhatsApp) entram como cota ou pacote extra, nunca ilimitados.
 - Só BRL por enquanto: USD/EUR depois de abrir conta para receber em moeda estrangeira. A landing lê os preços da API.
-- **Implementado** (migration `00002_plans.sql`): planos `SOLO`/`TEAM`/`TEAM_PLUS`/`BUSINESS`, preços por moeda em `plan_prices`
+- **Implementado** (migration `00002_plans.sql`): planos `SOLO`/`DUO`/`TEAM`/`TEAM_PLUS`/`BUSINESS`, preços por moeda em `plan_prices`
   (BRL preenchido pela `00010`), assinatura `FREE` criada no register.
 - Acesso: `ACTIVE` e teste em andamento = tudo; `PAST_DUE` = tudo por 7 dias após `current_period_end`;
   teste vencido, `CANCELED` e `PAST_DUE` vencido = **plano Grátis** (migration 00026; conta nova já é gravada como `FREE`;
@@ -202,8 +203,8 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   produto. Taxa de um serviço: sempre pela função SQL `service_commission_bps`. A do produto é gravada no item da comanda na venda.
   Só o dono altera percentuais. Relatório exige o recurso `staff_reports` do plano (`hasFeature`); dono/admin veem
   todos (aba "Comissões" do Financeiro), STAFF vê só a própria linha ("Meus ganhos"). Inclui o previsto.
-- **Agendamento online:** todos os planos, com cota mensal de agendamentos online (teste 50 no total do teste, Solo 200, Equipe 1.000,
-  Negócio sem limite/uso justo 5.000; `bookingquota.go`). Passou da cota: para, a não ser que o dono de um plano pago
+- **Agendamento online:** todos os planos, com cota mensal de agendamentos online (teste 50 no total do teste, Solo 200, Dupla 500, Equipe 1.000,
+  Equipe Plus 3.000, Negócio sem limite/uso justo 5.000; `bookingquota.go`). Passou da cota: para, a não ser que o dono de um plano pago
   ative o pague pelo uso (0,15 na moeda da empresa por extra). Custo medido: ~3 ms e ~3 KB por agendamento.
   Rotas públicas sem token; a empresa vem do slug e tudo roda em `WithTenant`. A página dá
   404 sem motivo quando não pode existir. Horários calculados em `computeSlots` e **recalculados ao agendar**. Limite
@@ -220,7 +221,7 @@ resposta `pageResponse[T]` (`{"items", "total", "page", "limit"}`), busca com `s
   `POST /public/booking/{slug}/plan` (mesma identificação do agendamento, nunca cria cliente, limite `planChecks`).
 - **Agenda:** STAFF vê e altera a agenda de todos, mas a tela pede confirmação ao mexer no atendimento de um colega.
 - **Exportações (PDF):** o período é sempre escolhido pelo usuário e limitado pelo plano (Solo 31 dias/1.500 linhas/
-  30 PDFs por dia, Equipe 93/4.000/60, Equipe Plus 186/6.000/90, Negócio 366/8.000/120; `exportLimitsByPlan`). O **teste grátis** tem os menores
+  30 PDFs por dia, Dupla 62/2.500/45, Equipe 93/4.000/60, Equipe Plus 186/6.000/90, Negócio 366/8.000/120; `exportLimitsByPlan`). O **teste grátis** tem os menores
   limites, qualquer que seja o plano: 31 dias/1.000 linhas/10 por dia (`trialExportLimits`) — a maioria dos cadastros
   fica no teste, então ele precisa custar pouco. Toda exportação nova: valida → `s.takeExportSlot` (fila: 2 por
   servidor, 1 por empresa, cota diária; 429 `export.busy`/`export.daily_limit`) → busca os dados. Custo medido:

@@ -48,19 +48,20 @@ O MVP está pronto para demonstração e uso real em teste grátis. Guia complet
 
 Preço fixo por mês. O que muda entre os planos é o tamanho da equipe e quantos agendamentos chegam pelo link.
 
-| | **Grátis** | **Solo** | **Equipe** | **Negócio** |
-|---|---|---|---|---|
-| Preço | R$ 0 | **R$ 49,90**/mês | **R$ 99,90**/mês | **R$ 179,90**/mês |
-| Profissionais | 1 | 1 | até 5 | até 15 |
-| Agendamentos pelo link, por mês | 100 | 200 | 1.000 | sem limite |
-| Comissões por profissional | — | — | ✓ | ✓ |
-| Período de cada PDF | até 1 mês | até 1 mês | até 3 meses | até 1 ano |
-| Agenda, clientes, serviços e financeiro | ✓ | ✓ | ✓ | ✓ |
+| | **Grátis** | **Solo** | **Dupla** | **Equipe** | **Equipe Plus** | **Negócio** |
+|---|---|---|---|---|---|---|
+| Preço | R$ 0 | **R$ 49,90**/mês | **R$ 69,90**/mês | **R$ 99,90**/mês | **R$ 159,90**/mês | **R$ 179,90**/mês |
+| Profissionais | 1 | 1 | 2 | até 5 | até 15 | até 50 |
+| Agendamentos pelo link, por mês | 100 | 200 | 500 | 1.000 | 3.000 | sem limite |
+| Agenda, clientes e serviços | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Lembrete no WhatsApp, caixa, fidelidade | — | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Relatório de comissão | — | — | ✓ | ✓ | ✓ | ✓ |
+| Produtos e estoque, planos de clientes, escolher o endereço do link | — | — | — | ✓ | ✓ | ✓ |
+| Período de cada PDF | até 1 mês | até 1 mês | até 2 meses | até 3 meses | até 6 meses | até 1 ano |
 
 No Grátis, a página de agendamento mostra a marca Punctual.
 
-- **Teste grátis de 30 dias** no plano Equipe, sem cartão (até 50 agendamentos pelo link). Quando o teste acaba,
-  nada é apagado: a conta fica só para consulta até escolher um plano.
+- Toda conta começa no Grátis, sem cartão e sem prazo. Os planos pagos valem ao pagar, com devolução em 7 dias.
 - Passou da cota de agendamentos pelo link? O dono escolhe entre pagar **R$ 0,15 por agendamento extra** ou pausar o
   link até o mês virar. Agendamentos feitos no painel nunca contam.
 - Os preços ficam no banco (`plan_prices`), por moeda. Hoje só BRL; USD, EUR e GBP já são suportados pelo sistema.

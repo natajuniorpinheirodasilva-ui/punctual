@@ -80,6 +80,8 @@ func upgradeCents(row billingRow, currentPrice, newPrice int64, now time.Time) i
 // billingPlanName is the plan's name on the invoice, which is always in Portuguese.
 func billingPlanName(planID string) string {
 	switch planID {
+	case "DUO":
+		return "Dupla"
 	case "TEAM":
 		return "Equipe"
 	case "TEAM_PLUS":

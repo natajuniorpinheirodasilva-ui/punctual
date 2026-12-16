@@ -22,6 +22,7 @@ type bookingQuota struct {
 
 var bookingQuotaByPlan = map[string]bookingQuota{
 	"SOLO":      {monthly: 200},
+	"DUO":       {monthly: 500},
 	"TEAM":      {monthly: 1000},
 	"TEAM_PLUS": {monthly: 3000},
 	"BUSINESS":  {monthly: 5000, unlimited: true},

@@ -32,7 +32,8 @@ type Choice = { plan: Plan; kind: "start" | "upgrade" | "downgrade" | "keep" }
 // texts in settings.plan.billing.perks; each plan lists only what it adds to the one before
 const PERKS: Record<PlanId, string[]> = {
     SOLO: ["staff", "bookings", "reminders", "tools"],
-    TEAM: ["staff", "bookings", "tabs", "clientPlans", "commissions", "slug", "pdf"],
+    DUO: ["staff", "bookings", "commissions", "pdf"],
+    TEAM: ["staff", "bookings", "tabs", "clientPlans", "slug", "pdf"],
     TEAM_PLUS: ["staff", "bookings", "pdf"],
     BUSINESS: ["staff", "bookings", "commissionRules", "pdf"],
 }
@@ -273,7 +274,8 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                     </div>
                 )}
 
-                <ul className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
+                {/* five plans: three over two on wide screens */}
+                <ul className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-6">
                     {plans.filter(p => p.price).map(p => {
                         const kind = kindOf(p)
                         const isCurrent = inPaidPeriod && p.id === currentPlan
@@ -283,7 +285,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                         const on = isCurrent || fits
                         const muted = on ? "text-white/85" : "text-foreground-muted"
                         return (
-                            <li key={p.id} className={`flex flex-col gap-5 rounded-lg border p-5 ${on ? "border-[#1c3faa] bg-[#1c3faa] text-white shadow-lg" : "border-border text-foreground"}`}>
+                            <li key={p.id} className={`flex flex-col gap-5 rounded-lg border p-5 sm:max-2xl:last:col-span-2 2xl:col-span-2 2xl:nth-[n+4]:col-span-3 ${on ? "border-[#1c3faa] bg-[#1c3faa] text-white shadow-lg" : "border-border text-foreground"}`}>
                                 <div>
                                     <div className="flex min-h-6 flex-wrap items-center justify-between gap-2">
                                         <p className="font-display text-xl font-bold">{planName(p.id)}</p>
@@ -300,7 +302,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                                     </p>
                                 </div>
                                 {p.max_staff !== null && (
-                                    <div className="2xl:min-h-[6.25rem]">
+                                    <div>
                                         <TeamSeats seats={p.max_staff} taken={Math.min(staffCount, p.max_staff)} inverted={on} />
                                     </div>
                                 )}

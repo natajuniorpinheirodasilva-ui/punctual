@@ -9,6 +9,7 @@ func TestBookingQuotaFor(t *testing.T) {
 	}{
 		{"BUSINESS", "TRIALING", trialBookingQuota}, // the trial quota, whatever plan it runs on
 		{"SOLO", "ACTIVE", bookingQuota{monthly: 200}},
+		{"DUO", "ACTIVE", bookingQuota{monthly: 500}},
 		{"TEAM", "ACTIVE", bookingQuota{monthly: 1000}},
 		{"TEAM_PLUS", "ACTIVE", bookingQuota{monthly: 3000}},
 		{"BUSINESS", "ACTIVE", bookingQuota{monthly: 5000, unlimited: true}},
