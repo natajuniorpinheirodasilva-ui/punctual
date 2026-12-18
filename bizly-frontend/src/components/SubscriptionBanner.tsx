@@ -20,6 +20,8 @@ function trialStage(daysLeft: number) {
     return daysLeft <= 1 ? "1" : daysLeft <= 7 ? "7" : "start"
 }
 const trialKey = (endsAt: string, stage: string) => `punctual-trial-dismissed-${endsAt.slice(0, 10)}-${stage}`
+// "the trial ended" is closed once for good (per trial)
+const freeKey = (endsAt: string) => `punctual-free-dismissed-${endsAt.slice(0, 10)}`
 
 // calendar days until a date: 0 = today, 1 = tomorrow
 function calendarDays(iso: string) {
@@ -51,7 +53,9 @@ export default function SubscriptionBanner() {
                     try {
                         setDismissed(localStorage.getItem(trialKey(data.trial_ends_at, trialStage(days))) === "1")
                     } catch { /* storage blocked: show it */ }
-                    setJustFree(data.status === "FREE" && left > -7 * DAY_MS)
+                    let freeClosed = false
+                    try { freeClosed = localStorage.getItem(freeKey(data.trial_ends_at)) === "1" } catch { /* storage blocked: show it */ }
+                    setJustFree(data.status === "FREE" && left > -7 * DAY_MS && !freeClosed)
                 }
                 setSub(data)
             })
@@ -70,10 +74,19 @@ export default function SubscriptionBanner() {
     }
 
     // the trial just ended: say once (for a week) that the account went to the free plan
-    if (justFree) {
+    if (justFree && sub.trial_ends_at) {
+        const endsAt = sub.trial_ends_at
+        const dismiss = () => {
+            setJustFree(false)
+            try { localStorage.setItem(freeKey(endsAt), "1") } catch { /* storage blocked */ }
+        }
         return (
-            <div className="border-b border-border bg-surface-muted px-4 py-2.5 text-sm text-foreground sm:px-6 lg:px-8">
-                {t("freeNow")}
+            <div className="flex items-center gap-3 border-b border-border bg-surface-muted px-4 py-2 text-sm text-foreground sm:px-6 lg:px-8">
+                <p className="min-w-0 flex-1">{t("freeNow")}</p>
+                <button type="button" onClick={dismiss} aria-label={tCommon("close")}
+                    className="shrink-0 rounded-lg p-1.5 transition-colors hover:bg-surface-hover cursor-pointer">
+                    <X className="h-4 w-4" aria-hidden />
+                </button>
             </div>
         )
     }
