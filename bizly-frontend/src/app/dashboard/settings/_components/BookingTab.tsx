@@ -11,6 +11,7 @@ import { useApiError } from "@/lib/apiError"
 import { useSession } from "@/components/Session"
 import ReminderTemplateCard from "./ReminderTemplateCard"
 import OverageToggle, { type BookingUsage } from "./OverageToggle"
+import DepositCard, { type DepositSettings } from "./DepositCard"
 import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
 
 type Settings = {
@@ -25,6 +26,8 @@ type Settings = {
     hasServices: boolean
     staff: { id: string; name: string; bookable: boolean }[]
     usage: BookingUsage
+    deposit: DepositSettings
+    canDeposit: boolean // the plan has the deposit by Pix
 }
 
 const LEADS = [0, 30, 60, 120, 240, 720, 1440, 2880]
@@ -201,6 +204,8 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                     </div>
                 </div>
             </Card>
+
+            <DepositCard value={s.deposit} allowed={s.canDeposit} onSaved={data => setS(data as Settings)} />
 
             <Card title={t("usageTitle")} description={s.usage.unlimited ? t("usageUnlimited") : t("usageDescription")}>
                 <OverageToggle usage={s.usage} onChange={usage => setS({ ...s, usage })} />

@@ -1,9 +1,9 @@
 'use client'
 
-import { Edit, Globe, Phone, Mail, StickyNote, Trash, X } from "lucide-react"
+import { Check, Edit, Globe, Hourglass, Phone, Mail, StickyNote, TimerOff, Trash, X } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
 import type { Appointment, AppointmentStatus } from "./types"
-import { STATUS } from "./types"
+import { STATUS, depositWaiting } from "./types"
 import { formatDay } from "./dates"
 import StatusBadge from "./StatusBadge"
 import LoyaltyLine from "./LoyaltyLine"
@@ -21,13 +21,14 @@ const SECONDARY: Record<AppointmentStatus, AppointmentStatus[]> = {
     CANCELLED: ["SCHEDULED"],
 }
 
-export default function AppointmentDetails({ apt, locked, money, onClose, onEdit, onStatus, onDelete, onSeriesCancelled, onTabChange }: {
+export default function AppointmentDetails({ apt, locked, money, onClose, onEdit, onStatus, onDeposit, onDelete, onSeriesCancelled, onTabChange }: {
     apt: Appointment
     locked: boolean // completed, and the viewer is a professional: read only
     money: (v: number) => string
     onClose: () => void
     onEdit: () => void
     onStatus: (status: AppointmentStatus) => void
+    onDeposit: (paid: boolean) => void // deposit by Pix received, or undone
     onDelete: () => void
     onSeriesCancelled: () => void
     onTabChange: () => void // products added or removed: the schedule's totals change
@@ -112,6 +113,8 @@ export default function AppointmentDetails({ apt, locked, money, onClose, onEdit
                     <p className="shrink-0 font-semibold tabular-nums text-foreground">{apt.coveredByPlan ? <span className="rounded-full bg-primary-light px-2.5 py-1 text-xs text-link">{t("coveredByPlan")}</span> : money(apt.price)}</p>
                 </div>
 
+                {apt.deposit && <DepositLine apt={apt} locked={locked} money={money} onDeposit={onDeposit} />}
+
                 {apt.seriesId && (
                     <SeriesLine appointmentId={apt.id} onCancelled={onSeriesCancelled}
                         canCancel={apt.status === "SCHEDULED" || apt.status === "CONFIRMED"} />
@@ -160,6 +163,55 @@ export default function AppointmentDetails({ apt, locked, money, onClose, onEdit
                 </div>
                 </>}
             </div>
+        </div>
+    )
+}
+
+// The deposit by Pix asked on the booking link: waiting (with the button for when it shows up in the bank),
+// received, or why the booking was cancelled.
+function DepositLine({ apt, locked, money, onDeposit }: {
+    apt: Appointment
+    locked: boolean
+    money: (v: number) => string
+    onDeposit: (paid: boolean) => void
+}) {
+    const t = useTranslations("schedule.deposit")
+    const locale = useLocale()
+    const d = apt.deposit!
+    const amount = money(d.amount)
+
+    if (d.paidAt) {
+        return (
+            <div className="mx-6 mt-3 flex items-center justify-between gap-3 rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-300">
+                <span className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0" strokeWidth={3} />{t("paid", { amount })}</span>
+                {!locked && <button type="button" onClick={() => onDeposit(false)} className="shrink-0 text-xs font-medium underline-offset-2 hover:underline cursor-pointer">{t("undo")}</button>}
+            </div>
+        )
+    }
+    if (d.expired) {
+        return (
+            <p className="mx-6 mt-3 flex items-center gap-2 rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-700 dark:text-red-300">
+                <TimerOff className="h-4 w-4 shrink-0" />{t("expired", { amount })}
+            </p>
+        )
+    }
+    if (apt.status !== "SCHEDULED" && apt.status !== "CONFIRMED") return null // cancelled or done: nothing to wait for
+    const due = d.dueAt ? new Date(d.dueAt) : null
+    const dueText = due ? due.toLocaleString(locale, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""
+    return (
+        <div className="mx-6 mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
+            <p className="flex items-center gap-2 text-sm font-semibold text-amber-800 dark:text-amber-300">
+                <Hourglass className="h-4 w-4 shrink-0" />{t("waiting", { amount })}
+            </p>
+            <p className="mt-0.5 text-xs text-amber-800/80 dark:text-amber-300/80">
+                {depositWaiting(apt) ? t("waitingHint", { when: dueText }) : t("confirmedHint")}
+            </p>
+            {!locked && (
+                <button type="button" onClick={() => onDeposit(true)}
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 cursor-pointer">
+                    <Check className="h-4 w-4" strokeWidth={3} />{t("markPaid")}
+                </button>
+            )}
         </div>
     )
 }

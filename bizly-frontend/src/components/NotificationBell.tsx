@@ -10,8 +10,9 @@ import { registerServiceWorker } from "@/lib/push"
 import { usePush } from "@/components/ThisDevice"
 
 type BookingData = { client: string; service: string; staff: string; date: string; time: string; oldDate?: string; oldTime?: string }
-// booking: a client booked through the link; cancel / reschedule: they used their own appointment link
-type BookingNotice = { id: string; kind: "booking" | "cancel" | "reschedule"; data: BookingData; read: boolean; createdAt: string }
+// booking: a client booked through the link; cancel / reschedule: they used their own appointment link;
+// deposit_expired: the deposit by Pix didn't come in time and the booking was cancelled
+type BookingNotice = { id: string; kind: "booking" | "cancel" | "reschedule" | "deposit_expired"; data: BookingData; read: boolean; createdAt: string }
 // trial: the free trial is ending (owner only)
 type TrialNotice = { id: string; kind: "trial"; data: { days: number; ends: string }; read: boolean; createdAt: string }
 type Notice = BookingNotice | TrialNotice
@@ -143,7 +144,7 @@ export default function NotificationBell() {
                                             <span className="block text-sm text-foreground">
                                                 {n.kind === "trial" ? t("trial", { day: shortDay(n.data.ends, locale) }) : t.rich(n.kind, { client: n.data.client, service: n.data.service, b: c => <strong className="font-semibold">{c}</strong> })}
                                             </span>
-                                            <span className={`mt-0.5 block text-sm ${n.kind === "cancel" ? "text-foreground-subtle line-through" : "text-foreground-muted"}`}>
+                                            <span className={`mt-0.5 block text-sm ${n.kind === "cancel" || n.kind === "deposit_expired" ? "text-foreground-subtle line-through" : "text-foreground-muted"}`}>
                                                 {n.kind === "trial" ? t("trialBody") : n.kind === "reschedule" && n.data.oldDate && n.data.oldTime
                                                     ? t("moved", { oldDay: shortDay(n.data.oldDate, locale), oldTime: n.data.oldTime, day: shortDay(n.data.date, locale), time: n.data.time, staff: n.data.staff })
                                                     : t("when", { day: shortDay(n.data.date, locale), time: n.data.time, staff: n.data.staff })}

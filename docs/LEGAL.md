@@ -92,3 +92,7 @@ sem exigir contato.
 - Retenção (sessões 30 dias, registros de acesso 6 meses, notificações 90 dias, cliente excluído): `legal.privacy.sections[7]`.
 - Dados guardados: `legal.privacy.sections[1]`. Compartilhamento (inclui push do navegador): `legal.privacy.sections[5]`.
 - Arrependimento: `legal.terms.sections[2]`. Menores: `legal.terms.sections[4]`.
+- Sinal por Pix (17/12/2026): a chave Pix do negócio é publicada na página de agendamento por escolha do dono
+  (`legal.privacy.sections[1]`). Chave CPF não é aceita: o Punctual não guarda CPF de ninguém. O dinheiro vai
+  direto do banco do cliente para o do negócio; o Punctual não recebe nem devolve (`legal.terms.sections[2]`).
+  Por isso não é intermediação de pagamento nem exige CNPJ ou licença do Banco Central.

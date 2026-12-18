@@ -11,6 +11,7 @@ import Avatar from "@/components/Avatar"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { whatsappNumber } from "@/lib/whatsapp"
+import PixDeposit, { type PublicDeposit } from "@/components/PixDeposit"
 
 type Service = { id: string; name: string; description: string | null; duration: number; price: number }
 type Staff = { id: string; name: string; photo?: string | null }
@@ -28,7 +29,8 @@ type Page = {
     branding?: boolean // free plan: show "booked with Punctual"; paid plans hide it
 }
 type Confirmation = { company: string; service: string; staff: string; date: string; time: string; endTime: string; price: number; currency: string; manageToken: string
-    plan?: { name: string; left: number | null } } // set when the client's plan covers it
+    plan?: { name: string; left: number | null } // set when the client's plan covers it
+    deposit?: PublicDeposit } // set when the business asks for a deposit by Pix
 // the appointment being moved (?reschedule=<the client's link token>)
 type Moving = { token: string; date: string; time: string; client: string }
 type Step = "contact" | "service" | "staff" | "time" | "details"
@@ -55,7 +57,12 @@ function readContact() {
     return null
 }
 
+// same rules as the API (booking.go validateContact, email.go): checked as the client types, not only on send
+const phoneOk = (v: string) => { const n = v.replace(/\D/g, "").length; return n >= 8 && n <= 15 }
+const emailOk = (v: string) => v.length <= 254 && /^[\x21-\x7e]+@[\x21-\x7e]+\.[\x21-\x7e]+$/.test(v) && v.split("@").length === 2 && !/\.\.|@\.|\.@|^\.|\.$/.test(v)
+
 const field = "w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-base text-foreground placeholder:text-foreground-subtle focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+const fieldBad = "border-danger focus:border-danger focus:ring-danger/20"
 const primaryButton = "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-hover disabled:opacity-50 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 // Public page where clients book a time: one step per screen (contact, service, professional, day and time, confirm),
@@ -128,6 +135,9 @@ export default function BookingPage() {
     const [time, setTime] = useState<string | null>(null)
     const [refresh, setRefresh] = useState(0) // bumped to reload days and times after a conflict
     const [form, setForm] = useState({ name: "", phone: "", email: "", notes: "", website: "" })
+    const [touched, setTouched] = useState({ phone: false, email: false }) // errors show after leaving the field
+    const phoneBad = !!form.phone.trim() && !phoneOk(form.phone.trim())
+    const emailBad = !!form.email.trim() && !emailOk(form.email.trim().toLowerCase())
     const [showNotes, setShowNotes] = useState(false)
     const [remember, setRemember] = useState(true)
     const [isBooking, setIsBooking] = useState(false)
@@ -303,6 +313,11 @@ export default function BookingPage() {
         e.preventDefault()
         if (!form.name.trim()) return toast.error(t("nameRequired"))
         if (!form.phone.trim() && !form.email.trim()) return toast.error(t("contactRequired"))
+        if (phoneBad || emailBad) {
+            setTouched({ phone: true, email: true })
+            document.getElementById(phoneBad ? "bk-phone" : "bk-email")?.focus()
+            return
+        }
         setIsChecking(true)
         await checkPlan()
         setIsChecking(false)
@@ -472,6 +487,7 @@ export default function BookingPage() {
             details: `${t("done.calendarDetails", { staff: done.staff })}\n${t("done.calendarManage")} ${manageUrl}`,
             ...(page.company.address ? { location: page.company.address } : {}),
         })}`
+        const waitingDeposit = !!done.deposit && !done.deposit.paid && !done.deposit.expired
         const whatsapp = page.company.phone && `https://wa.me/${whatsappNumber(page.company.phone, page.currency)}?text=${encodeURIComponent(
             t("done.whatsappMessage", { service: done.service, day: formatDay(done.date, { weekday: "long", day: "numeric", month: "long" }), time: done.time }))}`
 
@@ -479,11 +495,16 @@ export default function BookingPage() {
             <div className="mx-auto max-w-md">
                 <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white"><Check className="h-5 w-5" strokeWidth={3} /></span>
-                    <h1 className="font-display text-3xl font-bold tracking-tight text-ink">{moving ? t("done.movedTitle") : t("done.title")}</h1>
+                    <h1 className="font-display text-3xl font-bold tracking-tight text-ink">{moving ? t("done.movedTitle") : waitingDeposit ? t("done.heldTitle") : t("done.title")}</h1>
                 </div>
                 <p className="mt-2 text-foreground-muted">{moving
                     ? t("done.movedBody", { day: formatDay(moving.date, { weekday: "long", day: "numeric", month: "long" }), time: moving.time })
-                    : t("done.body", { company: done.company })}</p>
+                    : waitingDeposit ? t("done.heldBody", { company: done.company }) : t("done.body", { company: done.company })}</p>
+
+                {/* paying the deposit is what's left to do: first thing on the screen */}
+                {done.deposit && (
+                    <div className="mt-6"><PixDeposit deposit={done.deposit} company={done.company} phone={page.company.phone} currency={done.currency} /></div>
+                )}
 
                 {/* the appointment, like the card on the business's schedule */}
                 <div className="mt-6 overflow-hidden rounded-2xl border border-border bg-surface">
@@ -668,13 +689,17 @@ export default function BookingPage() {
                     </label>
                     <label className="block">
                         <span className="mb-1.5 block text-sm font-medium">{t("fields.phone")}</span>
-                        <input className={field} type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder={t("fields.phonePlaceholder")}
-                            value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                        <input id="bk-phone" className={`${field} ${touched.phone && phoneBad ? fieldBad : ""}`} type="tel" inputMode="tel" autoComplete="tel" maxLength={30} placeholder={t("fields.phonePlaceholder")}
+                            aria-invalid={touched.phone && phoneBad} aria-describedby={touched.phone && phoneBad ? "bk-phone-err" : undefined}
+                            value={form.phone} onBlur={() => setTouched(x => ({ ...x, phone: true }))} onChange={e => setForm({ ...form, phone: e.target.value })} />
+                        {touched.phone && phoneBad && <span id="bk-phone-err" className="mt-1.5 block text-sm text-danger">{t("fields.phoneInvalid")}</span>}
                     </label>
                     <label className="block">
                         <span className="mb-1.5 block text-sm font-medium">{t("fields.email")} <span className="font-normal text-foreground-muted">{t("fields.optional")}</span></span>
-                        <input className={field} type="email" autoComplete="email"
-                            value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+                        <input id="bk-email" className={`${field} ${touched.email && emailBad ? fieldBad : ""}`} type="email" autoComplete="email" maxLength={254}
+                            aria-invalid={touched.email && emailBad} aria-describedby={touched.email && emailBad ? "bk-email-err" : undefined}
+                            value={form.email} onBlur={() => setTouched(x => ({ ...x, email: true }))} onChange={e => setForm({ ...form, email: e.target.value })} />
+                        {touched.email && emailBad && <span id="bk-email-err" className="mt-1.5 block text-sm text-danger">{t("fields.emailInvalid")}</span>}
                     </label>
                     <p className="text-xs text-foreground-muted">{t("contactHint")}</p>
                     <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground-muted">

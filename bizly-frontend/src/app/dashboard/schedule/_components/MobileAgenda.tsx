@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { useLocale, useTranslations } from "next-intl"
 import { ChevronLeft, ChevronRight, Globe, Plus } from "lucide-react"
 import type { Appointment, BusinessHour, Member } from "./types"
-import { STATUS, isInactive } from "./types"
+import { STATUS, depositWaiting, isInactive } from "./types"
 import { addDays, formatDay, fromMinutes, startOfWeek, toMinutes, weekday } from "./dates"
 
 type Row = { kind: "apt"; apt: Appointment } | { kind: "free"; start: number; end: number }
@@ -128,6 +128,7 @@ export default function MobileAgenda({ anchor, today, appointments, members, sta
                                     <span className={`flex items-center gap-1.5 truncate font-semibold text-foreground ${isInactive(row.apt.status) ? "line-through" : ""}`}>
                                         <span className="truncate">{row.apt.clientName}</span>
                                         {row.apt.source === "ONLINE" && <Globe className="h-3.5 w-3.5 shrink-0 text-link" aria-label={t("details.online")} />}
+                                        {depositWaiting(row.apt) && <span className="shrink-0 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-300">{t("deposit.badge")}</span>}
                                     </span>
                                     <span className="block truncate text-sm text-foreground-muted">
                                         {row.apt.serviceName}{staff === "ALL" && row.apt.staffName ? ` · ${row.apt.staffName.split(" ")[0]}` : ""}

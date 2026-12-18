@@ -440,7 +440,60 @@
       "cancelUntilStart": "Until the appointment starts",
       "cancelBefore": "Up to {time} before",
       "qr": "Download QR code",
-      "qrHint": "For printing. Scanning it opens your booking page."
+      "qrHint": "For printing. Scanning it opens your booking page.",
+      "deposit": {
+        "title": "Pix deposit",
+        "description": "Ask for part of the price when clients book through your link. They pay straight to your Pix key, and the time is only guaranteed once you confirm the money arrived.",
+        "locked": "The Pix deposit is part of the paid plans.",
+        "seePlans": "See plans",
+        "howTitle": "How it works (step by step)",
+        "how": {
+          "step1": "In your bank's app, open the Pix area and create a random key (it takes a minute) or copy your email, phone or CNPJ key. CPF keys aren't accepted: Punctual keeps no CPF.",
+          "step2": "Paste the key below, choose its type and write your name (or the business's) and city as they are at the bank.",
+          "step3": "Choose how much to ask and how long the client has to pay. Turn the deposit on and save.",
+          "step4": "Whoever books through the link sees the amount, the QR code and the Pix copy-and-paste code, and pays in their bank's app. The time stays held until the deadline.",
+          "step5": "When the Pix reaches your account, open the appointment in the schedule and tap \"Deposit received\". If the deadline passes without your confirmation, the booking is cancelled and the time is free again."
+        },
+        "howMoney": "The money goes straight from the client's bank to yours: Punctual doesn't receive it, hold it or charge a fee on it. If you need to give it back (after a cancellation, say), you do it yourself through your bank. Bookings made in the dashboard and services covered by the client's membership never ask for a deposit.",
+        "enable": "Ask for a deposit on link bookings",
+        "enableHint": "Off, the link books as usual, with no deposit.",
+        "keyTitle": "Your Pix key",
+        "keyType": "Key type",
+        "key": "Key",
+        "keyTypes": {
+          "RANDOM": "Random key",
+          "EMAIL": "Email key",
+          "PHONE": "Phone key",
+          "CNPJ": "CNPJ key"
+        },
+        "keyPlaceholders": {
+          "RANDOM": "123e4567-e89b-12d3-a456-426614174000",
+          "EMAIL": "pix@yourbusiness.com",
+          "PHONE": "(11) 98765-4321",
+          "CNPJ": "00.000.000/0001-00"
+        },
+        "name": "Receiver's name",
+        "nameHint": "As it shows at the bank. It goes in the Pix code.",
+        "city": "City",
+        "cityHint": "The account's city. Pix asks for it but doesn't check it.",
+        "amountTitle": "Deposit amount",
+        "kind": "Amount type",
+        "kindPercent": "Percentage",
+        "kindFixed": "Fixed amount",
+        "example": "On a {price} service, the client pays {deposit} when booking and {rest} at the appointment.",
+        "deadline": "Time to pay",
+        "deadlineHint": "Counted from the booking. If the appointment is sooner, the deadline is the appointment time.",
+        "minutes": "{count} minutes",
+        "hours": "{count, plural, one {# hour} other {# hours}}",
+        "day": "1 day",
+        "save": "Save deposit",
+        "saved": "Deposit saved.",
+        "saveFailed": "Couldn't save the deposit.",
+        "randomTip": "We recommend a random key, for more security: whoever books doesn't see your email, phone or CNPJ, and you can change it at your bank anytime.",
+        "moreOptions": "More key options",
+        "recommended": "recommended",
+        "partOfPrice": "The deposit is part of the price, not an extra charge."
+      }
     },
     "plan": {
       "planTitle": "Your plan",
@@ -1008,6 +1061,15 @@
       "invalid_plan": "Choose one of the available plans.",
       "currency": "Online payment only works for businesses in Brazilian reais.",
       "team_too_big": "Your team is larger than this plan allows. Pick a bigger plan or remove people first."
+    },
+    "deposit": {
+      "invalid": "Invalid deposit settings.",
+      "invalid_key": "This isn't a valid Pix key of the chosen type.",
+      "needs_key": "Fill in the Pix key, the name and the city before asking for a deposit.",
+      "needs_brl": "The Pix deposit only works with prices in reais (R$).",
+      "key_in_use": "Some bookings are still waiting for a deposit to this key. Keep it until they are paid or cancelled.",
+      "none": "This appointment has no deposit.",
+      "cancelled": "This booking was cancelled because the deposit didn't come in time. Book it again if the time is still free."
     }
   },
   "schedule": {
@@ -1191,6 +1253,18 @@
       "inactiveNote": "Cancelled: not in the cash book and the stock came back. Reopen it and it counts again.",
       "noStock": "The recorded stock doesn't have this many. If a delivery wasn't entered, you can sell anyway (the stock won't change).",
       "sellAnyway": "Sell anyway"
+    },
+    "deposit": {
+      "badge": "Deposit",
+      "waiting": "Waiting for a {amount} deposit",
+      "waitingHint": "If it doesn't come by {when}, the booking is cancelled by itself.",
+      "confirmedHint": "The booking was confirmed without the deposit: it's no longer cancelled by itself.",
+      "markPaid": "Deposit received",
+      "paid": "{amount} deposit received",
+      "undo": "Undo",
+      "expired": "Cancelled: the {amount} deposit didn't come in time",
+      "marked": "Deposit marked as received.",
+      "unmarked": "Deposit back to waiting."
     }
   },
   "team": {
@@ -1594,7 +1668,9 @@
       "phonePlaceholder": "+1 555 123 4567",
       "email": "Email",
       "optional": "(optional)",
-      "notes": "Note"
+      "notes": "Note",
+      "phoneInvalid": "Check the number: your WhatsApp with area code, like (11) 91234-5678.",
+      "emailInvalid": "Check the email, like name@gmail.com."
     },
     "addNote": "Add a note",
     "remember": "Remember my details on this device",
@@ -1635,7 +1711,9 @@
       "planPrice": "On your plan",
       "planTitle": "This booking uses your plan ({plan})",
       "planLeft": "{left, plural, =0 {That was the last use this period.} one {# use left this period.} other {# uses left this period.}} Nothing to pay at the shop.",
-      "planUnlimited": "Your plan has no use limit. Nothing to pay at the shop."
+      "planUnlimited": "Your plan has no use limit. Nothing to pay at the shop.",
+      "heldTitle": "Time held",
+      "heldBody": "Only the deposit is left for {company} to secure your time."
     },
     "notFoundTitle": "Booking page not found",
     "notFoundBody": "This link doesn't exist or online booking is turned off. Contact the business directly.",
@@ -1726,7 +1804,8 @@
         "commissions": "Commission report per professional",
         "pdf": "Period per PDF",
         "slug": "Choose the link's address",
-        "commissionRules": "Different commission per service and product"
+        "commissionRules": "Different commission per service and product",
+        "deposit": "Pix deposit on the link (no fee)"
       },
       "values": {
         "FREE": {
@@ -2481,7 +2560,7 @@
     "dark": "dark"
   },
   "legal": {
-    "updated": "Last updated: December 15, 2026.",
+    "updated": "Last updated: December 17, 2026.",
     "provider": "Provider of Punctual: {provider}. Contact: {contact}.",
     "contactFallback": "the support contact shown on the website",
     "terms": {
@@ -2509,7 +2588,8 @@
             "Every new account starts on the Free plan, with no card and no time limit, and with limited features. Paid plans start once they are paid. Accounts created before December 15, 2026 with a free trial keep it until its end date and then move to the Free plan; nothing is deleted because of that.",
             "Plans, prices and limits are on the Punctual home page. Billing is monthly and processed by Asaas: each invoice can be paid by Pix, boleto or card. An invoice more than 7 days overdue ends the subscription, and the account moves to the Free plan. Pay-as-you-go for extra bookings is only charged if the owner turns it on.",
             "Prices may change; we will give at least 30 days' notice, and the change applies from the next billing cycle.",
-            "If you subscribe to a paid plan and change your mind within 7 days of the first payment, we refund it in full (Brazil's Consumer Defense Code, art. 49). After that you can cancel at any time, with no fee; the plan stays active until the end of the period already paid."
+            "If you subscribe to a paid plan and change your mind within 7 days of the first payment, we refund it in full (Brazil's Consumer Defense Code, art. 49). After that you can cancel at any time, with no fee; the plan stays active until the end of the period already paid.",
+            "Pix deposit: when a business asks for a deposit, the client pays straight to the business's Pix key. Punctual only shows the key and the Pix code: it doesn't receive, hold or refund that money. Refunds and arrangements about the deposit are between the business and the client."
           ]
         },
         {
@@ -2571,9 +2651,10 @@
           "h": "Data we keep",
           "p": [
             "Account: name, email, password (stored only as an irreversible argon2id hash), language and team role.",
-            "Business: name, phone and address (the last two show on your booking page), currency, time zone, opening hours, services, products, financial entries and commissions.",
+            "Business: name, phone and address (the last two show on your booking page), currency, time zone, opening hours, services, products, financial entries and commissions. If the business turns on the Pix deposit: the Pix key and the receiver's name and city, which are shown to whoever books through the link.",
             "The business's clients: name, phone, email, notes and appointment history.",
             "Online booking: name, phone and, if given, email of the person booking.",
+            "Pix deposit: the deposit amount, its deadline and whether the business marked it received. The payment goes straight from the client's bank to the business's: Punctual doesn't receive the money or see the receipt.",
             "Technical data: IP address and browser of each login session; access records (IP, date and time) of logins, password resets, online bookings and cancellations; your browser's notification address, if you turn notifications on; and the cookies described below.",
             "Sign-up source: when you create an account, the name of the site you came from (for example, google) or the tag on the link you opened. It tells us which promotion works. If you visit and don't create an account, we don't keep this.",
             "Messages you send us through the feedback button in the dashboard."
@@ -2824,7 +2905,8 @@
     "reschedule": "<b>{client}</b> rescheduled {service}",
     "moved": "{oldDay} {oldTime} → {day} {time} with {staff}",
     "trial": "Your free trial ends {day}",
-    "trialBody": "Pick a plan to keep reminders, the cash book and your team."
+    "trialBody": "Pick a plan to keep reminders, the cash book and your team.",
+    "deposit_expired": "<b>{client}</b>'s deposit didn't come: {service} cancelled"
   },
   "device": {
     "pushTitle": "New booking alerts",
@@ -3227,6 +3309,37 @@
         ]
       },
       {
+        "id": "sinal-pix",
+        "title": "Pix deposit",
+        "items": [
+          {
+            "h": "What it's for",
+            "p": "Fewer no-shows: whoever books through the link pays part of the price (the deposit) right away, straight to your Pix key, and the rest at the appointment. The deposit is part of the price, not an extra charge. The time stays held until the deadline you choose.",
+            "paid": true
+          },
+          {
+            "h": "Set it up",
+            "p": "In Settings > Online booking > Pix deposit: paste your Pix key (random, email, phone or CNPJ; CPF keys aren't accepted because Punctual keeps no CPF), your name and city as they are at the bank, choose the amount (percentage or fixed) and the time to pay, turn it on and save."
+          },
+          {
+            "h": "What the client sees",
+            "p": "After picking a time, the client sees the deposit amount, the QR code and the Pix copy-and-paste code with the right amount, and pays in their bank's app. Their appointment link shows the same."
+          },
+          {
+            "h": "Confirm it arrived",
+            "p": "When the Pix reaches your account, open the appointment in the schedule and tap \"Deposit received\". Bookings waiting for a deposit show a \"Deposit\" tag."
+          },
+          {
+            "h": "If they don't pay",
+            "p": "If the deadline passes without your confirmation, the booking is cancelled by itself, the time is free again and you get a notice. If you confirm the booking without the deposit, it is no longer cancelled."
+          },
+          {
+            "h": "The money",
+            "p": "The Pix goes straight from the client's bank to yours. Punctual doesn't receive it, hold it or charge a fee on it. Refunds, if any, are yours to make. Dashboard bookings and services covered by the client's membership never ask for a deposit."
+          }
+        ]
+      },
+      {
         "id": "clientes",
         "title": "Clients",
         "items": [
@@ -3423,5 +3536,32 @@
     "removed": "Photo removed.",
     "saveFailed": "Couldn't save the photo.",
     "unreadable": "Couldn't open this image. Try a JPG or PNG photo."
+  },
+  "deposit": {
+    "title": "Pay the deposit to secure your time",
+    "text": "The money goes straight to {company} by Pix. Open your bank's app and pay with the QR code or the copy-and-paste code.",
+    "dueToday": "by {time}",
+    "dueOn": "by {when}",
+    "qrAlt": "Pix QR code for the deposit",
+    "copy": "Copy the Pix code",
+    "copied": "Pix code copied. Paste it in your bank's app.",
+    "copyFailed": "Couldn't copy. Use the QR code or the key below.",
+    "receiver": "Receiver",
+    "keyTypes": {
+      "RANDOM": "Random key",
+      "EMAIL": "Key (email)",
+      "PHONE": "Key (phone)",
+      "CNPJ": "Key (CNPJ)"
+    },
+    "ref": "Reference",
+    "after": "Once you pay, the business confirms when the Pix arrives. If the deposit isn't confirmed by the deadline, the booking is cancelled and the time is freed for someone else.",
+    "sendReceipt": "Send the receipt on WhatsApp",
+    "receiptMessage": "Hi! I paid the {amount} deposit for my booking (reference {ref}). Here's the receipt.",
+    "paidTitle": "Deposit received",
+    "paidText": "The business confirmed your {amount} deposit. Your time is secured.",
+    "expiredTitle": "The deposit wasn't paid in time",
+    "expiredText": "So the booking was cancelled. If you already paid, talk to the business.",
+    "rest": "Left to pay there: {amount}",
+    "restNone": "This is the whole price of the service."
   }
 }

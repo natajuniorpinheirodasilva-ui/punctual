@@ -90,7 +90,7 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 - [x] **Área de administrador** (`/admin`, 02/12): 2FA obrigatório, e-mails só no servidor, auditoria.
   Configurar `ADMIN_EMAILS` e `ADMIN_TOTP_SECRET` no Render (`go run ./cmd/admin-totp`).
 
-## Plano: ganhar equipes de 2 a 5 pessoas (15/12, item 1 feito)
+## Plano: ganhar equipes de 2 a 5 pessoas (15/12, itens 1 e 2 feitos)
 
 Origem: o dono perguntou a outras IAs por que elas recomendam concorrentes (Bellory, Genda, Gendo). Motivos que deram: lembrete manual, sem
 sinal por Pix, salto de R$ 49,90 para R$ 99,90 para duas pessoas e imagem de sistema novo. **Os preços e recursos dos concorrentes não foram
@@ -102,16 +102,11 @@ Ordem proposta (do mais rápido ao mais demorado; o dono decide, inclusive onde 
    mostrou os de Bellory, Genda e Gendo; só o do Trinks, por terceiros (R$ 110 por mês para 1 a 2 profissionais).
    - Decidir: agendamentos pelo link sem limite em todos os pagos? A cota só conta o que vem pelo link, mas é lida como limite geral.
      Se ficar, deixar isso mais claro em `/precos` e no `/llms.txt`.
-2. [ ] **Sinal por Pix** (valor fixo ou % do serviço). O dinheiro cai direto na conta do negócio, nunca na nossa.
-   - Gateway: cada negócio conecta a própria conta. Candidato: Mercado Pago, se o OAuth confirmar que dispensa colar chave; comparar com Asaas.
-   - Banco: `payment_accounts` (empresa, token cifrado), `appointment_deposits` (agendamento, valor, id no gateway, estado, vence em) e o
-     prazo da reserva no agendamento. Tudo com RLS. A reserva já segura o horário pela trava `appointments_no_overlap`.
-   - Fluxo: cria a reserva → QR e copia e cola → webhook confere o pagamento **consultando o gateway** → confirma. Uma tarefa solta o
-     horário vencido. Webhook repetido não pode contar duas vezes.
-   - Prazo: o Mercado Pago documenta mínimo de 30 min para o Pix, então 15 min só vale do nosso lado. Pagou depois do prazo: confirma se o
-     horário ainda está livre; senão, devolve.
-   - Decidir: regra de devolução quando o cliente cancela. Revisar Termos e Privacidade.
-   - MVP: sinal igual para todos os serviços, liga/desliga em Agendamento online.
+2. [x] (17/12) **Sinal por Pix manual.** O negócio cadastra a própria chave; a página mostra QR e copia e cola com o valor; a equipe
+   marca "Sinal recebido"; sem confirmação no prazo, o agendamento é cancelado e o horário volta. Todos os planos pagos.
+   - Descartado: sinal por gateway (Mercado Pago/Asaas com a conta de cada negócio). Movimentar dinheiro de terceiros pede CNPJ e a taxa
+     come o sinal (decisão do dono, 17/12). Só volta se houver CNPJ e pedido real de cliente por confirmação automática.
+   - Depois, se pedirem: sinal diferente por serviço; avisar o cliente quando o sinal for confirmado (depende do item 3).
 3. [ ] **Lembrete automático no WhatsApp** (24 h e 2 h antes). O que mais pesa para equipe, mas depende de aprovação da Meta: **abrir o
    cadastro já**, em paralelo aos itens 1 e 2, e conferir se exige CNPJ (o Asaas de hoje é CPF).
    - Recomendado: **API oficial da Meta**, com um número do Punctual e o nome do negócio na mensagem. Mensagem de utilidade: cerca de

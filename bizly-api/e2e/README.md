@@ -41,6 +41,7 @@ python e2e/money.py             # um só
 | `paid_access.py` | Plano Grátis, Solo e atrasado: nada pago sem pagar |
 | `money.py` | Painel, relatório de comissões e análises somam igual a uma conta feita à mão |
 | `commission_rules.py` | Comissão por serviço e produto (Negócio): recálculo, troca de profissional, descer de plano, outra empresa |
+| `deposit.py` | Sinal por Pix: código Pix válido, marcar recebido, prazo vencido libera o horário (na hora e pela tarefa de fundo), remarcar, plano Grátis, outra empresa |
 | `tabs.py` | Comanda: estoque, preço vendido, cancelar, a última unidade vendida duas vezes ao mesmo tempo |
 | `client_plans.py` | Planos de clientes: usos por período, faltas, mensalidade em aberto, cancelamento |
 | `timezones.py` | Empresa em Auckland e Lisboa: "hoje", virada do dia e do mês, horário de verão, recorrência |

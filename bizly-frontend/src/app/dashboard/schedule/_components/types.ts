@@ -23,7 +23,12 @@ export type Appointment = {
     coveredByPlan?: boolean // the client's monthly plan covers it (price 0)
     seriesId?: string | null // one of a regular client's recurring appointments
     products?: number // products on the tab (comanda), on top of price
+    // deposit by Pix asked on the booking link; expired = cancelled because it didn't come in time
+    deposit?: { amount: number; dueAt: string | null; paidAt: string | null; expired: boolean } | null
 }
+
+// still waiting for the client's Pix (a confirmed one is the team's call: it no longer expires)
+export const depositWaiting = (a: Appointment) => !!a.deposit && !a.deposit.paidAt && !a.deposit.expired && a.status === "SCHEDULED"
 
 export type Client = { id: string; name: string; email: string | null; phone: string | null }
 export type Service = { id: string; name: string; description: string | null; duration: number; price: number }

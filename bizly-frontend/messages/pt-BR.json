@@ -440,7 +440,60 @@
       "cancelUntilStart": "Até a hora do atendimento",
       "cancelBefore": "Até {time} antes",
       "qr": "Baixar QR code",
-      "qrHint": "Para imprimir. Ao escanear, o cliente abre sua página de agendamento."
+      "qrHint": "Para imprimir. Ao escanear, o cliente abre sua página de agendamento.",
+      "deposit": {
+        "title": "Sinal por Pix",
+        "description": "Peça uma parte do valor na hora do agendamento pelo link. O cliente paga direto na sua chave Pix e o horário só fica garantido quando você confirmar que o dinheiro chegou.",
+        "locked": "O sinal por Pix faz parte dos planos pagos.",
+        "seePlans": "Ver planos",
+        "howTitle": "Como funciona (passo a passo)",
+        "how": {
+          "step1": "No app do seu banco, abra a área Pix e crie uma chave aleatória (leva um minuto) ou copie a sua chave de e-mail, telefone ou CNPJ. Chave CPF não é aceita: o Punctual não guarda CPF.",
+          "step2": "Cole a chave aqui embaixo, escolha o tipo e escreva o seu nome (ou o do negócio) e a cidade como estão no banco.",
+          "step3": "Escolha quanto cobrar de sinal e quanto tempo o cliente tem para pagar. Ligue o sinal e salve.",
+          "step4": "Quem marcar pelo link vê o valor, o QR code e o Pix copia e cola, e paga pelo app do banco. O horário fica reservado até o prazo.",
+          "step5": "Quando o Pix cair na sua conta, abra o agendamento na agenda e toque em \"Sinal recebido\". Se o prazo passar sem você confirmar, o agendamento é cancelado e o horário volta a ficar livre."
+        },
+        "howMoney": "O dinheiro vai direto do banco do cliente para o seu: o Punctual não recebe, não guarda e não cobra taxa sobre o sinal. Se precisar devolver (um cancelamento, por exemplo), a devolução é feita por você, pelo seu banco. Agendamentos feitos no painel e serviços cobertos pelo plano do cliente nunca pedem sinal.",
+        "enable": "Pedir sinal nos agendamentos pelo link",
+        "enableHint": "Desligado, o link agenda como sempre, sem sinal.",
+        "keyTitle": "Sua chave Pix",
+        "keyType": "Tipo de chave",
+        "key": "Chave",
+        "keyTypes": {
+          "RANDOM": "Chave aleatória",
+          "EMAIL": "Chave de e-mail",
+          "PHONE": "Chave de telefone",
+          "CNPJ": "Chave CNPJ"
+        },
+        "keyPlaceholders": {
+          "RANDOM": "123e4567-e89b-12d3-a456-426614174000",
+          "EMAIL": "pix@seunegocio.com",
+          "PHONE": "(11) 98765-4321",
+          "CNPJ": "00.000.000/0001-00"
+        },
+        "name": "Nome de quem recebe",
+        "nameHint": "Como aparece no banco. Vai no código Pix.",
+        "city": "Cidade",
+        "cityHint": "A cidade da conta. O Pix pede, mas não confere.",
+        "amountTitle": "Valor do sinal",
+        "kind": "Tipo de valor",
+        "kindPercent": "Porcentagem",
+        "kindFixed": "Valor fixo",
+        "example": "Num serviço de {price}, o cliente paga {deposit} ao marcar e {rest} no atendimento.",
+        "deadline": "Prazo para pagar",
+        "deadlineHint": "Contado a partir do agendamento. Se o horário for antes disso, o prazo acaba no horário.",
+        "minutes": "{count} minutos",
+        "hours": "{count, plural, one {# hora} other {# horas}}",
+        "day": "1 dia",
+        "save": "Salvar sinal",
+        "saved": "Sinal salvo.",
+        "saveFailed": "Não foi possível salvar o sinal.",
+        "randomTip": "Recomendamos a chave aleatória, para mais segurança: quem agenda não vê o seu e-mail, telefone ou CNPJ, e você pode trocá-la no banco quando quiser.",
+        "moreOptions": "Mais opções de chave",
+        "recommended": "recomendada",
+        "partOfPrice": "O sinal faz parte do preço, não é cobrado a mais."
+      }
     },
     "plan": {
       "planTitle": "Seu plano",
@@ -1008,6 +1061,15 @@
       "invalid_plan": "Escolha um dos planos disponíveis.",
       "currency": "O pagamento online só funciona para negócios em reais.",
       "team_too_big": "Sua equipe é maior do que esse plano permite. Escolha um plano maior ou remova pessoas antes."
+    },
+    "deposit": {
+      "invalid": "Configuração do sinal inválida.",
+      "invalid_key": "Essa chave Pix não é válida para o tipo escolhido.",
+      "needs_key": "Preencha a chave Pix, o nome e a cidade antes de pedir sinal.",
+      "needs_brl": "O sinal por Pix só funciona com preços em reais (R$).",
+      "key_in_use": "Ainda há agendamentos esperando sinal nessa chave. Mantenha a chave até eles serem pagos ou cancelados.",
+      "none": "Este agendamento não tem sinal.",
+      "cancelled": "Este agendamento foi cancelado porque o sinal não chegou a tempo. Marque de novo se o horário ainda estiver livre."
     }
   },
   "schedule": {
@@ -1191,6 +1253,18 @@
       "inactiveNote": "Cancelado: não entra no caixa e o estoque voltou. Se reabrir, volta a contar.",
       "noStock": "O estoque registrado não tem essa quantidade. Se chegou produto e não foi lançado, dá para vender mesmo assim (o estoque não muda).",
       "sellAnyway": "Vender mesmo assim"
+    },
+    "deposit": {
+      "badge": "Sinal",
+      "waiting": "Aguardando sinal de {amount}",
+      "waitingHint": "Se não chegar até {when}, o agendamento é cancelado sozinho.",
+      "confirmedHint": "O agendamento foi confirmado sem o sinal: ele não é mais cancelado sozinho.",
+      "markPaid": "Sinal recebido",
+      "paid": "Sinal de {amount} recebido",
+      "undo": "Desfazer",
+      "expired": "Cancelado: o sinal de {amount} não chegou a tempo",
+      "marked": "Sinal marcado como recebido.",
+      "unmarked": "Sinal voltou para aguardando."
     }
   },
   "team": {
@@ -1594,7 +1668,9 @@
       "phonePlaceholder": "(11) 91234-5678",
       "email": "E-mail",
       "optional": "(opcional)",
-      "notes": "Observação"
+      "notes": "Observação",
+      "phoneInvalid": "Confira o número: o WhatsApp com DDD, por exemplo (11) 91234-5678.",
+      "emailInvalid": "Confira o e-mail, por exemplo nome@gmail.com."
     },
     "addNote": "Adicionar uma observação",
     "remember": "Lembrar meus dados neste aparelho",
@@ -1635,7 +1711,9 @@
       "planPrice": "Pelo seu plano",
       "planTitle": "Este horário usa o seu plano ({plan})",
       "planLeft": "{left, plural, =0 {Foi o último uso deste período.} one {Ainda sobra # uso neste período.} other {Ainda sobram # usos neste período.}} Não precisa pagar nada na hora.",
-      "planUnlimited": "Seu plano não tem limite de usos. Não precisa pagar nada na hora."
+      "planUnlimited": "Seu plano não tem limite de usos. Não precisa pagar nada na hora.",
+      "heldTitle": "Horário reservado",
+      "heldBody": "Falta só o sinal para {company} garantir o seu horário."
     },
     "notFoundTitle": "Página de agendamento não encontrada",
     "notFoundBody": "Este link não existe ou o agendamento online está desligado. Fale direto com o estabelecimento.",
@@ -1726,7 +1804,8 @@
         "commissions": "Relatório de comissão por profissional",
         "pdf": "Período de cada PDF",
         "slug": "Escolher o endereço do link",
-        "commissionRules": "Comissão diferente por serviço e produto"
+        "commissionRules": "Comissão diferente por serviço e produto",
+        "deposit": "Sinal por Pix no link (sem taxa)"
       },
       "values": {
         "FREE": {
@@ -2481,7 +2560,7 @@
     "dark": "escuro"
   },
   "legal": {
-    "updated": "Última atualização: 15 de dezembro de 2026.",
+    "updated": "Última atualização: 17 de dezembro de 2026.",
     "provider": "Responsável pelo Punctual: {provider}. Contato: {contact}.",
     "contactFallback": "o contato de suporte informado no site",
     "terms": {
@@ -2509,7 +2588,8 @@
             "Toda conta nova começa no plano Grátis, sem cartão e sem prazo, com recursos limitados. Os planos pagos valem a partir do pagamento. Contas criadas antes de 15 de dezembro de 2026 com teste grátis usam o teste até a data de término e depois passam para o plano Grátis; nada é apagado por causa disso.",
             "Os planos, preços e limites estão na página inicial do Punctual. A cobrança é mensal e processada pelo Asaas: cada fatura pode ser paga por Pix, boleto ou cartão. Fatura com mais de 7 dias de atraso encerra a assinatura, e a conta passa para o plano Grátis. O pague pelo uso de agendamentos extras só é cobrado se o dono ativar.",
             "Preços podem mudar; avisaremos com pelo menos 30 dias de antecedência, e a mudança vale a partir do ciclo seguinte.",
-            "Se você assinar um plano pago e desistir em até 7 dias depois do primeiro pagamento, devolvemos o valor integral (Código de Defesa do Consumidor, art. 49). Depois disso, você pode cancelar quando quiser, sem multa; o plano vale até o fim do período já pago."
+            "Se você assinar um plano pago e desistir em até 7 dias depois do primeiro pagamento, devolvemos o valor integral (Código de Defesa do Consumidor, art. 49). Depois disso, você pode cancelar quando quiser, sem multa; o plano vale até o fim do período já pago.",
+            "Sinal por Pix: quando o negócio pede sinal, o cliente paga direto na chave Pix do negócio. O Punctual só mostra a chave e o código Pix: não recebe, não guarda e não devolve esse dinheiro. Devoluções e combinados sobre o sinal são entre o negócio e o cliente."
           ]
         },
         {
@@ -2571,9 +2651,10 @@
           "h": "Dados que guardamos",
           "p": [
             "Conta: nome, e-mail, senha (guardada só em forma criptografada com argon2id, que não pode ser revertida), idioma e cargo na equipe.",
-            "Negócio: nome, telefone e endereço (os dois últimos aparecem na sua página de agendamento), moeda, fuso horário, horário de funcionamento, serviços, produtos, lançamentos financeiros e comissões.",
+            "Negócio: nome, telefone e endereço (os dois últimos aparecem na sua página de agendamento), moeda, fuso horário, horário de funcionamento, serviços, produtos, lançamentos financeiros e comissões. Se o negócio ligar o sinal por Pix: a chave Pix e o nome e a cidade de quem recebe, que aparecem para quem agenda pelo link.",
             "Clientes do negócio: nome, telefone, e-mail, observações e histórico de agendamentos.",
             "Agendamento online: nome, telefone e, se informado, e-mail de quem agenda.",
+            "Sinal por Pix: o valor do sinal, o prazo e se o negócio marcou como recebido. O pagamento vai direto do banco do cliente para o do negócio: o Punctual não recebe o dinheiro nem vê o comprovante.",
             "Dados técnicos: endereço IP e navegador de cada sessão de login; registros de acesso (IP, data e hora) de logins, troca de senha, agendamentos e cancelamentos online; o endereço de notificação do navegador, se você ativar as notificações; e os cookies descritos abaixo.",
             "Origem do cadastro: quando você cria a conta, o nome do site de onde veio (por exemplo, google) ou a etiqueta do link que abriu. Serve para sabermos quais divulgações funcionam. De quem visita e não cria conta, não guardamos essa informação.",
             "Mensagens que você nos manda pelo botão de feedback do painel."
@@ -2824,7 +2905,8 @@
     "reschedule": "<b>{client}</b> remarcou {service}",
     "moved": "{oldDay} {oldTime} → {day} {time} com {staff}",
     "trial": "Seu teste grátis termina {day}",
-    "trialBody": "Escolha um plano para continuar com lembretes, caixa e equipe."
+    "trialBody": "Escolha um plano para continuar com lembretes, caixa e equipe.",
+    "deposit_expired": "Sinal de <b>{client}</b> não chegou: {service} cancelado"
   },
   "device": {
     "pushTitle": "Avisos de novos agendamentos",
@@ -3227,6 +3309,37 @@
         ]
       },
       {
+        "id": "sinal-pix",
+        "title": "Sinal por Pix",
+        "items": [
+          {
+            "h": "Para que serve",
+            "p": "Para diminuir faltas: quem agenda pelo link paga uma parte do valor (o sinal) na hora, direto na sua chave Pix, e o resto no atendimento. O sinal faz parte do preço, não é cobrado a mais. O horário fica reservado até o prazo que você escolher.",
+            "paid": true
+          },
+          {
+            "h": "Configurar",
+            "p": "Em Configurações > Agendamento online > Sinal por Pix: cole a sua chave Pix (aleatória, e-mail, telefone ou CNPJ; chave CPF não é aceita, porque o Punctual não guarda CPF), o nome e a cidade como estão no banco, escolha o valor (porcentagem ou fixo) e o prazo para pagar, ligue e salve."
+          },
+          {
+            "h": "O que o cliente vê",
+            "p": "Depois de escolher o horário, o cliente vê o valor do sinal, o QR code e o Pix copia e cola com o valor certo, e paga pelo app do banco. O mesmo aparece no link do atendimento dele."
+          },
+          {
+            "h": "Confirmar que chegou",
+            "p": "Quando o Pix cair na sua conta, abra o agendamento na agenda e toque em \"Sinal recebido\". Os agendamentos esperando sinal aparecem com o selo \"Sinal\"."
+          },
+          {
+            "h": "Se não pagar",
+            "p": "Se o prazo passar sem você confirmar o sinal, o agendamento é cancelado sozinho, o horário volta a ficar livre e você recebe um aviso. Se você confirmar o agendamento sem o sinal, ele não é mais cancelado."
+          },
+          {
+            "h": "O dinheiro",
+            "p": "O Pix vai direto do banco do cliente para o seu. O Punctual não recebe, não guarda e não cobra taxa sobre o sinal. Devoluções, se houver, são feitas por você. Agendamentos pelo painel e serviços cobertos pelo plano do cliente não pedem sinal."
+          }
+        ]
+      },
+      {
         "id": "clientes",
         "title": "Clientes",
         "items": [
@@ -3423,5 +3536,32 @@
     "removed": "Foto removida.",
     "saveFailed": "Não foi possível salvar a foto.",
     "unreadable": "Não deu para abrir essa imagem. Tente uma foto em JPG ou PNG."
+  },
+  "deposit": {
+    "title": "Pague o sinal para garantir o horário",
+    "text": "O valor vai direto para {company}, pelo Pix. Abra o app do seu banco e pague com o QR code ou com o Pix copia e cola.",
+    "dueToday": "até {time}",
+    "dueOn": "até {when}",
+    "qrAlt": "QR code do Pix do sinal",
+    "copy": "Copiar Pix copia e cola",
+    "copied": "Código Pix copiado. Cole no app do seu banco.",
+    "copyFailed": "Não deu para copiar. Use o QR code ou a chave abaixo.",
+    "receiver": "Recebedor",
+    "keyTypes": {
+      "RANDOM": "Chave aleatória",
+      "EMAIL": "Chave (e-mail)",
+      "PHONE": "Chave (telefone)",
+      "CNPJ": "Chave (CNPJ)"
+    },
+    "ref": "Identificador",
+    "after": "Depois de pagar, o estabelecimento confirma quando o Pix chegar. Se o sinal não for confirmado até o prazo, o agendamento é cancelado e o horário fica livre para outra pessoa.",
+    "sendReceipt": "Mandar o comprovante no WhatsApp",
+    "receiptMessage": "Olá! Paguei o sinal de {amount} do meu agendamento (identificador {ref}). Segue o comprovante.",
+    "paidTitle": "Sinal recebido",
+    "paidText": "O estabelecimento confirmou o sinal de {amount}. Seu horário está garantido.",
+    "expiredTitle": "O sinal não foi pago a tempo",
+    "expiredText": "Por isso o agendamento foi cancelado. Se já pagou, fale com o estabelecimento.",
+    "rest": "Falta pagar no local: {amount}",
+    "restNone": "Este valor é o preço todo do serviço."
   }
 }

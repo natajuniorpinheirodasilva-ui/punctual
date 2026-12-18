@@ -10,6 +10,7 @@ import LocaleSwitcher from "@/components/LocaleSwitcher"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { whatsappNumber } from "@/lib/whatsapp"
+import PixDeposit, { type PublicDeposit } from "@/components/PixDeposit"
 
 type Managed = {
     company: string; slug: string; phone: string | null; address: string | null
@@ -18,6 +19,7 @@ type Managed = {
     status: "SCHEDULED" | "CONFIRMED" | "COMPLETED" | "CANCELLED" | "NO_SHOW"
     changeable: boolean; canReschedule: boolean
     cancelMinutes: number; locked: boolean // locked: still ahead, past the deadline to change it online
+    deposit?: PublicDeposit // the business asked for a deposit by Pix
 }
 
 const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase()
@@ -117,6 +119,11 @@ export default function ManageAppointment() {
             {!data.changeable && !data.locked && !cancelled && <p className="mt-2 text-foreground-muted">{t("pastBody")}</p>}
             {data.changeable && data.cancelMinutes > 0 && <p className="mt-2 text-sm text-foreground-muted">{t("deadline", { hours: Math.round(data.cancelMinutes / 60) })}</p>}
 
+            {/* waiting: how to pay; paid or expired: says so (a cancelled one only when the deposit was the reason) */}
+            {data.deposit && (!cancelled || data.deposit.expired) && (
+                <div className="mt-6"><PixDeposit deposit={data.deposit} company={data.company} phone={data.phone} currency={data.currency} /></div>
+            )}
+
             <div className={`mt-6 overflow-hidden rounded-2xl border border-border bg-surface ${cancelled ? "opacity-60" : ""}`}>
                 <div className="border-b border-dashed border-border-strong px-5 py-5">
                     <p className="text-sm font-medium text-foreground-muted first-letter:uppercase">{longDay(data.date)}</p>
@@ -142,7 +149,7 @@ export default function ManageAppointment() {
                 </dl>
             </div>
 
-            {cancelled && (
+            {cancelled && !data.deposit?.expired && (
                 <p role="status" className="mt-4 flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 text-sm">
                     <Check className="h-4 w-4 text-link" />{t("cancelledBody", { company: data.company })}
                 </p>

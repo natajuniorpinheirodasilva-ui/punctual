@@ -95,6 +95,7 @@ func run(logger *slog.Logger) error {
 	}
 
 	api.StartCleanup(ctx)
+	api.StartDepositExpiry(ctx)
 	api.StartBillingSync(ctx)
 	api.StartTrialNotices(ctx)
 

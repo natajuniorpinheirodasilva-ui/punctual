@@ -143,6 +143,8 @@ const (
 	eventBooking    = "booking"    // a client booked through the link
 	eventCancel     = "cancel"     // the client cancelled through their link
 	eventReschedule = "reschedule" // the client moved it through their link
+	// the deposit didn't come in time: the booking was cancelled and the time is free
+	eventDepositExpired = "deposit_expired"
 )
 
 // bookingEvent is something a client did through the public link, times in the company's zone.
@@ -230,6 +232,10 @@ func bookingPushMessage(b bookingEvent, locale string) pushMessage {
 		m.Title = "Cliente cancelou"
 	case b.kind == eventCancel:
 		m.Title = "Client cancelled"
+	case b.kind == eventDepositExpired && pt:
+		m.Title = "Sinal não pago: horário liberado"
+	case b.kind == eventDepositExpired:
+		m.Title = "Deposit not paid: time freed"
 	case b.kind == eventReschedule && pt:
 		m.Title = "Cliente remarcou"
 		when = whenPT(b.oldStart) + " → " + when

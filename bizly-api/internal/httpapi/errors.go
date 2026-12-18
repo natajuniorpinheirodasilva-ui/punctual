@@ -60,6 +60,15 @@ var (
 	// 409 with params.name: another client has this phone; resend with confirmDuplicatePhone to save anyway
 	errClientPhoneExists = apiError{"client.phone_exists", "Another client already has this phone"}
 
+	// deposit by Pix (deposit.go)
+	errDepositInvalid    = apiError{"deposit.invalid", "Invalid deposit settings"}
+	errDepositInvalidKey = apiError{"deposit.invalid_key", "This isn't a valid Pix key of the chosen type"}
+	errDepositNeedsKey   = apiError{"deposit.needs_key", "Fill in the Pix key, the name and the city before asking for a deposit"}
+	errDepositNeedsBRL   = apiError{"deposit.needs_brl", "The Pix deposit only works with prices in reais (R$)"}
+	errDepositKeyInUse   = apiError{"deposit.key_in_use", "Some bookings are still waiting for a deposit to this key. Keep it until they are paid or cancelled"}
+	errDepositNone       = apiError{"deposit.none", "This appointment has no deposit"}
+	errDepositCancelled  = apiError{"deposit.cancelled", "This booking was cancelled because the deposit didn't come in time. Book it again if the time is still free"}
+
 	errServiceNotFound           = apiError{"service.not_found", "Service not found"}
 	errServiceNameRequired       = apiError{"service.name_required", "Service name is required"}
 	errServiceNameTooLong        = apiError{"service.name_too_long", "Service name must have at most 120 characters"}

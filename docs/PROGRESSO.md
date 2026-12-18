@@ -4,6 +4,27 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 17/12/2026 — Página de agendamento confere WhatsApp e e-mail na hora
+
+Número ou e-mail inválido aparece em vermelho embaixo do campo ao sair dele, e o "Continuar" não avança (antes só o servidor
+recusava, no fim). Mesmas regras da API. Verificado: tsc, eslint e as regras testadas contra os casos da API; não visto na tela.
+
+## 17/12/2026 — Aviso "seu teste acabou" com X
+
+O aviso do fim do teste ganhou o botão de fechar (antes só sumia depois de uma semana); fechado, não volta naquele navegador.
+Verificado: tsc e eslint.
+
+## 17/12/2026 — Sinal por Pix (branch `feat/pix-deposit`)
+
+Nos planos pagos, o negócio cadastra a própria chave Pix e pede um sinal (% ou valor fixo) a quem agenda pelo link. O cliente vê QR code e
+copia e cola com o valor; a equipe toca em "Sinal recebido"; sem confirmação no prazo, o agendamento é cancelado, o horário volta e o sino
+avisa. Passo a passo no painel, manual, preços, Privacidade e Termos atualizados. Verificado: go vet, testes Go (código Pix conferido com o
+exemplo do Banco Central), 16 de 16 testes de ponta a ponta (novo `deposit.py`, 36 casos, inclusive a tarefa que vence o prazo), migration
+desfeita e refeita, tsc, eslint, build; configuração, confirmação, link do cliente e agenda vistos em 390 e 1280 px. Não testado: pagar o
+QR num banco de verdade.
+Depois: chave CPF tirada (o Punctual não guarda CPF), chave aleatória em destaque com as outras em "Mais opções", a tela diz que o sinal
+faz parte do preço e o cliente vê quanto falta pagar no local. Teste do sinal passou de novo; essas telas não foram vistas no navegador.
+
 ## 15/12/2026 — Plano Dupla (branch `feat/duo-plan`)
 
 Novo plano para duas pessoas entre o Solo e o Equipe: R$ 69,90, 500 agendamentos pelo link e relatório de comissão. Cartões de preço em

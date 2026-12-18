@@ -86,6 +86,8 @@ type managedAppointment struct {
 	Locked bool `json:"locked"`
 	// the booking page is on, so "reschedule" can pick a new time there
 	CanReschedule bool `json:"canReschedule"`
+	// the business asked for a deposit by Pix: paid, waiting (with how to pay) or expired
+	Deposit *publicDeposit `json:"deposit,omitempty"`
 }
 
 // managed is an appointment loaded for its link, with the company's zone.
@@ -147,9 +149,15 @@ func (s *Server) handleGetManaged(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	var m managed
+	var key *pixKey
 	err := database.WithTenant(ctx, s.db, companyID, func(tx pgx.Tx) error {
 		var err error
-		m, err = loadManaged(ctx, tx, companyID, appointmentID, false)
+		if m, err = loadManaged(ctx, tx, companyID, appointmentID, false); err != nil {
+			return err
+		}
+		if m.row.depositWaiting() {
+			key, err = loadPixKey(ctx, tx, companyID)
+		}
 		return err
 	})
 	if isNotFound(err) {
@@ -168,7 +176,8 @@ func (s *Server) handleGetManaged(w http.ResponseWriter, r *http.Request) {
 	out.Date, out.Time, out.EndTime = start.Format(dateLayout), start.Format(timeLayout), end.Format(timeLayout)
 	out.Price = centsToAmount(m.row.PriceCents)
 	now := time.Now()
-	out.Changeable = m.changeable(now)
+	out.Deposit = newPublicDeposit(m.row, key, now)
+	out.Changeable = m.changeable(now) && (out.Deposit == nil || !out.Deposit.Expired)
 	active := m.row.Status == "SCHEDULED" || m.row.Status == "CONFIRMED"
 	out.Locked = active && !out.Changeable && now.Before(m.row.StartsAt)
 	if out.Changeable {

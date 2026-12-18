@@ -77,7 +77,9 @@ func loadAvailabilityRange(ctx context.Context, tx pgx.Tx, c publicCompany, serv
 	rows, err = tx.Query(ctx, `
 		SELECT staff_user_id, starts_at, ends_at FROM appointments
 		WHERE staff_user_id = ANY ($1) AND status NOT IN ('CANCELLED', 'NO_SHOW')
-		  AND starts_at < $3 AND ends_at > $2`, ar.ids, from, to)
+		  AND starts_at < $3 AND ends_at > $2
+		  -- a deposit past its deadline: cancelled by the next expiry, the time is already free
+		  AND NOT COALESCE(status = 'SCHEDULED' AND deposit_paid_at IS NULL AND NOT deposit_expired AND deposit_due_at <= now(), false)`, ar.ids, from, to)
 	if err != nil {
 		return nil, err
 	}

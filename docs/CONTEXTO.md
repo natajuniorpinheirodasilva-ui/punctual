@@ -11,13 +11,21 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
-- **15/12, branch `feat/duo-plan`:** plano Dupla publicado em 15/12. Roadmap "ganhar equipes de 2 a 5 pessoas" no TODO; próximo: sinal por Pix.
+- **17/12, branch `feat/pix-deposit`:** sinal por Pix manual (chave do próprio negócio, sem gateway), pronto e não publicado. Próximo do
+  roadmap "ganhar equipes de 2 a 5 pessoas": lista de espera; lembrete automático depende da Meta.
+- **15/12:** plano Dupla publicado.
 - **15/12:** quatro planos e cadastro direto no Grátis, sem teste (ver "Planos"), e origem dos cadastros no `/admin`. Publicados em 15/12.
 - **15/12, branch `feat/commission-rules`:** comissão por serviço e produto (Negócio), publicada em 15/12. Próximo do Negócio: fechamento do mês.
 
 **Divulgação (15/12):** todo link divulgado leva `?ref=nome` (ex.: `/?ref=instagram`); o resultado está no `/admin`. Ferramenta ou
 guia público novo ganha um `GuideLink` na tela do painel onde a dúvida aparece, nunca uma aba no menu (decisão do dono). Próximos: ferramenta "quanto cobrar
 pelo corte"; "indique e ganhe" por último (decisão do dono).
+
+**Sinal por Pix (17/12):** a reserva sem sinal fica `SCHEDULED` com `deposit_due_at`; vencida, é cancelada com `deposit_expired`.
+Isso acontece em dois lugares: `expireDeposits` dentro da transação de cada agendamento pelo link (logo após `lockCompany`) e a tarefa
+de fundo a cada minuto (`StartDepositExpiry`). A busca de horários já trata a reserva vencida como livre. O sino só aceita os `kind`
+da restrição `notifications_kind_check`: tipo novo de aviso precisa de migration (o teste pegou isso).
+Chave Pix CPF não é aceita (decisão do dono, 17/12): o Punctual não guarda CPF de ninguém.
 
 **Pegadinha (14/12):** dentro de `WithTenant`/transação use sempre o `tx`, nunca `s.db` nem função que use `s.db` (ex.:
 `loadSubscriptionFrom(ctx, tx, ...)`, não `loadSubscription`). Pedir outra conexão ali trava a API sob carga.

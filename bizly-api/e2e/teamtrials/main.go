@@ -4,6 +4,7 @@
 //
 //	go run ./e2e/teamtrials
 //	go run ./e2e/teamtrials <company id> <plan>   # a paid plan, without the admin area (5 tries of 2FA per run)
+//	go run ./e2e/teamtrials expire-deposit <appointment id>   # its Pix deposit deadline passes now
 package main
 
 import (
@@ -36,6 +37,13 @@ func main() {
 		panic(err)
 	}
 	defer c.Close(ctx)
+	if len(os.Args) == 3 && os.Args[1] == "expire-deposit" {
+		tag, err := c.Exec(ctx, "UPDATE appointments SET deposit_due_at = now() - interval '1 second' WHERE id = $1", os.Args[2])
+		if err != nil || tag.RowsAffected() != 1 {
+			panic(fmt.Sprint("deposit not expired: ", err))
+		}
+		return
+	}
 	if len(os.Args) == 3 {
 		tag, err := c.Exec(ctx, `UPDATE subscriptions SET plan_id = $2, status = 'ACTIVE', trial_ends_at = NULL,
 			current_period_end = '2030-01-01' WHERE company_id = $1`, os.Args[1], os.Args[2])

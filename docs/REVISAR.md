@@ -8,6 +8,20 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Pedir a marca Punctual no INPI (classes 9 e 42) antes de divulgar.
 - No deploy: `SITE_URL` com o domínio real.
 
+## Novas (17/12) — sinal por Pix
+- **Quem tem:** todos os planos pagos (Solo para cima); o Grátis não. Só agendamento pelo link pede sinal; painel e serviço coberto pelo
+  plano do cliente nunca pedem.
+- **Padrões:** 30% do valor e 1 hora para pagar (10 min a 1 dia). Valor fixo nunca passa do preço. Horário que começa antes do prazo: o
+  prazo acaba no horário.
+- **Se a equipe tocar em "Confirmar"** sem o sinal, o agendamento não é mais cancelado sozinho (ela decidiu). Remarcar leva o sinal junto,
+  pago ou não, com o mesmo prazo.
+- **Quem marca "Sinal recebido":** as mesmas pessoas que mudam o status do agendamento (profissional também, nos próprios). Dá para desfazer.
+- **A chave não pode ser apagada** enquanto houver agendamento esperando sinal nela (só trocada).
+- **Agendamento cancelado por falta de sinal conta na cota do link** do mês, como qualquer agendamento pelo link.
+- **O código Pix leva um identificador** (10 letras e números do agendamento) para achar o pagamento no extrato. Se algum banco recusar,
+  trocar por `***`.
+- **Termos:** o Punctual não recebe nem devolve o sinal; devolução é com o negócio. Data dos textos foi para 17/12 (cadastros novos gravam essa versão).
+
 ## Novas (15/12)
 - **Plano Dupla** (R$ 69,90, 2 pessoas, 500 pelo link, PDF de 2 meses): tem tudo do Solo mais o relatório de comissão. Comanda, planos
   de clientes e endereço do link seguem só do Equipe para cima, para ele continuar valendo os R$ 99,90.

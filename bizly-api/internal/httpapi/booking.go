@@ -137,6 +137,9 @@ type bookingSettings struct {
 	HasServices   bool           `json:"hasServices"` // at least one active service (needed to book)
 	Staff         []bookingStaff `json:"staff"`
 	Usage         bookingUsage   `json:"usage"` // this month's quota (bookingquota.go)
+	// deposit by Pix (deposit.go); CanDeposit: the plan has it
+	Deposit    depositSettings `json:"deposit"`
+	CanDeposit bool            `json:"canDeposit"`
 }
 
 func (s *Server) loadBookingSettings(ctx context.Context, companyID string) (bookingSettings, error) {
@@ -146,6 +149,9 @@ func (s *Server) loadBookingSettings(ctx context.Context, companyID string) (boo
 		return b, err
 	}
 	b.CanChangeSlug = canChange
+	if b.CanDeposit, err = s.hasFeature(ctx, companyID, featureDeposit); err != nil {
+		return b, err
+	}
 	err = database.WithTenant(ctx, s.db, companyID, func(tx pgx.Tx) error {
 		err := tx.QueryRow(ctx, `
 			SELECT booking_enabled, slug, booking_lead_min, booking_max_days, booking_step_min, cancel_min_minutes,
@@ -165,7 +171,10 @@ func (s *Server) loadBookingSettings(ctx context.Context, companyID string) (boo
 		if b.Staff, err = pgx.CollectRows(rows, pgx.RowToStructByPos[bookingStaff]); err != nil {
 			return err
 		}
-		b.Usage, err = s.loadBookingUsage(ctx, tx, companyID)
+		if b.Usage, err = s.loadBookingUsage(ctx, tx, companyID); err != nil {
+			return err
+		}
+		b.Deposit, err = loadDepositSettings(ctx, tx, companyID)
 		return err
 	})
 	return b, err
@@ -265,6 +274,8 @@ type publicCompany struct {
 	branding           bool // free plan: the page shows "booked with Punctual"
 	loyalty            bool // the plan includes the loyalty card
 	ownerOnly          bool // free plan with a team left from the trial: only the owner takes bookings
+	// nil: no deposit asked
+	deposit *depositConfig
 }
 
 // loadPublicCompany returns ok=false when the page must not exist: unknown slug, booking off, plan without
@@ -274,12 +285,17 @@ func (s *Server) loadPublicCompany(ctx context.Context, slug string) (publicComp
 	var tz string
 	var enabled bool
 	var leadMin int
+	var dep depositConfig
+	var depEnabled bool
+	var keyType, key, keyName, keyCity *string
 	// companies has no RLS: read by slug
 	err := s.db.QueryRow(ctx, `
 		SELECT id, name, currency, phone, address, timezone, booking_enabled, booking_lead_min, booking_max_days, booking_step_min,
-			(SELECT updated_at FROM company_logos WHERE company_id = companies.id)
+			(SELECT updated_at FROM company_logos WHERE company_id = companies.id),
+			deposit_enabled, deposit_kind, deposit_value, deposit_minutes, pix_key_type, pix_key, pix_name, pix_city
 		FROM companies WHERE slug = $1`, strings.ToLower(slug)).
-		Scan(&c.id, &c.name, &c.currency, &c.phone, &c.address, &tz, &enabled, &leadMin, &c.maxDays, &c.stepMin, &c.logoAt)
+		Scan(&c.id, &c.name, &c.currency, &c.phone, &c.address, &tz, &enabled, &leadMin, &c.maxDays, &c.stepMin, &c.logoAt,
+			&depEnabled, &dep.kind, &dep.value, &dep.minutes, &keyType, &key, &keyName, &keyCity)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return c, false, nil
 	}
@@ -300,6 +316,14 @@ func (s *Server) loadPublicCompany(ctx context.Context, slug string) (publicComp
 	c.branding = !slices.Contains(sub.Features, featureNoBranding)
 	c.loyalty = slices.Contains(sub.Features, featureLoyalty)
 	c.ownerOnly = sub.TeamPaused
+	validKey := key != nil && keyType != nil
+	if validKey {
+		_, validKey = normalizePixKey(*keyType, *key) // a CPF key from before they were refused: no deposit
+	}
+	if depEnabled && validKey && c.currency == "BRL" && slices.Contains(sub.Features, featureDeposit) {
+		dep.key = pixKey{Type: deref(keyType), Key: *key, Name: deref(keyName), City: deref(keyCity)}
+		c.deposit = &dep
+	}
 	if c.loc, err = time.LoadLocation(tz); err != nil {
 		c.loc = time.UTC
 	}
@@ -682,6 +706,8 @@ type bookingConfirmation struct {
 	ManageToken string `json:"manageToken"`
 	// set when the client's plan covers it: the client sees it's on the plan and what is left
 	Plan *bookingPlan `json:"plan,omitempty"`
+	// set when the business asks for a deposit by Pix: the booking waits for it until DueAt
+	Deposit *publicDeposit `json:"deposit,omitempty"`
 }
 
 type bookingPlan struct {
@@ -715,8 +741,14 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var conf bookingConfirmation
 	var push bookingEvent
+	var expired []bookingEvent
 	err := database.WithTenant(ctx, s.db, c.id, func(tx pgx.Tx) error {
 		if err := lockCompany(ctx, tx, c.id); err != nil {
+			return err
+		}
+		// deposits past their deadline give their times back before this one is checked
+		var err error
+		if expired, err = expireDeposits(ctx, tx, c.id, c.loc); err != nil {
 			return err
 		}
 		var moved *managed
@@ -812,16 +844,26 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 
 		var appointmentID string
 		var movedFrom *string // a reschedule: not counted in the quota
+		// the deposit: a moved booking keeps its own (paid or still waiting); a new one may have to pay one
+		var depositCents *int64
+		var depositDue, depositPaid *time.Time
 		if moved != nil {
 			movedFrom = &moved.row.ID
+			depositCents, depositDue, depositPaid = moved.row.DepositCents, moved.row.DepositDueAt, moved.row.DepositPaidAt
+		} else if amount := c.deposit.amountFor(priceCents); amount > 0 {
+			due := time.Now().Add(time.Duration(c.deposit.minutes) * time.Minute)
+			if due.After(start) { // a booking for soon: pay before it starts
+				due = start
+			}
+			depositCents, depositDue = &amount, &due
 		}
 		err = tx.QueryRow(ctx, `
 			INSERT INTO appointments (company_id, customer_id, client_name, service_id, staff_user_id,
 			                          starts_at, ends_at, status, price_cents, notes, source, rescheduled_from, client_subscription_id,
-			                          commission_base_cents)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, 'SCHEDULED', $8, $9, 'ONLINE', $10, $11, $12) RETURNING id`,
+			                          commission_base_cents, deposit_cents, deposit_due_at, deposit_paid_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, 'SCHEDULED', $8, $9, 'ONLINE', $10, $11, $12, $13, $14, $15) RETURNING id`,
 			c.id, customerID, name, a.service.id, staffID, start, end, priceCents, notes, movedFrom, cover.id(),
-			cover.commissionBase(a.service.priceCents)).Scan(&appointmentID)
+			cover.commissionBase(a.service.priceCents), depositCents, depositDue, depositPaid).Scan(&appointmentID)
 		if err != nil {
 			return err
 		}
@@ -833,6 +875,15 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 		}
 		if cover != nil {
 			conf.Plan = &bookingPlan{Name: cover.PlanName, Left: cover.Left}
+		}
+		if depositCents != nil {
+			key, err := loadPixKey(ctx, tx, c.id)
+			if err != nil {
+				return err
+			}
+			row := appointmentRow{ID: appointmentID, Status: "SCHEDULED", PriceCents: priceCents, DepositCents: depositCents,
+				DepositDueAt: depositDue, DepositPaidAt: depositPaid}
+			conf.Deposit = newPublicDeposit(row, key, time.Now())
 		}
 		push = bookingEvent{kind: eventBooking, companyID: c.id, staffID: staffID, client: name, service: a.service.name,
 			staff: a.staffNames[staffID], start: start}
@@ -857,6 +908,9 @@ func (s *Server) handlePublicBook(w http.ResponseWriter, r *http.Request) {
 		s.logger.Error("public book", "err", err)
 		writeError(w, http.StatusInternalServerError, errInternal)
 		return
+	}
+	for _, e := range expired {
+		s.notifyBookingEvent(e)
 	}
 	s.notifyBookingEvent(push)
 	s.logAccess(ctx, r, accessBooking, "", c.id)

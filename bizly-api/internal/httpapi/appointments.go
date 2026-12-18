@@ -130,6 +130,11 @@ type appointmentRow struct {
 	SeriesID *string `db:"series_id"`
 	// products sold on the appointment's tab (tabs.go)
 	ProductsCents int64 `db:"products_cents"`
+	// deposit by Pix asked online (deposit.go); nil = none
+	DepositCents   *int64     `db:"deposit_cents"`
+	DepositDueAt   *time.Time `db:"deposit_due_at"`
+	DepositPaidAt  *time.Time `db:"deposit_paid_at"`
+	DepositExpired bool       `db:"deposit_expired"`
 }
 
 // Field names follow what the schedule screen already reads (camelCase).
@@ -157,6 +162,8 @@ type appointmentResponse struct {
 	CoveredByPlan  bool       `json:"coveredByPlan"`
 	SeriesID       *string    `json:"seriesId"`
 	Products       float64    `json:"products"` // products on the tab, on top of price
+	// deposit by Pix asked on the booking link (deposit.go); null = none
+	Deposit *appointmentDeposit `json:"deposit"`
 }
 
 func (r appointmentRow) response(loc *time.Location) appointmentResponse {
@@ -185,6 +192,7 @@ func (r appointmentRow) response(loc *time.Location) appointmentResponse {
 		CoveredByPlan:  r.CoveredByPlan,
 		SeriesID:       r.SeriesID,
 		Products:       centsToAmount(r.ProductsCents),
+		Deposit:        r.deposit(),
 	}
 }
 
@@ -195,7 +203,8 @@ const appointmentSelect = `
 	       a.service_id, s.name AS service_name,
 	       a.staff_user_id AS staff_id, u.name AS staff_name,
 	       a.starts_at, a.ends_at, a.price_cents, a.status, a.notes, a.source, a.reminder_sent_at,
-	       a.client_subscription_id IS NOT NULL AS covered_by_plan, a.series_id, a.products_cents
+	       a.client_subscription_id IS NOT NULL AS covered_by_plan, a.series_id, a.products_cents,
+	       a.deposit_cents, a.deposit_due_at, a.deposit_paid_at, a.deposit_expired
 	FROM appointments a
 	JOIN services s ON s.id = a.service_id
 	LEFT JOIN customers c ON c.id = a.customer_id

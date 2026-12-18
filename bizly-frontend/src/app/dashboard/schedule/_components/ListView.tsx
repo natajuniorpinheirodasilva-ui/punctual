@@ -6,7 +6,7 @@ import {
     DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import type { Appointment, AppointmentStatus } from "./types"
-import { STATUS, STATUS_ORDER } from "./types"
+import { STATUS, STATUS_ORDER, depositWaiting } from "./types"
 import { formatDay, toKey } from "./dates"
 import StatusBadge from "./StatusBadge"
 
@@ -83,6 +83,7 @@ export default function ListView({ appointments, money, onOpen, onEdit, onStatus
                                             <p className="flex items-center gap-1.5 font-medium text-foreground">
                                                 {apt.clientName}
                                                 {apt.source === "ONLINE" && <Globe className="h-3.5 w-3.5 text-link" aria-label={t("details.online")} />}
+                                                {depositWaiting(apt) && <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-300">{t("deposit.badge")}</span>}
                                             </p>
                                             {!apt.customerId && <p className="text-xs text-foreground-muted">{t("walkIn")}</p>}
                                             {apt.clientPhone && <p className="text-xs text-foreground-muted">{apt.clientPhone}</p>}

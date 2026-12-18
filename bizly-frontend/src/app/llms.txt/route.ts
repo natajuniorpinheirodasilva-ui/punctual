@@ -33,6 +33,7 @@ Funciona em: navegador do computador e do celular; pode ser instalado na tela in
 ## O que faz
 
 - Link de agendamento e QR code: o cliente escolhe o serviço, o profissional e o horário livre, e informa nome e telefone. Dá para pôr na bio do Instagram, no WhatsApp Business e no Perfil da Empresa no Google.
+- Sinal por Pix nos planos pagos: quem agenda pelo link paga uma parte do valor direto na chave Pix do negócio (QR code e copia e cola com o valor certo). Sem pagar no prazo, o horário volta a ficar livre. O dinheiro não passa pelo Punctual e não tem taxa.
 - Lembrete no WhatsApp com um toque, com mensagem própria do negócio, e o cliente remarca ou cancela sozinho pelo link.
 - Agenda da equipe, clientes e serviços; cliente fixo com vários horários de uma vez.
 - Caixa, despesas e lucro; comanda com produtos e estoque.

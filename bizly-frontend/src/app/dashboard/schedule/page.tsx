@@ -228,6 +228,22 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
         }
     }
 
+    // deposit by Pix: received (paid) or back to waiting (an undo)
+    async function setDeposit(apt: Appointment, paid: boolean) {
+        try {
+            const res = await apiFetch(`/api/v1/appointments/${apt.id}/deposit`, { method: paid ? "POST" : "DELETE" })
+            const data = await res.json()
+            if (!res.ok) {
+                toast.error(apiError(data, tCommon("unexpectedError")))
+                return
+            }
+            replaceLocal(data)
+            toast.success(paid ? t("deposit.marked") : t("deposit.unmarked"))
+        } catch {
+            toast.error(tCommon("unexpectedError"))
+        }
+    }
+
     // Staff see and may change everyone's appointments, but acting on a colleague's needs a confirmation.
     // Owner/admins manage the whole schedule, so they aren't asked. This is a UX guard, not a permission.
     const isSomeoneElses = (apt: Appointment) => {
@@ -485,6 +501,7 @@ export default function SchedulePage({ searchParams }: { searchParams: Promise<{
                     onClose={() => setSelected(null)}
                     onEdit={() => requestEdit(selected)}
                     onStatus={s => requestStatus(selected, s)}
+                    onDeposit={paid => { if (!blocked(selected)) setDeposit(selected, paid) }}
                     onDelete={() => { if (!blocked(selected)) setToDelete(selected) }}
                     onSeriesCancelled={() => { setSelected(null); setReloadKey(k => k + 1) }}
                     onTabChange={() => setReloadKey(k => k + 1)}

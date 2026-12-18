@@ -148,6 +148,8 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("PUT /api/v1/appointments/{id}", s.requireAuth(s.requireWriteAccess(s.handleUpdateAppointment)))
 	mux.HandleFunc("PATCH /api/v1/appointments/{id}/status", s.requireAuth(s.requireWriteAccess(s.handleUpdateAppointmentStatus)))
 	mux.HandleFunc("DELETE /api/v1/appointments/{id}", s.requireAuth(s.requireWriteAccess(s.handleDeleteAppointment)))
+	mux.HandleFunc("POST /api/v1/appointments/{id}/deposit", s.requireAuth(s.requireWriteAccess(s.handleSetDeposit)))
+	mux.HandleFunc("DELETE /api/v1/appointments/{id}/deposit", s.requireAuth(s.requireWriteAccess(s.handleSetDeposit)))
 	mux.HandleFunc("POST /api/v1/appointments/{id}/series/cancel", s.requireAuth(s.requireWriteAccess(s.handleCancelSeries)))
 	mux.HandleFunc("GET /api/v1/appointments/unresolved", s.requireAuth(s.handleListUnresolved))
 	mux.HandleFunc("GET /api/v1/tabs", s.requireAuth(s.handleTabsStatus))
@@ -198,6 +200,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/v1/settings/booking", s.requireAuth(s.requireManager(s.handleGetBookingSettings)))
 	mux.HandleFunc("PUT /api/v1/settings/booking", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutBookingSettings))))
 	mux.HandleFunc("PUT /api/v1/settings/booking/slug", s.requireAuth(s.requireFeature(featureCustomSlug, s.requireManager(s.requireWriteAccess(s.handlePutBookingSlug)))))
+	mux.HandleFunc("PUT /api/v1/settings/booking/deposit", s.requireAuth(s.requireFeature(featureDeposit, s.requireManager(s.requireWriteAccess(s.handlePutDepositSettings)))))
 	mux.HandleFunc("PUT /api/v1/settings/booking/overage", s.requireAuth(s.requireManager(s.requireWriteAccess(s.handlePutBookingOverage))))
 	mux.HandleFunc("GET /api/v1/public/booking/{slug}", s.handlePublicBookingPage)
 	// logos and team photos (pictures.go): public, cached by versioned URL

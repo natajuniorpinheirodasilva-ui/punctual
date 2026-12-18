@@ -15,7 +15,7 @@ type Column = (typeof columns)[number]
 // from: the first plan that has it; "text": the cell shows landing.plans.values.<plan>.<row> instead of an icon.
 const groups: { id: string; rows: { id: string; from: Column | "text" }[] }[] = [
     { id: "size", rows: [{ id: "staff", from: "text" }, { id: "bookings", from: "text" }] },
-    { id: "booking", rows: [{ id: "basics", from: "FREE" }, { id: "page", from: "FREE" }, { id: "reschedule", from: "FREE" }, { id: "series", from: "FREE" }, { id: "noBranding", from: "SOLO" }, { id: "slug", from: "TEAM" }] },
+    { id: "booking", rows: [{ id: "basics", from: "FREE" }, { id: "page", from: "FREE" }, { id: "reschedule", from: "FREE" }, { id: "series", from: "FREE" }, { id: "noBranding", from: "SOLO" }, { id: "deposit", from: "SOLO" }, { id: "slug", from: "TEAM" }] },
     { id: "return", rows: [{ id: "reminders", from: "SOLO" }, { id: "winback", from: "SOLO" }, { id: "loyalty", from: "SOLO" }, { id: "clientPlans", from: "TEAM" }] },
     { id: "money", rows: [{ id: "finance", from: "SOLO" }, { id: "tabs", from: "TEAM" }, { id: "commissions", from: "DUO" }, { id: "commissionRules", from: "BUSINESS" }, { id: "pdf", from: "text" }] },
 ]
