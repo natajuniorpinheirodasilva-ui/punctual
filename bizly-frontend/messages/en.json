@@ -443,14 +443,14 @@
       "qrHint": "For printing. Scanning it opens your booking page.",
       "deposit": {
         "title": "Pix deposit",
-        "description": "Ask for part of the price when clients book through your link. They pay straight to your Pix key, and the time is only guaranteed once you confirm the money arrived.",
+        "description": "The client pays part of the price upfront by Pix when booking through your link, and the rest at the appointment. If they don't show up, you decide whether to give it back.",
         "locked": "The Pix deposit is part of the paid plans.",
         "seePlans": "See plans",
         "howTitle": "How it works (step by step)",
         "how": {
           "step1": "In your bank's app, open the Pix area and create a random key (it takes a minute) or copy your email, phone or CNPJ key. CPF keys aren't accepted: Punctual keeps no CPF.",
           "step2": "Paste the key below, choose its type and write your name (or the business's) and city as they are at the bank.",
-          "step3": "Choose how much to ask and how long the client has to pay. Turn the deposit on and save.",
+          "step3": "Choose how much to charge upfront and how long the client has to pay. Turn the deposit on and save.",
           "step4": "Whoever books through the link sees the amount, the QR code and the Pix copy-and-paste code, and pays in their bank's app. The time stays held until the deadline.",
           "step5": "When the Pix reaches your account, open the appointment in the schedule and tap \"Deposit received\". If the deadline passes without your confirmation, the booking is cancelled and the time is free again."
         },
@@ -476,7 +476,7 @@
         "nameHint": "As it shows at the bank. It goes in the Pix code.",
         "city": "City",
         "cityHint": "The account's city. Pix asks for it but doesn't check it.",
-        "amountTitle": "Deposit amount",
+        "amountTitle": "How much to charge upfront",
         "kind": "Amount type",
         "kindPercent": "Percentage",
         "kindFixed": "Fixed amount",
@@ -492,7 +492,8 @@
         "randomTip": "We recommend a random key, for more security: whoever books doesn't see your email, phone or CNPJ, and you can change it at your bank anytime.",
         "moreOptions": "More key options",
         "recommended": "recommended",
-        "partOfPrice": "The deposit is part of the price, not an extra charge."
+        "partOfPrice": "The deposit is part of the price, not an extra charge.",
+        "introExample": "Example: on a {price} haircut with a {percent}% deposit, the client pays {deposit} by Pix when booking and {rest} at the appointment."
       }
     },
     "plan": {

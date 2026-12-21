@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 20/12/2026 — Card do sinal por Pix mais claro
+
+Descrição em linguagem simples (paga parte adiantado, o resto no atendimento; se faltar, o dono decide se devolve), exemplo fixo
+no topo do card (corte de R$ 50, sinal de 30%) e "Valor do sinal" virou "Quanto cobrar adiantado". O exemplo tem X e o "Como funciona"
+abre e fecha pela setinha; o navegador lembra o que o dono fechou.
+Verificado: tsc, eslint, next build e prints do card (bloqueado e liberado) em 390 e 1280 px e fechar/reabrir com recarga, sem erro no console.
+
 ## 17/12/2026 — Página de agendamento confere WhatsApp e e-mail na hora
 
 Número ou e-mail inválido aparece em vermelho embaixo do campo ao sair dele, e o "Continuar" não avança (antes só o servidor

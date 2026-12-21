@@ -21,6 +21,7 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - **O código Pix leva um identificador** (10 letras e números do agendamento) para achar o pagamento no extrato. Se algum banco recusar,
   trocar por `***`.
 - **Termos:** o Punctual não recebe nem devolve o sinal; devolução é com o negócio. Data dos textos foi para 17/12 (cadastros novos gravam essa versão).
+- **Card do sinal (20/12):** a descrição diz "se ele faltar, você decide se devolve ou não" em vez de prometer que o sinal fica com o dono (a regra é de cada negócio).
 
 ## Novas (15/12)
 - **Plano Dupla** (R$ 69,90, 2 pessoas, 500 pelo link, PDF de 2 meses): tem tudo do Solo mais o relatório de comissão. Comanda, planos

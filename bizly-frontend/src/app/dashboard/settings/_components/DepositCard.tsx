@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useState } from "react"
 import { toast } from "sonner"
 import { useLocale, useTranslations } from "next-intl"
-import { ChevronRight, ShieldCheck } from "lucide-react"
+import { ChevronDown, ChevronRight, ShieldCheck, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { Card, Field, inputClass, primaryButtonClass } from "./ui"
@@ -28,6 +28,11 @@ const MINUTES = [15, 30, 60, 120, 240, 720, 1440]
 const EXAMPLE_PRICE = 50
 // number fields without the browser's arrows (they hide the digits in a narrow box)
 const noSpin = "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+// what the owner closed stays closed on this device
+const INTRO_KEY = "punctual-deposit-example-closed"
+const HOW_KEY = "punctual-deposit-how"
+const readStore = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
+const writeStore = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* storage blocked */ } }
 
 // Deposit by Pix: the client pays part of the price to the business's own key when booking online, and the
 // team marks it received. Punctual never touches the money. `onSaved` gets the whole booking settings back.
@@ -43,6 +48,9 @@ export default function DepositCard({ value, allowed, onSaved }: {
     const [d, setD] = useState<DepositSettings>({ ...value, keyType: knownType(value.keyType), amount: value.amount || 20 })
     const [saving, setSaving] = useState(false)
     const [more, setMore] = useState(knownType(value.keyType) !== "RANDOM") // other key types shown
+    const [introClosed, setIntroClosed] = useState(() => readStore(INTRO_KEY) === "1")
+    // the tutorial starts open until a key is saved, unless the owner chose otherwise
+    const [howOpen, setHowOpen] = useState(() => { const v = readStore(HOW_KEY); return v ? v === "open" : !value.key })
 
     const money = (n: number) => new Intl.NumberFormat(locale, { style: "currency", currency: "BRL" }).format(n)
     const example = d.kind === "FIXED" ? Math.min(d.amount || 0, EXAMPLE_PRICE) : Math.round(EXAMPLE_PRICE * (d.percent || 0)) / 100
@@ -67,10 +75,23 @@ export default function DepositCard({ value, allowed, onSaved }: {
         }
     }
 
+    // a fixed example, so the idea is clear before any setting
+    const intro = introClosed ? null : (
+        <div className="flex items-start gap-2 rounded-lg bg-primary-light py-3 pl-4 pr-2 text-sm leading-relaxed text-foreground">
+            <p className="flex-1">{t("introExample", { price: money(50), percent: 30, deposit: money(15), rest: money(35) })}</p>
+            <button type="button" aria-label={tCommon("close")} title={tCommon("close")}
+                onClick={() => { setIntroClosed(true); writeStore(INTRO_KEY, "1") }}
+                className="-my-1 rounded-md p-1 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-foreground cursor-pointer">
+                <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+        </div>
+    )
+
     if (!allowed) {
         return (
             <Card title={t("title")} description={t("description")}>
-                <p className="text-sm text-foreground-muted">
+                {intro}
+                <p className={`${intro ? "mt-4 " : ""}text-sm text-foreground-muted`}>
                     {t("locked")}{" "}
                     <Link href="/dashboard/settings?tab=plan" className="font-medium text-link hover:underline">{t("seePlans")}</Link>
                 </p>
@@ -85,9 +106,13 @@ export default function DepositCard({ value, allowed, onSaved }: {
             footer={<button onClick={save} disabled={saving} className={primaryButtonClass}>{saving ? tCommon("saving") : t("save")}</button>}
         >
             <div className="space-y-6">
-                {/* the tutorial: open until a key is saved */}
-                <details open={!value.key} className="group rounded-lg border border-border bg-background">
-                    <summary className="cursor-pointer select-none px-4 py-3 text-sm font-semibold text-foreground">{t("howTitle")}</summary>
+                {intro}
+                <details open={howOpen} className="group rounded-lg border border-border bg-background"
+                    onToggle={e => { const open = e.currentTarget.open; setHowOpen(open); writeStore(HOW_KEY, open ? "open" : "closed") }}>
+                    <summary className="flex cursor-pointer select-none list-none items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+                        {t("howTitle")}
+                        <ChevronDown className="h-4 w-4 shrink-0 text-foreground-muted transition-transform group-open:rotate-180" aria-hidden="true" />
+                    </summary>
                     <ol className="space-y-3 px-4 pb-4 text-sm text-foreground-muted">
                         {(["step1", "step2", "step3", "step4", "step5"] as const).map((step, i) => (
                             <li key={step} className="flex gap-3">
