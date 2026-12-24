@@ -624,13 +624,16 @@
         "cancelPaid": "Você usa o {plan} normalmente até {date} e não paga mais nada. Depois a conta fica no Grátis, com todos os seus dados guardados.",
         "cancelUnpaid": "Nada será cobrado, e seus dados continuam guardados.",
         "canceledToast": "Assinatura cancelada. Nada mais será cobrado.",
-        "ownerOnly": "Só o dono da conta assina ou troca de plano.",
+        "ownerOnly": "Só o dono da conta assina, troca ou cancela o plano.",
         "trialTitle": "Você está no teste grátis até {date}",
         "fits": "Ideal para você",
         "perPerson": "Com {count} profissionais, sai por {price} cada",
         "perDay": "{price} por dia",
         "fitsNote": "\"Ideal para você\" é uma recomendação nossa, pelo tamanho da sua equipe e pelos agendamentos do link neste mês. Confira os limites de cada plano antes de escolher.",
-        "waitingTrialOther": "O {plan} é liberado assim que o pagamento cair, sem esperar o teste acabar. Seus dias grátis não se perdem: o mês pago começa depois deles."
+        "waitingTrialOther": "O {plan} é liberado assim que o pagamento cair, sem esperar o teste acabar. Seus dias grátis não se perdem: o mês pago começa depois deles.",
+        "cancelRefund": "Assinou há menos de 7 dias? Você tem direito ao valor inteiro de volta.",
+        "cancelRefundAction": "Pedir reembolso",
+        "cancelRefundMessage": "Olá! Cancelei a assinatura do Punctual em até 7 dias do primeiro pagamento e quero o reembolso."
       }
     },
     "permissions": {
@@ -2570,7 +2573,7 @@
     "dark": "escuro"
   },
   "legal": {
-    "updated": "Última atualização: 17 de dezembro de 2026.",
+    "updated": "Última atualização: 24 de dezembro de 2026.",
     "provider": "Responsável pelo Punctual: {provider}. Contato: {contact}.",
     "contactFallback": "o contato de suporte informado no site",
     "terms": {
@@ -2628,6 +2631,7 @@
         {
           "h": "Cancelamento e exclusão",
           "p": [
+            "Para cancelar a assinatura, o dono da conta usa Configurações > Plano e uso, no próprio painel: o cancelamento vale na hora, sem multa e sem precisar falar conosco.",
             "Você pode parar de usar o Punctual a qualquer momento. Para excluir a conta e os dados do negócio, fale com {contact}; a exclusão é feita em até 30 dias."
           ]
         },
@@ -3510,6 +3514,10 @@
           {
             "h": "Quando o plano acaba",
             "p": "Nada é apagado. A conta passa para o Grátis: o dono continua usando e a equipe fica com o acesso pausado até um plano ser escolhido."
+          },
+          {
+            "h": "Cancelar a assinatura",
+            "p": "Em Configurações > Plano e uso, toque em \"Cancelar assinatura\" e confirme. Não precisa falar com ninguém e não há multa. Nada mais é cobrado: o plano vale até o fim do período já pago e depois a conta passa para o Grátis, com os dados guardados. Se desistir em até 7 dias do primeiro pagamento, peça o valor de volta pelo botão \"Pedir reembolso\" da mesma tela."
           },
           {
             "h": "Uso",

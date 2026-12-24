@@ -9,6 +9,10 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - No deploy: `SITE_URL` com o domínio real.
 
 ## Novas (24/12) — configurações
+- **Termos mudaram (24/12):** a seção "Cancelamento e exclusão" diz que o cancelamento é pelo painel, na hora e sem multa.
+  `termsVersion` foi para 2026-12-24 (cadastros novos gravam essa versão).
+- **Reembolso em 7 dias continua manual:** a confirmação do cancelamento mostra "Pedir reembolso", que abre um e-mail para o suporte.
+  Cada pedido chega para você. Dá para automatizar (estornar pelo Asaas ao cancelar dentro dos 7 dias): está no TODO.
 - **"Duração padrão" saiu da tela:** só servia para criar o serviço "Atendimento geral" quando não há serviço nenhum. O valor salvo continua.
 - **Extras acima da cota:** o texto diz "por enquanto só são contados aqui: nada é cobrado sem aviso antes" (hoje não são cobrados).
 - **Interruptores salvam na hora** (agendamento online, regras, quem atende, sinal, fidelidade, recursos, permissões); texto continua com Salvar.

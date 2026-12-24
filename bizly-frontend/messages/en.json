@@ -624,13 +624,16 @@
         "cancelPaid": "You keep using {plan} as usual until {date} and pay nothing more. Then the account moves to Free, with all your data kept.",
         "cancelUnpaid": "Nothing will be charged, and your data is kept.",
         "canceledToast": "Subscription canceled. Nothing more will be charged.",
-        "ownerOnly": "Only the account owner subscribes or changes plans.",
+        "ownerOnly": "Only the account owner subscribes, changes or cancels the plan.",
         "trialTitle": "You are on the free trial until {date}",
         "fits": "Best for you",
         "perPerson": "With {count} professionals, {price} each",
         "perDay": "{price} a day",
         "fitsNote": "\"Best for you\" is our recommendation, based on your team size and this month's link bookings. Check each plan's limits before choosing.",
-        "waitingTrialOther": "{plan} starts as soon as the payment goes through, without waiting for the trial to end. You don't lose your free days: the paid month starts after them."
+        "waitingTrialOther": "{plan} starts as soon as the payment goes through, without waiting for the trial to end. You don't lose your free days: the paid month starts after them.",
+        "cancelRefund": "Subscribed less than 7 days ago? You're entitled to a full refund.",
+        "cancelRefundAction": "Ask for a refund",
+        "cancelRefundMessage": "Hi! I canceled my Punctual subscription within 7 days of the first payment and would like a refund."
       }
     },
     "permissions": {
@@ -2570,7 +2573,7 @@
     "dark": "dark"
   },
   "legal": {
-    "updated": "Last updated: December 17, 2026.",
+    "updated": "Last updated: December 24, 2026.",
     "provider": "Provider of Punctual: {provider}. Contact: {contact}.",
     "contactFallback": "the support contact shown on the website",
     "terms": {
@@ -2628,6 +2631,7 @@
         {
           "h": "Cancellation and deletion",
           "p": [
+            "To cancel the subscription, the account owner uses Settings > Plan and usage, right in the dashboard: it takes effect immediately, with no fee and no need to contact us.",
             "You can stop using Punctual at any time. To delete the account and the business data, contact {contact}; deletion is done within 30 days."
           ]
         },
@@ -3510,6 +3514,10 @@
           {
             "h": "When a plan ends",
             "p": "Nothing is deleted. The account moves to Free: the owner keeps using it and the team's access is paused until a plan is chosen."
+          },
+          {
+            "h": "Cancel the subscription",
+            "p": "In Settings > Plan and usage, tap \"Cancel subscription\" and confirm. No need to talk to anyone, and there's no fee. Nothing else is charged: the plan lasts until the end of the period already paid, then the account moves to Free with your data kept. If you give up within 7 days of the first payment, ask for your money back with the \"Ask for a refund\" button on the same screen."
           },
           {
             "h": "Usage",

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useLocale, useTranslations } from "next-intl"
+import { supportLink } from "@/lib/support"
 import { Check, Loader2, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
@@ -213,6 +214,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
     const payButton = payLink(`${primaryButtonClass} inline-flex items-center justify-center`)
     const linkButton = "text-sm font-medium text-link hover:underline disabled:opacity-50 cursor-pointer"
     const currentAsPlan = plans.find(p => p.id === currentPlan)
+    const refundLink = supportLink(t("cancelRefundMessage"))
     const showStatus = state !== "none" && !(canHide && hidden && !paying)
     const canCancel = state !== "none" && state !== "canceled"
 
@@ -361,9 +363,18 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                             {!choice ? t("cancelTitle") : t(inPaidPeriod ? "changeTitle" : "subscribeTitle", { plan: planName(choice.plan.id) })}
                         </h3>
                         {!choice?.plan.price ? (
-                            <p className="text-sm text-foreground-muted">
-                                {until ? t("cancelPaid", { plan: planName(currentPlan), date: day(until) }) : t("cancelUnpaid")}
-                            </p>
+                            <>
+                                <p className="text-sm text-foreground-muted">
+                                    {until ? t("cancelPaid", { plan: planName(currentPlan), date: day(until) }) : t("cancelUnpaid")}
+                                </p>
+                                {/* CDC art. 49: the refund is manual for now, so say where to ask for it */}
+                                {until && (
+                                    <p className="text-sm text-foreground-muted">
+                                        {t("cancelRefund")}{" "}
+                                        {refundLink && <a href={refundLink} target="_blank" rel="noopener noreferrer" className="font-medium text-link hover:underline">{t("cancelRefundAction")}</a>}
+                                    </p>
+                                )}
+                            </>
                         ) : (
                             <>
                                 <p className="text-sm text-foreground">

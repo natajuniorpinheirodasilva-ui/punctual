@@ -41,6 +41,10 @@ cadastrar em 14/12 termina o teste de 30 dias em 13/01 e precisa conseguir pagar
 
 ## Antes de colocar clientes reais
 
+- [ ] **Reembolso em 7 dias sozinho:** cancelar até 7 dias depois do primeiro pagamento estorna pelo Asaas, sem e-mail (hoje é
+  manual, pelo botão "Pedir reembolso"). Boleto o Asaas não estorna: esse continua manual.
+- [ ] **Excluir a conta pelo painel** (hoje é por e-mail, em até 30 dias).
+
 - [ ] **Testar uma restauração de backup** no VPS (`pg_restore`, README do deploy): a auditoria não conseguiu
   (o Postgres embutido não traz `pg_dump`).
 - [ ] Rodar `bizly-api/e2e/run_all.py` antes de cada deploy (README em `bizly-api/e2e/`).

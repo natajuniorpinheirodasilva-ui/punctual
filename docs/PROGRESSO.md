@@ -4,6 +4,13 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 24/12/2026 — Cancelar a assinatura sem precisar escrever
+
+Conferido: o dono cancela em Plano e uso > "Cancelar assinatura" > confirmar, sem contato nem oferta para ficar, e a cobrança
+no Asaas é apagada na hora. Faltava dizer isso: a ajuda ganhou "Cancelar a assinatura", os termos dizem onde cancelar, a confirmação
+mostra o direito ao reembolso em 7 dias com um botão "Pedir reembolso" (e-mail já escrito) e o aviso para admin diz "cancela".
+Verificado: go vet, testes da API, tsc e eslint. A tela de confirmação não foi vista no navegador (pede assinatura paga no sandbox).
+
 ## 24/12/2026 — Configurações mais claras e "Melhorar plano" no topo
 
 Todas as abas de Configurações seguem o mesmo padrão (como Linear e Stripe): o nome e o que a opção faz à esquerda, o controle à direita.
