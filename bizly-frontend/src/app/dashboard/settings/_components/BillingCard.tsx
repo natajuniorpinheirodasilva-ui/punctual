@@ -93,6 +93,8 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
                 const fits = picked?.price && (picked.max_staff === null || staffCount <= picked.max_staff)
                 if (picked && fits && b.enabled && b.state === "none" && !b.until) setChoice({ plan: picked, kind: "start" })
                 try { setHidden(localStorage.getItem(HIDE_KEY) === b.plan_id) } catch { /* storage blocked: show it */ }
+                // the header's "upgrade" button links to #plans: scroll once the list is on screen
+                if (url.hash === "#plans") requestAnimationFrame(() => document.getElementById("plans")?.scrollIntoView({ behavior: "smooth" }))
             })
             .catch(() => { if (!ignore) toast.error(tPlan("loadFailed")) })
         return () => { ignore = true }
@@ -174,7 +176,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
     if (!billing) return <div className="h-48 animate-pulse rounded-xl border border-border bg-surface" />
     if (!billing.enabled) {
         return (
-            <Card title={t("title")}>
+            <Card id="plans" title={t("title")}>
                 <p className="text-sm text-foreground-muted">{tPlan("changeSoon")}</p>
             </Card>
         )
@@ -215,7 +217,7 @@ export default function BillingCard({ currentPlan, onTrial, trialEndsAt, staffCo
     const canCancel = state !== "none" && state !== "canceled"
 
     return (
-        <Card title={t("title")} description={t("description")}>
+        <Card id="plans" title={t("title")} description={t("description")}>
             <div className="space-y-6">
                 {showStatus && (
                     <div className="relative space-y-3 rounded-lg bg-background p-4" aria-live="polite">

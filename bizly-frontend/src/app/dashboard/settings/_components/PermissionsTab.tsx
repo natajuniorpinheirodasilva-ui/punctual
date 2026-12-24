@@ -7,7 +7,7 @@ import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { useSession } from "@/components/Session"
 import type { TeamPermissions } from "@/lib/usePermissions"
-import { Card, primaryButtonClass } from "./ui"
+import { Card, Rows, ToggleRow } from "./ui"
 
 // What professionals may do. Only the owner changes it (admins see it read-only).
 export default function PermissionsTab() {
@@ -28,17 +28,21 @@ export default function PermissionsTab() {
         return () => { ignore = true }
     }, [tCommon])
 
-    async function save() {
-        if (!perms) return
+    // saves as soon as a switch changes; a refused change goes back
+    async function save(next: TeamPermissions) {
+        const before = perms
+        setPerms(next)
         setSaving(true)
         try {
-            const res = await apiFetch("/api/v1/settings/permissions", { method: "PUT", body: JSON.stringify(perms) })
+            const res = await apiFetch("/api/v1/settings/permissions", { method: "PUT", body: JSON.stringify(next) })
             if (!res.ok) {
+                setPerms(before)
                 toast.error(apiError(await res.json().catch(() => null), tCommon("unexpectedError")))
                 return
             }
             toast.success(t("saved"))
         } catch {
+            setPerms(before)
             toast.error(tCommon("unexpectedError"))
         } finally {
             setSaving(false)
@@ -52,28 +56,14 @@ export default function PermissionsTab() {
     ] as const
 
     return (
-        <Card
-            title={t("title")}
-            description={isOwner ? t("description") : t("ownerOnly")}
-            footer={isOwner && (
-                <button type="button" onClick={save} disabled={saving || !perms} className={primaryButtonClass}>
-                    {saving ? tCommon("saving") : tCommon("save")}
-                </button>
-            )}
-        >
-            <div className="space-y-4">
+        <Card title={t("title")} description={isOwner ? t("description") : t("ownerOnly")}>
+            <Rows>
                 {rows.map(([key, label]) => (
-                    <label key={key} className={`flex items-start gap-3 ${isOwner ? "cursor-pointer" : "cursor-not-allowed opacity-70"}`}>
-                        <input type="checkbox" className="mt-1 h-4 w-4 accent-primary"
-                            disabled={!isOwner || !perms} checked={perms?.[key] ?? false}
-                            onChange={e => perms && setPerms({ ...perms, [key]: e.target.checked })} />
-                        <span>
-                            <span className="block text-sm font-medium text-foreground">{t(`${label}.title`)}</span>
-                            <span className="block text-sm text-foreground-muted">{t(`${label}.hint`)}</span>
-                        </span>
-                    </label>
+                    <ToggleRow key={key} label={t(`${label}.title`)} description={t(`${label}.hint`)}
+                        disabled={!isOwner || !perms || saving} checked={perms?.[key] ?? false}
+                        onChange={on => perms && save({ ...perms, [key]: on })} />
                 ))}
-            </div>
+            </Rows>
         </Card>
     )
 }

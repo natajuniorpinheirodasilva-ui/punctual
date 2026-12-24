@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import { useLocale, useTranslations } from "next-intl"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
+import { ToggleRow } from "./ui"
 
 export type BookingUsage = {
     month: string
@@ -68,16 +69,9 @@ export default function OverageToggle({ usage, onChange }: { usage: BookingUsage
             </div>
 
             {!usage.unlimited && (
-                <label className={`flex items-start gap-3 ${usage.trial ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}>
-                    <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={usage.overageEnabled}
-                        disabled={isSaving || usage.trial} onChange={e => setOverage(e.target.checked)} />
-                    <span>
-                        <span className="block text-sm font-medium text-foreground">{t("overage", { price: money(usage.overagePrice) })}</span>
-                        <span className="block text-xs text-foreground-muted">
-                            {usage.trial ? t("overageTrial", { quota: usage.quota }) : t("overageHint")}
-                        </span>
-                    </span>
-                </label>
+                <ToggleRow label={t("overage")} checked={usage.overageEnabled} disabled={isSaving || usage.trial}
+                    description={usage.trial ? t("overageTrial", { quota: usage.quota }) : t("overageHint", { price: money(usage.overagePrice) })}
+                    onChange={setOverage} />
             )}
             {usage.extra > 0 && <p className="text-sm text-foreground">{t("extraSoFar", { extra: usage.extra, cost: money(usage.extraCost) })}</p>}
         </div>

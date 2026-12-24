@@ -5,10 +5,12 @@ import { toast } from "sonner"
 import { useTranslations } from "next-intl"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
-import { Card } from "./ui"
+import { Card, Rows, ToggleRow } from "./ui"
 
 const TOOLS = ["winback", "recurring", "tabs"] as const
 type Tools = Record<(typeof TOOLS)[number], boolean>
+// paid tools: switched on in a plan without them, their screen offers the plans (same rules as the API features)
+const PLAN_NOTE: Partial<Record<keyof Tools, string>> = { winback: "fromSolo", tabs: "fromTeam" }
 
 // Optional tools: each business shows only what it uses. Labels in settings.tools.<name>.
 export default function ToolsTab() {
@@ -50,19 +52,13 @@ export default function ToolsTab() {
 
     return (
         <Card title={t("title")} description={t("description")}>
-            <div className="divide-y divide-border">
+            <Rows>
                 {TOOLS.map(name => (
-                    <label key={name} className="flex cursor-pointer items-start gap-3 py-4 first:pt-0 last:pb-0">
-                        <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={tools[name]} disabled={busy}
-                            onChange={e => toggle(name, e.target.checked)} />
-                        <span>
-                            <span className="block text-sm font-medium text-foreground">{t(`${name}.title`)}</span>
-                            <span className="block text-xs text-foreground-muted">{t(`${name}.body`)}</span>
-                        </span>
-                    </label>
+                    <ToggleRow key={name} label={t(`${name}.title`)} checked={tools[name]} disabled={busy} onChange={on => toggle(name, on)}
+                        description={<>{t(`${name}.body`)}{PLAN_NOTE[name] && <span className="mt-0.5 block text-xs">{t(PLAN_NOTE[name])}</span>}</>} />
                 ))}
-            </div>
-            <p className="mt-5 text-xs text-foreground-muted">{t("loyaltyNote")}</p>
+                <p className="text-sm text-foreground-muted">{t("loyaltyNote")}</p>
+            </Rows>
         </Card>
     )
 }

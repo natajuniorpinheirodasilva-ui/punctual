@@ -59,7 +59,9 @@
     "myAccount": "My account",
     "accountMenu": "Account menu",
     "logout": "Log out",
-    "signedInAs": "Signed in as"
+    "signedInAs": "Signed in as",
+    "upgrade": "Upgrade plan",
+    "upgradeShort": "Upgrade"
   },
   "banner": {
     "pastDue": "Your monthly payment is past due. Pay it in Settings, Plan & usage, and everything keeps working as usual.",
@@ -287,16 +289,14 @@
     },
     "business": {
       "profileTitle": "Business profile",
-      "profileDescription": "The name shows on reports and PDFs; phone and address on your booking page.",
-      "preferencesTitle": "Preferences",
-      "preferencesDescription": "Currency, time zone and the default length of new appointments.",
+      "profileDescription": "What clients see on your booking page.",
+      "preferencesTitle": "Currency and time zone",
       "fields": {
         "name": "Business name",
         "phone": "Phone",
         "address": "Address",
         "currency": "Currency",
-        "timezone": "Time zone",
-        "defaultDuration": "Default appointment length"
+        "timezone": "Time zone"
       },
       "placeholders": {
         "name": "Joe's Barbershop",
@@ -309,20 +309,22 @@
         "EUR": "Euro (€)",
         "GBP": "British pound (£)"
       },
-      "currencyWarning": "Changing the currency doesn't convert amounts: only the symbol changes.",
-      "timezoneHint": "Appointment times and reports use this time zone.",
-      "defaultDurationHint": "Used when creating appointments without a service.",
-      "minutes": "{minutes} min",
+      "currencyWarning": "Changing the currency doesn't convert saved amounts: it only changes the symbol.",
+      "timezoneHint": "The schedule, the booking link's times and reports follow this time zone.",
       "nameRequired": "Enter the business name.",
       "save": "Save changes",
       "saved": "Business settings saved.",
       "saveFailed": "Couldn't save the business settings.",
       "loadFailed": "Couldn't load the business settings.",
-      "logoHint": "Shown on your booking page. A square image looks best."
+      "logoHint": "Shown on your booking page. A square image works best.",
+      "nameHint": "Shown on your booking page, in reminders and in PDFs.",
+      "phoneHint": "On the booking page, clients tap it to call you.",
+      "addressHint": "Shown on your booking page, with a shortcut to the map.",
+      "currencyHint": "Used for service prices, finances and reports."
     },
     "hours": {
       "title": "Business hours",
-      "description": "The days and times your business is open for appointments.",
+      "description": "The days and hours your business is open. The link only offers times inside them. Each professional's own hours are in Team.",
       "to": "to",
       "closed": "Closed",
       "copyToAll": "Copy to all",
@@ -376,42 +378,39 @@
     },
     "booking": {
       "title": "Online booking",
-      "description": "Share a link so your clients book on their own, at any time, without calling you.",
-      "enable": "Accept online bookings",
-      "enableHint": "When off, the link shows that online booking is unavailable.",
-      "enableBlocked": "First, sort out what's missing in the list above.",
+      "description": "A link where clients book on their own, any time, without calling.",
+      "enable": "Accept bookings through the link",
+      "enableHint": "When off, whoever opens the link sees a note to contact you directly.",
+      "enableBlocked": "To turn it on, fix what's missing in the list above.",
       "link": "Your booking link",
       "copy": "Copy",
       "copied": "Link copied.",
       "open": "Open the page",
-      "linkOff": "The link works once you turn online booking on and save.",
+      "linkOff": "The link only takes bookings after you turn on the option above.",
       "whatsappMessage": "Book your appointment online: {link}",
       "lead": "Minimum notice",
-      "leadHint": "How long before the appointment clients can still book.",
+      "leadHint": "The link hides times that start sooner than this. With 2 hours, at 10:00 the first time offered is 12:00.",
       "leadNone": "No minimum",
       "leadMinutes": "{count} min",
       "leadHours": "{count, plural, one {# hour} other {# hours}}",
       "leadDays": "{count, plural, one {# day} other {# days}}",
       "maxDays": "Book up to",
-      "maxDaysHint": "How far ahead clients can book.",
+      "maxDaysHint": "Clients see free times up to this many days ahead.",
       "days": "{count} days ahead",
-      "step": "Time options every",
-      "stepHint": "The distance between the start times offered.",
-      "staffTitle": "Who takes online bookings",
-      "staffHint": "Unchecked people don't show up on the booking page (e.g. an owner who doesn't serve clients).",
+      "step": "Times every",
+      "stepHint": "How far apart the offered start times are. With 30 min: 9:00, 9:30, 10:00.",
+      "staffTitle": "Who takes bookings through the link",
+      "staffHint": "Only those switched on show up for clients to pick. Switch off whoever doesn't see clients, like an owner who only manages.",
       "save": "Save",
-      "saved": "Online booking settings saved.",
+      "saved": "Change saved.",
       "saveFailed": "Couldn't save the online booking settings.",
       "loadFailed": "Couldn't load the online booking settings.",
-      "usageTitle": "This month's online bookings",
-      "usageDescription": "Each plan includes a number of online bookings per month. Bookings made by your team in the app don't count.",
-      "usageUnlimited": "Your plan has no limit on online bookings.",
       "usageCount": "{used} of {quota} online bookings",
       "usageCountUnlimited": "{used, plural, one {# online booking} other {# online bookings}} this month",
       "stopped": "Your link stopped taking bookings: you reached this month's quota.",
       "stoppedTrial": "Your link stopped taking bookings: you reached your plan's quota.",
-      "overage": "Keep taking bookings past the quota, paying {price} per extra booking",
-      "overageHint": "Pay as you go: the extra bookings are added to your next bill. Turn it off at any time.",
+      "overage": "Keep accepting after the limit",
+      "overageHint": "Each extra booking costs {price}. For now, extras are only counted here: nothing is charged without notice first.",
       "overageOn": "Pay as you go turned on.",
       "overageOff": "Pay as you go turned off.",
       "extraSoFar": "{extra, plural, one {# extra booking} other {# extra bookings}} this month: {cost}.",
@@ -419,28 +418,29 @@
       "ready": {
         "ok": "All set: your link is taking bookings.",
         "missing": "Your link isn't taking bookings yet. Still to do:",
-        "off": "Turn on \"Accept online bookings\" below and save.",
+        "off": "Turn on \"Accept bookings through the link\" below.",
         "hours": "Set your business hours.",
         "hoursAction": "Set hours",
         "services": "Have at least one active service shown on the link.",
         "servicesAction": "Go to services",
-        "staff": "Tick at least one professional below who takes clients.",
-        "quota": "This month's online booking limit is used up. See the usage below."
+        "staff": "Switch on at least one professional in \"Who takes bookings through the link\".",
+        "quota": "This month's link bookings ran out.",
+        "quotaAction": "See plan and usage"
       },
       "slug": {
         "change": "Change address",
         "label": "Link address",
         "hint": "3 to 40 lower-case letters, numbers and hyphens. The old address leads to the new one for 30 days, with a notice for clients; update your bio and contacts.",
         "saved": "Link address changed.",
-        "locked": "Choosing the address is on Team and above.",
+        "locked": "Choosing the link's address comes with the Team plan and up.",
         "seePlans": "See plans"
       },
-      "cancel": "Client cancels or reschedules",
-      "cancelHint": "Through the link they get. After the deadline, they need to contact you.",
+      "cancel": "Cancel or reschedule through the link",
+      "cancelHint": "Until when clients change the time on their own, through the link they get when booking. After that, they need to talk to you.",
       "cancelUntilStart": "Until the appointment starts",
       "cancelBefore": "Up to {time} before",
       "qr": "Download QR code",
-      "qrHint": "For printing. Scanning it opens your booking page.",
+      "qrHint": "To print and leave at the counter. Scanning it opens your booking page.",
       "deposit": {
         "title": "Pix deposit",
         "description": "The client pays part of the price upfront by Pix when booking through your link, and the rest at the appointment. If they don't show up, you decide whether to give it back.",
@@ -456,7 +456,7 @@
         },
         "howMoney": "The money goes straight from the client's bank to yours: Punctual doesn't receive it, hold it or charge a fee on it. If you need to give it back (after a cancellation, say), you do it yourself through your bank. Bookings made in the dashboard and services covered by the client's membership never ask for a deposit.",
         "enable": "Ask for a deposit on link bookings",
-        "enableHint": "Off, the link books as usual, with no deposit.",
+        "enableHint": "When off, the link books without a deposit.",
         "keyTitle": "Your Pix key",
         "keyType": "Key type",
         "key": "Key",
@@ -493,8 +493,13 @@
         "moreOptions": "More key options",
         "recommended": "recommended",
         "partOfPrice": "The deposit is part of the price, not an extra charge.",
-        "introExample": "Example: on a {price} haircut with a {percent}% deposit, the client pays {deposit} by Pix when booking and {rest} at the appointment."
-      }
+        "introExample": "Example: on a {price} haircut with a {percent}% deposit, the client pays {deposit} by Pix when booking and {rest} at the appointment.",
+        "enableBlocked": "To turn it on, fill in the Pix key, the name and the city below."
+      },
+      "linkHint": "Send it to clients or put it in your Instagram bio.",
+      "qrTitle": "QR code",
+      "rulesTitle": "Booking rules",
+      "rulesDescription": "They apply to bookings through the link. In the dashboard, your team books without them."
     },
     "plan": {
       "planTitle": "Your plan",
@@ -632,14 +637,14 @@
       "title": "What professionals can do",
       "description": "Owner and admins can always do everything. This applies to people with the Professional role.",
       "ownerOnly": "Only the business owner changes these permissions.",
-      "saved": "Permissions saved.",
+      "saved": "Permission saved.",
       "editOthers": {
         "title": "Change colleagues' schedules",
         "hint": "Off: each professional only creates, changes and cancels their own appointments. Other schedules are view-only."
       },
       "exportClients": {
         "title": "Export the client list as PDF",
-        "hint": "The list has the names and phones of every client of the business."
+        "hint": "Off: only the owner and admins export it. The list has every client's name and phone."
       },
       "allReminders": {
         "title": "See the whole team's reminders",
@@ -650,8 +655,8 @@
       "title": "Loyalty card",
       "description": "Every so many visits the client earns a reward. The system counts on its own from the schedule.",
       "enable": "Use a loyalty card",
-      "enableHint": "The client sees how many are left on the booking page, and you see at the appointment when the reward is unlocked.",
-      "goal": "Visits",
+      "enableHint": "Clients see how many visits are left when they book through the link, and the appointment shows when the reward is ready.",
+      "goal": "Visits to earn it",
       "reward": "Reward",
       "defaultReward": "1 free haircut",
       "preview": "Every {goal} visits, the client earns: {reward}.",
@@ -659,27 +664,31 @@
       "saved": "Loyalty card saved.",
       "turnedOff": "Loyalty card turned off.",
       "loadFailed": "Couldn't load the loyalty card.",
-      "saveFailed": "Couldn't save the loyalty card."
+      "saveFailed": "Couldn't save the loyalty card.",
+      "goalHint": "From 2 to 50 visits.",
+      "rewardHint": "As clients will see it."
     },
     "tools": {
       "title": "Tools",
-      "description": "Turn on only what you use. Turned off, it leaves the dashboard.",
+      "description": "Turn on only what you use. When off, it disappears from the dashboard.",
       "loadFailed": "Couldn't load the tools",
       "turnedOn": "{name} on",
       "turnedOff": "{name} off",
       "winback": {
         "title": "Clients who stopped coming",
-        "body": "Dashboard card with who stopped coming and a button to message them on WhatsApp."
+        "body": "Shows on the dashboard who stopped coming, with a button to message them on WhatsApp."
       },
       "recurring": {
         "title": "Regular client",
-        "body": "When booking, repeat every week (or every 2 or 4 weeks)."
+        "body": "When booking, repeats the appointment every week, every 2 or every 4 weeks."
       },
       "tabs": {
         "title": "Tab",
-        "body": "Add products sold during the appointment (pomade, drinks...)."
+        "body": "Adds the products sold during the appointment, like pomade or a drink."
       },
-      "loyaltyNote": "The loyalty card has its own tab, where you turn it on and choose the reward."
+      "loyaltyNote": "The loyalty card has its own tab, Loyalty.",
+      "fromSolo": "On Solo and higher plans.",
+      "fromTeam": "On Team and higher plans."
     },
     "reminder": {
       "title": "Reminder message",
@@ -3457,7 +3466,7 @@
         "items": [
           {
             "h": "Business",
-            "p": "Name, phone and address (shown on the booking page), currency, time zone and default appointment length."
+            "p": "Name, phone and address (shown on your booking page), currency and time zone."
           },
           {
             "h": "Business photo",

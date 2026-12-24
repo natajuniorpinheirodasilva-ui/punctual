@@ -4,6 +4,14 @@ O que mudou desde a tag `before-claude` (30/11/2026), mais recente primeiro. Cad
 verificado. Detalhes de implementação ficam no `git log` / `git show`; decisões pendentes, em [REVISAR.md](REVISAR.md);
 o estado atual, em [CONTEXTO.md](CONTEXTO.md).
 
+## 24/12/2026 — Configurações mais claras e "Melhorar plano" no topo
+
+Todas as abas de Configurações seguem o mesmo padrão (como Linear e Stripe): o nome e o que a opção faz à esquerda, o controle à direita.
+Interruptor salva na hora; campo de texto tem botão Salvar. Textos reescritos conferindo o código (saiu "duração padrão", que não
+fazia nada, e o aviso falso de que extras entram na fatura). O dono no Grátis vê "Melhorar plano" no topo, que abre direto nos planos.
+Verificado: tsc, eslint, chaves de texto conferidas nos dois idiomas, next build e prints de todas as abas em 1280 e 390 px, com o
+botão levando a `?tab=plan#plans`.
+
 ## 20/12/2026 — Card do sinal por Pix mais claro
 
 Descrição em linguagem simples (paga parte adiantado, o resto no atendimento; se faltar, o dono decide se devolve), exemplo fixo

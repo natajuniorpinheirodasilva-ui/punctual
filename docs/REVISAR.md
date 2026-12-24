@@ -8,6 +8,13 @@ Decisões que o Claude tomou sem confirmação do dono do projeto. Quando uma fo
 - Pedir a marca Punctual no INPI (classes 9 e 42) antes de divulgar.
 - No deploy: `SITE_URL` com o domínio real.
 
+## Novas (24/12) — configurações
+- **"Duração padrão" saiu da tela:** só servia para criar o serviço "Atendimento geral" quando não há serviço nenhum. O valor salvo continua.
+- **Extras acima da cota:** o texto diz "por enquanto só são contados aqui: nada é cobrado sem aviso antes" (hoje não são cobrados).
+- **Interruptores salvam na hora** (agendamento online, regras, quem atende, sinal, fidelidade, recursos, permissões); texto continua com Salvar.
+- **"Melhorar plano" no topo:** só para o dono, só no Grátis (no teste e nos pagos some). Leva à aba Plano e uso, nos planos.
+- **Uso do link** ficou só em Plano e uso (antes aparecia repetido em Agendamento online).
+
 ## Novas (17/12) — sinal por Pix
 - **Quem tem:** todos os planos pagos (Solo para cima); o Grátis não. Só agendamento pelo link pede sinal; painel e serviço coberto pelo
   plano do cliente nunca pedem.

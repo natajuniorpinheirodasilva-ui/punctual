@@ -1,6 +1,6 @@
-import { Menu, LogOut, CircleHelp } from "lucide-react"
+import { Menu, LogOut, CircleHelp, CircleArrowUp } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useState, useRef, useEffect } from "react"
 import { useTranslations } from "next-intl"
 import LocaleSwitcher from "@/components/LocaleSwitcher"
@@ -10,7 +10,7 @@ import NotificationBell from "@/components/NotificationBell"
 import { disablePush } from "@/lib/push"
 import RoleBadge from "@/components/RoleBadge"
 import { useSession } from "@/components/Session"
-import { logout } from "@/lib/api"
+import { apiFetch, logout } from "@/lib/api"
 
 type HeaderProps = {
     setIsOpen: (isOpen: boolean) => void
@@ -31,6 +31,20 @@ export default function Header({ setIsOpen }: HeaderProps) {
     const { me } = useSession()
     const [isDropdownOpen, setIsDropdownOpen] = useState(false)
     const dropdownRef = useRef<HTMLDivElement>(null)
+    const pathname = usePathname()
+    const isOwner = me?.role === "OWNER"
+    const [onFree, setOnFree] = useState(false)
+
+    // Owner on the free plan gets a shortcut to the plans. Re-checked on navigation so it disappears after upgrading.
+    useEffect(() => {
+        if (!isOwner) return
+        let ignore = false
+        apiFetch("/api/v1/subscription")
+            .then(res => (res.ok ? res.json() : null))
+            .then((data: { plan_id?: string } | null) => { if (!ignore && data) setOnFree(data.plan_id === "FREE") })
+            .catch(() => {})
+        return () => { ignore = true }
+    }, [isOwner, pathname])
 
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -67,6 +81,14 @@ export default function Header({ setIsOpen }: HeaderProps) {
             </div>
 
             <div className="relative flex items-center gap-2" ref={dropdownRef}>
+                {isOwner && onFree && (
+                    <Link href="/dashboard/settings?tab=plan#plans"
+                        className="mr-1 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover">
+                        <CircleArrowUp className="h-4 w-4" aria-hidden="true" />
+                        <span className="sm:hidden">{t("header.upgradeShort")}</span>
+                        <span className="hidden sm:inline">{t("header.upgrade")}</span>
+                    </Link>
+                )}
                 {/* help center in a new tab: the dashboard stays open */}
                 <Link href="/docs" target="_blank" title={t("footer.help")} aria-label={t("footer.help")}
                     className="flex items-center rounded-lg p-2 text-foreground-muted transition-colors hover:bg-surface-hover hover:text-link">

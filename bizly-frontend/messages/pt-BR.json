@@ -59,7 +59,9 @@
     "myAccount": "Minha conta",
     "accountMenu": "Menu da conta",
     "logout": "Sair",
-    "signedInAs": "Conectado como"
+    "signedInAs": "Conectado como",
+    "upgrade": "Melhorar plano",
+    "upgradeShort": "Melhorar"
   },
   "banner": {
     "pastDue": "Sua mensalidade venceu. Pague em Configurações, Plano e uso, e tudo continua funcionando normalmente.",
@@ -287,16 +289,14 @@
     },
     "business": {
       "profileTitle": "Dados do negócio",
-      "profileDescription": "O nome aparece nos relatórios e PDFs; telefone e endereço, na sua página de agendamento.",
-      "preferencesTitle": "Preferências",
-      "preferencesDescription": "Moeda, fuso horário e a duração padrão dos novos agendamentos.",
+      "profileDescription": "O que os clientes veem na sua página de agendamento.",
+      "preferencesTitle": "Moeda e fuso horário",
       "fields": {
         "name": "Nome do negócio",
         "phone": "Telefone",
         "address": "Endereço",
         "currency": "Moeda",
-        "timezone": "Fuso horário",
-        "defaultDuration": "Duração padrão do agendamento"
+        "timezone": "Fuso horário"
       },
       "placeholders": {
         "name": "Barbearia do Zé",
@@ -309,20 +309,22 @@
         "EUR": "Euro (€)",
         "GBP": "Libra esterlina (£)"
       },
-      "currencyWarning": "Mudar a moeda não converte os valores: só troca o símbolo.",
-      "timezoneHint": "Os horários da agenda e dos relatórios usam este fuso.",
-      "defaultDurationHint": "Usada nos agendamentos criados sem serviço.",
-      "minutes": "{minutes} min",
+      "currencyWarning": "Trocar a moeda não converte os valores já cadastrados: só troca o símbolo.",
+      "timezoneHint": "A agenda, os horários do link e os relatórios seguem este fuso.",
       "nameRequired": "Informe o nome do negócio.",
       "save": "Salvar alterações",
       "saved": "Dados do negócio salvos.",
       "saveFailed": "Não foi possível salvar os dados do negócio.",
       "loadFailed": "Não foi possível carregar os dados do negócio.",
-      "logoHint": "Aparece na sua página de agendamento. Uma imagem quadrada fica melhor."
+      "logoHint": "Aparece na sua página de agendamento. Use uma imagem quadrada.",
+      "nameHint": "Aparece na página de agendamento, nos lembretes e nos PDFs.",
+      "phoneHint": "Na página de agendamento, o cliente toca para ligar.",
+      "addressHint": "Aparece na página de agendamento, com um atalho para o mapa.",
+      "currencyHint": "Usada nos preços dos serviços, no financeiro e nos relatórios."
     },
     "hours": {
       "title": "Horário de funcionamento",
-      "description": "Os dias e horários em que o seu negócio atende.",
+      "description": "Os dias e horários em que o negócio atende. O link só oferece horários dentro deles. O horário de cada profissional fica em Equipe.",
       "to": "às",
       "closed": "Fechado",
       "copyToAll": "Copiar para todos",
@@ -376,42 +378,39 @@
     },
     "booking": {
       "title": "Agendamento online",
-      "description": "Compartilhe um link para os seus clientes agendarem sozinhos, a qualquer hora, sem precisar ligar.",
-      "enable": "Aceitar agendamentos online",
-      "enableHint": "Desligado, o link mostra que o agendamento online não está disponível.",
-      "enableBlocked": "Antes, resolva o que falta na lista acima.",
+      "description": "Um link para os clientes marcarem sozinhos, a qualquer hora, sem precisar ligar.",
+      "enable": "Aceitar agendamentos pelo link",
+      "enableHint": "Desligado, quem abre o link vê um aviso para falar direto com você.",
+      "enableBlocked": "Para ligar, resolva o que falta na lista acima.",
       "link": "Seu link de agendamento",
       "copy": "Copiar",
       "copied": "Link copiado.",
       "open": "Abrir a página",
-      "linkOff": "O link passa a funcionar quando você ligar o agendamento online e salvar.",
+      "linkOff": "O link só recebe agendamentos depois que você ligar a opção acima.",
       "whatsappMessage": "Agende seu horário online: {link}",
       "lead": "Antecedência mínima",
-      "leadHint": "Até quanto tempo antes do horário o cliente ainda pode agendar.",
+      "leadHint": "O link esconde os horários que começam antes disso. Com 2 horas, às 10:00 o primeiro horário oferecido é 12:00.",
       "leadNone": "Sem mínimo",
       "leadMinutes": "{count} min",
       "leadHours": "{count, plural, one {# hora} other {# horas}}",
       "leadDays": "{count, plural, one {# dia} other {# dias}}",
-      "maxDays": "Agendar até",
-      "maxDaysHint": "Com quantos dias de antecedência o cliente pode marcar.",
+      "maxDays": "Até quando marcar",
+      "maxDaysHint": "O cliente vê horários livres até esse número de dias à frente.",
       "days": "{count} dias à frente",
       "step": "Horários a cada",
-      "stepHint": "A distância entre os horários de início oferecidos.",
-      "staffTitle": "Quem atende pelo agendamento online",
-      "staffHint": "Quem estiver desmarcado não aparece na página (ex.: um dono que não atende clientes).",
+      "stepHint": "De quanto em quanto tempo os horários aparecem. Com 30 min: 9:00, 9:30, 10:00.",
+      "staffTitle": "Quem atende pelo link",
+      "staffHint": "Só quem estiver ligado aparece para o cliente escolher. Desligue quem não atende clientes, como um dono que só administra.",
       "save": "Salvar",
-      "saved": "Agendamento online salvo.",
+      "saved": "Alteração salva.",
       "saveFailed": "Não foi possível salvar o agendamento online.",
       "loadFailed": "Não foi possível carregar o agendamento online.",
-      "usageTitle": "Agendamentos online deste mês",
-      "usageDescription": "Cada plano inclui uma quantidade de agendamentos online por mês. Os agendamentos que a sua equipe faz no app não contam.",
-      "usageUnlimited": "O seu plano não tem limite de agendamentos online.",
       "usageCount": "{used} de {quota} agendamentos online",
       "usageCountUnlimited": "{used, plural, one {# agendamento online} other {# agendamentos online}} neste mês",
       "stopped": "O seu link parou de aceitar agendamentos: você atingiu a cota deste mês.",
       "stoppedTrial": "O seu link parou de aceitar agendamentos: você atingiu a cota do plano.",
-      "overage": "Continuar aceitando depois da cota, pagando {price} por agendamento extra",
-      "overageHint": "Pague pelo uso: os agendamentos extras entram na sua próxima fatura. Dá para desligar quando quiser.",
+      "overage": "Continuar aceitando depois do limite",
+      "overageHint": "Cada agendamento a mais custa {price}. Por enquanto, os extras só são contados aqui: nada é cobrado sem aviso antes.",
       "overageOn": "Pague pelo uso ativado.",
       "overageOff": "Pague pelo uso desativado.",
       "extraSoFar": "{extra, plural, one {# agendamento extra} other {# agendamentos extras}} neste mês: {cost}.",
@@ -419,28 +418,29 @@
       "ready": {
         "ok": "Tudo certo: o seu link já recebe agendamentos.",
         "missing": "Seu link ainda não recebe agendamentos. Falta:",
-        "off": "Ligar a opção \"Aceitar agendamentos online\" abaixo e salvar.",
+        "off": "Ligar \"Aceitar agendamentos pelo link\" abaixo.",
         "hours": "Definir o horário de funcionamento.",
         "hoursAction": "Definir horários",
         "services": "Ter pelo menos um serviço ativo e visível no link.",
         "servicesAction": "Ir para serviços",
-        "staff": "Marcar abaixo pelo menos um profissional que atende clientes.",
-        "quota": "O limite de agendamentos online do mês acabou. Veja o uso abaixo."
+        "staff": "Ligar pelo menos um profissional em \"Quem atende pelo link\".",
+        "quota": "Os agendamentos pelo link deste mês acabaram.",
+        "quotaAction": "Ver plano e uso"
       },
       "slug": {
         "change": "Alterar endereço",
         "label": "Endereço do link",
         "hint": "De 3 a 40 letras minúsculas, números e hífen. O endereço antigo leva para o novo por 30 dias, com um aviso para o cliente; atualize a bio e os contatos.",
         "saved": "Endereço do link alterado.",
-        "locked": "Escolher o endereço é do plano Equipe para cima.",
+        "locked": "Escolher o endereço do link é do plano Equipe para cima.",
         "seePlans": "Ver planos"
       },
-      "cancel": "Cliente cancela ou remarca",
-      "cancelHint": "Pelo link que ele recebe. Depois do prazo, ele precisa falar com você.",
+      "cancel": "Cancelar ou remarcar pelo link",
+      "cancelHint": "Até quando o cliente muda o horário sozinho, pelo link que recebe ao marcar. Depois disso, só falando com você.",
       "cancelUntilStart": "Até a hora do atendimento",
       "cancelBefore": "Até {time} antes",
       "qr": "Baixar QR code",
-      "qrHint": "Para imprimir. Ao escanear, o cliente abre sua página de agendamento.",
+      "qrHint": "Para imprimir e deixar no balcão. Quem escanear abre a sua página de agendamento.",
       "deposit": {
         "title": "Sinal por Pix",
         "description": "O cliente paga uma parte do preço adiantado pelo Pix ao marcar pelo link, e o resto no atendimento. Se ele faltar, você decide se devolve ou não.",
@@ -456,7 +456,7 @@
         },
         "howMoney": "O dinheiro vai direto do banco do cliente para o seu: o Punctual não recebe, não guarda e não cobra taxa sobre o sinal. Se precisar devolver (um cancelamento, por exemplo), a devolução é feita por você, pelo seu banco. Agendamentos feitos no painel e serviços cobertos pelo plano do cliente nunca pedem sinal.",
         "enable": "Pedir sinal nos agendamentos pelo link",
-        "enableHint": "Desligado, o link agenda como sempre, sem sinal.",
+        "enableHint": "Desligado, o link agenda sem sinal.",
         "keyTitle": "Sua chave Pix",
         "keyType": "Tipo de chave",
         "key": "Chave",
@@ -493,8 +493,13 @@
         "moreOptions": "Mais opções de chave",
         "recommended": "recomendada",
         "partOfPrice": "O sinal faz parte do preço, não é cobrado a mais.",
-        "introExample": "Exemplo: num corte de {price} com sinal de {percent}%, o cliente paga {deposit} pelo Pix ao marcar e {rest} no atendimento."
-      }
+        "introExample": "Exemplo: num corte de {price} com sinal de {percent}%, o cliente paga {deposit} pelo Pix ao marcar e {rest} no atendimento.",
+        "enableBlocked": "Para ligar, preencha a chave Pix, o nome e a cidade abaixo."
+      },
+      "linkHint": "Mande para os clientes ou coloque na bio do Instagram.",
+      "qrTitle": "QR code",
+      "rulesTitle": "Regras de horário",
+      "rulesDescription": "Valem para quem marca pelo link. No painel, a equipe marca sem essas regras."
     },
     "plan": {
       "planTitle": "Seu plano",
@@ -632,14 +637,14 @@
       "title": "O que os profissionais podem fazer",
       "description": "Dono e administradores sempre podem tudo. Isto vale para quem tem o cargo Profissional.",
       "ownerOnly": "Só o dono do negócio altera estas permissões.",
-      "saved": "Permissões salvas.",
+      "saved": "Permissão salva.",
       "editOthers": {
         "title": "Mexer na agenda dos colegas",
         "hint": "Desligado: cada profissional só cria, altera e cancela os próprios atendimentos. A agenda dos outros fica só para consulta."
       },
       "exportClients": {
         "title": "Exportar a lista de clientes em PDF",
-        "hint": "A lista tem nomes e telefones de todos os clientes do negócio."
+        "hint": "Desligado: só o dono e os administradores exportam. A lista tem nome e telefone de todos os clientes."
       },
       "allReminders": {
         "title": "Ver os lembretes de toda a equipe",
@@ -650,8 +655,8 @@
       "title": "Cartão fidelidade",
       "description": "A cada tantas visitas o cliente ganha um prêmio. O sistema conta sozinho pela agenda.",
       "enable": "Usar cartão fidelidade",
-      "enableHint": "O cliente vê quanto falta na página de agendamento, e você vê no atendimento quando o prêmio está liberado.",
-      "goal": "Visitas",
+      "enableHint": "O cliente vê quanto falta quando marca pelo link, e o atendimento mostra quando o prêmio está liberado.",
+      "goal": "Visitas para ganhar",
       "reward": "Prêmio",
       "defaultReward": "1 corte grátis",
       "preview": "A cada {goal} visitas, o cliente ganha: {reward}.",
@@ -659,27 +664,31 @@
       "saved": "Cartão fidelidade salvo.",
       "turnedOff": "Cartão fidelidade desligado.",
       "loadFailed": "Não foi possível carregar o cartão fidelidade.",
-      "saveFailed": "Não foi possível salvar o cartão fidelidade."
+      "saveFailed": "Não foi possível salvar o cartão fidelidade.",
+      "goalHint": "De 2 a 50 visitas.",
+      "rewardHint": "Como aparece para o cliente."
     },
     "tools": {
       "title": "Recursos",
-      "description": "Ligue só o que você usa. Desligado, some do painel.",
+      "description": "Ligue só o que você usa. Desligado, o recurso some do painel.",
       "loadFailed": "Não foi possível carregar os recursos",
       "turnedOn": "{name} ligado",
       "turnedOff": "{name} desligado",
       "winback": {
         "title": "Clientes sumidos",
-        "body": "Card no painel com quem parou de vir e um botão para chamar no WhatsApp."
+        "body": "Mostra no painel quem parou de vir, com um botão para chamar no WhatsApp."
       },
       "recurring": {
         "title": "Cliente fixo",
-        "body": "Ao marcar, repetir toda semana (ou a cada 2 ou 4 semanas)."
+        "body": "Ao marcar, repete o atendimento toda semana, a cada 2 ou a cada 4 semanas."
       },
       "tabs": {
         "title": "Comanda",
-        "body": "Lançar produtos vendidos no atendimento (pomada, bebida...)."
+        "body": "Lança no atendimento os produtos vendidos, como pomada ou bebida."
       },
-      "loyaltyNote": "O cartão fidelidade tem a aba própria, onde você liga e escolhe a recompensa."
+      "loyaltyNote": "O cartão fidelidade fica na aba Fidelidade.",
+      "fromSolo": "Nos planos Solo e acima.",
+      "fromTeam": "Nos planos Equipe e acima."
     },
     "reminder": {
       "title": "Mensagem do lembrete",
@@ -3457,7 +3466,7 @@
         "items": [
           {
             "h": "Negócio",
-            "p": "Nome, telefone e endereço (aparecem na página de agendamento), moeda, fuso horário e duração padrão dos atendimentos."
+            "p": "Nome, telefone e endereço (aparecem na página de agendamento), moeda e fuso horário."
           },
           {
             "h": "Foto do negócio",

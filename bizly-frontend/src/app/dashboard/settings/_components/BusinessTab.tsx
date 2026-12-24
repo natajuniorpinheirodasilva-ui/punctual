@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import PhotoPicker from "@/components/PhotoPicker"
-import { Card, Field, inputClass, primaryButtonClass } from "./ui"
+import { Card, Note, Row, Rows, inputClass, primaryButtonClass } from "./ui"
 
 type Company = {
     name: string
@@ -30,8 +30,6 @@ const TIMEZONES = [
     "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Toronto",
     "Europe/London", "Europe/Lisbon", "Europe/Madrid", "Europe/Paris", "Europe/Berlin", "Europe/Rome", "UTC",
 ]
-
-const DURATIONS = [15, 30, 45, 60, 90, 120]
 
 export default function BusinessTab() {
     const t = useTranslations("settings.business")
@@ -100,65 +98,54 @@ export default function BusinessTab() {
         }
     }
 
-    const saveButton = (
-        <button type="submit" form="business-form" disabled={isSaving || isLoading} className={primaryButtonClass}>
-            {isSaving ? tCommon("saving") : t("save")}
-        </button>
-    )
-
     return (
-        <form id="business-form" onSubmit={handleSave} className="space-y-6">
+        <form onSubmit={handleSave} className="space-y-6">
             <Card title={t("profileTitle")} description={t("profileDescription")}>
-                <div className="mb-6 border-b border-border pb-6">
+                <Rows>
                     <PhotoPicker endpoint="/api/v1/settings/company/logo" field="logo_url" url={logo} name={form.name}
                         hint={t("logoHint")} disabled={isLoading} onChange={setLogo}
                         avatarClass="h-20 w-20 bg-ink font-display text-2xl font-bold text-background" />
-                </div>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                    <div className="sm:col-span-3">
-                        <Field label={t("fields.name")} htmlFor="biz-name">
-                            <input id="biz-name" className={inputClass} disabled={isLoading} maxLength={120}
-                                value={form.name} onChange={e => set("name", e.target.value)} placeholder={t("placeholders.name")} />
-                        </Field>
-                    </div>
-                    <Field label={t("fields.phone")} htmlFor="biz-phone">
+                    <Row label={t("fields.name")} htmlFor="biz-name" description={t("nameHint")}>
+                        <input id="biz-name" className={inputClass} disabled={isLoading} maxLength={120}
+                            value={form.name} onChange={e => set("name", e.target.value)} placeholder={t("placeholders.name")} />
+                    </Row>
+                    <Row label={t("fields.phone")} htmlFor="biz-phone" description={t("phoneHint")}>
                         <input id="biz-phone" type="tel" className={inputClass} disabled={isLoading} maxLength={30}
                             value={form.phone} onChange={e => set("phone", e.target.value)} placeholder={t("placeholders.phone")} />
-                    </Field>
-                    <div className="sm:col-span-2">
-                        <Field label={t("fields.address")} htmlFor="biz-address">
-                            <input id="biz-address" className={inputClass} disabled={isLoading} maxLength={200}
-                                value={form.address} onChange={e => set("address", e.target.value)} placeholder={t("placeholders.address")} />
-                        </Field>
-                    </div>
-                </div>
+                    </Row>
+                    <Row label={t("fields.address")} htmlFor="biz-address" description={t("addressHint")}>
+                        <input id="biz-address" className={inputClass} disabled={isLoading} maxLength={200}
+                            value={form.address} onChange={e => set("address", e.target.value)} placeholder={t("placeholders.address")} />
+                    </Row>
+                </Rows>
             </Card>
 
-            <Card title={t("preferencesTitle")} description={t("preferencesDescription")} footer={saveButton}>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-                    <Field label={t("fields.currency")} htmlFor="biz-currency"
-                        hint={form.currency !== savedCurrency ? t("currencyWarning") : undefined}>
+            {/* no default duration here: it only sizes the "general appointment" service, once (the form still sends it) */}
+            <Card title={t("preferencesTitle")}>
+                <Rows>
+                    <Row label={t("fields.currency")} htmlFor="biz-currency" description={t("currencyHint")}>
                         <select id="biz-currency" className={inputClass} disabled={isLoading}
                             value={form.currency} onChange={e => set("currency", e.target.value)}>
                             {CURRENCIES.map(c => <option key={c} value={c}>{t(`currencies.${c}`)}</option>)}
                         </select>
-                    </Field>
-                    <Field label={t("fields.timezone")} htmlFor="biz-tz" hint={t("timezoneHint")}>
+                        {form.currency !== savedCurrency && <Note tone="warn" className="mt-2">{t("currencyWarning")}</Note>}
+                    </Row>
+                    <Row label={t("fields.timezone")} htmlFor="biz-tz" description={t("timezoneHint")}>
                         <select id="biz-tz" className={inputClass} disabled={isLoading}
                             value={form.timezone} onChange={e => set("timezone", e.target.value)}>
                             {(TIMEZONES.includes(form.timezone) ? TIMEZONES : [form.timezone, ...TIMEZONES]).map(tz =>
                                 <option key={tz} value={tz}>{tz.replaceAll("_", " ")}</option>)}
                         </select>
-                    </Field>
-                    <Field label={t("fields.defaultDuration")} htmlFor="biz-duration" hint={t("defaultDurationHint")}>
-                        <select id="biz-duration" className={inputClass} disabled={isLoading}
-                            value={form.defaultDuration} onChange={e => set("defaultDuration", Number(e.target.value))}>
-                            {(DURATIONS.includes(form.defaultDuration) ? DURATIONS : [form.defaultDuration, ...DURATIONS]).map(d =>
-                                <option key={d} value={d}>{t("minutes", { minutes: d })}</option>)}
-                        </select>
-                    </Field>
-                </div>
+                    </Row>
+                </Rows>
             </Card>
+
+            {/* one button for both cards: it saves the whole page */}
+            <div className="flex justify-end">
+                <button type="submit" disabled={isSaving || isLoading} className={primaryButtonClass}>
+                    {isSaving ? tCommon("saving") : t("save")}
+                </button>
+            </div>
         </form>
     )
 }

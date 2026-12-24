@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { ChevronDown, ChevronRight, ShieldCheck, X } from "lucide-react"
 import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
-import { Card, Field, inputClass, primaryButtonClass } from "./ui"
+import { Card, Field, ToggleRow, inputClass, primaryButtonClass } from "./ui"
 
 export type DepositSettings = {
     enabled: boolean
@@ -56,10 +56,12 @@ export default function DepositCard({ value, allowed, onSaved }: {
     const example = d.kind === "FIXED" ? Math.min(d.amount || 0, EXAMPLE_PRICE) : Math.round(EXAMPLE_PRICE * (d.percent || 0)) / 100
     const timeLabel = (m: number) => (m < 60 ? t("minutes", { count: m }) : m < 1440 ? t("hours", { count: m / 60 }) : t("day"))
 
-    async function save() {
+    // the switch saves at once (with the key below); the fields are saved with the button
+    const keyReady = !!(d.key.trim() && d.name.trim() && d.city.trim())
+    async function save(next: DepositSettings = d) {
         setSaving(true)
         try {
-            const res = await apiFetch("/api/v1/settings/booking/deposit", { method: "PUT", body: JSON.stringify(d) })
+            const res = await apiFetch("/api/v1/settings/booking/deposit", { method: "PUT", body: JSON.stringify(next) })
             const data = await res.json().catch(() => null)
             if (!res.ok) {
                 toast.error(apiError(data, t("saveFailed")))
@@ -103,7 +105,7 @@ export default function DepositCard({ value, allowed, onSaved }: {
         <Card
             title={t("title")}
             description={t("description")}
-            footer={<button onClick={save} disabled={saving} className={primaryButtonClass}>{saving ? tCommon("saving") : t("save")}</button>}
+            footer={<button onClick={() => save()} disabled={saving} className={primaryButtonClass}>{saving ? tCommon("saving") : t("save")}</button>}
         >
             <div className="space-y-6">
                 {intro}
@@ -124,13 +126,9 @@ export default function DepositCard({ value, allowed, onSaved }: {
                     <p className="border-t border-border px-4 py-3 text-xs leading-relaxed text-foreground-muted">{t("howMoney")}</p>
                 </details>
 
-                <label className="flex cursor-pointer items-start gap-3">
-                    <input type="checkbox" className="mt-1 h-4 w-4 accent-primary" checked={d.enabled} onChange={e => setD({ ...d, enabled: e.target.checked })} />
-                    <span>
-                        <span className="block text-sm font-medium text-foreground">{t("enable")}</span>
-                        <span className="block text-xs text-foreground-muted">{t("enableHint")}</span>
-                    </span>
-                </label>
+                <ToggleRow label={t("enable")} checked={d.enabled} disabled={saving || (!d.enabled && !keyReady)}
+                    description={!d.enabled && !keyReady ? t("enableBlocked") : t("enableHint")}
+                    onChange={on => save({ ...d, enabled: on })} />
 
                 <div className="space-y-4">
                     <p className="text-sm font-medium text-foreground">{t("keyTitle")}</p>
@@ -139,7 +137,7 @@ export default function DepositCard({ value, allowed, onSaved }: {
                         <input id="dp-key" className={inputClass} value={d.key} maxLength={80} autoComplete="off" spellCheck={false}
                             placeholder={t(`keyPlaceholders.${d.keyType || "RANDOM"}`)} onChange={e => setD({ ...d, key: e.target.value })} />
                     </Field>
-                    <p className="flex gap-2 text-xs leading-relaxed text-foreground-muted">
+                    <p className="flex gap-2 text-sm leading-relaxed text-foreground-muted">
                         <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />{t("randomTip")}
                     </p>
                     <div>
@@ -191,7 +189,7 @@ export default function DepositCard({ value, allowed, onSaved }: {
                                 </div>
                             )}
                         </div>
-                        <p className="text-xs text-foreground-muted">{t("partOfPrice")} {t("example", { price: money(EXAMPLE_PRICE), deposit: money(example), rest: money(EXAMPLE_PRICE - example) })}</p>
+                        <p className="text-sm text-foreground-muted">{t("partOfPrice")} {t("example", { price: money(EXAMPLE_PRICE), deposit: money(example), rest: money(EXAMPLE_PRICE - example) })}</p>
                     </fieldset>
                     <Field label={t("deadline")} htmlFor="dp-min" hint={t("deadlineHint")}>
                         <select id="dp-min" className={inputClass} value={d.minutes} onChange={e => setD({ ...d, minutes: Number(e.target.value) })}>

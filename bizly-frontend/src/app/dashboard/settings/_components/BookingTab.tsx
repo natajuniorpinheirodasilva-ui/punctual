@@ -10,9 +10,9 @@ import { apiFetch } from "@/lib/api"
 import { useApiError } from "@/lib/apiError"
 import { useSession } from "@/components/Session"
 import ReminderTemplateCard from "./ReminderTemplateCard"
-import OverageToggle, { type BookingUsage } from "./OverageToggle"
+import { type BookingUsage } from "./OverageToggle"
 import DepositCard, { type DepositSettings } from "./DepositCard"
-import { Card, Field, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
+import { Card, Row, Rows, ToggleRow, inputClass, primaryButtonClass, secondaryButtonClass } from "./ui"
 
 type Settings = {
     enabled: boolean
@@ -37,8 +37,8 @@ const MAX_DAYS = [7, 14, 30, 60, 90]
 const STEPS = [10, 15, 20, 30, 60]
 
 // Online booking settings: on/off, the public link, notice and window, who takes clients.
-// goTo opens another settings tab (the business hours, when they are missing).
-export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) {
+// goTo opens another settings tab (the business hours when they are missing, the plan when the quota ran out).
+export default function BookingTab({ goTo }: { goTo?: (tab: "hours" | "plan") => void }) {
     const t = useTranslations("settings.booking")
     const tCommon = useTranslations("common")
     const apiError = useApiError()
@@ -65,19 +65,22 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
 
     const link = typeof window !== "undefined" ? `${window.location.origin}/book/${s.slug}` : `/book/${s.slug}`
 
-    async function save() {
-        if (!s) return
+    // every switch and list here saves as soon as it changes; a refused change goes back to what it was
+    async function save(next: Settings) {
+        const before = s
+        setS(next)
         setIsSaving(true)
         try {
             const res = await apiFetch("/api/v1/settings/booking", {
                 method: "PUT",
                 body: JSON.stringify({
-                    enabled: s.enabled, leadMinutes: s.leadMinutes, maxDaysAhead: s.maxDaysAhead, stepMinutes: s.stepMinutes, cancelMinutes: s.cancelMinutes,
-                    staff: s.staff.map(m => ({ id: m.id, bookable: m.bookable })),
+                    enabled: next.enabled, leadMinutes: next.leadMinutes, maxDaysAhead: next.maxDaysAhead, stepMinutes: next.stepMinutes, cancelMinutes: next.cancelMinutes,
+                    staff: next.staff.map(m => ({ id: m.id, bookable: m.bookable })),
                 }),
             })
             const data = await res.json().catch(() => null)
             if (!res.ok) {
+                setS(before)
                 toast.error(apiError(data, t("saveFailed")))
                 return
             }
@@ -86,6 +89,7 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
             setShowOk(false)
             toast.success(t("saved"))
         } catch {
+            setS(before)
             toast.error(tCommon("unexpectedError"))
         } finally {
             setIsSaving(false)
@@ -108,27 +112,14 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
 
     return (
         <div className="space-y-6">
-            <Card
-                title={t("title")}
-                description={t("description")}
-                footer={<button onClick={save} disabled={isSaving} className={primaryButtonClass}>
-                    {isSaving ? tCommon("saving") : t("save")}
-                </button>}
-            >
-                <div className="space-y-5">
+            <Card title={t("title")} description={t("description")}>
+                <Rows>
                     <Readiness s={s} goTo={goTo} showOk={showOk} />
 
-                    <label className={`flex items-start gap-3 ${blocked ? "cursor-not-allowed" : "cursor-pointer"}`}>
-                        <input type="checkbox" className="mt-1 h-4 w-4 accent-primary disabled:cursor-not-allowed disabled:opacity-50" checked={s.enabled}
-                            disabled={blocked} onChange={e => setS({ ...s, enabled: e.target.checked })} />
-                        <span>
-                            <span className={`block text-sm font-medium ${blocked ? "text-foreground-muted" : "text-foreground"}`}>{t("enable")}</span>
-                            <span className="block text-xs text-foreground-muted">{blocked ? t("enableBlocked") : t("enableHint")}</span>
-                        </span>
-                    </label>
+                    <ToggleRow label={t("enable")} description={blocked ? t("enableBlocked") : t("enableHint")}
+                        checked={s.enabled} disabled={blocked || isSaving} onChange={on => save({ ...s, enabled: on })} />
 
-                    <div className="space-y-2">
-                        <p className="text-sm font-medium text-foreground">{t("link")}</p>
+                    <Row label={t("link")} description={s.enabled ? t("linkHint") : t("linkOff")} stack>
                         <div className="flex flex-col gap-2 sm:flex-row">
                             {/* shown, not edited: the address changes only through "change address" below */}
                             <p title={link} className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm">
@@ -142,74 +133,66 @@ export default function BookingTab({ goTo }: { goTo?: (tab: "hours") => void }) 
                                 <button type="button" onClick={copy} className={secondaryButtonClass}><Copy className="h-4 w-4" />{t("copy")}</button>
                                 <a href={`https://wa.me/?text=${encodeURIComponent(t("whatsappMessage", { link }))}`} target="_blank" rel="noreferrer"
                                     className={secondaryButtonClass}><MessageCircle className="h-4 w-4" />WhatsApp</a>
-                                <a href={link} target="_blank" rel="noreferrer" className={secondaryButtonClass} aria-label={t("open")}>
+                                <a href={link} target="_blank" rel="noreferrer" className={secondaryButtonClass} aria-label={t("open")} title={t("open")}>
                                     <ExternalLink className="h-4 w-4" />
                                 </a>
                             </div>
                         </div>
-                        {!s.enabled && <p className="text-xs text-foreground-muted">{t("linkOff")}</p>}
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <button type="button" onClick={() => downloadQR(link, s.slug).catch(() => toast.error(tCommon("unexpectedError")))}
-                                className={secondaryButtonClass}><QrCode className="h-4 w-4" />{t("qr")}</button>
-                            <span className="text-xs text-foreground-muted">{t("qrHint")}</span>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                            {s.canChangeSlug
+                                ? <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} />
+                                : <p className="text-sm text-foreground-muted">
+                                    {t("slug.locked")}{" "}
+                                    <Link href="/dashboard/settings?tab=plan" className="font-medium text-link hover:underline">{t("slug.seePlans")}</Link>
+                                </p>}
+                            <GuideLink page="bookingLink" />
                         </div>
-                        <p><GuideLink page="bookingLink" /></p>
-                        {s.canChangeSlug ? <SlugEditor slug={s.slug} onSaved={slug => { setS({ ...s, slug }); refresh() }} /> : (
-                            <p className="text-xs text-foreground-muted">
-                                {t("slug.locked")}{" "}
-                                <Link href="/dashboard/settings?tab=plan" className="font-medium text-link hover:underline">{t("slug.seePlans")}</Link>
-                            </p>
-                        )}
-                    </div>
+                    </Row>
 
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                        <Field label={t("lead")} htmlFor="bk-lead" hint={t("leadHint")}>
-                            <select id="bk-lead" className={inputClass} value={s.leadMinutes} onChange={e => setS({ ...s, leadMinutes: Number(e.target.value) })}>
-                                {(LEADS.includes(s.leadMinutes) ? LEADS : [s.leadMinutes, ...LEADS]).map(m => <option key={m} value={m}>{leadLabel(m)}</option>)}
-                            </select>
-                        </Field>
-                        <Field label={t("maxDays")} htmlFor="bk-days" hint={t("maxDaysHint")}>
-                            <select id="bk-days" className={inputClass} value={s.maxDaysAhead} onChange={e => setS({ ...s, maxDaysAhead: Number(e.target.value) })}>
-                                {(MAX_DAYS.includes(s.maxDaysAhead) ? MAX_DAYS : [s.maxDaysAhead, ...MAX_DAYS]).map(d => <option key={d} value={d}>{t("days", { count: d })}</option>)}
-                            </select>
-                        </Field>
-                        <Field label={t("step")} htmlFor="bk-step" hint={t("stepHint")}>
-                            <select id="bk-step" className={inputClass} value={s.stepMinutes} onChange={e => setS({ ...s, stepMinutes: Number(e.target.value) })}>
-                                {STEPS.map(m => <option key={m} value={m}>{t("leadMinutes", { count: m })}</option>)}
-                            </select>
-                        </Field>
-                        <Field label={t("cancel")} htmlFor="bk-cancel" hint={t("cancelHint")}>
-                            <select id="bk-cancel" className={inputClass} value={s.cancelMinutes} onChange={e => setS({ ...s, cancelMinutes: Number(e.target.value) })}>
-                                {(CANCELS.includes(s.cancelMinutes) ? CANCELS : [s.cancelMinutes, ...CANCELS]).map(m => (
-                                    <option key={m} value={m}>{m === 0 ? t("cancelUntilStart") : t("cancelBefore", { time: leadLabel(m) })}</option>
-                                ))}
-                            </select>
-                        </Field>
-                    </div>
+                    <Row label={t("qrTitle")} description={t("qrHint")}>
+                        <button type="button" onClick={() => downloadQR(link, s.slug).catch(() => toast.error(tCommon("unexpectedError")))}
+                            className={`${secondaryButtonClass} w-full`}><QrCode className="h-4 w-4" />{t("qr")}</button>
+                    </Row>
+                </Rows>
+            </Card>
 
-                    <div className="space-y-2">
-                        <p className="text-sm font-medium text-foreground">{t("staffTitle")}</p>
-                        <p className="text-xs text-foreground-muted">{t("staffHint")}</p>
-                        <ul className="divide-y divide-border rounded-lg border border-border">
-                            {s.staff.map(m => (
-                                <li key={m.id}>
-                                    <label className="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm">
-                                        <input type="checkbox" className="h-4 w-4 accent-primary" checked={m.bookable}
-                                            onChange={e => setS({ ...s, staff: s.staff.map(x => (x.id === m.id ? { ...x, bookable: e.target.checked } : x)) })} />
-                                        {m.name}
-                                    </label>
-                                </li>
+            <Card title={t("rulesTitle")} description={t("rulesDescription")}>
+                <Rows>
+                    <Row label={t("lead")} htmlFor="bk-lead" description={t("leadHint")}>
+                        <select id="bk-lead" className={inputClass} disabled={isSaving} value={s.leadMinutes} onChange={e => save({ ...s, leadMinutes: Number(e.target.value) })}>
+                            {(LEADS.includes(s.leadMinutes) ? LEADS : [s.leadMinutes, ...LEADS]).map(m => <option key={m} value={m}>{leadLabel(m)}</option>)}
+                        </select>
+                    </Row>
+                    <Row label={t("maxDays")} htmlFor="bk-days" description={t("maxDaysHint")}>
+                        <select id="bk-days" className={inputClass} disabled={isSaving} value={s.maxDaysAhead} onChange={e => save({ ...s, maxDaysAhead: Number(e.target.value) })}>
+                            {(MAX_DAYS.includes(s.maxDaysAhead) ? MAX_DAYS : [s.maxDaysAhead, ...MAX_DAYS]).map(d => <option key={d} value={d}>{t("days", { count: d })}</option>)}
+                        </select>
+                    </Row>
+                    <Row label={t("step")} htmlFor="bk-step" description={t("stepHint")}>
+                        <select id="bk-step" className={inputClass} disabled={isSaving} value={s.stepMinutes} onChange={e => save({ ...s, stepMinutes: Number(e.target.value) })}>
+                            {STEPS.map(m => <option key={m} value={m}>{t("leadMinutes", { count: m })}</option>)}
+                        </select>
+                    </Row>
+                    <Row label={t("cancel")} htmlFor="bk-cancel" description={t("cancelHint")}>
+                        <select id="bk-cancel" className={inputClass} disabled={isSaving} value={s.cancelMinutes} onChange={e => save({ ...s, cancelMinutes: Number(e.target.value) })}>
+                            {(CANCELS.includes(s.cancelMinutes) ? CANCELS : [s.cancelMinutes, ...CANCELS]).map(m => (
+                                <option key={m} value={m}>{m === 0 ? t("cancelUntilStart") : t("cancelBefore", { time: leadLabel(m) })}</option>
                             ))}
-                        </ul>
-                    </div>
-                </div>
+                        </select>
+                    </Row>
+                </Rows>
+            </Card>
+
+            <Card title={t("staffTitle")} description={t("staffHint")}>
+                <Rows>
+                    {s.staff.map(m => (
+                        <ToggleRow key={m.id} label={m.name} checked={m.bookable} disabled={isSaving}
+                            onChange={on => save({ ...s, staff: s.staff.map(x => (x.id === m.id ? { ...x, bookable: on } : x)) })} />
+                    ))}
+                </Rows>
             </Card>
 
             <DepositCard value={s.deposit} allowed={s.canDeposit} onSaved={data => setS(data as Settings)} />
-
-            <Card title={t("usageTitle")} description={s.usage.unlimited ? t("usageUnlimited") : t("usageDescription")}>
-                <OverageToggle usage={s.usage} onChange={usage => setS({ ...s, usage })} />
-            </Card>
 
             <ReminderTemplateCard />
         </div>
@@ -227,7 +210,7 @@ function setupGaps(s: Settings) {
 
 // What the public page needs to take bookings. Without any of it the client only sees "contact the business"
 // (the public page doesn't say why), so the owner sees here what is missing.
-function Readiness({ s, goTo, showOk }: { s: Settings; goTo?: (tab: "hours") => void; showOk: boolean }) {
+function Readiness({ s, goTo, showOk }: { s: Settings; goTo?: (tab: "hours" | "plan") => void; showOk: boolean }) {
     const t = useTranslations("settings.booking.ready")
     const action = "font-semibold underline underline-offset-2 hover:no-underline cursor-pointer"
     const gaps = setupGaps(s)
@@ -237,23 +220,28 @@ function Readiness({ s, goTo, showOk }: { s: Settings; goTo?: (tab: "hours") => 
         gaps.includes("staff") && <span key="staff">{t("staff")}</span>,
         // switching on only makes sense once the rest is set up
         gaps.length === 0 && !s.enabled && <span key="off">{t("off")}</span>,
-        !s.usage.accepting && <span key="quota">{t("quota")}</span>,
+        !s.usage.accepting && <span key="quota">{t("quota")} <button type="button" onClick={() => goTo?.("plan")} className={action}>{t("quotaAction")}</button></span>,
     ].filter(Boolean)
 
     if (missing.length === 0) {
         if (!showOk) return null
+        // wrapped: Rows sets its children's padding, which would squash the box's own
         return (
-            <p className="flex items-center gap-2 rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300">
-                <CircleCheck className="h-4 w-4 shrink-0" />{t("ok")}
-            </p>
+            <div>
+                <p className="flex items-center gap-2 rounded-lg bg-emerald-500/10 px-3 py-2 text-sm text-emerald-700 dark:text-emerald-300">
+                    <CircleCheck className="h-4 w-4 shrink-0" />{t("ok")}
+                </p>
+            </div>
         )
     }
     return (
-        <div className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300">
-            <p className="font-medium">{t("missing")}</p>
-            <ul className="mt-1 list-disc space-y-0.5 pl-5">
-                {missing.map((item, i) => <li key={i}>{item}</li>)}
-            </ul>
+        <div>
+            <div className="rounded-lg bg-amber-500/10 px-3 py-2 text-sm text-amber-800 dark:text-amber-300">
+                <p className="font-medium">{t("missing")}</p>
+                <ul className="mt-1 list-disc space-y-0.5 pl-5">
+                    {missing.map((item, i) => <li key={i}>{item}</li>)}
+                </ul>
+            </div>
         </div>
     )
 }
@@ -298,7 +286,7 @@ function SlugEditor({ slug, onSaved }: { slug: string; onSaved: (slug: string) =
 
     if (!editing) {
         return (
-            <button type="button" onClick={() => { setValue(slug); setEditing(true) }} className="text-xs font-medium text-link hover:underline cursor-pointer">
+            <button type="button" onClick={() => { setValue(slug); setEditing(true) }} className="text-sm font-medium text-link hover:underline cursor-pointer">
                 {t("change")}
             </button>
         )
@@ -311,7 +299,7 @@ function SlugEditor({ slug, onSaved }: { slug: string; onSaved: (slug: string) =
                     onChange={e => setValue(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""))}
                     className={`${inputClass} font-mono`} />
             </div>
-            <p className="text-xs text-foreground-muted">{t("hint")}</p>
+            <p className="text-sm text-foreground-muted">{t("hint")}</p>
             <div className="flex justify-end gap-2">
                 <button type="button" onClick={() => setEditing(false)} className={secondaryButtonClass}>{tCommon("cancel")}</button>
                 <button type="button" onClick={save} disabled={saving || value === slug || value.length < 3} className={primaryButtonClass}>

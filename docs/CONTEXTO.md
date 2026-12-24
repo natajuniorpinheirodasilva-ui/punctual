@@ -11,6 +11,10 @@ Atualizado em 03/12/2026. Resume as decisões tomadas até aqui, o estado do có
 
 ## Onde paramos
 
+- **24/12, branch `feat/settings-clarity`:** configurações reescritas e botão "Melhorar plano" no topo; pronto, sem commit.
+  **Padrão das telas de configuração** (`settings/_components/ui.tsx`): `Card` > `Rows` > `Row` (nome e descrição à esquerda,
+  controle à direita) ou `ToggleRow`. Interruptor salva na hora (otimista, volta se der erro); texto tem Salvar; aviso é `Note`.
+  Descrição diz o que muda para o cliente ou a equipe, conferida no código: nada de texto que o código não faz.
 - **17/12, branch `feat/pix-deposit`:** sinal por Pix manual (chave do próprio negócio, sem gateway), pronto e não publicado. Próximo do
   roadmap "ganhar equipes de 2 a 5 pessoas": lista de espera; lembrete automático depende da Meta.
 - **15/12:** plano Dupla publicado.
